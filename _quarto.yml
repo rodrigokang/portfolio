@@ -24,13 +24,11 @@ book:
 
   chapters:
     - index.qmd
-    - preface.qmd
     - about.qmd
-    - reading-guide.qmd
+    - portfolio-structure.qmd
 
     - part: "Applied Data Science"
       chapters:
-        - 1-applied-data-science/0-overview.qmd
         - 1-applied-data-science/1-capm-and-fama-french-factor-model.qmd
         - 1-applied-data-science/2-unsupervised-learning-for-asset-allocation.qmd
         - 1-applied-data-science/3-option-pricing-with-path-integrals.qmd
@@ -43,7 +41,6 @@ book:
 
     - part: "Writings & Essays"
       chapters:
-        - 2-writings-and-essays/0-overview.qmd
         - 2-writings-and-essays/1-data-science-age-of-hype.qmd
         - 2-writings-and-essays/2-conformal-geometry-in-3d.qmd
 

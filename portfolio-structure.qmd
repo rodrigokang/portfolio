@@ -1,0 +1,22 @@
+# Portfolio Structure {.unnumbered}
+
+The portfolio includes independent case studies and technical writings. Projects focus on applied problems, while technical writings explore mathematical, computational, and scientific topics in greater depth.
+
+Most projects follow a common structure:
+
+1. **Problem Definition**  
+   Introduces the problem, its context, and the objectives of the analysis.
+
+2. **Modelling Approach**  
+   Describes the conceptual framework, key assumptions, and reasoning behind the choice of methods.
+
+3. **Methodology and Implementation**  
+   Presents the data, analytical workflow, experimental design, and computational implementation.
+
+4. **Results, Discussion, and Limitations**  
+   Evaluates the results, discusses their practical implications, and identifies limitations and opportunities for further work.
+
+This structure is flexible and may vary depending on the nature and objectives of each project.
+
+Where appropriate, implementations in `Python` and `SQL` accompany the projects, providing access to the underlying computational work and supporting reproducibility.
+

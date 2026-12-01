@@ -2,64 +2,52 @@
 
 ### From Methods and Models to Business Applications
 
-**Read the portfolio online:**  
-[Data Science Across Domains – Portfolio Website](https://rodrigokang.github.io/portfolio)
+**Portfolio website:**  
+[Data Science Across Domains](https://rodrigokang.github.io/portfolio)
 
 ---
 
-This repository contains the materials for **Data Science Across Domains**, a portfolio of applied data science projects presented in book form. It documents how quantitative reasoning, statistical modeling, machine learning, and computational methods can be combined to address real-world problems across a variety of application domains.
+This repository contains the projects, technical writings, and computational implementations that make up **Data Science Across Domains**.
 
-Rather than presenting isolated notebooks or disconnected examples, the portfolio is organized as a series of **self-contained case studies**. Each project begins with a clearly defined problem and progresses through modeling decisions, implementation, evaluation, and discussion of limitations. Together, the projects illustrate a consistent approach to quantitative problem solving rather than a catalogue of algorithms or techniques.
+The portfolio brings together statistical reasoning, mathematical modelling, machine learning, and computational methods to address business and scientific problems across different domains.
 
-The repository is organized into two main components: the written portfolio and the accompanying computational artifacts.
+The underlying approach combines technical rigour with practical judgement. Methods and technologies are selected according to the requirements of each problem, with an emphasis on developing reliable solutions that improve understanding, support better decisions, or deliver meaningful business outcomes.
 
 ---
 
 ## Repository Structure
 
-### Book
+### Portfolio
 
-The written portfolio is developed using **Quarto** and presented as a technical book. Each chapter documents an independent applied data science project, allowing readers to explore the portfolio sequentially or navigate directly to topics of interest.
+The portfolio is developed using **Quarto** and includes independent case studies and technical writings.
 
 Most projects follow a common structure:
 
-* Problem definition and context
-* Modeling approach
-* Methodology and implementation
-* Results, discussion, and limitations
-* Technical appendix (when appropriate)
+- Problem definition and context
+- Modelling approach
+- Methodology and implementation
+- Results, discussion, and limitations
 
-The emphasis throughout is on disciplined modeling, transparent assumptions, careful evaluation, and practical implementation. Mathematical concepts are introduced only when they support modeling decisions or improve understanding of the proposed approach.
-
----
+The projects document the reasoning behind methodological decisions, the computational work involved, and the practical implications of the results.
 
 ### Code
 
 [Notebooks and Scripts](./notebooks-and-scripts)
 
-This directory contains the computational artifacts accompanying the projects presented throughout the portfolio.
+This directory contains the computational implementations accompanying the portfolio, including:
 
-Depending on the nature of each project, the material may include:
+- **Jupyter notebooks** for data processing, statistical modelling, machine learning, experimentation, and evaluation.
+- **Python scripts** for computational methods, algorithms, and analytical workflows.
+- **SQL scripts** for data extraction, transformation, and analysis.
 
-* **Jupyter notebooks** implementing data processing, modeling, experimentation, and evaluation workflows in Python
-* **R scripts** supporting statistical analysis, exploratory data analysis, visualization, and complementary implementations
-
-The programming language and computational workflow are selected according to the requirements of each project rather than following a fixed implementation strategy.
-
----
-
-## Purpose of the Portfolio
-
-This portfolio reflects a practical approach to applied data science. The emphasis is not on demonstrating the largest possible collection of algorithms or following technological trends, but on showing how quantitative reasoning, statistical modeling, and computational methods can be applied to develop reliable solutions to real-world problems.
-
-Across different application domains, the same underlying philosophy remains consistent: understand the problem, make assumptions explicit, select methods that are appropriate to the task, and evaluate results carefully before drawing conclusions.
+These implementations document the underlying computational work and support the reproducibility of the results.
 
 ---
 
 ## Author
 
 **Rodrigo Kang**  
-*Physicist* | *Data Scientist*
+*Physicist | Data Scientist*
 
 ## Copyright
 
