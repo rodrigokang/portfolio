@@ -2,7 +2,7 @@
 
 I am a physicist and data scientist with a background in applied mathematics, machine learning, and computational modelling. My professional experience spans quantitative finance, retail analytics, energy, and industrial research.
 
-My academic research focused on **quantum optimal control theory**, particularly on algorithmic methods based on *shortcuts to adiabaticity* and the study of computational complexity in physical systems. This background has shaped the way I approach data science, with an emphasis on clear problem formulation, explicit assumptions, and careful evaluation of model behaviour.
+My academic research focused on quantum optimal control theory, particularly on algorithmic methods based on *shortcuts to adiabaticity* and the study of computational complexity in physical systems. This background has shaped the way I approach data science, with an emphasis on clear problem formulation, explicit assumptions, and careful evaluation of model behaviour.
 
 Throughout my professional career, I have applied statistical modelling, machine learning, optimisation, and simulation to problems across different industries. While the contexts have varied, my work has consistently focused on developing reliable computational solutions that address practical problems and support informed decision-making.
 
