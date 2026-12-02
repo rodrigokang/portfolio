@@ -1,0 +1,7 @@
+scenario,market_excess,smb,hml,asset_return_change
+Market decline,-0.05,0.0,0.0,-0.0581552579966505
+Market recovery,0.05,0.0,0.0,0.0581552579966505
+Small-cap outperformance,0.0,0.03,0.0,-0.009916769092483733
+Value outperformance,0.0,0.0,0.03,-0.011131010865586946
+Combined adverse scenario,-0.05,0.02,0.03,-0.07589744825722661
+Combined favourable scenario,0.05,-0.02,-0.03,0.07589744825722661
