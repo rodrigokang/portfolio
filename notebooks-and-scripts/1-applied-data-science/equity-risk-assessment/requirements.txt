@@ -1,0 +1,9 @@
+numpy
+pandas
+scipy
+yfinance
+pandas-datareader
+statsmodels>=0.14.5
+matplotlib
+seaborn
+ipykernel
