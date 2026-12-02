@@ -20,3 +20,457 @@ The analysis focuses on three related objectives:
 
 The objective is not to forecast future stock returns or determine whether an asset should be purchased. Rather, it is to provide a quantitative assessment of historical systematic risk exposures that can inform investment and portfolio management decisions.
 
+## Modelling Approach
+
+Diversification is one of the fundamental principles of portfolio management. By combining assets whose returns are not perfectly correlated, investors can reduce portfolio volatility without necessarily sacrificing expected returns. This principle underlies the mean–variance framework introduced by Markowitz @markowitz1952portfolio.
+
+However, diversification does not eliminate all sources of risk. As illustrated in @fig-diversification, asset-specific fluctuations can partially offset one another as the number of assets in a portfolio increases, while exposures to common risk factors may persist.
+
+![Illustration of systematic and diversifiable risk as assets are progressively added to a portfolio.](figures/diversification.png){#fig-diversification}
+
+This distinction motivates the use of factor models to characterise the risk profile of individual assets. Rather than treating return volatility as a single quantity, factor models provide a framework for identifying the sources of systematic risk and estimating the asset's sensitivity to each of them.
+
+### Capital Asset Pricing Model
+
+The Capital Asset Pricing Model (CAPM), developed by Sharpe and Lintner, establishes a relationship between the expected excess return of an asset and its exposure to market risk @sharpe1964capital @lintner1975valuation:
+
+$$
+\mathbb{E}[R_i] - R_f = \beta_i \left(\mathbb{E}[R_m] - R_f\right).
+$$ {#eq-capm}
+
+Here, $\mathbb{E}[R_i]$ and $\mathbb{E}[R_m]$ represent the expected returns of the asset and the market portfolio, respectively, while $R_f$ denotes the risk-free rate.
+
+The parameter $\beta_i$ measures the asset's sensitivity to market movements. From a risk management perspective, this coefficient is particularly useful because it allows the market exposure of an individual asset to be quantified and its potential contribution to portfolio exposure to be assessed.
+
+The empirical specification used in this project is
+
+$$
+R_{i,t}^{e} = \alpha_i + \beta_i R_{m,t}^{e} + \varepsilon_{i,t},
+$$ {#eq-capm-regression}
+
+where $R_{i,t}^{e} = R_{i,t} - R_{f,t}$ and $R_{m,t}^{e} = R_{m,t} - R_{f,t}$ denote the asset and market excess returns at time $t$. The intercept $\alpha_i$ captures the average excess return not accounted for by market exposure, while $\varepsilon_{i,t}$ represents the component not explained by the model.
+
+This specification allows market exposure to be estimated through simple linear regression. However, it restricts the analysis of systematic risk to a single factor.
+
+### Fama–French Three-Factor Model
+
+Empirical evidence suggests that market exposure alone does not fully account for the cross-sectional variation in stock returns. In particular, differences associated with firm size and book-to-market ratios motivated the development of the Fama–French three-factor model @fama1993common.
+
+The empirical specification extends @eq-capm-regression by incorporating two additional factors:
+
+$$
+R_{i,t}^{e} = \alpha_i + \beta_m R_{m,t}^{e} + \beta_s \mathrm{SMB}_t + \beta_h \mathrm{HML}_t + \varepsilon_{i,t}.
+$$ {#eq-fama-french-3factor}
+
+The three factors represent different dimensions of systematic exposure:
+
+| Factor  | Description  |
+|:-------:|:------------:|
+| Market (Mkt-RF) | Excess return of the market portfolio over the risk-free rate. |
+| Size (SMB) | Return differential between small-cap and large-cap stocks. |
+| Value (HML) | Return differential between stocks with high and low book-to-market ratios. |
+
+: Systematic risk factors considered in the Fama–French three-factor model. {#tbl-risk-factors}
+
+Unlike simple linear regression, multiple linear regression allows each factor exposure to be estimated while accounting for the remaining factors. This distinction is important when explanatory variables are correlated, as their marginal relationships with asset returns may differ from their partial relationships.
+
+The single-factor specification is nested within the three-factor model when $\beta_s = \beta_h = 0$. This provides a common framework for assessing whether size and value factors offer relevant information beyond market exposure alone.
+
+## Methodology and Implementation
+
+### Data Collection and Preprocessing
+
+The analysis combines daily adjusted closing prices for Apple Inc. (`AAPL`), obtained from Yahoo Finance, with daily factor returns and risk-free rates from the Kenneth R. French Data Library.
+
+The selected period spans from January 2020 to December 2024, covering different market conditions and volatility regimes. Adjusted prices account for corporate actions such as stock splits and dividend payments.
+
+Daily simple returns are calculated as
+
+$$
+R_{i,t} = \frac{P_{i,t}-P_{i,t-1}}{P_{i,t-1}},
+$$ {#eq-simple-returns}
+
+where $P_{i,t}$ denotes the adjusted closing price of asset $i$ at time $t$.
+
+The asset returns and factor series are converted to consistent units and aligned by trading date. Asset excess returns are obtained by subtracting the daily risk-free rate from the corresponding asset returns.
+
+The resulting dataset contains 1,258 daily observations with no missing values. Both model specifications use the same dependent variable, market factor and estimation period, allowing the contribution of the additional factors to be evaluated on a consistent basis.
+
+### Parameter Estimation and Statistical Inference
+
+Both models are estimated using Ordinary Least Squares (OLS). The parameter estimates are obtained by minimising the sum of squared differences between observed and fitted asset excess returns.
+
+Residual diagnostics are conducted to assess the adequacy of conventional OLS inference, with particular attention to heteroscedasticity, serial dependence and departures from normality. Multicollinearity is also examined in the three-factor specification using the Variance Inflation Factor (VIF).
+
+Given the evidence of heteroscedasticity identified in the residual diagnostics, statistical inference is based on heteroscedasticity and autocorrelation consistent (HAC) standard errors using the Newey–West covariance estimator with a maximum lag of 10 trading days.
+
+This adjustment preserves the OLS parameter estimates while providing a more robust basis for hypothesis testing and confidence interval estimation.
+
+### Model Evaluation
+
+The models are evaluated in terms of their explanatory power, parameter uncertainty and contribution to the characterisation of historical risk.
+
+The coefficient of determination ($R^2$), adjusted $R^2$, root mean squared error (RMSE), Akaike information criterion (AIC) and Bayesian information criterion (BIC) are used to compare model fit and complexity.
+
+The joint significance of the size and value factors is assessed through a Wald test based on the HAC covariance matrix. Historical return variance is also decomposed into systematic and residual components to examine the contribution of the estimated factor exposures.
+
+The evaluation focuses on historical explanatory power and risk attribution rather than out-of-sample return prediction.
+
+## Market Risk Exposure
+
+The relationship between Apple's daily excess returns and the market factor is shown in @fig-capm-regression. The positive slope of the fitted regression line indicates that Apple tends to move in the same direction as the market, although substantial variability remains around the fitted values.
+
+![Relationship between Apple and market excess returns. The fitted regression line represents the estimated market exposure.](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/output/figures/capm-regression.png){#fig-capm-regression}
+
+### Estimated Market Exposure
+
+The estimated regression coefficients and their HAC-based confidence intervals are reported in @tbl-capm-coefficients.
+
+| Parameter  | Estimate  | HAC Std. Error  | t-statistic  | p-value  | 95% Confidence Interval |
+|:----------:|:---------:|:---------------:|:------------:|:--------:|:-----------------------:|
+| Alpha | 0.000500 | 0.000355 | 1.407 | 0.1596 | [-0.000197, 0.001197] |
+| Market beta | 1.135577 | 0.037000 | 30.691 | <0.001 | [1.062988, 1.208165] |
+
+: Estimated CAPM coefficients with HAC standard errors. {#tbl-capm-coefficients}
+
+The estimated market beta of approximately 1.136 indicates that a one-percentage-point increase in the market excess return is associated with an estimated increase of 1.136 percentage points in Apple's excess return. This represents a market sensitivity approximately 13.6% greater than that of a unit-beta investment.
+
+From a risk management perspective, it is relevant to determine whether this difference is statistically significant. The following one-sided hypothesis test is considered:
+
+$$
+H_0: \beta_i \leq 1, \qquad H_1: \beta_i > 1.
+$$
+
+Using the HAC standard error, the test produces a statistic of 3.664 and a p-value of approximately $1.29 \times 10^{-4}$. The null hypothesis is therefore rejected at the 1% significance level, providing evidence that Apple exhibited above-unit market sensitivity over the analysis period.
+
+The estimated alpha is positive but not statistically significant at conventional significance levels.
+
+### Reliability of the Estimates
+
+The residual diagnostics provide evidence of departures from normality and conditional heteroscedasticity, as summarised in @tbl-capm-diagnostics.
+
+| Test  | Statistic  | p-value  |
+|:-----:|:----------:|:--------:|
+| Jarque–Bera | 1548.961 | <0.001 |
+| Breusch–Pagan | 0.488 | 0.4849 |
+| Ljung–Box | 11.581 | 0.3141 |
+| ARCH LM | 19.500 | 0.0344 |
+
+: CAPM residual diagnostic tests. The Ljung–Box and ARCH LM tests use 10 lags. {#tbl-capm-diagnostics}
+
+While the Ljung–Box test provides no significant evidence of residual autocorrelation up to the tenth lag, the ARCH LM test indicates the presence of conditional heteroscedasticity at the 5% significance level.
+
+The use of HAC standard errors increases the estimated standard error of the market beta from 0.025391 to 0.037000, an increase of approximately 45.7%. Nevertheless, the conclusion that Apple's market beta exceeds one remains statistically supported.
+
+This result highlights the importance of accounting for the statistical properties of financial time series when quantifying uncertainty around risk exposures.
+
+### Market and Residual Risk
+
+Within the estimated linear specification, the historical variance of asset excess returns can be decomposed into a market-related component and a residual component:
+
+$$
+\operatorname{Var}(R_i^e) = \hat{\beta}_i^2 \operatorname{Var}(R_m^e) + \operatorname{Var}(\hat{\varepsilon}_i).
+$$ {#eq-capm-variance-decomposition}
+
+The market factor accounts for 61.43% of the historical variance of Apple's excess returns, while the remaining 38.57% is unexplained by the model, as illustrated in @fig-capm-variance-decomposition.
+
+![Decomposition of Apple's historical excess return variance into market-related and residual components.](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/output/figures/capm-variance-decomposition.png){#fig-capm-variance-decomposition}
+
+The results identify market exposure as a substantial component of Apple's historical risk profile. However, the remaining variance should not necessarily be interpreted as entirely asset-specific risk, since it may also reflect exposures to systematic factors omitted from the single-factor specification.
+
+This motivates the incorporation of additional factors through the Fama–French model.
+
+## Multifactor Risk Exposure
+
+The single-factor specification identifies market risk as a major component of Apple's historical return variability. However, it does not distinguish exposures associated with firm size and value characteristics. The Fama–French three-factor model extends this analysis by estimating these additional sensitivities while accounting for market exposure.
+
+### Relationships between Risk Factors
+
+The correlation matrix in @fig-fama-french-correlation-matrix provides an initial assessment of the relationships between Apple's excess returns and the three systematic factors.
+
+![Pearson correlation matrix of Apple excess returns and the Fama–French risk factors.](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/output/figures/fama-french-correlation-matrix.png){#fig-fama-french-correlation-matrix}
+
+While Apple exhibits a strong positive correlation with the market factor (0.784), its marginal correlation with SMB is close to zero (0.057). HML, by contrast, exhibits a negative correlation with Apple (-0.264).
+
+The positive correlation between the market and size factors (0.241) illustrates why marginal correlations alone may be insufficient for characterising individual factor exposures.
+
+To assess whether linear dependence among the explanatory variables could materially affect parameter uncertainty, the Variance Inflation Factor is calculated for each factor. All three VIF values are below 1.07, indicating limited multicollinearity among the selected factors.
+
+### Estimated Factor Exposures
+
+The estimated coefficients of the three-factor specification are reported in @tbl-fama-french-coefficients.
+
+| Parameter  | Estimate  | HAC Std. Error  | t-statistic  | p-value  | 95% Confidence Interval |
+|:----------:|:---------:|:---------------:|:------------:|:--------:|:-----------------------:|
+| Alpha | 0.000462 | 0.000312 | 1.484 | 0.1380 | [-0.000149, 0.001074] |
+| Market beta | 1.163105 | 0.029432 | 39.518 | <0.001 | [1.105364, 1.220846] |
+| SMB beta | -0.330559 | 0.056073 | -5.895 | <0.001 | [-0.440566, -0.220552] |
+| HML beta | -0.371034 | 0.026741 | -13.875 | <0.001 | [-0.423495, -0.318573] |
+
+: Estimated Fama–French coefficients with HAC standard errors. {#tbl-fama-french-coefficients}
+
+The estimated factor exposures reveal three distinct characteristics of Apple's historical risk profile:
+
+- **Market:** positive exposure above unity, indicating above-unit sensitivity to general market movements.
+- **Size (SMB):** negative exposure, consistent with the relative behaviour of large-cap stocks.
+- **Value (HML):** negative exposure, consistent with the relative behaviour of growth-oriented stocks.
+
+All three factor exposures remain statistically significant after accounting for potential heteroscedasticity and serial dependence.
+
+The estimated market beta increases slightly from 1.136 under the single-factor specification to 1.163 under the three-factor specification. The one-sided hypothesis test continues to support a market beta greater than one, with a p-value of approximately $1.82 \times 10^{-8}$.
+
+The estimated exposures and their associated uncertainty are illustrated in @fig-fama-french-factor-exposures.
+
+![Estimated market, size and value exposures with HAC-based 95% confidence intervals.](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/output/figures/fama-french-factor-exposures.png){#fig-fama-french-factor-exposures}
+
+A particularly informative result concerns the size factor. Despite its near-zero marginal correlation with Apple, the estimated SMB coefficient is negative and statistically significant after controlling for market and value exposures.
+
+This distinction demonstrates the importance of multiple regression in factor-based risk assessment: a weak marginal association does not necessarily imply an absence of partial exposure.
+
+### Reliability of the Estimates
+
+As in the CAPM specification, residual diagnostics are conducted to assess the assumptions underlying conventional OLS inference.
+
+| Test  | Statistic  | p-value  |
+|:-----:|:----------:|:--------:|
+| Jarque–Bera | 1785.074 | <0.001 |
+| Breusch–Pagan | 9.432 | 0.0241 |
+| Ljung–Box | 15.608 | 0.1114 |
+| ARCH LM | 17.557 | 0.0629 |
+
+: Fama–French residual diagnostic tests. The Ljung–Box and ARCH LM tests use 10 lags. {#tbl-fama-french-diagnostics}
+
+The Breusch–Pagan test provides evidence of heteroscedasticity, while the Jarque–Bera test indicates departures from normality. These results support the use of robust statistical inference.
+
+Relative to conventional OLS standard errors, the HAC adjustment increases the estimated standard errors of the market and size coefficients by approximately 22.8% and 32.7%, respectively. However, the direction and statistical significance of all three factor exposures remain unchanged.
+
+### Factor Contributions to Risk
+
+Factor exposures describe the sensitivity of an asset to changes in individual systematic factors. However, exposure alone does not determine how much each factor contributes to total return variance. The volatility of the factors and their covariance structure must also be considered.
+
+Let $\boldsymbol{\beta}$ denote the vector of estimated factor exposures and $\boldsymbol{\Sigma}_f$ the covariance matrix of factor returns. The historical variance of asset excess returns is decomposed as
+
+$$
+\operatorname{Var}(R_i^e) = \boldsymbol{\beta}^{T}\boldsymbol{\Sigma}_f\boldsymbol{\beta} + \operatorname{Var}(\hat{\varepsilon}_i).
+$$ {#eq-fama-french-variance-decomposition}
+
+The contribution of factor $j$ to the systematic component is calculated as
+
+$$
+C_j = \beta_j(\boldsymbol{\Sigma}_f\boldsymbol{\beta})_j.
+$$ {#eq-factor-risk-contribution}
+
+This decomposition allocates covariance terms symmetrically across the corresponding factors, ensuring that the individual contributions sum to the systematic component of return variance.
+
+The resulting contributions are reported in @tbl-fama-french-risk-contributions.
+
+| Component  | Contribution to Total Variance |
+|:----------:|:------------------------------:|
+| Market | 62.92% |
+| Size (SMB) | -0.74% |
+| Value (HML) | 5.64% |
+| Total systematic | 67.81% |
+| Residual | 32.19% |
+| **Total** | **100.00%** |
+
+: Decomposition of Apple's historical excess return variance under the three-factor specification. Values are rounded independently. {#tbl-fama-french-risk-contributions}
+
+![Relative contributions of market, size and value factors and the residual component to Apple's historical excess return variance.](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/output/figures/fama-french-risk-contributions.png){#fig-fama-french-risk-contributions}
+
+Market exposure remains the dominant component of historical return variance, accounting for approximately 62.9% of the total. The value factor contributes an additional 5.6%, while the size factor exhibits a small negative contribution.
+
+The negative contribution of SMB does not indicate negative variance. Rather, under the covariance-based attribution used here, the size exposure partially offsets variability associated with other factors.
+
+These findings illustrate the distinction between factor exposure and risk contribution. Although Apple exhibits statistically significant negative exposures to both SMB and HML, their contributions to total return variance differ in both magnitude and direction.
+
+Overall, the three-factor specification provides a more detailed characterisation of Apple's historical systematic risk profile than market exposure alone.
+
+## Model Comparison
+
+To assess the additional information provided by the size and value factors, both model specifications are compared using the same estimation sample and dependent variable.
+
+### Explanatory Power and Model Complexity
+
+The model evaluation metrics are reported in @tbl-model-comparison.
+
+| Metric | CAPM | Fama–French |
+|:---:|:---:|:---:|
+| Observations | 1,258 | 1,258 |
+| $R^2$ | 0.614270 | 0.678116 |
+| Adjusted $R^2$ | 0.613963 | 0.677346 |
+| RMSE | 0.012391 | 0.011319 |
+| AIC | -7473.17 | -7696.80 |
+| BIC | -7462.89 | -7676.25 |
+
+: Comparison of the single-factor and three-factor model specifications. {#tbl-model-comparison}
+
+The inclusion of size and value factors increases the proportion of explained return variance from 61.43% to 67.81%, representing an improvement of 6.38 percentage points.
+
+Since the addition of explanatory variables cannot reduce the in-sample $R^2$, adjusted $R^2$ and information criteria are also considered. Both adjusted $R^2$ and RMSE improve under the three-factor specification, while AIC and BIC favour the extended model after accounting for its additional parameters. The information criteria are interpreted as supplementary measures of model fit, given the departures from the conventional Gaussian error assumptions identified in the residual diagnostics.
+
+The relative reduction in unexplained variance is calculated as
+
+$$
+\frac{R_{\mathrm{FF}}^2-R_{\mathrm{CAPM}}^2}{1-R_{\mathrm{CAPM}}^2}.
+$$ {#eq-residual-variance-reduction}
+
+The resulting reduction of 16.55% indicates that a substantial portion of the variability left unexplained by CAPM is accounted for by the additional systematic factors.
+
+![Comparison of explained and unexplained historical return variance under CAPM and the Fama–French three-factor model.](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/output/figures/fama-french-model-comparison.png){#fig-model-comparison}
+
+It is important to distinguish improved risk attribution from an actual reduction in investment risk. The three-factor model does not reduce the asset's return variance; it provides a more detailed explanation of its sources.
+
+### Statistical Significance of the Additional Factors
+
+Since CAPM is nested within the three-factor specification, the contribution of the additional factors can be assessed through the following joint hypothesis:
+
+$$
+H_0: \beta_s = \beta_h = 0,
+$$
+
+$$
+H_1: \text{at least one of the two coefficients is non-zero}.
+$$
+
+A Wald test based on the HAC covariance matrix is used to evaluate these restrictions.
+
+| Statistic | Value |
+|:---:|:---:|
+| F-statistic | 105.240 |
+| Numerator degrees of freedom | 2 |
+| Denominator degrees of freedom | 1,254 |
+| p-value | $5.61 \times 10^{-43}$ |
+
+: HAC-based Wald test for the joint significance of size and value factors. {#tbl-joint-significance}
+
+The null hypothesis is rejected at conventional significance levels, providing strong statistical evidence that the additional factors contribute to the explanation of Apple's historical excess returns.
+
+Taken together, the improvement in model fit and the joint significance of the additional factors support the use of the three-factor specification for a more detailed assessment of Apple's historical systematic risk exposures.
+
+## Investment Implications
+
+The estimated factor exposures provide a quantitative basis for assessing how an equity investment may respond to different market conditions and how its inclusion in a portfolio may affect existing systematic exposures.
+
+### Scenario Analysis
+
+Under the assumption of constant factor exposures, the estimated change in asset excess returns associated with a hypothetical change in systematic factors is given by
+
+$$
+\Delta \hat{R}_i^e = \boldsymbol{\beta}^{T}\Delta\mathbf{f}.
+$$ {#eq-factor-scenario-response}
+
+Under CAPM, this relationship is restricted to changes in the market factor. As illustrated in @fig-capm-market-risk-sensitivity, Apple's estimated market exposure implies that its systematic response to market movements is greater in magnitude than that of a unit-beta investment.
+
+![Estimated sensitivity of Apple's excess returns to hypothetical changes in the market factor under CAPM.](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/output/figures/capm-market-risk-sensitivity.png){#fig-capm-market-risk-sensitivity}
+
+The Fama–French model extends this analysis by accounting for simultaneous changes in market, size and value factors. @tbl-factor-scenarios presents a set of hypothetical scenarios and their corresponding estimated systematic responses.
+
+| Scenario | Market | SMB | HML | Estimated Response |
+|:---:|:---:|:---:|:---:|:---:|
+| Market decline | -5% | 0% | 0% | -5.82% |
+| Market recovery | +5% | 0% | 0% | +5.82% |
+| Small-cap outperformance | 0% | +3% | 0% | -0.99% |
+| Value outperformance | 0% | 0% | +3% | -1.11% |
+| Combined adverse scenario | -5% | +2% | +3% | -7.59% |
+| Combined favourable scenario | +5% | -2% | -3% | +7.59% |
+
+: Estimated systematic return responses under hypothetical factor scenarios. {#tbl-factor-scenarios}
+
+![Estimated systematic return responses under different market, size and value factor scenarios.](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/output/figures/fama-french-risk-scenarios.png){#fig-fama-french-risk-scenarios}
+
+Consider the combined adverse scenario, in which the market declines by 5% while small-cap and value stocks outperform their respective counterparts. Under CAPM, the estimated systematic response to the market decline would be -5.68%. The three-factor specification, however, produces an estimated response of -7.59%, accounting for the additional negative exposures to size and value factors.
+
+For an investment manager, this distinction is relevant because a market-only risk assessment may overlook sensitivities associated with changes in the relative performance of different equity segments.
+
+These scenarios are illustrative rather than predictive. They quantify the systematic response implied by the estimated historical factor exposures and do not account for future changes in those exposures or the realisation of residual returns.
+
+### Portfolio Risk Exposure
+
+Factor models also provide a framework for assessing how asset allocation decisions affect the systematic risk profile of a portfolio.
+
+Under a linear factor specification, the factor exposures of a portfolio are given by the weighted average of the exposures of its individual assets:
+
+$$
+\boldsymbol{\beta}_p = \sum_{j=1}^{N} w_j\boldsymbol{\beta}_j,
+$$ {#eq-portfolio-factor-exposure}
+
+where $w_j$ denotes the portfolio weight of asset $j$ and $\boldsymbol{\beta}_j$ its corresponding vector of factor exposures.
+
+Consider an illustrative portfolio with unit market exposure and neutral size and value exposures:
+
+$$
+\boldsymbol{\beta}_0 =
+\begin{pmatrix}
+1 \\
+0 \\
+0
+\end{pmatrix}.
+$$
+
+If a fraction $w_i$ of the existing portfolio is reallocated to Apple, the resulting factor exposures are calculated as
+
+$$
+\boldsymbol{\beta}_p = (1-w_i)\boldsymbol{\beta}_0 + w_i\hat{\boldsymbol{\beta}}_i.
+$$ {#eq-portfolio-reallocation}
+
+@tbl-portfolio-exposures compares the resulting portfolio exposures under both model specifications for different hypothetical allocations to Apple.
+
+| Apple Allocation | CAPM Market Beta | FF Market Beta | FF SMB Beta | FF HML Beta |
+|:---:|:---:|:---:|:---:|:---:|
+| 0% | 1.0000 | 1.0000 | 0.0000 | 0.0000 |
+| 5% | 1.0068 | 1.0082 | -0.0165 | -0.0186 |
+| 10% | 1.0136 | 1.0163 | -0.0331 | -0.0371 |
+| 20% | 1.0271 | 1.0326 | -0.0661 | -0.0742 |
+| 30% | 1.0407 | 1.0489 | -0.0992 | -0.1113 |
+| 50% | 1.0678 | 1.0816 | -0.1653 | -0.1855 |
+
+: Estimated portfolio factor exposures under different hypothetical allocations to Apple. {#tbl-portfolio-exposures}
+
+Under both specifications, increasing the allocation to Apple increases the portfolio's market exposure. However, the three-factor model also identifies increasingly negative exposures to the size and value factors.
+
+For example, a 20% allocation to Apple increases the estimated market beta from 1.000 to 1.033 under the three-factor specification, while introducing size and value exposures of -0.066 and -0.074, respectively.
+
+This information can help an investment manager assess whether a proposed allocation is consistent with the portfolio's intended factor exposures. It may also help identify unintended systematic exposures that would remain undetected under a single-factor assessment.
+
+The example does not determine an optimal allocation or quantify the resulting total portfolio risk. Rather, it illustrates how estimated factor exposures can be incorporated into the investment decision-making process.
+
+## Conclusion and Limitations
+
+This project examined how statistical factor models can be used to identify and quantify systematic risk exposures in equity investments, using Apple Inc. as a case study.
+
+The CAPM specification identified a market beta significantly greater than one, indicating above-unit market sensitivity over the analysis period. The Fama–French three-factor model provided a more detailed characterisation of the asset's risk profile by identifying statistically significant negative exposures to size and value factors.
+
+The inclusion of these additional factors increased the proportion of explained historical return variance from 61.43% to 67.81%, reducing unexplained variance by 16.55%. The robust joint significance test provided further statistical evidence supporting their inclusion.
+
+The analysis also demonstrated that factor exposures and contributions to return variance are distinct quantities. Accounting for the covariance structure of factor returns provided a more informative decomposition of historical risk than considering individual exposures alone.
+
+From an investment perspective, the estimated exposures can be used to evaluate hypothetical market scenarios and assess how asset allocation decisions affect the systematic risk profile of a portfolio.
+
+Several limitations should be considered when interpreting these results:
+
+- The estimated factor exposures describe historical relationships over a specific five-year period and may change as market conditions and company characteristics evolve.
+- Both models assume linear relationships between asset returns and systematic factors, potentially overlooking nonlinear responses and asymmetric behaviour under different market conditions.
+- The analysis is restricted to market, size and value factors. Additional systematic exposures may remain within the residual component.
+- HAC standard errors account for potential heteroscedasticity and serial dependence in statistical inference but do not address all possible sources of model misspecification.
+- The models are evaluated using historical explanatory power rather than out-of-sample performance. Consequently, the results do not establish predictive accuracy.
+
+Within these limitations, factor-based risk assessment provides a practical framework for understanding the sources of historical return variability and incorporating this information into investment decisions. Its value lies not in predicting individual stock returns, but in making systematic risk exposures explicit, quantifiable and comparable.
+
+## Implementation Resources
+
+The complete analysis, including data preprocessing, exploratory analysis, model estimation, statistical inference and risk assessment, is available in the accompanying Python notebooks.
+
+::: {.content-visible when-format="html"}
+
+- [CAPM implementation](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/capm-model.html)
+- [Fama–French three-factor model implementation](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/fama-french-model.html)
+
+:::
+
+::: {.content-visible when-format="pdf"}
+
+```{=latex}
+\noindent\href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/equity-risk-assessment}{\faGithub\ Project repository}
+```
+
+:::
