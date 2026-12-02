@@ -158,8 +158,8 @@ The notes on **Image Formation** provide further background on image representat
 
 ::: {.content-visible when-format="pdf"}
 
-For readers interested in the theoretical foundations of the image analysis methods used in this project, the accompanying technical notes on **Image Processing** cover binary image analysis, connected-component labeling, and distance transforms \href{https://raw.githubusercontent.com/rodrigokang/portfolio/main/technical-notes/data-science/image-processing/notes.pdf}{\faFilePdf}.
+For readers interested in the theoretical foundations of the image analysis methods used in this project, the accompanying technical notes on **Image Processing** cover binary image analysis, connected-component labeling, and distance transforms \href{https://raw.githubusercontent.com/rodrigokang/portfolio/main/technical-notes/image-processing/notes.pdf}{\faFilePdf}.
 
-The notes on **Image Formation** provide further background on image representation, spatial sampling, and the limitations involved in recovering information about a three-dimensional scene from two-dimensional measurements \href{https://raw.githubusercontent.com/rodrigokang/portfolio/main/technical-notes/data-science/image-formation/notes.pdf}{\faFilePdf}.
+The notes on **Image Formation** provide further background on image representation, spatial sampling, and the limitations involved in recovering information about a three-dimensional scene from two-dimensional measurements \href{https://raw.githubusercontent.com/rodrigokang/portfolio/main/technical-notes/image-formation/notes.pdf}{\faFilePdf}.
 
 :::
