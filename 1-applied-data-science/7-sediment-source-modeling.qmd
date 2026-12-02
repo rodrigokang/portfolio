@@ -543,7 +543,7 @@ More broadly, this shared mathematical foundation illustrates an idea that exten
 
 ::: {.content-visible when-format="html"}
 
-For readers interested in a more detailed mathematical treatment, including derivations and additional discussion, the accompanying technical note is available <a href="../technical-notes/data-science/geochemical-deconvolution/notes.pdf" download><i class="bi bi-file-earmark-pdf"></i></a>.
+For readers interested in a more detailed mathematical treatment, including derivations and additional discussion, the accompanying technical note is available <a href="../technical-notes/geochemical-deconvolution/notes.pdf" download><i class="bi bi-file-earmark-pdf"></i></a>.
 
 :::
 

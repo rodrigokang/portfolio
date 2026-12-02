@@ -150,9 +150,9 @@ Within these limits, the project demonstrates how relatively simple image-proces
 
 ::: {.content-visible when-format="html"}
 
-For readers interested in the theoretical foundations of the image analysis methods used in this project, the accompanying technical notes on **Image Processing** cover binary image analysis, connected-component labeling, and distance transforms <a href="../technical-notes/data-science/image-processing/notes.pdf" download><i class="bi bi-file-earmark-pdf"></i></a>.
+For readers interested in the theoretical foundations of the image analysis methods used in this project, the accompanying technical notes on **Image Processing** cover binary image analysis, connected-component labeling, and distance transforms <a href="../technical-notes/image-processing/notes.pdf" download><i class="bi bi-file-earmark-pdf"></i></a>.
 
-The notes on **Image Formation** provide further background on image representation, spatial sampling, and the limitations involved in recovering information about a three-dimensional scene from two-dimensional measurements <a href="../technical-notes/data-science/image-formation/notes.pdf" download><i class="bi bi-file-earmark-pdf"></i></a>.
+The notes on **Image Formation** provide further background on image representation, spatial sampling, and the limitations involved in recovering information about a three-dimensional scene from two-dimensional measurements <a href="../technical-notes/image-formation/notes.pdf" download><i class="bi bi-file-earmark-pdf"></i></a>.
 
 :::
 
