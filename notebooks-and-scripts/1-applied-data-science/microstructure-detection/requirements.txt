@@ -1,0 +1,10 @@
+numpy
+pandas
+matplotlib
+seaborn
+Pillow
+tifffile
+openpyxl
+scikit-image
+scikit-learn
+ipykernel

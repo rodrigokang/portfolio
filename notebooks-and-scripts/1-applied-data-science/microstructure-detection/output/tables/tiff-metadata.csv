@@ -1,0 +1,6 @@
+image_id,relative_path,height_px,width_px,axes,dtype,bits_per_sample,n_pages,photometric
+10560_1_HR4,DRP-310/Drill cutting 10560'/10560_1_HR4/10560_1_HR4.tif,6624,5636,YX,uint8,8,1,MINISBLACK
+11070_1_HR2,DRP-310/Drill cutting 11070'/11070_1_HR2/11070_1_HR2.tif,5716,6049,YX,uint8,8,1,MINISBLACK
+6840_3_HR2,DRP-310/Drill cutting 6840'/6840_3_HR2/6840_3_HR2.tif,5481,10873,YX,uint8,8,1,MINISBLACK
+7560_1_MR3,DRP-310/Drill cutting 7560'/7560_1_MR3/7560_1_MR3.tif,4985,5208,YX,uint8,8,1,MINISBLACK
+8940_1_HR4,DRP-310/Drill cutting 8940'/8940_1_HR4/8940_1_HR4.tif,6058,8289,YX,uint8,8,1,MINISBLACK
