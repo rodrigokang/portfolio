@@ -1,0 +1,143 @@
+{
+    "dataset": {
+        "name": "DRP-310",
+        "doi": "10.17612/cdpp-nk46"
+    },
+    "random_seed": 42,
+    "spatial_resampling": {
+        "reference_pixel_size_nm": 6.35,
+        "interpolation_order": 1,
+        "anti_aliasing": true
+    },
+    "intensity_normalisation": {
+        "percentiles": [
+            1,
+            99
+        ],
+        "scope": "image",
+        "output_range": [
+            0,
+            1
+        ]
+    },
+    "patch_extraction": {
+        "size_px": 256,
+        "stride_px": 128,
+        "nominal_size_um": 1.6256,
+        "nominal_stride_um": 0.8128,
+        "overlap_fraction": 0.5
+    },
+    "canny": {
+        "sigma": 1.0,
+        "low_threshold": 0.1,
+        "high_threshold": 0.2
+    },
+    "local_entropy": {
+        "radius_px": 5,
+        "intensity_levels": 256
+    },
+    "lbp": {
+        "radius_px": 3,
+        "sampling_points": 24,
+        "method": "uniform",
+        "n_bins": 26
+    },
+    "glcm": {
+        "intensity_levels": 32,
+        "distances_px": [
+            1,
+            2,
+            4,
+            8
+        ],
+        "angles_rad": [
+            0,
+            0.7853981633974483,
+            1.5707963267948966,
+            2.356194490192345
+        ],
+        "symmetric": true,
+        "normalised": true,
+        "properties": [
+            "contrast",
+            "dissimilarity",
+            "homogeneity",
+            "energy",
+            "correlation"
+        ],
+        "angle_aggregation": "mean"
+    },
+    "feature_extraction": {
+        "intensity_source": "resampled",
+        "texture_source": "normalised",
+        "n_features": 66,
+        "feature_columns": [
+            "intensity_min",
+            "intensity_max",
+            "intensity_mean",
+            "intensity_std",
+            "intensity_p1",
+            "intensity_p25",
+            "intensity_median",
+            "intensity_p75",
+            "intensity_p99",
+            "intensity_iqr",
+            "intensity_robust_range",
+            "intensity_skewness",
+            "intensity_kurtosis",
+            "gradient_mean",
+            "gradient_std",
+            "edge_density",
+            "entropy_mean",
+            "entropy_std",
+            "entropy_median",
+            "entropy_iqr",
+            "lbp_00",
+            "lbp_01",
+            "lbp_02",
+            "lbp_03",
+            "lbp_04",
+            "lbp_05",
+            "lbp_06",
+            "lbp_07",
+            "lbp_08",
+            "lbp_09",
+            "lbp_10",
+            "lbp_11",
+            "lbp_12",
+            "lbp_13",
+            "lbp_14",
+            "lbp_15",
+            "lbp_16",
+            "lbp_17",
+            "lbp_18",
+            "lbp_19",
+            "lbp_20",
+            "lbp_21",
+            "lbp_22",
+            "lbp_23",
+            "lbp_24",
+            "lbp_25",
+            "glcm_contrast_d1",
+            "glcm_contrast_d2",
+            "glcm_contrast_d4",
+            "glcm_contrast_d8",
+            "glcm_dissimilarity_d1",
+            "glcm_dissimilarity_d2",
+            "glcm_dissimilarity_d4",
+            "glcm_dissimilarity_d8",
+            "glcm_homogeneity_d1",
+            "glcm_homogeneity_d2",
+            "glcm_homogeneity_d4",
+            "glcm_homogeneity_d8",
+            "glcm_energy_d1",
+            "glcm_energy_d2",
+            "glcm_energy_d4",
+            "glcm_energy_d8",
+            "glcm_correlation_d1",
+            "glcm_correlation_d2",
+            "glcm_correlation_d4",
+            "glcm_correlation_d8"
+        ]
+    }
+}

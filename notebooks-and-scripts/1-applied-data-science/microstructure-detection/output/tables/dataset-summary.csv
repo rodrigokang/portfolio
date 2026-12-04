@@ -1,0 +1,15 @@
+metric,value
+Source images,5
+Extracted patches,5970
+Intensity features,13
+Gradient and edge features,3
+Local entropy features,4
+LBP features,26
+GLCM features,20
+Total numerical features,66
+Metadata columns,10
+Total dataset columns,76
+Missing feature values,0
+Infinite feature values,0
+Constant features,0
+Duplicate patch identifiers,0
