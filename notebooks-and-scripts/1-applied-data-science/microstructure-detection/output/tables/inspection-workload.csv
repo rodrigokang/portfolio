@@ -1,0 +1,4 @@
+inspection_stage,n_patches,dataset_percentage,candidate_reduction_pct
+Complete patch dataset,5970,100.0,0.0
+Isolation Forest flagged subset,299,5.008375209380235,94.99162479061977
+Specialist inspection subset,30,0.5025125628140703,99.49748743718592

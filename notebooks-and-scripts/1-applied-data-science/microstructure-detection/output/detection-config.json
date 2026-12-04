@@ -1,0 +1,232 @@
+{
+    "dataset": {
+        "name": "DRP-310",
+        "doi": "10.17612/cdpp-nk46"
+    },
+    "random_seed": 42,
+    "feature_selection": {
+        "method": "sequential Pearson correlation",
+        "correlation_threshold": 0.9,
+        "n_original_features": 66,
+        "constant_features": [],
+        "selected_features": [
+            "intensity_min",
+            "intensity_max",
+            "intensity_mean",
+            "intensity_std",
+            "intensity_p1",
+            "intensity_p25",
+            "intensity_p75",
+            "intensity_p99",
+            "intensity_iqr",
+            "intensity_skewness",
+            "intensity_kurtosis",
+            "gradient_mean",
+            "gradient_std",
+            "entropy_mean",
+            "entropy_std",
+            "entropy_iqr",
+            "lbp_00",
+            "lbp_01",
+            "lbp_02",
+            "lbp_09",
+            "lbp_24",
+            "glcm_energy_d1",
+            "glcm_correlation_d1",
+            "glcm_correlation_d8"
+        ],
+        "n_selected_features": 24
+    },
+    "standardisation": {
+        "method": "StandardScaler",
+        "with_mean": true,
+        "with_std": true,
+        "extreme_value_threshold": 3.0
+    },
+    "pca": {
+        "solver": "full",
+        "variance_threshold": 0.9,
+        "n_components": 6,
+        "retained_variance": 0.908319960105883,
+        "whiten": false,
+        "component_names": [
+            "PC1",
+            "PC2",
+            "PC3",
+            "PC4",
+            "PC5",
+            "PC6"
+        ]
+    },
+    "clustering": {
+        "distance_metric": "euclidean",
+        "kmeans": {
+            "evaluated_k": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "initialisation": "k-means++",
+            "n_init": 20,
+            "max_iter": 300,
+            "reference_k": 4
+        },
+        "gmm": {
+            "evaluated_k": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "covariance_types": [
+                "spherical",
+                "diag",
+                "tied",
+                "full"
+            ],
+            "n_init": 10,
+            "max_iter": 300,
+            "reg_covar": 1e-06,
+            "reference_k": 10,
+            "reference_covariance": "full",
+            "reference_selection_criterion": "BIC"
+        },
+        "dbscan": {
+            "min_samples_candidates": [
+                7,
+                12,
+                18
+            ],
+            "eps_percentiles": [
+                50,
+                60,
+                70,
+                80,
+                85,
+                90,
+                95,
+                97,
+                99
+            ],
+            "minimum_coverage": 0.8,
+            "reference_available": true,
+            "reference_eps": 2.949022851221448,
+            "reference_min_samples": 7,
+            "reference_eps_percentile": 99,
+            "reference_n_clusters": 2
+        }
+    },
+    "stability_analysis": {
+        "metric": "Adjusted Rand Index",
+        "initialisation_runs": 10,
+        "initialisation_seeds": [
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52
+        ],
+        "spatial_subsampling_runs": 10,
+        "spatial_block_size_px": 1024,
+        "nominal_spatial_block_size_um": 6.5024,
+        "block_sampling_fraction": 0.8,
+        "fixed_feature_representation": true
+    },
+    "reference_model": {
+        "algorithm": "K-Means",
+        "configuration": {
+            "n_clusters": 4,
+            "n_init": 20
+        },
+        "n_clusters": 4,
+        "cluster_ids": [
+            0,
+            1,
+            2,
+            3
+        ],
+        "coverage": 1.0,
+        "minimum_coverage": 0.8,
+        "minimum_valid_stability_fraction": 0.8,
+        "selection_criteria": [
+            "maximum mean spatial subsampling ARI",
+            "minimum spatial subsampling ARI standard deviation",
+            "maximum Silhouette Score"
+        ],
+        "minimum_image_representation": 0.01
+    },
+    "spatial_mapping": {
+        "aggregation_method": "equal-weight hard voting",
+        "tie_resolution": "ambiguous",
+        "noise_label": -1,
+        "uncovered_label": -2,
+        "ambiguous_label": -3,
+        "spatial_smoothing": false,
+        "overlay_opacity": 0.45,
+        "agreement_measure": "dominant vote fraction"
+    },
+    "representative_patches": {
+        "selection_criterion": "empirical centroid distance",
+        "typical_patches_per_cluster": 5,
+        "peripheral_patches_per_cluster": 5,
+        "peripheral_percentile": 0.95,
+        "spatial_exclusion": true,
+        "minimum_image_representation": 0.01
+    },
+    "anomaly_detection": {
+        "algorithm": "Isolation Forest",
+        "feature_representation": "PCA",
+        "n_estimators": 200,
+        "max_samples": 256,
+        "max_features": 1.0,
+        "contamination": "auto",
+        "bootstrap": false,
+        "inspection_fractions": [
+            0.01,
+            0.02,
+            0.05,
+            0.1
+        ],
+        "reference_inspection_fraction": 0.05,
+        "reference_score_threshold": 0.5594449431394835,
+        "n_flagged_patches": 299,
+        "stability_runs": 10,
+        "stability_metrics": [
+            "Spearman rank correlation",
+            "Jaccard similarity"
+        ],
+        "spatial_score_aggregation": "arithmetic mean",
+        "spatial_inspection_aggregation": "flagged patch fraction",
+        "global_visual_examples": 20,
+        "visual_examples_per_image": 5,
+        "typical_anomalous_comparisons": 5,
+        "maximum_overlay_opacity": 0.65
+    },
+    "software_environment": {
+        "python": "3.12.16",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "seaborn": "0.13.2",
+        "tifffile": "2026.11.26",
+        "scipy": "1.18.1",
+        "scikit-image": "0.26.0",
+        "scikit-learn": "1.9.1"
+    }
+}

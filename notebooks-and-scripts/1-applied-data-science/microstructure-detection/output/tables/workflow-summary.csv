@@ -1,0 +1,24 @@
+metric,value
+Source SEM images,5
+Extracted image patches,5970
+Original numerical descriptors,66
+Features after redundancy reduction,24
+Retained principal components,6
+Retained explained variance (%),90.8319960105883
+Overall dimensionality reduction (%),90.9090909090909
+Selected clustering algorithm,K-Means
+Identified clusters,4
+Clustering coverage (%),100.0
+Silhouette Score,0.3609949380184509
+Calinski–Harabasz Index,2408.1705688639768
+Davies–Bouldin Index,1.1984758642967088
+Mean spatial subsampling ARI,0.8706175703555805
+Source image association (NMI),0.528726165874501
+Overall spatial coverage (%),96.3847440839038
+Mean agreement among overlapping assignments,0.9287982145686587
+Isolation Forest inspection fraction (%),5.0
+Flagged patches,299
+Mean anomaly ranking stability,0.9784548280766037
+Mean anomaly selection stability,0.8957660530900894
+Unique patches selected for specialist review,30
+Final detection dataset columns,98
