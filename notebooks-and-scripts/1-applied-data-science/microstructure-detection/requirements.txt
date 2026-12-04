@@ -8,3 +8,4 @@ openpyxl
 scikit-image
 scikit-learn
 ipykernel
+scipy

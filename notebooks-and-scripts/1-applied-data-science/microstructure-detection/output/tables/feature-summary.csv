@@ -1,0 +1,6 @@
+feature_family,n_features
+Intensity,13
+Gradient and edges,3
+Local entropy,4
+LBP,26
+GLCM,20
