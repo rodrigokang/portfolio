@@ -1,0 +1,8 @@
+algorithm,parameter,value
+K-Means,n_clusters,4
+K-Means,n_init,20
+GMM,n_components,10
+GMM,covariance_type,full
+GMM,n_init,10
+DBSCAN,eps,2.949022851221448
+DBSCAN,min_samples,7
