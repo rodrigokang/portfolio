@@ -1,0 +1,10 @@
+metric,value
+Observations,5970.0
+Original features,66.0
+Features after redundancy reduction,24.0
+Retained principal components,6.0
+Explained variance threshold (%),90.0
+Retained explained variance (%),90.8319960105883
+Discarded variance (%),9.1680039894117
+PCA dimensionality reduction (%),75.0
+Overall dimensionality reduction (%),90.9090909090909
