@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Assisted Microstructure Detection in SEM Images – Data Science Across Domains</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../2-writings-and-essays/1-data-science-age-of-hype.html" rel="next">
+<link href="../1-applied-data-science/7-sediment-source-modeling.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/5-customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/microstructure-detection.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Data Science Across Domains</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/rodrigokang/portfolio" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+    <a href="https://www.linkedin.com/in/rodrigojuankang/" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
+    <a href="mailto:rodrigokang88@gmail.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope"></i></a>
+    <a href="https://raw.githubusercontent.com/rodrigokang/portfolio/main/data-science-across-domains.pdf" title="PDF" class="quarto-navigation-tool px-1" aria-label="PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../portfolio-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Portfolio Structure</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Applied Data Science</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/5-customer-value-and-retention.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Customer Value and Retention</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/4-credit-card-fraud-detection-ml-benchmark.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Credit Card Fraud Detection</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/6-customer-feedback-nlp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Understanding Customer Feedback through NLP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/2-unsupervised-learning-for-asset-allocation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Unsupervised Learning for Asset Allocation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/equity-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/8-skin-lesion-triage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/7-sediment-source-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/microstructure-detection.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Writings &amp; Essays</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../2-writings-and-essays/1-data-science-age-of-hype.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype: Why the scientific method still matters</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/3-option-pricing-with-path-integrals.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../2-writings-and-essays/2-conformal-geometry-in-3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#problem-definition" id="toc-problem-definition" class="nav-link active" data-scroll-target="#problem-definition"><span class="header-section-number">8.1</span> Problem Definition</a></li>
+  <li><a href="#dataset" id="toc-dataset" class="nav-link" data-scroll-target="#dataset"><span class="header-section-number">8.2</span> Dataset</a></li>
+  <li><a href="#methodology-and-implementation" id="toc-methodology-and-implementation" class="nav-link" data-scroll-target="#methodology-and-implementation"><span class="header-section-number">8.3</span> Methodology and Implementation</a>
+  <ul class="collapse">
+  <li><a href="#spatial-resampling-and-intensity-normalisation" id="toc-spatial-resampling-and-intensity-normalisation" class="nav-link" data-scroll-target="#spatial-resampling-and-intensity-normalisation"><span class="header-section-number">8.3.1</span> Spatial Resampling and Intensity Normalisation</a></li>
+  <li><a href="#patch-extraction" id="toc-patch-extraction" class="nav-link" data-scroll-target="#patch-extraction"><span class="header-section-number">8.3.2</span> Patch Extraction</a></li>
+  <li><a href="#intensity-and-texture-descriptors" id="toc-intensity-and-texture-descriptors" class="nav-link" data-scroll-target="#intensity-and-texture-descriptors"><span class="header-section-number">8.3.3</span> Intensity and Texture Descriptors</a></li>
+  <li><a href="#feature-selection-and-dimensionality-reduction" id="toc-feature-selection-and-dimensionality-reduction" class="nav-link" data-scroll-target="#feature-selection-and-dimensionality-reduction"><span class="header-section-number">8.3.4</span> Feature Selection and Dimensionality Reduction</a></li>
+  </ul></li>
+  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">8.4</span> Implementation Resources</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/5-customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/microstructure-detection.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Scanning Electron Microscopy (SEM) provides detailed images of material microstructures, allowing specialists to examine their morphology, texture and spatial organisation. In geological applications, these observations contribute to the characterisation of rock formations and support the interpretation of their physical properties.</p>
+<p>This project investigates how image processing and unsupervised machine learning can support microstructural inspection by identifying recurring intensity and texture patterns, examining their spatial distribution and prioritising atypical image regions for specialist assessment.</p>
+<p>Using five high-resolution SEM image mosaics of overburden shales as a case study, the analysis combines quantitative image descriptors, dimensionality reduction, clustering and anomaly detection within a common computational workflow.</p>
+<section id="problem-definition" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="problem-definition"><span class="header-section-number">8.1</span> Problem Definition</h2>
+<p>The characterisation of geological materials using SEM images requires specialists to examine microstructural features distributed across large, high-resolution image mosaics. These images may contain recurring morphological patterns, heterogeneous regions and infrequent structures of potential interest.</p>
+<p>Manual inspection allows these features to be interpreted within their geological context. However, as the amount of image data increases, systematically identifying recurring patterns and locating potentially relevant regions becomes more demanding.</p>
+<p>A further difficulty is that microstructural patterns are not necessarily distinguished by intensity alone. Regions exhibiting similar intensity distributions may differ in their local texture, spatial organisation or degree of heterogeneity. Their characterisation therefore requires a numerical representation that accounts for several complementary image properties.</p>
+<p>The central question addressed in this project is: <strong>How can image processing and unsupervised machine learning support the identification, characterisation and prioritisation of microstructural patterns in large SEM image mosaics?</strong></p>
+<p>The analysis focuses on three related objectives:</p>
+<ul>
+<li>Identify recurring image patterns through quantitative intensity and texture descriptors, and assess the stability of the resulting groups.</li>
+<li>Characterise the identified patterns and examine their spatial distribution within the SEM images.</li>
+<li>Identify atypical image regions and prioritise a smaller subset of observations for specialist inspection.</li>
+</ul>
+<p>The objective is not to establish mineralogical classifications or replace specialist interpretation. Rather, it is to provide a quantitative framework that supports the systematic organisation and inspection of microstructural image data.</p>
+</section>
+<section id="dataset" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="dataset"><span class="header-section-number">8.2</span> Dataset</h2>
+<p>The images used in this project were obtained from the Digital Porous Media Portal, specifically from the dataset <em>High-Resolution SEM Image Mosaics of Overburden Shales: Wilcox Group, Midway, Navarro</em> (DRP-310), published by Landry et al.&nbsp;in 2020 <span class="citation" data-cites="landry2020shales"><a href="../references.html#ref-landry2020shales" role="doc-biblioref">[1]</a></span>.</p>
+<p>The dataset contains five high-resolution SEM image mosaics of shale samples collected at different depths. The images are provided in TIFF format with an 8-bit grayscale representation, allowing pixel intensities to take values between 0 and 255.</p>
+<p><a href="#fig-original-sem-images" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> shows the five SEM mosaics used throughout the analysis.</p>
+<div id="fig-original-sem-images" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-original-sem-images-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/original-sem-images.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-original-sem-images-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: Original SEM image mosaics of the five shale samples.
+</figcaption>
+</figure>
+</div>
+<p>The samples correspond to broad ion-beam milled drill cuttings of overburden shales collected from an Eagle Ford Formation production well. The sampling depths range from 6,840 to 11,070 feet, covering the Wilcox Group and the Midway and Navarro geological units.</p>
+<p>The original image dimensions, sampling depths, pixel sizes and corresponding physical dimensions are summarised in <a href="#tbl-sem-image-characteristics" class="quarto-xref">Table&nbsp;<span>8.1</span></a>.</p>
+<div id="tbl-sem-image-characteristics" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sem-image-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.1: Spatial and experimental characteristics of the original SEM images.
+</figcaption>
+<div aria-describedby="tbl-sem-image-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 14%">
+<col style="width: 19%">
+<col style="width: 13%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Image ID</th>
+<th style="text-align: center;">Depth (ft)</th>
+<th style="text-align: center;">Width (px)</th>
+<th style="text-align: center;">Height (px)</th>
+<th style="text-align: center;">Pixel size (nm)</th>
+<th style="text-align: center;">Width (µm)</th>
+<th style="text-align: center;">Height (µm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">6840_3_HR2</td>
+<td style="text-align: center;">6840</td>
+<td style="text-align: center;">10873</td>
+<td style="text-align: center;">5481</td>
+<td style="text-align: center;">3.78</td>
+<td style="text-align: center;">41.10</td>
+<td style="text-align: center;">20.72</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7560_1_MR3</td>
+<td style="text-align: center;">7560</td>
+<td style="text-align: center;">5208</td>
+<td style="text-align: center;">4985</td>
+<td style="text-align: center;">6.35</td>
+<td style="text-align: center;">33.07</td>
+<td style="text-align: center;">31.65</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">8940_1_HR4</td>
+<td style="text-align: center;">8940</td>
+<td style="text-align: center;">8289</td>
+<td style="text-align: center;">6058</td>
+<td style="text-align: center;">4.94</td>
+<td style="text-align: center;">40.95</td>
+<td style="text-align: center;">29.93</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10560_1_HR4</td>
+<td style="text-align: center;">10560</td>
+<td style="text-align: center;">5636</td>
+<td style="text-align: center;">6624</td>
+<td style="text-align: center;">4.90</td>
+<td style="text-align: center;">27.62</td>
+<td style="text-align: center;">32.46</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11070_1_HR2</td>
+<td style="text-align: center;">11070</td>
+<td style="text-align: center;">6049</td>
+<td style="text-align: center;">5716</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">18.15</td>
+<td style="text-align: center;">17.15</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The images exhibit differences in spatial resolution, physical dimensions and intensity distributions. In particular, the pixel sizes range from 3.00 to 6.35 nm, meaning that image regions containing the same number of pixels do not necessarily represent the same physical area.</p>
+<p>This distinction is important because several texture descriptors depend on spatial relationships between neighbouring pixels. Direct comparisons between images acquired at different spatial resolutions could therefore introduce differences associated with the imaging scale rather than the underlying microstructure.</p>
+<p>Furthermore, the dataset does not provide pixel-level microstructural annotations or labelled examples of anomalous regions. The analysis is consequently formulated as an unsupervised learning problem, in which recurring and atypical image patterns are identified from their numerical representations without predefined physical categories.</p>
+</section>
+<section id="methodology-and-implementation" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="methodology-and-implementation"><span class="header-section-number">8.3</span> Methodology and Implementation</h2>
+<p>The proposed methodology consists of three main stages. First, the SEM images are processed and represented through local intensity and texture descriptors. Second, unsupervised learning methods are applied to identify recurring patterns within the resulting feature space. Finally, the numerical results are projected back onto the spatial domains of the images, allowing the identified patterns and atypical regions to be examined within their morphological context.</p>
+<section id="spatial-resampling-and-intensity-normalisation" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="spatial-resampling-and-intensity-normalisation"><span class="header-section-number">8.3.1</span> Spatial Resampling and Intensity Normalisation</h3>
+<p>The differences in spatial resolution and intensity distributions described in the previous section must be addressed before extracting comparable numerical descriptors from the SEM images.</p>
+<p>Let <span class="math inline">\(I_i(x,y)\)</span> denote the grayscale intensity of image <span class="math inline">\(i\)</span> at pixel coordinates <span class="math inline">\((x,y)\)</span>, and let <span class="math inline">\(\Delta_i\)</span> denote its original pixel size. A common spatial resolution is established by selecting the largest pixel size among the available images:</p>
+<p><span id="eq-reference-pixel-size"><span class="math display">\[
+\Delta_{\mathrm{ref}} = \max_i \Delta_i = 6.35\ \mathrm{nm}.
+\tag{8.1}\]</span></span></p>
+<p>This choice avoids upsampling lower-resolution images, which would increase the number of pixels without introducing additional experimentally resolved spatial information.</p>
+<p>The resampling factor associated with image <span class="math inline">\(i\)</span> is defined as</p>
+<p><span id="eq-resampling-factor"><span class="math display">\[
+s_i = \frac{\Delta_i}{\Delta_{\mathrm{ref}}}.
+\tag{8.2}\]</span></span></p>
+<p>For an image with original width <span class="math inline">\(W_i\)</span> and height <span class="math inline">\(H_i\)</span>, the corresponding resampled dimensions are calculated as</p>
+<p><span id="eq-resampled-dimensions"><span class="math display">\[
+\begin{aligned}
+W_i' &amp;= \operatorname{round}(s_i W_i), \\
+H_i' &amp;= \operatorname{round}(s_i H_i).
+\end{aligned}
+\tag{8.3}\]</span></span></p>
+<p>The images are resampled using bilinear interpolation with anti-aliasing to reduce the introduction of spatial artefacts during downsampling. Although this procedure reduces the spatial detail available in the higher-resolution images, it establishes an approximately common physical scale for subsequent feature extraction.</p>
+<p>The resulting image dimensions and resampling factors are presented in <a href="#tbl-spatial-resampling" class="quarto-xref">Table&nbsp;<span>8.2</span></a>.</p>
+<div id="tbl-spatial-resampling" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-spatial-resampling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.2: Spatial resampling parameters and resulting image dimensions.
+</figcaption>
+<div aria-describedby="tbl-spatial-resampling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 26%">
+<col style="width: 19%">
+<col style="width: 22%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Image ID</th>
+<th style="text-align: center;">Original pixel size (nm)</th>
+<th style="text-align: center;">Resampling factor</th>
+<th style="text-align: center;">Resampled width (px)</th>
+<th style="text-align: center;">Resampled height (px)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">6840_3_HR2</td>
+<td style="text-align: center;">3.78</td>
+<td style="text-align: center;">0.5953</td>
+<td style="text-align: center;">6472</td>
+<td style="text-align: center;">3263</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7560_1_MR3</td>
+<td style="text-align: center;">6.35</td>
+<td style="text-align: center;">1.0000</td>
+<td style="text-align: center;">5208</td>
+<td style="text-align: center;">4985</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">8940_1_HR4</td>
+<td style="text-align: center;">4.94</td>
+<td style="text-align: center;">0.7780</td>
+<td style="text-align: center;">6448</td>
+<td style="text-align: center;">4713</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10560_1_HR4</td>
+<td style="text-align: center;">4.90</td>
+<td style="text-align: center;">0.7717</td>
+<td style="text-align: center;">4349</td>
+<td style="text-align: center;">5111</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11070_1_HR2</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">0.4724</td>
+<td style="text-align: center;">2858</td>
+<td style="text-align: center;">2700</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>As shown in <a href="#fig-resampling-comparison" class="quarto-xref">Figure&nbsp;<span>8.2</span></a>, the resampling procedure preserves the general morphological organisation of the images while reducing their spatial resolution where necessary.</p>
+<div id="fig-resampling-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-resampling-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/resampling-comparison.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-resampling-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.2: Comparison of the original and spatially resampled SEM images.
+</figcaption>
+</figure>
+</div>
+<p>Spatial resampling establishes a common imaging scale but does not account for differences in intensity distributions. These differences may reflect variations in material composition, image acquisition conditions or both.</p>
+<p>To reduce the sensitivity of texture descriptors to differences in intensity scale, a percentile-based intensity normalisation is applied independently to each resampled image.</p>
+<p>Let <span class="math inline">\(q_{i,1}\)</span> and <span class="math inline">\(q_{i,99}\)</span> denote the first and ninety-ninth percentiles of the intensity distribution of resampled image <span class="math inline">\(i\)</span>, respectively. The normalised intensity is defined as</p>
+<p><span id="eq-intensity-normalisation"><span class="math display">\[
+\widetilde{I}_i(x,y) = \operatorname{clip}\left(\frac{I_i'(x,y)-q_{i,1}}{q_{i,99}-q_{i,1}},0,1\right),
+\tag{8.4}\]</span></span></p>
+<p>where <span class="math inline">\(I_i'(x,y)\)</span> denotes the resampled image and the clipping operator is defined as</p>
+<p><span class="math display">\[
+\operatorname{clip}(z,0,1) = \min(1,\max(0,z)).
+\]</span></p>
+<p>Unlike conventional minimum–maximum normalisation, the percentile-based transformation reduces the influence of extreme intensity values when determining the normalisation range.</p>
+<p>The intensity limits obtained for each image are presented in <a href="#tbl-intensity-normalisation" class="quarto-xref">Table&nbsp;<span>8.3</span></a>.</p>
+<div id="tbl-intensity-normalisation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-intensity-normalisation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.3: Intensity limits used for percentile-based normalisation of the resampled SEM images.
+</figcaption>
+<div aria-describedby="tbl-intensity-normalisation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 24%">
+<col style="width: 33%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Image ID</th>
+<th style="text-align: center;">First percentile</th>
+<th style="text-align: center;">Ninety-ninth percentile</th>
+<th style="text-align: center;">Normalisation range</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">6840_3_HR2</td>
+<td style="text-align: center;">97.78</td>
+<td style="text-align: center;">255.00</td>
+<td style="text-align: center;">157.22</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7560_1_MR3</td>
+<td style="text-align: center;">69.00</td>
+<td style="text-align: center;">242.00</td>
+<td style="text-align: center;">173.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">8940_1_HR4</td>
+<td style="text-align: center;">70.43</td>
+<td style="text-align: center;">255.00</td>
+<td style="text-align: center;">184.57</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10560_1_HR4</td>
+<td style="text-align: center;">47.39</td>
+<td style="text-align: center;">255.00</td>
+<td style="text-align: center;">207.61</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11070_1_HR2</td>
+<td style="text-align: center;">68.47</td>
+<td style="text-align: center;">236.82</td>
+<td style="text-align: center;">168.35</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><a href="#fig-normalisation-distributions" class="quarto-xref">Figure&nbsp;<span>8.3</span></a> compares the intensity distributions before and after normalisation. The transformation establishes a common numerical range without forcing the images to exhibit identical intensity distributions.</p>
+<div id="fig-normalisation-distributions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-normalisation-distributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/normalisation-distributions.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-normalisation-distributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.3: Intensity distributions before and after percentile-based normalisation.
+</figcaption>
+</figure>
+</div>
+<p>An important methodological distinction is maintained throughout the subsequent analysis. Intensity descriptors are extracted from the spatially resampled images before normalisation, whereas texture descriptors are calculated using the normalised images.</p>
+<p>This separation preserves intensity information potentially associated with material composition while reducing the influence of differences in intensity scale on texture characterisation. Nevertheless, neither resampling nor intensity normalisation guarantees comparability across different image acquisition conditions.</p>
+</section>
+<section id="patch-extraction" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="patch-extraction"><span class="header-section-number">8.3.2</span> Patch Extraction</h3>
+<p>The identification of microstructural patterns requires a representation that preserves local image characteristics. Describing each SEM mosaic through a single set of numerical descriptors would obscure its internal spatial variability and provide limited information about the location of individual patterns.</p>
+<p>To address this limitation, the images are divided into smaller rectangular regions, referred to as patches, using a sliding window approach. Each patch constitutes an individual observation for subsequent feature extraction and unsupervised learning.</p>
+<p>Let <span class="math inline">\(L\)</span> denote the patch side length and <span class="math inline">\(S\)</span> the displacement of the sliding window between consecutive positions. For a resampled image of width <span class="math inline">\(W_i'\)</span> and height <span class="math inline">\(H_i'\)</span>, the number of available patch positions along each spatial direction is given by</p>
+<p><span id="eq-patch-grid"><span class="math display">\[
+\begin{aligned}
+N_{x,i} &amp;= \left\lfloor\frac{W_i'-L}{S}\right\rfloor+1, \\
+N_{y,i} &amp;= \left\lfloor\frac{H_i'-L}{S}\right\rfloor+1.
+\end{aligned}
+\tag{8.5}\]</span></span></p>
+<p>The total number of patches extracted from image <span class="math inline">\(i\)</span> is therefore</p>
+<p><span id="eq-patch-count"><span class="math display">\[
+N_i=N_{x,i}N_{y,i}.
+\tag{8.6}\]</span></span></p>
+<p>The patch size and stride are set to 256 and 128 pixels, respectively. At the reference pixel size of 6.35 nm established in <a href="#eq-reference-pixel-size" class="quarto-xref">Equation&nbsp;<span>8.1</span></a>, each patch represents a nominal physical region of approximately <span class="math inline">\(1.63\times1.63\ \mu\mathrm{m}^2\)</span>.</p>
+<p>The relative overlap between consecutive patches along each spatial direction is defined as</p>
+<p><span id="eq-patch-overlap"><span class="math display">\[
+\rho=1-\frac{S}{L}=0.5.
+\tag{8.7}\]</span></span></p>
+<p>This configuration provides a balance between the spatial extent required to characterise local texture patterns and the ability to locate variations within the images.</p>
+<p>The overlap reduces the sensitivity of the extracted representation to the position of the sliding window, particularly when microstructural features extend across patch boundaries. However, it also introduces statistical dependencies between neighbouring observations.</p>
+<p>The spatial configuration adopted for patch extraction is summarised in <a href="#tbl-patch-configuration" class="quarto-xref">Table&nbsp;<span>8.4</span></a>.</p>
+<div id="tbl-patch-configuration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-patch-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.4: Spatial configuration adopted for patch extraction. Physical dimensions are nominal and calculated using the reference pixel size.
+</figcaption>
+<div aria-describedby="tbl-patch-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Parameter</th>
+<th style="text-align: center;">Pixel representation</th>
+<th style="text-align: center;">Physical representation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Patch side length</td>
+<td style="text-align: center;">256 px</td>
+<td style="text-align: center;">1.6256 µm</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Patch area</td>
+<td style="text-align: center;">65,536 px²</td>
+<td style="text-align: center;">2.6426 µm²</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Stride</td>
+<td style="text-align: center;">128 px</td>
+<td style="text-align: center;">0.8128 µm</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Overlap along each axis</td>
+<td style="text-align: center;">50%</td>
+<td style="text-align: center;">50%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><a href="#fig-sliding-window" class="quarto-xref">Figure&nbsp;<span>8.4</span></a> illustrates the sliding window procedure and the spatial overlap between consecutive patches.</p>
+<div id="fig-sliding-window" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sliding-window-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/sliding-window.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sliding-window-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.4: Sliding window procedure used to extract overlapping patches from the SEM images.
+</figcaption>
+</figure>
+</div>
+<p>Only patches located entirely within the image boundaries are retained. No padding is introduced, thereby avoiding artificial intensity and texture patterns near the image boundaries.</p>
+<p>As a consequence, a small proportion of each image may remain uncovered. The spatial coverage of image <span class="math inline">\(i\)</span> is calculated as</p>
+<p><span id="eq-patch-coverage"><span class="math display">\[
+\gamma_i=\frac{\left[L+(N_{x,i}-1)S\right]\left[L+(N_{y,i}-1)S\right]}{W_i'H_i'}.
+\tag{8.8}\]</span></span></p>
+<p>This expression accounts for the spatial overlap between patches by calculating the total covered image area without counting overlapping pixels multiple times.</p>
+<p>The number of extracted patches and the corresponding spatial coverage for each SEM image are presented in <a href="#tbl-patch-extraction-summary" class="quarto-xref">Table&nbsp;<span>8.5</span></a>.</p>
+<div id="tbl-patch-extraction-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-patch-extraction-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.5: Number of extracted patches and spatial coverage by source image.
+</figcaption>
+<div aria-describedby="tbl-patch-extraction-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 23%">
+<col style="width: 21%">
+<col style="width: 20%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Image ID</th>
+<th style="text-align: center;">Horizontal positions</th>
+<th style="text-align: center;">Vertical positions</th>
+<th style="text-align: center;">Extracted patches</th>
+<th style="text-align: center;">Spatial coverage (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">6840_3_HR2</td>
+<td style="text-align: center;">49</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">1,176</td>
+<td style="text-align: center;">96.98</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7560_1_MR3</td>
+<td style="text-align: center;">39</td>
+<td style="text-align: center;">37</td>
+<td style="text-align: center;">1,443</td>
+<td style="text-align: center;">95.92</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">8940_1_HR4</td>
+<td style="text-align: center;">49</td>
+<td style="text-align: center;">35</td>
+<td style="text-align: center;">1,715</td>
+<td style="text-align: center;">97.04</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10560_1_HR4</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">38</td>
+<td style="text-align: center;">1,216</td>
+<td style="text-align: center;">94.86</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11070_1_HR2</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">420</td>
+<td style="text-align: center;">98.09</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Total</strong></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><strong>5,970</strong></td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A total of 5,970 patches are obtained from the five SEM mosaics, with spatial coverage ranging from 94.86% to 98.09%. The differences in patch counts reflect the different physical dimensions of the source images.</p>
+<p><a href="#fig-sample-patches" class="quarto-xref">Figure&nbsp;<span>8.5</span></a> illustrates examples of the extracted image regions, showing variations in intensity, local texture and morphological organisation at approximately the same physical scale.</p>
+<div id="fig-sample-patches" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sample-patches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/sample-patches.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sample-patches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.5: Examples of extracted patches from the SEM image mosaics.
+</figcaption>
+</figure>
+</div>
+<p>Each patch is associated with a unique identifier, its source image identifier and its spatial coordinates in both pixel and physical units. This information preserves the correspondence between the numerical observations and their original image regions.</p>
+<p>The resulting patch catalogue provides the spatial reference required to project subsequent clustering assignments and anomaly scores back onto the SEM images.</p>
+</section>
+<section id="intensity-and-texture-descriptors" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="intensity-and-texture-descriptors"><span class="header-section-number">8.3.3</span> Intensity and Texture Descriptors</h3>
+<p>The extracted patches provide a spatially localised representation of the SEM images. However, direct comparisons between their pixel intensities would be sensitive to the position and orientation of individual structures within each patch.</p>
+<p>Instead, each patch is represented through a set of numerical descriptors that characterise its intensity distribution, local variability and spatial relationships between neighbouring pixels.</p>
+<p>Let <span class="math inline">\(P_i\)</span> denote patch <span class="math inline">\(i\)</span>. The feature extraction procedure defines a mapping</p>
+<p><span id="eq-feature-mapping"><span class="math display">\[
+\Phi:P_i\longrightarrow\mathbf{x}_i\in\mathbb{R}^{66},
+\tag{8.9}\]</span></span></p>
+<p>where <span class="math inline">\(\mathbf{x}_i\)</span> contains 66 numerical descriptors distributed across five complementary feature families.</p>
+<p>The selected descriptors are summarised in <a href="#tbl-feature-families" class="quarto-xref">Table&nbsp;<span>8.6</span></a>.</p>
+<div id="tbl-feature-families" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-feature-families-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.6: Numerical descriptors used to represent the extracted SEM image patches.
+</figcaption>
+<div aria-describedby="tbl-feature-families-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 29%">
+<col style="width: 41%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Feature family</th>
+<th style="text-align: center;">Image property</th>
+<th style="text-align: center;">Number of descriptors</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Intensity statistics</td>
+<td style="text-align: center;">Intensity distribution</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Gradient and edges</td>
+<td style="text-align: center;">Local intensity variations and discontinuities</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Local entropy</td>
+<td style="text-align: center;">Local intensity diversity</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Local Binary Patterns (LBP)</td>
+<td style="text-align: center;">Local intensity configurations</td>
+<td style="text-align: center;">26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Grey-Level Co-occurrence Matrix (GLCM)</td>
+<td style="text-align: center;">Spatial intensity relationships</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Total</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><strong>66</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>These feature families capture complementary aspects of image morphology. Intensity statistics describe the distribution of grayscale values without explicitly considering their spatial arrangement, whereas texture descriptors incorporate information about local intensity configurations and spatial relationships.</p>
+<p>As established during preprocessing, intensity statistics are calculated from the spatially resampled images, while texture descriptors are obtained from the corresponding normalised representations.</p>
+<section id="intensity-statistics" class="level4" data-number="8.3.3.1">
+<h4 data-number="8.3.3.1" class="anchored" data-anchor-id="intensity-statistics"><span class="header-section-number">8.3.3.1</span> Intensity Statistics</h4>
+<p>Intensity statistics describe the distribution of grayscale values within each patch and provide information about its average intensity, variability, asymmetry and extreme values.</p>
+<p>Let <span class="math inline">\(\{I_j\}_{j=1}^{M}\)</span> denote the intensity values of a patch containing <span class="math inline">\(M=L^2\)</span> pixels. Its mean intensity and standard deviation are defined as</p>
+<p><span id="eq-intensity-mean-std"><span class="math display">\[
+\begin{aligned}
+\mu_I &amp;= \frac{1}{M}\sum_{j=1}^{M}I_j, \\
+\sigma_I &amp;= \sqrt{\frac{1}{M}\sum_{j=1}^{M}(I_j-\mu_I)^2}.
+\end{aligned}
+\tag{8.10}\]</span></span></p>
+<p>The interquartile range and the robust intensity range are defined as</p>
+<p><span id="eq-intensity-ranges"><span class="math display">\[
+\begin{aligned}
+\mathrm{IQR}_I &amp;= Q_{0.75}(I)-Q_{0.25}(I), \\
+R_I &amp;= Q_{0.99}(I)-Q_{0.01}(I),
+\end{aligned}
+\tag{8.11}\]</span></span></p>
+<p>where <span class="math inline">\(Q_p(I)\)</span> denotes the intensity quantile of order <span class="math inline">\(p\)</span>.</p>
+<p>These quantities describe intensity variability while reducing the influence of extreme pixel values.</p>
+<p>The asymmetry and shape of the intensity distribution are additionally characterised through skewness and excess kurtosis:</p>
+<p><span id="eq-intensity-higher-moments"><span class="math display">\[
+\begin{aligned}
+\gamma_1 &amp;= \frac{1}{M}\sum_{j=1}^{M}\left(\frac{I_j-\mu_I}{\sigma_I}\right)^3, \\
+\gamma_2 &amp;= \frac{1}{M}\sum_{j=1}^{M}\left(\frac{I_j-\mu_I}{\sigma_I}\right)^4-3.
+\end{aligned}
+\tag{8.12}\]</span></span></p>
+<p>The complete intensity representation comprises the minimum, maximum, mean, standard deviation, five percentiles, interquartile range, robust intensity range, skewness and excess kurtosis.</p>
+<p>Although these descriptors provide information about the grayscale distribution, they do not distinguish patches containing similar intensity values arranged in different spatial configurations. This limitation motivates the incorporation of complementary texture descriptors.</p>
+</section>
+<section id="gradient-and-edge-descriptors" class="level4" data-number="8.3.3.2">
+<h4 data-number="8.3.3.2" class="anchored" data-anchor-id="gradient-and-edge-descriptors"><span class="header-section-number">8.3.3.2</span> Gradient and Edge Descriptors</h4>
+<p>Local intensity variations provide information about morphological transitions, discontinuities and boundaries between regions exhibiting different grayscale characteristics.</p>
+<p>The spatial intensity gradient of a normalised image is defined as</p>
+<p><span id="eq-image-gradient"><span class="math display">\[
+\nabla\widetilde{I}(x,y)=
+\begin{pmatrix}
+\displaystyle\frac{\partial\widetilde{I}}{\partial x}\\[6pt]
+\displaystyle\frac{\partial\widetilde{I}}{\partial y}
+\end{pmatrix}.
+\tag{8.13}\]</span></span></p>
+<p>The corresponding gradient magnitude is given by</p>
+<p><span id="eq-gradient-magnitude"><span class="math display">\[
+G(x,y)=\sqrt{
+\left(\frac{\partial\widetilde{I}}{\partial x}\right)^2+
+\left(\frac{\partial\widetilde{I}}{\partial y}\right)^2
+}.
+\tag{8.14}\]</span></span></p>
+<p>In the discrete image representation, the spatial derivatives are approximated using the Sobel operator. The mean and standard deviation of the resulting Sobel magnitude within each patch are retained as descriptors of local intensity variation.</p>
+<p>Gradient information is complemented by edge detection using the Canny algorithm, which combines Gaussian smoothing, gradient estimation, non-maximum suppression and hysteresis thresholding.</p>
+<p>The edge density associated with a patch <span class="math inline">\(P_i\)</span> is defined as</p>
+<p><span id="eq-edge-density"><span class="math display">\[
+D_E(P_i)=\frac{1}{|P_i|}\sum_{(x,y)\in P_i}E(x,y),
+\tag{8.15}\]</span></span></p>
+<p>where <span class="math inline">\(E(x,y)\in\{0,1\}\)</span> denotes the binary edge representation and <span class="math inline">\(|P_i|\)</span> is the number of pixels contained in the patch.</p>
+<p>A Gaussian smoothing parameter of <span class="math inline">\(\sigma=1\)</span> pixel and lower and upper hysteresis thresholds of 0.1 and 0.2 are adopted for the normalised images.</p>
+<p>Together, the mean Sobel magnitude, its standard deviation and the edge density provide three complementary descriptors of local intensity transitions.</p>
+<p><a href="#fig-patch-intensity-gradient-comparison" class="quarto-xref">Figure&nbsp;<span>8.6</span></a> illustrates how differences in these descriptors relate to the visual appearance of the extracted patches.</p>
+<div id="fig-patch-intensity-gradient-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-patch-intensity-gradient-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/patch-intensity-gradient-comparison.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-patch-intensity-gradient-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.6: Representative patches exhibiting different intensity and gradient characteristics.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="local-entropy" class="level4" data-number="8.3.3.3">
+<h4 data-number="8.3.3.3" class="anchored" data-anchor-id="local-entropy"><span class="header-section-number">8.3.3.3</span> Local Entropy</h4>
+<p>Local entropy characterises the diversity of intensity values within a spatial neighbourhood. Unlike global intensity statistics, it accounts for the local distribution of grayscale values and provides information about spatial variations in intensity complexity.</p>
+<p>For a neighbourhood centred at pixel coordinates <span class="math inline">\((x,y)\)</span>, the local Shannon entropy is defined as</p>
+<p><span id="eq-local-entropy"><span class="math display">\[
+H(x,y)=-\sum_{g=0}^{G-1}p_g(x,y)\log_2p_g(x,y),
+\tag{8.16}\]</span></span></p>
+<p>where <span class="math inline">\(G\)</span> denotes the number of grayscale levels and <span class="math inline">\(p_g(x,y)\)</span> denotes the relative frequency of intensity level <span class="math inline">\(g\)</span> within the neighbourhood. Terms associated with zero probability are defined to be zero.</p>
+<p>Local entropy is calculated from the normalised images after quantisation into 256 grayscale levels. A circular neighbourhood with a radius of five pixels is adopted, corresponding to a nominal physical radius of 31.75 nm.</p>
+<p>Neighbourhoods containing a narrow range of intensity values tend to exhibit lower entropy, whereas neighbourhoods containing more diverse intensity distributions tend to exhibit higher entropy.</p>
+<p>The local entropy representation is summarised within each patch through four descriptors: the mean, standard deviation, median and interquartile range.</p>
+<p>These quantities describe both the typical local intensity diversity and its spatial variability within the extracted regions.</p>
+</section>
+<section id="local-binary-patterns" class="level4" data-number="8.3.3.4">
+<h4 data-number="8.3.3.4" class="anchored" data-anchor-id="local-binary-patterns"><span class="header-section-number">8.3.3.4</span> Local Binary Patterns</h4>
+<p>Local Binary Patterns (LBP) characterise local texture by comparing the intensity of a central pixel with the intensities of its surrounding neighbours.</p>
+<p>Let <span class="math inline">\(g_c\)</span> denote the intensity of a central pixel and <span class="math inline">\(g_p\)</span> the intensity of neighbouring sample <span class="math inline">\(p\)</span>, with <span class="math inline">\(P\)</span> samples distributed around a circular neighbourhood of radius <span class="math inline">\(R\)</span>.</p>
+<p>The binary comparison function is defined as</p>
+<p><span class="math display">\[
+s(z)=
+\begin{cases}
+1, &amp; z\geq0,\\
+0, &amp; z&lt;0.
+\end{cases}
+\]</span></p>
+<p>The conventional Local Binary Pattern operator is then given by</p>
+<p><span id="eq-lbp-operator"><span class="math display">\[
+\mathrm{LBP}_{P,R}=\sum_{p=0}^{P-1}s(g_p-g_c)2^p.
+\tag{8.17}\]</span></span></p>
+<p>The resulting binary configuration describes the relative intensity arrangement around the central pixel rather than its absolute grayscale value.</p>
+<p>To reduce the dimensionality of the resulting representation and its sensitivity to local orientation, the rotation-invariant uniform LBP formulation is adopted.</p>
+<p>The uniformity of a binary pattern is determined by the number of transitions between consecutive binary values along the circular neighbourhood:</p>
+<p><span id="eq-lbp-uniformity"><span class="math display">\[
+U=\left|b_{P-1}-b_0\right|+\sum_{p=1}^{P-1}|b_p-b_{p-1}|,
+\tag{8.18}\]</span></span></p>
+<p>where <span class="math inline">\(b_p=s(g_p-g_c)\)</span>.</p>
+<p>The rotation-invariant uniform representation is defined as</p>
+<p><span id="eq-uniform-lbp"><span class="math display">\[
+\mathrm{LBP}_{P,R}^{\mathrm{riu2}}=
+\begin{cases}
+\displaystyle\sum_{p=0}^{P-1}b_p, &amp; U\leq2,\\[6pt]
+P+1, &amp; U&gt;2.
+\end{cases}
+\tag{8.19}\]</span></span></p>
+<p>A neighbourhood radius of three pixels and 24 circular sampling points are adopted, resulting in <span class="math inline">\(P+2=26\)</span> possible pattern categories.</p>
+<p>For each patch, the corresponding LBP distribution is represented through a normalised histogram:</p>
+<p><span id="eq-lbp-histogram"><span class="math display">\[
+h_{ib}=\frac{1}{|P_i|}\sum_{(x,y)\in P_i}\mathbb{1}\{\mathrm{LBP}^{\mathrm{riu2}}(x,y)=b\},
+\tag{8.20}\]</span></span></p>
+<p>where <span class="math inline">\(b\in\{0,\ldots,25\}\)</span> denotes the histogram bin and <span class="math inline">\(\mathbb{1}\)</span> denotes the indicator function.</p>
+<p>The resulting histogram satisfies</p>
+<p><span class="math display">\[
+\sum_{b=0}^{25}h_{ib}=1.
+\]</span></p>
+<p>Bins zero to 24 describe uniform binary configurations according to the number of neighbouring samples satisfying the intensity comparison criterion, while bin 25 contains non-uniform patterns.</p>
+<p>The 26 relative frequencies constitute the LBP feature representation of each patch, providing a compact description of the distribution of local intensity configurations without retaining their exact spatial positions.</p>
+</section>
+<section id="grey-level-co-occurrence-matrix" class="level4" data-number="8.3.3.5">
+<h4 data-number="8.3.3.5" class="anchored" data-anchor-id="grey-level-co-occurrence-matrix"><span class="header-section-number">8.3.3.5</span> Grey-Level Co-occurrence Matrix</h4>
+<p>While LBP descriptors characterise local intensity configurations around individual pixels, Grey-Level Co-occurrence Matrix (GLCM) descriptors quantify statistical relationships between pairs of pixel intensities at specified spatial separations.</p>
+<p>The normalised images are quantised into 32 grayscale levels to obtain a tractable representation of intensity co-occurrences.</p>
+<p>Let <span class="math inline">\(Q(x,y)\)</span> denote the quantised intensity at pixel coordinates <span class="math inline">\((x,y)\)</span>, and let <span class="math inline">\(\boldsymbol{\delta}\)</span> denote a discrete spatial displacement associated with a selected distance and orientation.</p>
+<p>The co-occurrence count associated with grayscale levels <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> is defined as</p>
+<p><span id="eq-glcm-count"><span class="math display">\[
+C_{\boldsymbol{\delta}}(a,b)=
+\sum_{\mathbf{r}\in\Omega_{\boldsymbol{\delta}}}
+\mathbb{1}\{Q(\mathbf{r})=a,\ Q(\mathbf{r}+\boldsymbol{\delta})=b\},
+\tag{8.21}\]</span></span></p>
+<p>where <span class="math inline">\(\Omega_{\boldsymbol{\delta}}\)</span> contains the pixel positions for which both elements of the corresponding pair lie within the patch.</p>
+<p>A symmetric co-occurrence representation is obtained by combining the forward and reverse intensity relationships:</p>
+<p><span id="eq-glcm-symmetric"><span class="math display">\[
+C_{\boldsymbol{\delta}}^{(s)}=
+C_{\boldsymbol{\delta}}+C_{\boldsymbol{\delta}}^\mathsf{T}.
+\tag{8.22}\]</span></span></p>
+<p>The corresponding normalised co-occurrence matrix is defined as</p>
+<p><span id="eq-glcm-normalisation"><span class="math display">\[
+p_{\boldsymbol{\delta}}(a,b)=
+\frac{C_{\boldsymbol{\delta}}^{(s)}(a,b)}
+{\displaystyle\sum_{u=0}^{G-1}\sum_{v=0}^{G-1}C_{\boldsymbol{\delta}}^{(s)}(u,v)},
+\tag{8.23}\]</span></span></p>
+<p>where <span class="math inline">\(G=32\)</span> denotes the number of quantised grayscale levels.</p>
+<p>Five statistical properties are extracted from each normalised co-occurrence matrix.</p>
+<p><strong>Contrast</strong> measures the magnitude of intensity differences between neighbouring pixels, assigning greater weight to larger differences.</p>
+<p><span id="eq-glcm-contrast"><span class="math display">\[
+\mathrm{Contrast}=\sum_{a,b}(a-b)^2p(a,b).
+\tag{8.24}\]</span></span></p>
+<p><strong>Dissimilarity</strong> also characterises intensity differences, but uses a linear rather than quadratic weighting.</p>
+<p><span id="eq-glcm-dissimilarity"><span class="math display">\[
+\mathrm{Dissimilarity}=\sum_{a,b}|a-b|p(a,b).
+\tag{8.25}\]</span></span></p>
+<p><strong>Homogeneity</strong> measures the concentration of co-occurrences near the diagonal of the matrix, where neighbouring pixels exhibit similar intensities.</p>
+<p><span id="eq-glcm-homogeneity"><span class="math display">\[
+\mathrm{Homogeneity}=\sum_{a,b}\frac{p(a,b)}{1+(a-b)^2}.
+\tag{8.26}\]</span></span></p>
+<p><strong>Energy</strong> characterises the concentration of the co-occurrence distribution.</p>
+<p><span id="eq-glcm-energy"><span class="math display">\[
+\mathrm{Energy}=\sqrt{\sum_{a,b}p(a,b)^2}.
+\tag{8.27}\]</span></span></p>
+<p><strong>Correlation</strong> measures the linear statistical association between the intensity values of neighbouring pixels.</p>
+<p><span id="eq-glcm-correlation"><span class="math display">\[
+\mathrm{Correlation}=
+\frac{\displaystyle\sum_{a,b}(a-\mu_a)(b-\mu_b)p(a,b)}
+{\sigma_a\sigma_b},
+\tag{8.28}\]</span></span></p>
+<p>where <span class="math inline">\(\mu_a\)</span>, <span class="math inline">\(\mu_b\)</span>, <span class="math inline">\(\sigma_a\)</span> and <span class="math inline">\(\sigma_b\)</span> denote the means and standard deviations associated with the marginal intensity distributions.</p>
+<p>The co-occurrence matrices are calculated using four nominal pixel separation distances and four orientations:</p>
+<p><span class="math display">\[
+\begin{aligned}
+d &amp;\in \{1,2,4,8\}\ \mathrm{pixels},\\
+\theta &amp;\in \left\{0,\frac{\pi}{4},\frac{\pi}{2},\frac{3\pi}{4}\right\}.
+\end{aligned}
+\]</span></p>
+<p>The corresponding nominal physical separations are 6.35, 12.70, 25.40 and 50.80 nm. Actual Euclidean separations depend on the discrete directional offsets used to construct the matrices.</p>
+<p>For each property <span class="math inline">\(f\)</span> and distance <span class="math inline">\(d\)</span>, the descriptor retained for subsequent analysis is the mean across the four orientations:</p>
+<p><span id="eq-glcm-angle-aggregation"><span class="math display">\[
+\bar{f}(d)=\frac{1}{4}\sum_{\theta}f(d,\theta).
+\tag{8.29}\]</span></span></p>
+<p>Averaging over orientations reduces sensitivity to directional variations, although it also discards information about texture anisotropy.</p>
+<p>The combination of five statistical properties and four separation distances results in 20 GLCM descriptors per patch, providing a multiscale representation of spatial intensity relationships.</p>
+</section>
+<section id="feature-representation-summary" class="level4" data-number="8.3.3.6">
+<h4 data-number="8.3.3.6" class="anchored" data-anchor-id="feature-representation-summary"><span class="header-section-number">8.3.3.6</span> Feature Representation Summary</h4>
+<p>The adopted feature extraction configuration is summarised in <a href="#tbl-texture-configuration" class="quarto-xref">Table&nbsp;<span>8.7</span></a>.</p>
+<div id="tbl-texture-configuration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-texture-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.7: Parameters used to construct the local texture representation.
+</figcaption>
+<div aria-describedby="tbl-texture-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Method</th>
+<th style="text-align: center;">Parameter</th>
+<th style="text-align: center;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Gradient</td>
+<td style="text-align: center;">Operator</td>
+<td style="text-align: center;">Sobel</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Canny</td>
+<td style="text-align: center;">Gaussian smoothing parameter</td>
+<td style="text-align: center;">1 px</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Canny</td>
+<td style="text-align: center;">Lower threshold</td>
+<td style="text-align: center;">0.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Canny</td>
+<td style="text-align: center;">Upper threshold</td>
+<td style="text-align: center;">0.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Local entropy</td>
+<td style="text-align: center;">Grayscale levels</td>
+<td style="text-align: center;">256</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Local entropy</td>
+<td style="text-align: center;">Neighbourhood radius</td>
+<td style="text-align: center;">5 px</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">LBP</td>
+<td style="text-align: center;">Neighbourhood radius</td>
+<td style="text-align: center;">3 px</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">LBP</td>
+<td style="text-align: center;">Circular sampling points</td>
+<td style="text-align: center;">24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">LBP</td>
+<td style="text-align: center;">Representation</td>
+<td style="text-align: center;">Rotation-invariant uniform</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">LBP</td>
+<td style="text-align: center;">Histogram bins</td>
+<td style="text-align: center;">26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">GLCM</td>
+<td style="text-align: center;">Grayscale levels</td>
+<td style="text-align: center;">32</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">GLCM</td>
+<td style="text-align: center;">Separation distances</td>
+<td style="text-align: center;">1, 2, 4, 8 px</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">GLCM</td>
+<td style="text-align: center;">Orientations</td>
+<td style="text-align: center;">0°, 45°, 90°, 135°</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">GLCM</td>
+<td style="text-align: center;">Orientation aggregation</td>
+<td style="text-align: center;">Arithmetic mean</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><a href="#fig-patch-texture-comparison" class="quarto-xref">Figure&nbsp;<span>8.7</span></a> illustrates representative patches selected according to different texture descriptor values. The examples establish a visual connection between the numerical representation and the corresponding image morphology.</p>
+<div id="fig-patch-texture-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-patch-texture-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/patch-texture-comparison.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-patch-texture-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.7: Representative patches exhibiting different local entropy, LBP and GLCM characteristics.
+</figcaption>
+</figure>
+</div>
+<p>The complete numerical representation is obtained by concatenating the five feature families:</p>
+<p><span id="eq-complete-feature-vector"><span class="math display">\[
+\mathbf{x}_i=
+\begin{pmatrix}
+\mathbf{x}_i^{(\mathrm{int})}\\
+\mathbf{x}_i^{(\mathrm{grad})}\\
+\mathbf{x}_i^{(\mathrm{ent})}\\
+\mathbf{x}_i^{(\mathrm{LBP})}\\
+\mathbf{x}_i^{(\mathrm{GLCM})}
+\end{pmatrix}
+\in\mathbb{R}^{66}.
+\tag{8.30}\]</span></span></p>
+<p>Collecting the feature vectors associated with all extracted patches yields the feature matrix</p>
+<p><span id="eq-original-feature-matrix"><span class="math display">\[
+\mathbf{X}=
+\begin{pmatrix}
+\mathbf{x}_1^\mathsf{T}\\
+\mathbf{x}_2^\mathsf{T}\\
+\vdots\\
+\mathbf{x}_N^\mathsf{T}
+\end{pmatrix}
+\in\mathbb{R}^{5970\times66}.
+\tag{8.31}\]</span></span></p>
+<p>This representation transforms the original SEM image data into a structured numerical dataset while preserving the spatial correspondence between each observation and its source image.</p>
+<p>Nevertheless, the descriptors exhibit different numerical scales, and several of them quantify closely related image properties. Applying distance-based learning methods directly to this representation could therefore introduce undesirable weighting effects and redundancy.</p>
+<p>The following stage addresses these issues through correlation-based feature selection, standardisation and dimensionality reduction.</p>
+</section>
+</section>
+<section id="feature-selection-and-dimensionality-reduction" class="level3" data-number="8.3.4">
+<h3 data-number="8.3.4" class="anchored" data-anchor-id="feature-selection-and-dimensionality-reduction"><span class="header-section-number">8.3.4</span> Feature Selection and Dimensionality Reduction</h3>
+<p>The numerical representation established in <a href="#eq-original-feature-matrix" class="quarto-xref">Equation&nbsp;<span>8.31</span></a> comprises descriptors derived from complementary image properties. Nevertheless, several descriptors quantify closely related characteristics, resulting in statistical redundancy within the feature space.</p>
+<p>Moreover, the original descriptors exhibit different numerical scales. Intensity statistics, histogram frequencies and spatial texture properties cannot be directly compared through Euclidean distances without accounting for these differences.</p>
+<p>The feature representation is therefore processed through three consecutive operations: correlation-based feature selection, standardisation and Principal Component Analysis (PCA).</p>
+<p>The objective is to construct a lower-dimensional representation that reduces redundancy and numerical scale effects while retaining the principal sources of variability within the dataset.</p>
+<section id="correlation-based-feature-selection" class="level4" data-number="8.3.4.1">
+<h4 data-number="8.3.4.1" class="anchored" data-anchor-id="correlation-based-feature-selection"><span class="header-section-number">8.3.4.1</span> Correlation-Based Feature Selection</h4>
+<p>The statistical dependence between numerical descriptors is initially examined through the Pearson correlation coefficient.</p>
+<p>For two features <span class="math inline">\(X_j\)</span> and <span class="math inline">\(X_k\)</span>, the corresponding sample correlation coefficient is defined as</p>
+<p><span id="eq-pearson-correlation"><span class="math display">\[
+r_{jk}=
+\frac{
+\displaystyle\sum_{i=1}^{N}(x_{ij}-\bar{x}_j)(x_{ik}-\bar{x}_k)
+}{
+\displaystyle\sqrt{\sum_{i=1}^{N}(x_{ij}-\bar{x}_j)^2}
+\sqrt{\sum_{i=1}^{N}(x_{ik}-\bar{x}_k)^2}
+}.
+\tag{8.32}\]</span></span></p>
+<p>Collecting the pairwise correlation coefficients yields the feature correlation matrix</p>
+<p><span id="eq-feature-correlation-matrix"><span class="math display">\[
+\mathbf{R}=(r_{jk})\in\mathbb{R}^{66\times66}.
+\tag{8.33}\]</span></span></p>
+<p>Values of <span class="math inline">\(|r_{jk}|\)</span> close to one indicate a strong linear association between the corresponding descriptors, suggesting that they may contain overlapping information.</p>
+<p><a href="#fig-feature-correlation" class="quarto-xref">Figure&nbsp;<span>8.8</span></a> shows the correlation structure of the original feature representation.</p>
+<div id="fig-feature-correlation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-feature-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/feature-correlation.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-feature-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.8: Pearson correlation matrix of the original intensity and texture descriptors.
+</figcaption>
+</figure>
+</div>
+<p>A sequential feature selection procedure is adopted to reduce this redundancy. Constant features are initially excluded because they provide no information about differences between observations.</p>
+<p>Let <span class="math inline">\(\mathcal{S}\)</span> denote the set of retained features. Each candidate feature <span class="math inline">\(X_j\)</span> is retained only if</p>
+<p><span id="eq-correlation-selection"><span class="math display">\[
+|r_{jk}|&lt;\tau,\qquad \forall k\in\mathcal{S},
+\tag{8.34}\]</span></span></p>
+<p>where <span class="math inline">\(\tau=0.90\)</span> denotes the absolute correlation threshold.</p>
+<p>The procedure evaluates the descriptors sequentially according to their original ordering and retains a candidate whenever its absolute correlation with every previously retained feature remains below the specified threshold.</p>
+<p>Unlike supervised feature selection methods, this procedure does not require a target variable. It reduces linear redundancy without assuming predefined microstructural categories.</p>
+<p>However, the resulting feature subset depends on the order in which descriptors are evaluated. Furthermore, a strong statistical association does not imply that two descriptors contain identical physical information.</p>
+<p>Consequently, all original descriptors are preserved for subsequent cluster characterisation and interpretation, even when they are excluded from the feature representation used for model fitting.</p>
+</section>
+<section id="feature-standardisation" class="level4" data-number="8.3.4.2">
+<h4 data-number="8.3.4.2" class="anchored" data-anchor-id="feature-standardisation"><span class="header-section-number">8.3.4.2</span> Feature Standardisation</h4>
+<p>Following correlation-based feature selection, the retained descriptors are standardised to reduce the influence of differences in their numerical scales.</p>
+<p>Let <span class="math inline">\(\mathbf{X}_{\mathcal{S}}\in\mathbb{R}^{N\times p}\)</span> denote the reduced feature matrix, where <span class="math inline">\(p\)</span> represents the number of retained descriptors.</p>
+<p>For feature <span class="math inline">\(j\)</span>, the corresponding mean and population standard deviation are calculated as</p>
+<p><span id="eq-feature-mean-std"><span class="math display">\[
+\begin{aligned}
+\mu_j &amp;= \frac{1}{N}\sum_{i=1}^{N}x_{ij},\\
+\sigma_j &amp;= \sqrt{\frac{1}{N}\sum_{i=1}^{N}(x_{ij}-\mu_j)^2}.
+\end{aligned}
+\tag{8.35}\]</span></span></p>
+<p>Each observation is subsequently transformed according to</p>
+<p><span id="eq-feature-standardisation"><span class="math display">\[
+z_{ij}=\frac{x_{ij}-\mu_j}{\sigma_j}.
+\tag{8.36}\]</span></span></p>
+<p>The resulting standardised feature matrix is denoted by</p>
+<p><span class="math display">\[
+\mathbf{Z}\in\mathbb{R}^{N\times p}.
+\]</span></p>
+<p>By construction, each non-constant standardised feature has zero mean and unit population variance.</p>
+<p>This transformation is particularly relevant because the subsequent PCA and clustering procedures depend on feature variability, distances or the geometry of the numerical representation.</p>
+<p>Without standardisation, descriptors exhibiting larger numerical scales could disproportionately influence the resulting representation, independently of their relevance to microstructural characterisation.</p>
+<p>The standardisation procedure is fitted jointly across all patches rather than independently for each source image. This preserves systematic differences between images within the numerical representation.</p>
+<p>Observations exhibiting large standardised feature values are retained, since extreme values may correspond to atypical image patterns of interest rather than erroneous measurements.</p>
+<p>Nevertheless, standardisation does not eliminate statistical redundancy, guarantee normally distributed features or establish that all descriptors possess equal physical relevance.</p>
+</section>
+<section id="principal-component-analysis" class="level4" data-number="8.3.4.3">
+<h4 data-number="8.3.4.3" class="anchored" data-anchor-id="principal-component-analysis"><span class="header-section-number">8.3.4.3</span> Principal Component Analysis</h4>
+<p>Although correlation-based feature selection reduces strong pairwise associations between descriptors, dependencies involving combinations of several features may remain within the reduced representation.</p>
+<p>Principal Component Analysis is therefore applied to identify orthogonal directions that capture the principal sources of variability within the standardised feature space.</p>
+<p>Let <span class="math inline">\(\mathbf{z}_i\in\mathbb{R}^{p}\)</span> denote the standardised feature vector associated with observation <span class="math inline">\(i\)</span>. The projection of this observation onto a direction <span class="math inline">\(\mathbf{w}\in\mathbb{R}^{p}\)</span> is given by</p>
+<p><span id="eq-pca-projection"><span class="math display">\[
+t_i=\mathbf{w}^{\mathsf{T}}\mathbf{z}_i.
+\tag{8.37}\]</span></span></p>
+<p>Since the standardised observations are centred, the sample variance of the projected observations can be expressed as</p>
+<p><span id="eq-pca-projected-variance"><span class="math display">\[
+\operatorname{Var}(t)=\mathbf{w}^{\mathsf{T}}\mathbf{\Sigma}\mathbf{w},
+\tag{8.38}\]</span></span></p>
+<p>where</p>
+<p><span id="eq-pca-covariance-matrix"><span class="math display">\[
+\mathbf{\Sigma}=\frac{1}{N-1}\mathbf{Z}^{\mathsf{T}}\mathbf{Z}
+\tag{8.39}\]</span></span></p>
+<p>denotes the sample covariance matrix of the standardised features.</p>
+<p>The first principal component is obtained by identifying the direction that maximises the projected variance subject to a unit-norm constraint:</p>
+<p><span id="eq-pca-optimisation"><span class="math display">\[
+\begin{aligned}
+\underset{\mathbf{w}}{\operatorname{maximise}}\quad
+&amp;\mathbf{w}^{\mathsf{T}}\mathbf{\Sigma}\mathbf{w},\\
+\text{subject to}\quad
+&amp;\mathbf{w}^{\mathsf{T}}\mathbf{w}=1.
+\end{aligned}
+\tag{8.40}\]</span></span></p>
+<p>The constraint prevents the projected variance from being increased arbitrarily through rescaling of the projection vector.</p>
+<p>Introducing the Lagrange multiplier <span class="math inline">\(\lambda\)</span>, the corresponding Lagrangian is</p>
+<p><span id="eq-pca-lagrangian"><span class="math display">\[
+\mathcal{L}(\mathbf{w},\lambda)=
+\mathbf{w}^{\mathsf{T}}\mathbf{\Sigma}\mathbf{w}
+-\lambda(\mathbf{w}^{\mathsf{T}}\mathbf{w}-1).
+\tag{8.41}\]</span></span></p>
+<p>The stationarity condition with respect to <span class="math inline">\(\mathbf{w}\)</span> yields</p>
+<p><span class="math display">\[
+\nabla_{\mathbf{w}}\mathcal{L}
+=2\mathbf{\Sigma}\mathbf{w}-2\lambda\mathbf{w}=0.
+\]</span></p>
+<p>Consequently,</p>
+<p><span id="eq-pca-eigenvalue-problem"><span class="math display">\[
+\mathbf{\Sigma}\mathbf{w}=\lambda\mathbf{w}.
+\tag{8.42}\]</span></span></p>
+<p>The principal component directions therefore correspond to the eigenvectors of the covariance matrix, while the associated eigenvalues quantify the variance captured along those directions.</p>
+<p>Since <span class="math inline">\(\mathbf{\Sigma}\)</span> is symmetric and positive semidefinite, its eigendecomposition can be expressed as</p>
+<p><span id="eq-pca-eigendecomposition"><span class="math display">\[
+\mathbf{\Sigma}=
+\mathbf{W}\mathbf{\Lambda}\mathbf{W}^{\mathsf{T}},
+\tag{8.43}\]</span></span></p>
+<p>where <span class="math inline">\(\mathbf{W}\)</span> contains the orthonormal eigenvectors and</p>
+<p><span class="math display">\[
+\mathbf{\Lambda}=\operatorname{diag}(\lambda_1,\lambda_2,\ldots,\lambda_p),
+\]</span></p>
+<p>with the eigenvalues ordered such that</p>
+<p><span class="math display">\[
+\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_p\geq0.
+\]</span></p>
+<p>The first principal component corresponds to the eigenvector associated with the largest eigenvalue. Subsequent components capture progressively smaller amounts of variance while remaining orthogonal to the preceding directions.</p>
+<p>This formulation provides a lower-dimensional coordinate system in which the principal sources of variability are represented through uncorrelated linear combinations of the original standardised descriptors.</p>
+</section>
+<section id="numerical-implementation-and-component-selection" class="level4" data-number="8.3.4.4">
+<h4 data-number="8.3.4.4" class="anchored" data-anchor-id="numerical-implementation-and-component-selection"><span class="header-section-number">8.3.4.4</span> Numerical Implementation and Component Selection</h4>
+<p>Although PCA can be formulated through the eigendecomposition of the covariance matrix, its numerical implementation in this project is based on the Singular Value Decomposition (SVD) of the standardised feature matrix.</p>
+<p>The decomposition is given by</p>
+<p><span id="eq-pca-svd"><span class="math display">\[
+\mathbf{Z}=\mathbf{U}\mathbf{D}\mathbf{V}^{\mathsf{T}},
+\tag{8.44}\]</span></span></p>
+<p>where <span class="math inline">\(\mathbf{U}\)</span> and <span class="math inline">\(\mathbf{V}\)</span> contain the left and right singular vectors, respectively, and <span class="math inline">\(\mathbf{D}\)</span> is a diagonal matrix containing the singular values <span class="math inline">\(d_j\)</span>.</p>
+<p>Substituting <a href="#eq-pca-svd" class="quarto-xref">Equation&nbsp;<span>8.44</span></a> into <a href="#eq-pca-covariance-matrix" class="quarto-xref">Equation&nbsp;<span>8.39</span></a> yields</p>
+<p><span class="math display">\[
+\mathbf{\Sigma}=
+\frac{1}{N-1}
+\mathbf{V}\mathbf{D}^2\mathbf{V}^{\mathsf{T}}.
+\]</span></p>
+<p>The right singular vectors therefore correspond to the principal component directions, and the associated eigenvalues are obtained as</p>
+<p><span id="eq-pca-singular-eigenvalues"><span class="math display">\[
+\lambda_j=\frac{d_j^2}{N-1}.
+\tag{8.45}\]</span></span></p>
+<p>This formulation allows the principal components to be obtained directly from the standardised feature matrix without explicitly constructing and decomposing its covariance matrix.</p>
+<p>The proportion of total variance captured by principal component <span class="math inline">\(j\)</span> is defined as</p>
+<p><span id="eq-pca-explained-variance"><span class="math display">\[
+\eta_j=\frac{\lambda_j}{\displaystyle\sum_{\ell=1}^{p}\lambda_\ell}.
+\tag{8.46}\]</span></span></p>
+<p>The cumulative explained variance associated with the first <span class="math inline">\(q\)</span> components is therefore</p>
+<p><span id="eq-pca-cumulative-variance"><span class="math display">\[
+\eta_{\mathrm{cum}}(q)=
+\frac{\displaystyle\sum_{j=1}^{q}\lambda_j}
+{\displaystyle\sum_{j=1}^{p}\lambda_j}.
+\tag{8.47}\]</span></span></p>
+<p>The number of retained principal components is determined by selecting the smallest value of <span class="math inline">\(q\)</span> satisfying</p>
+<p><span id="eq-pca-component-selection"><span class="math display">\[
+q=\min\left\{
+m\in\{1,\ldots,p\}:
+\frac{\displaystyle\sum_{j=1}^{m}\lambda_j}
+{\displaystyle\sum_{j=1}^{p}\lambda_j}
+\geq0.90
+\right\}.
+\tag{8.48}\]</span></span></p>
+<p>The adopted threshold retains at least 90% of the variance present in the standardised feature representation obtained after correlation-based feature selection.</p>
+<p>Let <span class="math inline">\(\mathbf{W}_q\)</span> denote the matrix containing the first <span class="math inline">\(q\)</span> principal component directions. The reduced feature matrix is then constructed as</p>
+<p><span id="eq-pca-reduced-feature-matrix"><span class="math display">\[
+\mathbf{T}=\mathbf{Z}\mathbf{W}_q
+\in\mathbb{R}^{N\times q}.
+\tag{8.49}\]</span></span></p>
+<p>Each row of <span class="math inline">\(\mathbf{T}\)</span> represents an extracted image patch through its retained principal component scores.</p>
+<p>The component scores are not whitened. Consequently, their relative variances remain associated with the corresponding covariance eigenvalues.</p>
+<p>For two observations <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, their Euclidean distance within the retained feature space is given by</p>
+<p><span id="eq-pca-feature-distance"><span class="math display">\[
+d(\mathbf{t}_i,\mathbf{t}_j)=
+\sqrt{
+\sum_{\ell=1}^{q}(t_{i\ell}-t_{j\ell})^2
+}.
+\tag{8.50}\]</span></span></p>
+<p>This representation preserves Euclidean distances within the retained principal subspace without rescaling the components to equal variance.</p>
+<p>Nevertheless, directions associated with smaller amounts of variance may contain information relevant to infrequent microstructural patterns. The explained variance threshold is therefore interpreted as a dimensionality reduction criterion rather than a guarantee that all physically relevant information has been preserved.</p>
+</section>
+<section id="feature-space-construction" class="level4" data-number="8.3.4.5">
+<h4 data-number="8.3.4.5" class="anchored" data-anchor-id="feature-space-construction"><span class="header-section-number">8.3.4.5</span> Feature Space Construction</h4>
+<p>The configuration adopted for feature selection and dimensionality reduction is summarised in <a href="#tbl-feature-space-configuration" class="quarto-xref">Table&nbsp;<span>8.8</span></a>.</p>
+<div id="tbl-feature-space-configuration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-feature-space-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.8: Configuration adopted for feature selection, standardisation and dimensionality reduction.
+</figcaption>
+<div aria-describedby="tbl-feature-space-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 26%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Stage</th>
+<th style="text-align: center;">Method</th>
+<th style="text-align: center;">Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Constant feature removal</td>
+<td style="text-align: center;">Variance assessment</td>
+<td style="text-align: center;">Zero variance</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Feature selection</td>
+<td style="text-align: center;">Sequential Pearson correlation</td>
+<td style="text-align: center;">Absolute correlation threshold of 0.90</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Standardisation</td>
+<td style="text-align: center;">Mean and standard deviation</td>
+<td style="text-align: center;">Zero mean and unit variance</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Dimensionality reduction</td>
+<td style="text-align: center;">Principal Component Analysis</td>
+<td style="text-align: center;">Full SVD</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Component selection</td>
+<td style="text-align: center;">Cumulative explained variance</td>
+<td style="text-align: center;">At least 90%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Component whitening</td>
+<td style="text-align: center;">None</td>
+<td style="text-align: center;">Original component variances retained</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The complete transformation can be summarised as</p>
+<p><span id="eq-feature-space-transformation"><span class="math display">\[
+\mathbf{X}
+\xrightarrow{\text{Feature selection}}
+\mathbf{X}_{\mathcal{S}}
+\xrightarrow{\text{Standardisation}}
+\mathbf{Z}
+\xrightarrow{\text{PCA}}
+\mathbf{T}.
+\tag{8.51}\]</span></span></p>
+<p>The resulting representation provides a common numerical feature space for the subsequent clustering and anomaly detection procedures.</p>
+<p>All transformations are fitted jointly using the complete patch dataset because the objective is exploratory analysis of the available SEM images rather than predictive assessment on independent samples.</p>
+<p>The original numerical descriptors and spatial metadata are preserved throughout the transformation, allowing the resulting groups and atypical observations to be interpreted through their original image characteristics.</p>
+</section>
+</section>
+</section>
+<section id="implementation-resources" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">8.4</span> Implementation Resources</h2>
+<p>The complete analysis, including image preprocessing, feature extraction, dimensionality reduction, clustering, spatial mapping and anomaly detection, is available in the accompanying Python notebooks.</p>
+<ul>
+<li><a href="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/preprocessing.html">Image preprocessing and feature extraction</a></li>
+<li><a href="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/detection.html">Microstructure detection and characterisation</a></li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-landry2020shales" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">C. Landry, M. Prodanović, and B. Hart, <span>“High-resolution <span>SEM</span> image mosaics of overburden shales: Wilcox group, midway, navarro.”</span> Digital Porous Media Portal, Sep. 2020. doi: <a href="https://doi.org/10.17612/cdpp-nk46">10.17612/cdpp-nk46</a>.</div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../1-applied-data-science/7-sediment-source-modeling.html" class="pagination-link" aria-label="Sediment Source Modeling">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../2-writings-and-essays/1-data-science-age-of-hype.html" class="pagination-link" aria-label="Data Science in the Age of Hype: Why the scientific method still matters">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype: Why the scientific method still matters</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

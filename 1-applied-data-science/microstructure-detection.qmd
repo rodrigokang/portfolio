@@ -1,0 +1,902 @@
+# Assisted Microstructure Detection in SEM Images
+
+Scanning Electron Microscopy (SEM) provides detailed images of material microstructures, allowing specialists to examine their morphology, texture and spatial organisation. In geological applications, these observations contribute to the characterisation of rock formations and support the interpretation of their physical properties.
+
+This project investigates how image processing and unsupervised machine learning can support microstructural inspection by identifying recurring intensity and texture patterns, examining their spatial distribution and prioritising atypical image regions for specialist assessment.
+
+Using five high-resolution SEM image mosaics of overburden shales as a case study, the analysis combines quantitative image descriptors, dimensionality reduction, clustering and anomaly detection within a common computational workflow.
+
+## Problem Definition
+
+The characterisation of geological materials using SEM images requires specialists to examine microstructural features distributed across large, high-resolution image mosaics. These images may contain recurring morphological patterns, heterogeneous regions and infrequent structures of potential interest.
+
+Manual inspection allows these features to be interpreted within their geological context. However, as the amount of image data increases, systematically identifying recurring patterns and locating potentially relevant regions becomes more demanding.
+
+A further difficulty is that microstructural patterns are not necessarily distinguished by intensity alone. Regions exhibiting similar intensity distributions may differ in their local texture, spatial organisation or degree of heterogeneity. Their characterisation therefore requires a numerical representation that accounts for several complementary image properties.
+
+The central question addressed in this project is: **How can image processing and unsupervised machine learning support the identification, characterisation and prioritisation of microstructural patterns in large SEM image mosaics?**
+
+The analysis focuses on three related objectives:
+
+- Identify recurring image patterns through quantitative intensity and texture descriptors, and assess the stability of the resulting groups.
+- Characterise the identified patterns and examine their spatial distribution within the SEM images.
+- Identify atypical image regions and prioritise a smaller subset of observations for specialist inspection.
+
+The objective is not to establish mineralogical classifications or replace specialist interpretation. Rather, it is to provide a quantitative framework that supports the systematic organisation and inspection of microstructural image data.
+
+## Dataset
+
+The images used in this project were obtained from the Digital Porous Media Portal, specifically from the dataset *High-Resolution SEM Image Mosaics of Overburden Shales: Wilcox Group, Midway, Navarro* (DRP-310), published by Landry et al. in 2020 [@landry2020shales].
+
+The dataset contains five high-resolution SEM image mosaics of shale samples collected at different depths. The images are provided in TIFF format with an 8-bit grayscale representation, allowing pixel intensities to take values between 0 and 255.
+
+@fig-original-sem-images shows the five SEM mosaics used throughout the analysis.
+
+![Original SEM image mosaics of the five shale samples.](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/original-sem-images.png){#fig-original-sem-images}
+
+The samples correspond to broad ion-beam milled drill cuttings of overburden shales collected from an Eagle Ford Formation production well. The sampling depths range from 6,840 to 11,070 feet, covering the Wilcox Group and the Midway and Navarro geological units.
+
+The original image dimensions, sampling depths, pixel sizes and corresponding physical dimensions are summarised in @tbl-sem-image-characteristics.
+
+| Image ID | Depth (ft) | Width (px) | Height (px) | Pixel size (nm) | Width (µm) | Height (µm) |
+|:--------:|:----------:|:----------:|:-----------:|:---------------:|:----------:|:-----------:|
+| 6840_3_HR2 | 6840 | 10873 | 5481 | 3.78 | 41.10 | 20.72 |
+| 7560_1_MR3 | 7560 | 5208 | 4985 | 6.35 | 33.07 | 31.65 |
+| 8940_1_HR4 | 8940 | 8289 | 6058 | 4.94 | 40.95 | 29.93 |
+| 10560_1_HR4 | 10560 | 5636 | 6624 | 4.90 | 27.62 | 32.46 |
+| 11070_1_HR2 | 11070 | 6049 | 5716 | 3.00 | 18.15 | 17.15 |
+
+: Spatial and experimental characteristics of the original SEM images. {#tbl-sem-image-characteristics}
+
+The images exhibit differences in spatial resolution, physical dimensions and intensity distributions. In particular, the pixel sizes range from 3.00 to 6.35 nm, meaning that image regions containing the same number of pixels do not necessarily represent the same physical area.
+
+This distinction is important because several texture descriptors depend on spatial relationships between neighbouring pixels. Direct comparisons between images acquired at different spatial resolutions could therefore introduce differences associated with the imaging scale rather than the underlying microstructure.
+
+Furthermore, the dataset does not provide pixel-level microstructural annotations or labelled examples of anomalous regions. The analysis is consequently formulated as an unsupervised learning problem, in which recurring and atypical image patterns are identified from their numerical representations without predefined physical categories.
+
+## Methodology and Implementation
+
+The proposed methodology consists of three main stages. First, the SEM images are processed and represented through local intensity and texture descriptors. Second, unsupervised learning methods are applied to identify recurring patterns within the resulting feature space. Finally, the numerical results are projected back onto the spatial domains of the images, allowing the identified patterns and atypical regions to be examined within their morphological context.
+
+### Spatial Resampling and Intensity Normalisation
+
+The differences in spatial resolution and intensity distributions described in the previous section must be addressed before extracting comparable numerical descriptors from the SEM images.
+
+Let $I_i(x,y)$ denote the grayscale intensity of image $i$ at pixel coordinates $(x,y)$, and let $\Delta_i$ denote its original pixel size. A common spatial resolution is established by selecting the largest pixel size among the available images:
+
+$$
+\Delta_{\mathrm{ref}} = \max_i \Delta_i = 6.35\ \mathrm{nm}.
+$$ {#eq-reference-pixel-size}
+
+This choice avoids upsampling lower-resolution images, which would increase the number of pixels without introducing additional experimentally resolved spatial information.
+
+The resampling factor associated with image $i$ is defined as
+
+$$
+s_i = \frac{\Delta_i}{\Delta_{\mathrm{ref}}}.
+$$ {#eq-resampling-factor}
+
+For an image with original width $W_i$ and height $H_i$, the corresponding resampled dimensions are calculated as
+
+$$
+\begin{aligned}
+W_i' &= \operatorname{round}(s_i W_i), \\
+H_i' &= \operatorname{round}(s_i H_i).
+\end{aligned}
+$$ {#eq-resampled-dimensions}
+
+The images are resampled using bilinear interpolation with anti-aliasing to reduce the introduction of spatial artefacts during downsampling. Although this procedure reduces the spatial detail available in the higher-resolution images, it establishes an approximately common physical scale for subsequent feature extraction.
+
+The resulting image dimensions and resampling factors are presented in @tbl-spatial-resampling.
+
+| Image ID | Original pixel size (nm) | Resampling factor | Resampled width (px) | Resampled height (px) |
+|:--------:|:------------------------:|:-----------------:|:--------------------:|:---------------------:|
+| 6840_3_HR2 | 3.78 | 0.5953 | 6472 | 3263 |
+| 7560_1_MR3 | 6.35 | 1.0000 | 5208 | 4985 |
+| 8940_1_HR4 | 4.94 | 0.7780 | 6448 | 4713 |
+| 10560_1_HR4 | 4.90 | 0.7717 | 4349 | 5111 |
+| 11070_1_HR2 | 3.00 | 0.4724 | 2858 | 2700 |
+
+: Spatial resampling parameters and resulting image dimensions. {#tbl-spatial-resampling}
+
+As shown in @fig-resampling-comparison, the resampling procedure preserves the general morphological organisation of the images while reducing their spatial resolution where necessary.
+
+![Comparison of the original and spatially resampled SEM images.](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/resampling-comparison.png){#fig-resampling-comparison}
+
+Spatial resampling establishes a common imaging scale but does not account for differences in intensity distributions. These differences may reflect variations in material composition, image acquisition conditions or both.
+
+To reduce the sensitivity of texture descriptors to differences in intensity scale, a percentile-based intensity normalisation is applied independently to each resampled image.
+
+Let $q_{i,1}$ and $q_{i,99}$ denote the first and ninety-ninth percentiles of the intensity distribution of resampled image $i$, respectively. The normalised intensity is defined as
+
+$$
+\widetilde{I}_i(x,y) = \operatorname{clip}\left(\frac{I_i'(x,y)-q_{i,1}}{q_{i,99}-q_{i,1}},0,1\right),
+$$ {#eq-intensity-normalisation}
+
+where $I_i'(x,y)$ denotes the resampled image and the clipping operator is defined as
+
+$$
+\operatorname{clip}(z,0,1) = \min(1,\max(0,z)).
+$$
+
+Unlike conventional minimum–maximum normalisation, the percentile-based transformation reduces the influence of extreme intensity values when determining the normalisation range.
+
+The intensity limits obtained for each image are presented in @tbl-intensity-normalisation.
+
+| Image ID | First percentile | Ninety-ninth percentile | Normalisation range |
+|:--------:|:----------------:|:-----------------------:|:-------------------:|
+| 6840_3_HR2 | 97.78 | 255.00 | 157.22 |
+| 7560_1_MR3 | 69.00 | 242.00 | 173.00 |
+| 8940_1_HR4 | 70.43 | 255.00 | 184.57 |
+| 10560_1_HR4 | 47.39 | 255.00 | 207.61 |
+| 11070_1_HR2 | 68.47 | 236.82 | 168.35 |
+
+: Intensity limits used for percentile-based normalisation of the resampled SEM images. {#tbl-intensity-normalisation}
+
+@fig-normalisation-distributions compares the intensity distributions before and after normalisation. The transformation establishes a common numerical range without forcing the images to exhibit identical intensity distributions.
+
+![Intensity distributions before and after percentile-based normalisation.](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/normalisation-distributions.png){#fig-normalisation-distributions}
+
+An important methodological distinction is maintained throughout the subsequent analysis. Intensity descriptors are extracted from the spatially resampled images before normalisation, whereas texture descriptors are calculated using the normalised images.
+
+This separation preserves intensity information potentially associated with material composition while reducing the influence of differences in intensity scale on texture characterisation. Nevertheless, neither resampling nor intensity normalisation guarantees comparability across different image acquisition conditions.
+
+### Patch Extraction
+
+The identification of microstructural patterns requires a representation that preserves local image characteristics. Describing each SEM mosaic through a single set of numerical descriptors would obscure its internal spatial variability and provide limited information about the location of individual patterns.
+
+To address this limitation, the images are divided into smaller rectangular regions, referred to as patches, using a sliding window approach. Each patch constitutes an individual observation for subsequent feature extraction and unsupervised learning.
+
+Let $L$ denote the patch side length and $S$ the displacement of the sliding window between consecutive positions. For a resampled image of width $W_i'$ and height $H_i'$, the number of available patch positions along each spatial direction is given by
+
+$$
+\begin{aligned}
+N_{x,i} &= \left\lfloor\frac{W_i'-L}{S}\right\rfloor+1, \\
+N_{y,i} &= \left\lfloor\frac{H_i'-L}{S}\right\rfloor+1.
+\end{aligned}
+$$ {#eq-patch-grid}
+
+The total number of patches extracted from image $i$ is therefore
+
+$$
+N_i=N_{x,i}N_{y,i}.
+$$ {#eq-patch-count}
+
+The patch size and stride are set to 256 and 128 pixels, respectively. At the reference pixel size of 6.35 nm established in @eq-reference-pixel-size, each patch represents a nominal physical region of approximately $1.63\times1.63\ \mu\mathrm{m}^2$.
+
+The relative overlap between consecutive patches along each spatial direction is defined as
+
+$$
+\rho=1-\frac{S}{L}=0.5.
+$$ {#eq-patch-overlap}
+
+This configuration provides a balance between the spatial extent required to characterise local texture patterns and the ability to locate variations within the images.
+
+The overlap reduces the sensitivity of the extracted representation to the position of the sliding window, particularly when microstructural features extend across patch boundaries. However, it also introduces statistical dependencies between neighbouring observations.
+
+The spatial configuration adopted for patch extraction is summarised in @tbl-patch-configuration.
+
+| Parameter | Pixel representation | Physical representation |
+|:---------:|:--------------------:|:-----------------------:|
+| Patch side length | 256 px | 1.6256 µm |
+| Patch area | 65,536 px² | 2.6426 µm² |
+| Stride | 128 px | 0.8128 µm |
+| Overlap along each axis | 50% | 50% |
+
+: Spatial configuration adopted for patch extraction. Physical dimensions are nominal and calculated using the reference pixel size. {#tbl-patch-configuration}
+
+@fig-sliding-window illustrates the sliding window procedure and the spatial overlap between consecutive patches.
+
+![Sliding window procedure used to extract overlapping patches from the SEM images.](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/sliding-window.png){#fig-sliding-window}
+
+Only patches located entirely within the image boundaries are retained. No padding is introduced, thereby avoiding artificial intensity and texture patterns near the image boundaries.
+
+As a consequence, a small proportion of each image may remain uncovered. The spatial coverage of image $i$ is calculated as
+
+$$
+\gamma_i=\frac{\left[L+(N_{x,i}-1)S\right]\left[L+(N_{y,i}-1)S\right]}{W_i'H_i'}.
+$$ {#eq-patch-coverage}
+
+This expression accounts for the spatial overlap between patches by calculating the total covered image area without counting overlapping pixels multiple times.
+
+The number of extracted patches and the corresponding spatial coverage for each SEM image are presented in @tbl-patch-extraction-summary.
+
+| Image ID | Horizontal positions | Vertical positions | Extracted patches | Spatial coverage (%) |
+|:--------:|:--------------------:|:------------------:|:-----------------:|:--------------------:|
+| 6840_3_HR2 | 49 | 24 | 1,176 | 96.98 |
+| 7560_1_MR3 | 39 | 37 | 1,443 | 95.92 |
+| 8940_1_HR4 | 49 | 35 | 1,715 | 97.04 |
+| 10560_1_HR4 | 32 | 38 | 1,216 | 94.86 |
+| 11070_1_HR2 | 21 | 20 | 420 | 98.09 |
+| **Total** | — | — | **5,970** | — |
+
+: Number of extracted patches and spatial coverage by source image. {#tbl-patch-extraction-summary}
+
+A total of 5,970 patches are obtained from the five SEM mosaics, with spatial coverage ranging from 94.86% to 98.09%. The differences in patch counts reflect the different physical dimensions of the source images.
+
+@fig-sample-patches illustrates examples of the extracted image regions, showing variations in intensity, local texture and morphological organisation at approximately the same physical scale.
+
+![Examples of extracted patches from the SEM image mosaics.](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/sample-patches.png){#fig-sample-patches}
+
+Each patch is associated with a unique identifier, its source image identifier and its spatial coordinates in both pixel and physical units. This information preserves the correspondence between the numerical observations and their original image regions.
+
+The resulting patch catalogue provides the spatial reference required to project subsequent clustering assignments and anomaly scores back onto the SEM images.
+
+### Intensity and Texture Descriptors
+
+The extracted patches provide a spatially localised representation of the SEM images. However, direct comparisons between their pixel intensities would be sensitive to the position and orientation of individual structures within each patch.
+
+Instead, each patch is represented through a set of numerical descriptors that characterise its intensity distribution, local variability and spatial relationships between neighbouring pixels.
+
+Let $P_i$ denote patch $i$. The feature extraction procedure defines a mapping
+
+$$
+\Phi:P_i\longrightarrow\mathbf{x}_i\in\mathbb{R}^{66},
+$$ {#eq-feature-mapping}
+
+where $\mathbf{x}_i$ contains 66 numerical descriptors distributed across five complementary feature families.
+
+The selected descriptors are summarised in @tbl-feature-families.
+
+| Feature family | Image property | Number of descriptors |
+|:--------------:|:--------------:|:---------------------:|
+| Intensity statistics | Intensity distribution | 13 |
+| Gradient and edges | Local intensity variations and discontinuities | 3 |
+| Local entropy | Local intensity diversity | 4 |
+| Local Binary Patterns (LBP) | Local intensity configurations | 26 |
+| Grey-Level Co-occurrence Matrix (GLCM) | Spatial intensity relationships | 20 |
+| **Total** | | **66** |
+
+: Numerical descriptors used to represent the extracted SEM image patches. {#tbl-feature-families}
+
+These feature families capture complementary aspects of image morphology. Intensity statistics describe the distribution of grayscale values without explicitly considering their spatial arrangement, whereas texture descriptors incorporate information about local intensity configurations and spatial relationships.
+
+As established during preprocessing, intensity statistics are calculated from the spatially resampled images, while texture descriptors are obtained from the corresponding normalised representations.
+
+#### Intensity Statistics
+
+Intensity statistics describe the distribution of grayscale values within each patch and provide information about its average intensity, variability, asymmetry and extreme values.
+
+Let $\{I_j\}_{j=1}^{M}$ denote the intensity values of a patch containing $M=L^2$ pixels. Its mean intensity and standard deviation are defined as
+
+$$
+\begin{aligned}
+\mu_I &= \frac{1}{M}\sum_{j=1}^{M}I_j, \\
+\sigma_I &= \sqrt{\frac{1}{M}\sum_{j=1}^{M}(I_j-\mu_I)^2}.
+\end{aligned}
+$$ {#eq-intensity-mean-std}
+
+The interquartile range and the robust intensity range are defined as
+
+$$
+\begin{aligned}
+\mathrm{IQR}_I &= Q_{0.75}(I)-Q_{0.25}(I), \\
+R_I &= Q_{0.99}(I)-Q_{0.01}(I),
+\end{aligned}
+$$ {#eq-intensity-ranges}
+
+where $Q_p(I)$ denotes the intensity quantile of order $p$.
+
+These quantities describe intensity variability while reducing the influence of extreme pixel values.
+
+The asymmetry and shape of the intensity distribution are additionally characterised through skewness and excess kurtosis:
+
+$$
+\begin{aligned}
+\gamma_1 &= \frac{1}{M}\sum_{j=1}^{M}\left(\frac{I_j-\mu_I}{\sigma_I}\right)^3, \\
+\gamma_2 &= \frac{1}{M}\sum_{j=1}^{M}\left(\frac{I_j-\mu_I}{\sigma_I}\right)^4-3.
+\end{aligned}
+$$ {#eq-intensity-higher-moments}
+
+The complete intensity representation comprises the minimum, maximum, mean, standard deviation, five percentiles, interquartile range, robust intensity range, skewness and excess kurtosis.
+
+Although these descriptors provide information about the grayscale distribution, they do not distinguish patches containing similar intensity values arranged in different spatial configurations. This limitation motivates the incorporation of complementary texture descriptors.
+
+#### Gradient and Edge Descriptors
+
+Local intensity variations provide information about morphological transitions, discontinuities and boundaries between regions exhibiting different grayscale characteristics.
+
+The spatial intensity gradient of a normalised image is defined as
+
+$$
+\nabla\widetilde{I}(x,y)=
+\begin{pmatrix}
+\displaystyle\frac{\partial\widetilde{I}}{\partial x}\\[6pt]
+\displaystyle\frac{\partial\widetilde{I}}{\partial y}
+\end{pmatrix}.
+$$ {#eq-image-gradient}
+
+The corresponding gradient magnitude is given by
+
+$$
+G(x,y)=\sqrt{
+\left(\frac{\partial\widetilde{I}}{\partial x}\right)^2+
+\left(\frac{\partial\widetilde{I}}{\partial y}\right)^2
+}.
+$$ {#eq-gradient-magnitude}
+
+In the discrete image representation, the spatial derivatives are approximated using the Sobel operator. The mean and standard deviation of the resulting Sobel magnitude within each patch are retained as descriptors of local intensity variation.
+
+Gradient information is complemented by edge detection using the Canny algorithm, which combines Gaussian smoothing, gradient estimation, non-maximum suppression and hysteresis thresholding.
+
+The edge density associated with a patch $P_i$ is defined as
+
+$$
+D_E(P_i)=\frac{1}{|P_i|}\sum_{(x,y)\in P_i}E(x,y),
+$$ {#eq-edge-density}
+
+where $E(x,y)\in\{0,1\}$ denotes the binary edge representation and $|P_i|$ is the number of pixels contained in the patch.
+
+A Gaussian smoothing parameter of $\sigma=1$ pixel and lower and upper hysteresis thresholds of 0.1 and 0.2 are adopted for the normalised images.
+
+Together, the mean Sobel magnitude, its standard deviation and the edge density provide three complementary descriptors of local intensity transitions.
+
+@fig-patch-intensity-gradient-comparison illustrates how differences in these descriptors relate to the visual appearance of the extracted patches.
+
+![Representative patches exhibiting different intensity and gradient characteristics.](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/patch-intensity-gradient-comparison.png){#fig-patch-intensity-gradient-comparison}
+
+#### Local Entropy
+
+Local entropy characterises the diversity of intensity values within a spatial neighbourhood. Unlike global intensity statistics, it accounts for the local distribution of grayscale values and provides information about spatial variations in intensity complexity.
+
+For a neighbourhood centred at pixel coordinates $(x,y)$, the local Shannon entropy is defined as
+
+$$
+H(x,y)=-\sum_{g=0}^{G-1}p_g(x,y)\log_2p_g(x,y),
+$$ {#eq-local-entropy}
+
+where $G$ denotes the number of grayscale levels and $p_g(x,y)$ denotes the relative frequency of intensity level $g$ within the neighbourhood. Terms associated with zero probability are defined to be zero.
+
+Local entropy is calculated from the normalised images after quantisation into 256 grayscale levels. A circular neighbourhood with a radius of five pixels is adopted, corresponding to a nominal physical radius of 31.75 nm.
+
+Neighbourhoods containing a narrow range of intensity values tend to exhibit lower entropy, whereas neighbourhoods containing more diverse intensity distributions tend to exhibit higher entropy.
+
+The local entropy representation is summarised within each patch through four descriptors: the mean, standard deviation, median and interquartile range.
+
+These quantities describe both the typical local intensity diversity and its spatial variability within the extracted regions.
+
+#### Local Binary Patterns
+
+Local Binary Patterns (LBP) characterise local texture by comparing the intensity of a central pixel with the intensities of its surrounding neighbours.
+
+Let $g_c$ denote the intensity of a central pixel and $g_p$ the intensity of neighbouring sample $p$, with $P$ samples distributed around a circular neighbourhood of radius $R$.
+
+The binary comparison function is defined as
+
+$$
+s(z)=
+\begin{cases}
+1, & z\geq0,\\
+0, & z<0.
+\end{cases}
+$$
+
+The conventional Local Binary Pattern operator is then given by
+
+$$
+\mathrm{LBP}_{P,R}=\sum_{p=0}^{P-1}s(g_p-g_c)2^p.
+$$ {#eq-lbp-operator}
+
+The resulting binary configuration describes the relative intensity arrangement around the central pixel rather than its absolute grayscale value.
+
+To reduce the dimensionality of the resulting representation and its sensitivity to local orientation, the rotation-invariant uniform LBP formulation is adopted.
+
+The uniformity of a binary pattern is determined by the number of transitions between consecutive binary values along the circular neighbourhood:
+
+$$
+U=\left|b_{P-1}-b_0\right|+\sum_{p=1}^{P-1}|b_p-b_{p-1}|,
+$$ {#eq-lbp-uniformity}
+
+where $b_p=s(g_p-g_c)$.
+
+The rotation-invariant uniform representation is defined as
+
+$$
+\mathrm{LBP}_{P,R}^{\mathrm{riu2}}=
+\begin{cases}
+\displaystyle\sum_{p=0}^{P-1}b_p, & U\leq2,\\[6pt]
+P+1, & U>2.
+\end{cases}
+$$ {#eq-uniform-lbp}
+
+A neighbourhood radius of three pixels and 24 circular sampling points are adopted, resulting in $P+2=26$ possible pattern categories.
+
+For each patch, the corresponding LBP distribution is represented through a normalised histogram:
+
+$$
+h_{ib}=\frac{1}{|P_i|}\sum_{(x,y)\in P_i}\mathbb{1}\{\mathrm{LBP}^{\mathrm{riu2}}(x,y)=b\},
+$$ {#eq-lbp-histogram}
+
+where $b\in\{0,\ldots,25\}$ denotes the histogram bin and $\mathbb{1}$ denotes the indicator function.
+
+The resulting histogram satisfies
+
+$$
+\sum_{b=0}^{25}h_{ib}=1.
+$$
+
+Bins zero to 24 describe uniform binary configurations according to the number of neighbouring samples satisfying the intensity comparison criterion, while bin 25 contains non-uniform patterns.
+
+The 26 relative frequencies constitute the LBP feature representation of each patch, providing a compact description of the distribution of local intensity configurations without retaining their exact spatial positions.
+
+#### Grey-Level Co-occurrence Matrix
+
+While LBP descriptors characterise local intensity configurations around individual pixels, Grey-Level Co-occurrence Matrix (GLCM) descriptors quantify statistical relationships between pairs of pixel intensities at specified spatial separations.
+
+The normalised images are quantised into 32 grayscale levels to obtain a tractable representation of intensity co-occurrences.
+
+Let $Q(x,y)$ denote the quantised intensity at pixel coordinates $(x,y)$, and let $\boldsymbol{\delta}$ denote a discrete spatial displacement associated with a selected distance and orientation.
+
+The co-occurrence count associated with grayscale levels $a$ and $b$ is defined as
+
+$$
+C_{\boldsymbol{\delta}}(a,b)=
+\sum_{\mathbf{r}\in\Omega_{\boldsymbol{\delta}}}
+\mathbb{1}\{Q(\mathbf{r})=a,\ Q(\mathbf{r}+\boldsymbol{\delta})=b\},
+$$ {#eq-glcm-count}
+
+where $\Omega_{\boldsymbol{\delta}}$ contains the pixel positions for which both elements of the corresponding pair lie within the patch.
+
+A symmetric co-occurrence representation is obtained by combining the forward and reverse intensity relationships:
+
+$$
+C_{\boldsymbol{\delta}}^{(s)}=
+C_{\boldsymbol{\delta}}+C_{\boldsymbol{\delta}}^\mathsf{T}.
+$$ {#eq-glcm-symmetric}
+
+The corresponding normalised co-occurrence matrix is defined as
+
+$$
+p_{\boldsymbol{\delta}}(a,b)=
+\frac{C_{\boldsymbol{\delta}}^{(s)}(a,b)}
+{\displaystyle\sum_{u=0}^{G-1}\sum_{v=0}^{G-1}C_{\boldsymbol{\delta}}^{(s)}(u,v)},
+$$ {#eq-glcm-normalisation}
+
+where $G=32$ denotes the number of quantised grayscale levels.
+
+Five statistical properties are extracted from each normalised co-occurrence matrix.
+
+**Contrast** measures the magnitude of intensity differences between neighbouring pixels, assigning greater weight to larger differences.
+
+$$
+\mathrm{Contrast}=\sum_{a,b}(a-b)^2p(a,b).
+$$ {#eq-glcm-contrast}
+
+**Dissimilarity** also characterises intensity differences, but uses a linear rather than quadratic weighting.
+
+$$
+\mathrm{Dissimilarity}=\sum_{a,b}|a-b|p(a,b).
+$$ {#eq-glcm-dissimilarity}
+
+**Homogeneity** measures the concentration of co-occurrences near the diagonal of the matrix, where neighbouring pixels exhibit similar intensities.
+
+$$
+\mathrm{Homogeneity}=\sum_{a,b}\frac{p(a,b)}{1+(a-b)^2}.
+$$ {#eq-glcm-homogeneity}
+
+**Energy** characterises the concentration of the co-occurrence distribution.
+
+$$
+\mathrm{Energy}=\sqrt{\sum_{a,b}p(a,b)^2}.
+$$ {#eq-glcm-energy}
+
+**Correlation** measures the linear statistical association between the intensity values of neighbouring pixels.
+
+$$
+\mathrm{Correlation}=
+\frac{\displaystyle\sum_{a,b}(a-\mu_a)(b-\mu_b)p(a,b)}
+{\sigma_a\sigma_b},
+$$ {#eq-glcm-correlation}
+
+where $\mu_a$, $\mu_b$, $\sigma_a$ and $\sigma_b$ denote the means and standard deviations associated with the marginal intensity distributions.
+
+The co-occurrence matrices are calculated using four nominal pixel separation distances and four orientations:
+
+$$
+\begin{aligned}
+d &\in \{1,2,4,8\}\ \mathrm{pixels},\\
+\theta &\in \left\{0,\frac{\pi}{4},\frac{\pi}{2},\frac{3\pi}{4}\right\}.
+\end{aligned}
+$$
+
+The corresponding nominal physical separations are 6.35, 12.70, 25.40 and 50.80 nm. Actual Euclidean separations depend on the discrete directional offsets used to construct the matrices.
+
+For each property $f$ and distance $d$, the descriptor retained for subsequent analysis is the mean across the four orientations:
+
+$$
+\bar{f}(d)=\frac{1}{4}\sum_{\theta}f(d,\theta).
+$$ {#eq-glcm-angle-aggregation}
+
+Averaging over orientations reduces sensitivity to directional variations, although it also discards information about texture anisotropy.
+
+The combination of five statistical properties and four separation distances results in 20 GLCM descriptors per patch, providing a multiscale representation of spatial intensity relationships.
+
+#### Feature Representation Summary
+
+The adopted feature extraction configuration is summarised in @tbl-texture-configuration.
+
+| Method | Parameter | Value |
+|:------:|:---------:|:-----:|
+| Gradient | Operator | Sobel |
+| Canny | Gaussian smoothing parameter | 1 px |
+| Canny | Lower threshold | 0.1 |
+| Canny | Upper threshold | 0.2 |
+| Local entropy | Grayscale levels | 256 |
+| Local entropy | Neighbourhood radius | 5 px |
+| LBP | Neighbourhood radius | 3 px |
+| LBP | Circular sampling points | 24 |
+| LBP | Representation | Rotation-invariant uniform |
+| LBP | Histogram bins | 26 |
+| GLCM | Grayscale levels | 32 |
+| GLCM | Separation distances | 1, 2, 4, 8 px |
+| GLCM | Orientations | 0°, 45°, 90°, 135° |
+| GLCM | Orientation aggregation | Arithmetic mean |
+
+: Parameters used to construct the local texture representation. {#tbl-texture-configuration}
+
+@fig-patch-texture-comparison illustrates representative patches selected according to different texture descriptor values. The examples establish a visual connection between the numerical representation and the corresponding image morphology.
+
+![Representative patches exhibiting different local entropy, LBP and GLCM characteristics.](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/patch-texture-comparison.png){#fig-patch-texture-comparison}
+
+The complete numerical representation is obtained by concatenating the five feature families:
+
+$$
+\mathbf{x}_i=
+\begin{pmatrix}
+\mathbf{x}_i^{(\mathrm{int})}\\
+\mathbf{x}_i^{(\mathrm{grad})}\\
+\mathbf{x}_i^{(\mathrm{ent})}\\
+\mathbf{x}_i^{(\mathrm{LBP})}\\
+\mathbf{x}_i^{(\mathrm{GLCM})}
+\end{pmatrix}
+\in\mathbb{R}^{66}.
+$$ {#eq-complete-feature-vector}
+
+Collecting the feature vectors associated with all extracted patches yields the feature matrix
+
+$$
+\mathbf{X}=
+\begin{pmatrix}
+\mathbf{x}_1^\mathsf{T}\\
+\mathbf{x}_2^\mathsf{T}\\
+\vdots\\
+\mathbf{x}_N^\mathsf{T}
+\end{pmatrix}
+\in\mathbb{R}^{5970\times66}.
+$$ {#eq-original-feature-matrix}
+
+This representation transforms the original SEM image data into a structured numerical dataset while preserving the spatial correspondence between each observation and its source image.
+
+Nevertheless, the descriptors exhibit different numerical scales, and several of them quantify closely related image properties. Applying distance-based learning methods directly to this representation could therefore introduce undesirable weighting effects and redundancy.
+
+The following stage addresses these issues through correlation-based feature selection, standardisation and dimensionality reduction.
+
+### Feature Selection and Dimensionality Reduction
+
+The numerical representation established in @eq-original-feature-matrix comprises descriptors derived from complementary image properties. Nevertheless, several descriptors quantify closely related characteristics, resulting in statistical redundancy within the feature space.
+
+Moreover, the original descriptors exhibit different numerical scales. Intensity statistics, histogram frequencies and spatial texture properties cannot be directly compared through Euclidean distances without accounting for these differences.
+
+The feature representation is therefore processed through three consecutive operations: correlation-based feature selection, standardisation and Principal Component Analysis (PCA).
+
+The objective is to construct a lower-dimensional representation that reduces redundancy and numerical scale effects while retaining the principal sources of variability within the dataset.
+
+#### Correlation-Based Feature Selection
+
+The statistical dependence between numerical descriptors is initially examined through the Pearson correlation coefficient.
+
+For two features $X_j$ and $X_k$, the corresponding sample correlation coefficient is defined as
+
+$$
+r_{jk}=
+\frac{
+\displaystyle\sum_{i=1}^{N}(x_{ij}-\bar{x}_j)(x_{ik}-\bar{x}_k)
+}{
+\displaystyle\sqrt{\sum_{i=1}^{N}(x_{ij}-\bar{x}_j)^2}
+\sqrt{\sum_{i=1}^{N}(x_{ik}-\bar{x}_k)^2}
+}.
+$$ {#eq-pearson-correlation}
+
+Collecting the pairwise correlation coefficients yields the feature correlation matrix
+
+$$
+\mathbf{R}=(r_{jk})\in\mathbb{R}^{66\times66}.
+$$ {#eq-feature-correlation-matrix}
+
+Values of $|r_{jk}|$ close to one indicate a strong linear association between the corresponding descriptors, suggesting that they may contain overlapping information.
+
+@fig-feature-correlation shows the correlation structure of the original feature representation.
+
+![Pearson correlation matrix of the original intensity and texture descriptors.](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/feature-correlation.png){#fig-feature-correlation}
+
+A sequential feature selection procedure is adopted to reduce this redundancy. Constant features are initially excluded because they provide no information about differences between observations.
+
+Let $\mathcal{S}$ denote the set of retained features. Each candidate feature $X_j$ is retained only if
+
+$$
+|r_{jk}|<\tau,\qquad \forall k\in\mathcal{S},
+$$ {#eq-correlation-selection}
+
+where $\tau=0.90$ denotes the absolute correlation threshold.
+
+The procedure evaluates the descriptors sequentially according to their original ordering and retains a candidate whenever its absolute correlation with every previously retained feature remains below the specified threshold.
+
+Unlike supervised feature selection methods, this procedure does not require a target variable. It reduces linear redundancy without assuming predefined microstructural categories.
+
+However, the resulting feature subset depends on the order in which descriptors are evaluated. Furthermore, a strong statistical association does not imply that two descriptors contain identical physical information.
+
+Consequently, all original descriptors are preserved for subsequent cluster characterisation and interpretation, even when they are excluded from the feature representation used for model fitting.
+
+#### Feature Standardisation
+
+Following correlation-based feature selection, the retained descriptors are standardised to reduce the influence of differences in their numerical scales.
+
+Let $\mathbf{X}_{\mathcal{S}}\in\mathbb{R}^{N\times p}$ denote the reduced feature matrix, where $p$ represents the number of retained descriptors.
+
+For feature $j$, the corresponding mean and population standard deviation are calculated as
+
+$$
+\begin{aligned}
+\mu_j &= \frac{1}{N}\sum_{i=1}^{N}x_{ij},\\
+\sigma_j &= \sqrt{\frac{1}{N}\sum_{i=1}^{N}(x_{ij}-\mu_j)^2}.
+\end{aligned}
+$$ {#eq-feature-mean-std}
+
+Each observation is subsequently transformed according to
+
+$$
+z_{ij}=\frac{x_{ij}-\mu_j}{\sigma_j}.
+$$ {#eq-feature-standardisation}
+
+The resulting standardised feature matrix is denoted by
+
+$$
+\mathbf{Z}\in\mathbb{R}^{N\times p}.
+$$
+
+By construction, each non-constant standardised feature has zero mean and unit population variance.
+
+This transformation is particularly relevant because the subsequent PCA and clustering procedures depend on feature variability, distances or the geometry of the numerical representation.
+
+Without standardisation, descriptors exhibiting larger numerical scales could disproportionately influence the resulting representation, independently of their relevance to microstructural characterisation.
+
+The standardisation procedure is fitted jointly across all patches rather than independently for each source image. This preserves systematic differences between images within the numerical representation.
+
+Observations exhibiting large standardised feature values are retained, since extreme values may correspond to atypical image patterns of interest rather than erroneous measurements.
+
+Nevertheless, standardisation does not eliminate statistical redundancy, guarantee normally distributed features or establish that all descriptors possess equal physical relevance.
+
+#### Principal Component Analysis
+
+Although correlation-based feature selection reduces strong pairwise associations between descriptors, dependencies involving combinations of several features may remain within the reduced representation.
+
+Principal Component Analysis is therefore applied to identify orthogonal directions that capture the principal sources of variability within the standardised feature space.
+
+Let $\mathbf{z}_i\in\mathbb{R}^{p}$ denote the standardised feature vector associated with observation $i$. The projection of this observation onto a direction $\mathbf{w}\in\mathbb{R}^{p}$ is given by
+
+$$
+t_i=\mathbf{w}^{\mathsf{T}}\mathbf{z}_i.
+$$ {#eq-pca-projection}
+
+Since the standardised observations are centred, the sample variance of the projected observations can be expressed as
+
+$$
+\operatorname{Var}(t)=\mathbf{w}^{\mathsf{T}}\mathbf{\Sigma}\mathbf{w},
+$$ {#eq-pca-projected-variance}
+
+where
+
+$$
+\mathbf{\Sigma}=\frac{1}{N-1}\mathbf{Z}^{\mathsf{T}}\mathbf{Z}
+$$ {#eq-pca-covariance-matrix}
+
+denotes the sample covariance matrix of the standardised features.
+
+The first principal component is obtained by identifying the direction that maximises the projected variance subject to a unit-norm constraint:
+
+$$
+\begin{aligned}
+\underset{\mathbf{w}}{\operatorname{maximise}}\quad
+&\mathbf{w}^{\mathsf{T}}\mathbf{\Sigma}\mathbf{w},\\
+\text{subject to}\quad
+&\mathbf{w}^{\mathsf{T}}\mathbf{w}=1.
+\end{aligned}
+$$ {#eq-pca-optimisation}
+
+The constraint prevents the projected variance from being increased arbitrarily through rescaling of the projection vector.
+
+Introducing the Lagrange multiplier $\lambda$, the corresponding Lagrangian is
+
+$$
+\mathcal{L}(\mathbf{w},\lambda)=
+\mathbf{w}^{\mathsf{T}}\mathbf{\Sigma}\mathbf{w}
+-\lambda(\mathbf{w}^{\mathsf{T}}\mathbf{w}-1).
+$$ {#eq-pca-lagrangian}
+
+The stationarity condition with respect to $\mathbf{w}$ yields
+
+$$
+\nabla_{\mathbf{w}}\mathcal{L}
+=2\mathbf{\Sigma}\mathbf{w}-2\lambda\mathbf{w}=0.
+$$
+
+Consequently,
+
+$$
+\mathbf{\Sigma}\mathbf{w}=\lambda\mathbf{w}.
+$$ {#eq-pca-eigenvalue-problem}
+
+The principal component directions therefore correspond to the eigenvectors of the covariance matrix, while the associated eigenvalues quantify the variance captured along those directions.
+
+Since $\mathbf{\Sigma}$ is symmetric and positive semidefinite, its eigendecomposition can be expressed as
+
+$$
+\mathbf{\Sigma}=
+\mathbf{W}\mathbf{\Lambda}\mathbf{W}^{\mathsf{T}},
+$$ {#eq-pca-eigendecomposition}
+
+where $\mathbf{W}$ contains the orthonormal eigenvectors and
+
+$$
+\mathbf{\Lambda}=\operatorname{diag}(\lambda_1,\lambda_2,\ldots,\lambda_p),
+$$
+
+with the eigenvalues ordered such that
+
+$$
+\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_p\geq0.
+$$
+
+The first principal component corresponds to the eigenvector associated with the largest eigenvalue. Subsequent components capture progressively smaller amounts of variance while remaining orthogonal to the preceding directions.
+
+This formulation provides a lower-dimensional coordinate system in which the principal sources of variability are represented through uncorrelated linear combinations of the original standardised descriptors.
+
+#### Numerical Implementation and Component Selection
+
+Although PCA can be formulated through the eigendecomposition of the covariance matrix, its numerical implementation in this project is based on the Singular Value Decomposition (SVD) of the standardised feature matrix.
+
+The decomposition is given by
+
+$$
+\mathbf{Z}=\mathbf{U}\mathbf{D}\mathbf{V}^{\mathsf{T}},
+$$ {#eq-pca-svd}
+
+where $\mathbf{U}$ and $\mathbf{V}$ contain the left and right singular vectors, respectively, and $\mathbf{D}$ is a diagonal matrix containing the singular values $d_j$.
+
+Substituting @eq-pca-svd into @eq-pca-covariance-matrix yields
+
+$$
+\mathbf{\Sigma}=
+\frac{1}{N-1}
+\mathbf{V}\mathbf{D}^2\mathbf{V}^{\mathsf{T}}.
+$$
+
+The right singular vectors therefore correspond to the principal component directions, and the associated eigenvalues are obtained as
+
+$$
+\lambda_j=\frac{d_j^2}{N-1}.
+$$ {#eq-pca-singular-eigenvalues}
+
+This formulation allows the principal components to be obtained directly from the standardised feature matrix without explicitly constructing and decomposing its covariance matrix.
+
+The proportion of total variance captured by principal component $j$ is defined as
+
+$$
+\eta_j=\frac{\lambda_j}{\displaystyle\sum_{\ell=1}^{p}\lambda_\ell}.
+$$ {#eq-pca-explained-variance}
+
+The cumulative explained variance associated with the first $q$ components is therefore
+
+$$
+\eta_{\mathrm{cum}}(q)=
+\frac{\displaystyle\sum_{j=1}^{q}\lambda_j}
+{\displaystyle\sum_{j=1}^{p}\lambda_j}.
+$$ {#eq-pca-cumulative-variance}
+
+The number of retained principal components is determined by selecting the smallest value of $q$ satisfying
+
+$$
+q=\min\left\{
+m\in\{1,\ldots,p\}:
+\frac{\displaystyle\sum_{j=1}^{m}\lambda_j}
+{\displaystyle\sum_{j=1}^{p}\lambda_j}
+\geq0.90
+\right\}.
+$$ {#eq-pca-component-selection}
+
+The adopted threshold retains at least 90% of the variance present in the standardised feature representation obtained after correlation-based feature selection.
+
+Let $\mathbf{W}_q$ denote the matrix containing the first $q$ principal component directions. The reduced feature matrix is then constructed as
+
+$$
+\mathbf{T}=\mathbf{Z}\mathbf{W}_q
+\in\mathbb{R}^{N\times q}.
+$$ {#eq-pca-reduced-feature-matrix}
+
+Each row of $\mathbf{T}$ represents an extracted image patch through its retained principal component scores.
+
+The component scores are not whitened. Consequently, their relative variances remain associated with the corresponding covariance eigenvalues.
+
+For two observations $i$ and $j$, their Euclidean distance within the retained feature space is given by
+
+$$
+d(\mathbf{t}_i,\mathbf{t}_j)=
+\sqrt{
+\sum_{\ell=1}^{q}(t_{i\ell}-t_{j\ell})^2
+}.
+$$ {#eq-pca-feature-distance}
+
+This representation preserves Euclidean distances within the retained principal subspace without rescaling the components to equal variance.
+
+Nevertheless, directions associated with smaller amounts of variance may contain information relevant to infrequent microstructural patterns. The explained variance threshold is therefore interpreted as a dimensionality reduction criterion rather than a guarantee that all physically relevant information has been preserved.
+
+#### Feature Space Construction
+
+The configuration adopted for feature selection and dimensionality reduction is summarised in @tbl-feature-space-configuration.
+
+| Stage | Method | Configuration |
+|:-----:|:------:|:-------------:|
+| Constant feature removal | Variance assessment | Zero variance |
+| Feature selection | Sequential Pearson correlation | Absolute correlation threshold of 0.90 |
+| Standardisation | Mean and standard deviation | Zero mean and unit variance |
+| Dimensionality reduction | Principal Component Analysis | Full SVD |
+| Component selection | Cumulative explained variance | At least 90% |
+| Component whitening | None | Original component variances retained |
+
+: Configuration adopted for feature selection, standardisation and dimensionality reduction. {#tbl-feature-space-configuration}
+
+The complete transformation can be summarised as
+
+$$
+\mathbf{X}
+\xrightarrow{\text{Feature selection}}
+\mathbf{X}_{\mathcal{S}}
+\xrightarrow{\text{Standardisation}}
+\mathbf{Z}
+\xrightarrow{\text{PCA}}
+\mathbf{T}.
+$$ {#eq-feature-space-transformation}
+
+The resulting representation provides a common numerical feature space for the subsequent clustering and anomaly detection procedures.
+
+All transformations are fitted jointly using the complete patch dataset because the objective is exploratory analysis of the available SEM images rather than predictive assessment on independent samples.
+
+The original numerical descriptors and spatial metadata are preserved throughout the transformation, allowing the resulting groups and atypical observations to be interpreted through their original image characteristics.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Implementation Resources
+
+The complete analysis, including image preprocessing, feature extraction, dimensionality reduction, clustering, spatial mapping and anomaly detection, is available in the accompanying Python notebooks.
+
+::: {.content-visible when-format="html"}
+
+- [Image preprocessing and feature extraction](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/preprocessing.html)
+- [Microstructure detection and characterisation](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/detection.html)
+
+:::
+
+::: {.content-visible when-format="pdf"}
+
+```{=latex}
+\noindent\href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/microstructure-detection}{\faGithub\ Project repository}
+```
+
+:::
