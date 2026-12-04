@@ -1,0 +1,12 @@
+metric,value
+Source images,5.0
+Observations,5970.0
+Numerical features,66.0
+Metadata columns,10.0
+Missing feature values,0.0
+Infinite feature values,0.0
+Reference pixel size (nm),6.35
+Patch size (pixels),256.0
+Patch stride (pixels),128.0
+Nominal patch size (µm),1.6256
+Random seed,42.0
