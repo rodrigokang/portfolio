@@ -1,0 +1,5 @@
+cluster,cluster_label,n_patches,n_source_images,percentage,n_images_represented,dominant_image,dominant_image_fraction,distinctive_high_features,distinctive_low_features
+0,Cluster 0,306,5,5.125628140703518,5,10560_1_HR4,0.434640522875817,"lbp_24, entropy_std, entropy_iqr, intensity_std, intensity_iqr","entropy_mean, lbp_00, lbp_25, intensity_p1, lbp_01"
+1,Cluster 1,2070,4,34.67336683417086,3,10560_1_HR4,0.43768115942028984,"lbp_09, lbp_16, lbp_08, lbp_14, lbp_10","lbp_23, lbp_25, lbp_01, lbp_00, glcm_dissimilarity_d1"
+2,Cluster 2,2506,3,41.97654941373534,2,7560_1_MR3,0.5518754988028731,"lbp_01, glcm_dissimilarity_d1, lbp_23, glcm_dissimilarity_d2, glcm_contrast_d1","glcm_homogeneity_d1, lbp_21, lbp_03, lbp_04, glcm_homogeneity_d2"
+3,Cluster 3,1088,3,18.224455611390283,2,8940_1_HR4,0.8336397058823529,"glcm_energy_d8, glcm_energy_d4, glcm_energy_d2, glcm_energy_d1, glcm_homogeneity_d8","intensity_max, glcm_dissimilarity_d8, gradient_std, intensity_p99, intensity_p75"

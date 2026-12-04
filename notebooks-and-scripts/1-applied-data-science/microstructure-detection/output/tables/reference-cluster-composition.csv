@@ -1,0 +1,5 @@
+cluster,cluster_label,n_patches,n_source_images,percentage
+0,Cluster 0,306,5,5.125628140703518
+1,Cluster 1,2070,4,34.67336683417086
+2,Cluster 2,2506,3,41.97654941373534
+3,Cluster 3,1088,3,18.224455611390283
