@@ -237,7 +237,7 @@ k-means-image-cluster-counts.csv,tables/k-means-image-cluster-counts.csv,tables,
 k-means-image-cluster-proportions.csv,tables/k-means-image-cluster-proportions.csv,tables,.csv,0.000389
 kmeans-candidates.csv,tables/kmeans-candidates.csv,tables,.csv,0.000142
 kmeans-cluster-sizes.csv,tables/kmeans-cluster-sizes.csv,tables,.csv,0.001541
-kmeans-evaluation.csv,tables/kmeans-evaluation.csv,tables,.csv,0.001087
+kmeans-evaluation.csv,tables/kmeans-evaluation.csv,tables,.csv,0.001084
 lbp-distributions.csv,tables/lbp-distributions.csv,tables,.csv,0.004703
 model-evaluation-summary.csv,tables/model-evaluation-summary.csv,tables,.csv,0.000697
 modelling-input-summary.csv,tables/modelling-input-summary.csv,tables,.csv,0.000298
