@@ -1,0 +1,2 @@
+n_dbscan_noise,n_isolation_anomalies,n_common_observations,fraction_anomalies_also_noise,fraction_noise_also_anomalies,jaccard_similarity
+19,299,19,0.06354515050167224,1.0,0.06354515050167224

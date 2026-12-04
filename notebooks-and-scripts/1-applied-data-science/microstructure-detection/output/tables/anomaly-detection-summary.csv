@@ -1,0 +1,13 @@
+metric,value
+Total observations,5970.0
+Input principal components,6.0
+Isolation trees,200.0
+Maximum observations per tree,256.0
+Reference inspection fraction (%),5.0
+Flagged observations,299.0
+Actual flagged fraction (%),5.008375209380234
+Reference anomaly score threshold,0.5594449431394835
+Mean anomaly score,0.44280605846798393
+Maximum anomaly score,0.7386857185556893
+Mean stability rank correlation,0.9784548280766037
+Mean stability Jaccard similarity,0.8957660530900894
