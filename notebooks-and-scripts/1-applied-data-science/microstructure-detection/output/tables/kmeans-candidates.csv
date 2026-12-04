@@ -1,0 +1,4 @@
+metric,preferred_k,metric_value
+silhouette,4,0.3609949380184509
+calinski_harabasz,2,2910.456341173396
+davies_bouldin,7,1.1034192141274883

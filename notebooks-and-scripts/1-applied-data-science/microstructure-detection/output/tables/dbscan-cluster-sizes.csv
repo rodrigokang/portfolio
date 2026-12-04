@@ -1,0 +1,4 @@
+cluster,n_patches,percentage,cluster_label
+-1,19,0.31825795644891125,Noise
+0,5940,99.49748743718592,Cluster 0
+1,11,0.18425460636515914,Cluster 1

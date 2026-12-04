@@ -1,0 +1,6 @@
+metric,preferred_k,covariance_type,metric_value
+aic,10,full,86606.68705016658
+bic,10,full,88474.45316574846
+silhouette,2,tied,0.35797242429707465
+calinski_harabasz,2,tied,2893.742582523061
+davies_bouldin,5,tied,1.0310166796577462
