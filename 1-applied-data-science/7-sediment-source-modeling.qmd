@@ -46,17 +46,7 @@ The Bootstrapped Mixing Model (BMM) serves as the probabilistic baseline through
 
 The implementation follows the evaluation framework proposed by Batista, Laceby, and Evrard @batista2022evaluate. The workflow begins by examining the available source fingerprints, then selects the tracers with the strongest discriminatory power, and finally estimates the source proportions for both laboratory-prepared and synthetically generated benchmark mixtures.
 
-::: {.content-visible when-format="html"}
-
 A complete Python implementation of the Bootstrapped Mixing Model presented in this section is available in the companion notebook [here](../notebooks-and-scripts/1-applied-data-science/7-sediment-source-modeling/python/1-sediment-source-modeling-batista.html).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-A complete Python implementation of the Bootstrapped Mixing Model presented in this section is available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/7-sediment-source-modeling}{\faGithub}.
-
-:::
 
 #### Exploratory Analysis
 
@@ -124,17 +114,7 @@ The second approach adapts the constrained least-squares formulation proposed by
 
 Although originally developed for petroleum production allocation, the mathematical formulation is directly applicable to sediment fingerprinting. In both cases, the observed sample represents a mixture of multiple sources with unknown proportions, and the objective is to recover those proportions from a set of conservative geochemical tracers. This shared mathematical structure makes the McCaffrey formulation a natural deterministic alternative to the probabilistic Bootstrapped Mixing Model.
 
-::: {.content-visible when-format="html"}
-
 A complete Python implementation of the McCaffrey constrained least-squares model presented in this section is available in the companion notebook [here](../notebooks-and-scripts/1-applied-data-science/7-sediment-source-modeling/python/2-sediment-source-modeling-mccaffrey.html).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-A complete Python implementation of the McCaffrey constrained least-squares model presented in this section is available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/7-sediment-source-modeling}{\faGithub}.
-
-:::
 
 #### Representative Source Signatures
 
@@ -197,17 +177,7 @@ The final approach implements the ratio-based constrained deconvolution model pr
 
 This formulation is particularly attractive for geochemical applications because many analytical measurements are inherently relative rather than absolute. By expressing the observations as ratios, the optimization focuses on the proportional relationships between tracers instead of their individual magnitudes, making the solution less sensitive to scaling effects and compositional closure.
 
-::: {.content-visible when-format="html"}
-
 A complete Python implementation of the Sandoval ratio-based mixing model presented in this section is available in the companion notebook [here](../notebooks-and-scripts/1-applied-data-science/7-sediment-source-modeling/python/3-sediment-source-modeling-sandoval.html).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-A complete Python implementation of the Sandoval ratio-based mixing model presented in this section is available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/7-sediment-source-modeling}{\faGithub}.
-
-:::
 
 #### Representative Source Signatures
 
@@ -541,15 +511,5 @@ More broadly, this shared mathematical foundation illustrates an idea that exten
 
 ## Further Reading
 
-::: {.content-visible when-format="html"}
-
 For readers interested in a more detailed mathematical treatment, including derivations and additional discussion, the accompanying technical note is available <a href="../technical-notes/geochemical-deconvolution/notes.pdf" download><i class="bi bi-file-earmark-pdf"></i></a>.
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-For readers interested in a more detailed mathematical treatment, including derivations and additional discussion, the accompanying technical note is available \href{https://raw.githubusercontent.com/rodrigokang/portfolio/main/technical-notes/geochemical-deconvolution/notes.pdf}{\faFilePdf}.
-
-:::
 

@@ -863,6 +863,378 @@ All transformations are fitted jointly using the complete patch dataset because 
 
 The original numerical descriptors and spatial metadata are preserved throughout the transformation, allowing the resulting groups and atypical observations to be interpreted through their original image characteristics.
 
+### Unsupervised Clustering
+
+The reduced feature representation provides a common numerical space in which image patches can be compared according to their intensity and texture characteristics.
+
+Since the dataset does not contain predefined microstructural categories, unsupervised clustering is used to investigate whether recurring patterns can be identified from the distribution of observations within this space.
+
+Three clustering algorithms are considered: K-Means, Gaussian Mixture Models (GMM) and Density-Based Spatial Clustering of Applications with Noise (DBSCAN).
+
+These algorithms describe different aspects of the underlying feature distribution. K-Means partitions observations according to their proximity to representative centroids, GMM introduces a probabilistic representation of potentially overlapping groups, and DBSCAN identifies groups according to local observation density.
+
+The comparison of these approaches allows the clustering structure to be examined under different mathematical assumptions rather than imposing a single geometric interpretation of the feature space.
+
+#### K-Means
+
+K-Means partitions a collection of observations into a predefined number of clusters by minimising their squared Euclidean distances to the corresponding cluster centroids.
+
+Let $\mathbf{t}_i\in\mathbb{R}^{q}$ denote the reduced feature vector associated with patch $i$, as established in @eq-pca-reduced-feature-matrix. The objective of K-Means is to determine a partition $\mathcal{C}=\{C_1,\ldots,C_K\}$ and corresponding centroids $\{\boldsymbol{\mu}_1,\ldots,\boldsymbol{\mu}_K\}$ that minimise the within-cluster sum of squares:
+
+$$
+J(\mathcal{C},\boldsymbol{\mu}_1,\ldots,\boldsymbol{\mu}_K)=
+\sum_{k=1}^{K}\sum_{i\in C_k}
+\|\mathbf{t}_i-\boldsymbol{\mu}_k\|_2^2.
+$$ {#eq-kmeans-objective}
+
+For a fixed set of centroids, the optimal assignment of each observation is obtained by selecting the nearest centroid:
+
+$$
+c_i=\underset{k\in\{1,\ldots,K\}}{\arg\min}
+\|\mathbf{t}_i-\boldsymbol{\mu}_k\|_2^2.
+$$ {#eq-kmeans-assignment}
+
+Conversely, for a fixed partition, minimising @eq-kmeans-objective with respect to centroid $\boldsymbol{\mu}_k$ gives
+
+$$
+\frac{\partial J}{\partial\boldsymbol{\mu}_k}
+=
+-2\sum_{i\in C_k}(\mathbf{t}_i-\boldsymbol{\mu}_k)=0.
+$$
+
+The corresponding optimal centroid is therefore the arithmetic mean of the observations assigned to the cluster:
+
+$$
+\boldsymbol{\mu}_k=
+\frac{1}{|C_k|}
+\sum_{i\in C_k}\mathbf{t}_i.
+$$ {#eq-kmeans-centroid}
+
+The algorithm alternates between the assignment and centroid update operations until a convergence criterion is satisfied.
+
+Each operation does not increase the objective function. However, the optimisation problem is non-convex, and the resulting partition may depend on the initial centroid configuration.
+
+To reduce sensitivity to initialisation, the K-Means++ procedure is adopted. After selecting the first centroid, subsequent centroids are sampled with probabilities proportional to the squared distances between observations and their nearest previously selected centroid.
+
+For an observation $\mathbf{t}_i$, this probability is given by
+
+$$
+p_i=\frac{D_i^2}{\displaystyle\sum_{j=1}^{N}D_j^2},
+$$ {#eq-kmeans-plus-plus}
+
+where $D_i$ denotes the distance to the nearest previously selected centroid.
+
+This procedure favours initial centroid configurations that are dispersed throughout the feature space.
+
+For each candidate number of clusters, the algorithm is fitted using 20 initialisations, retaining the solution associated with the lowest within-cluster sum of squares. The number of clusters is varied between 2 and 10, with a maximum of 300 iterations per initialisation.
+
+K-Means provides a direct and interpretable representation of recurring image patterns through representative feature-space centroids. Nevertheless, its Euclidean distance criterion favours compact groups and may be less appropriate for clusters exhibiting elongated, irregular or substantially overlapping distributions.
+
+#### Gaussian Mixture Models
+
+Unlike K-Means, which assigns observations to clusters through a geometric distance criterion, Gaussian Mixture Models represent the feature distribution as a weighted combination of multivariate Gaussian probability densities.
+
+The probability density associated with observation $\mathbf{t}_i$ is expressed as
+
+$$
+p(\mathbf{t}_i\mid\boldsymbol{\Theta})=
+\sum_{k=1}^{K}\pi_k
+\mathcal{N}(\mathbf{t}_i\mid\boldsymbol{\mu}_k,\mathbf{\Sigma}_k),
+$$ {#eq-gmm-density}
+
+where $\boldsymbol{\Theta}$ denotes the complete set of mixture parameters, $\pi_k$ is the mixture weight, $\boldsymbol{\mu}_k$ is the mean vector and $\mathbf{\Sigma}_k$ is the covariance matrix associated with component $k$.
+
+The mixture weights satisfy
+
+$$
+\pi_k\geq0,
+\qquad
+\sum_{k=1}^{K}\pi_k=1.
+$$
+
+The multivariate Gaussian density is defined as
+
+$$
+\mathcal{N}(\mathbf{t}\mid\boldsymbol{\mu}_k,\mathbf{\Sigma}_k)=
+\frac{
+\exp\left[
+-\frac{1}{2}
+(\mathbf{t}-\boldsymbol{\mu}_k)^\mathsf{T}
+\mathbf{\Sigma}_k^{-1}
+(\mathbf{t}-\boldsymbol{\mu}_k)
+\right]
+}{
+(2\pi)^{q/2}|\mathbf{\Sigma}_k|^{1/2}
+}.
+$$ {#eq-multivariate-gaussian}
+
+The covariance matrices allow the mixture components to represent different degrees of dispersion, orientation and dependence between feature-space coordinates.
+
+Under the Gaussian mixture formulation, each observation is associated with a set of posterior component membership probabilities rather than an exclusively geometric assignment.
+
+The model parameters are estimated by maximising the log-likelihood function
+
+$$
+\ell(\boldsymbol{\Theta})=
+\sum_{i=1}^{N}
+\log\left[
+\sum_{k=1}^{K}
+\pi_k\mathcal{N}(\mathbf{t}_i\mid\boldsymbol{\mu}_k,\mathbf{\Sigma}_k)
+\right].
+$$ {#eq-gmm-log-likelihood}
+
+Direct optimisation of this expression is complicated by the unknown component memberships. The Expectation-Maximisation (EM) algorithm addresses this difficulty by alternating between the estimation of posterior membership probabilities and the update of the mixture parameters.
+
+##### Expectation-Maximisation
+
+During the expectation step, the posterior probability that observation $i$ belongs to component $k$ is calculated as
+
+$$
+r_{ik}=
+\frac{
+\pi_k\mathcal{N}(\mathbf{t}_i\mid\boldsymbol{\mu}_k,\mathbf{\Sigma}_k)
+}{
+\displaystyle\sum_{j=1}^{K}
+\pi_j\mathcal{N}(\mathbf{t}_i\mid\boldsymbol{\mu}_j,\mathbf{\Sigma}_j)
+}.
+$$ {#eq-gmm-responsibilities}
+
+These quantities, commonly referred to as responsibilities, describe the relative contribution of each mixture component to the probability density associated with an observation.
+
+During the maximisation step, the model parameters are updated using the estimated responsibilities.
+
+Defining the effective number of observations associated with component $k$ as
+
+$$
+N_k=\sum_{i=1}^{N}r_{ik},
+$$
+
+the mixture weights and mean vectors are updated according to
+
+$$
+\begin{aligned}
+\pi_k^{\mathrm{new}} &=
+\frac{N_k}{N},\\
+\boldsymbol{\mu}_k^{\mathrm{new}} &=
+\frac{1}{N_k}
+\sum_{i=1}^{N}r_{ik}\mathbf{t}_i.
+\end{aligned}
+$$ {#eq-gmm-weight-mean-update}
+
+For a model with unrestricted component-specific covariance matrices, the covariance update is given by
+
+$$
+\mathbf{\Sigma}_k^{\mathrm{new}}=
+\frac{1}{N_k}
+\sum_{i=1}^{N}
+r_{ik}
+(\mathbf{t}_i-\boldsymbol{\mu}_k^{\mathrm{new}})
+(\mathbf{t}_i-\boldsymbol{\mu}_k^{\mathrm{new}})^\mathsf{T}.
+$$ {#eq-gmm-covariance-update}
+
+The expectation and maximisation steps are repeated until the convergence criterion is satisfied.
+
+As with K-Means, the optimisation may converge to a local solution. Multiple initialisations are therefore considered to reduce sensitivity to the initial parameter configuration.
+
+A covariance regularisation term of $10^{-6}$ is added to the covariance diagonals during estimation to reduce numerical difficulties associated with singular or poorly conditioned covariance matrices.
+
+##### Covariance Structures
+
+Four covariance structures are evaluated to examine the extent to which different geometric assumptions influence the representation of the feature distribution.
+
+| Covariance structure | Mathematical representation | Covariance parameters | Geometric interpretation |
+|:--------------------:|:---------------------------:|:---------------------:|:------------------------:|
+| Spherical | $\mathbf{\Sigma}_k=\sigma_k^2\mathbf{I}$ | $K$ | Spherical components with component-specific dispersion |
+| Diagonal | $\mathbf{\Sigma}_k=\operatorname{diag}(\sigma_{k1}^2,\ldots,\sigma_{kq}^2)$ | $Kq$ | Axis-aligned ellipsoidal components |
+| Tied | $\mathbf{\Sigma}_k=\mathbf{\Sigma}$ | $q(q+1)/2$ | Components sharing a common covariance structure |
+| Full | Unrestricted $\mathbf{\Sigma}_k$ | $Kq(q+1)/2$ | Independently oriented ellipsoidal components |
+
+: Covariance structures considered in the Gaussian mixture modelling procedure. {#tbl-gmm-covariance-structures}
+
+The spherical and diagonal configurations impose increasingly restrictive assumptions on the orientation of the mixture components. The tied covariance configuration allows correlations between coordinates but assumes that all components share the same covariance structure.
+
+The full covariance configuration provides the greatest geometric flexibility by allowing each component to exhibit an independent covariance matrix. This flexibility, however, increases the number of parameters requiring estimation.
+
+The total number of free parameters associated with a Gaussian mixture is given by
+
+$$
+m=(K-1)+Kq+m_{\Sigma},
+$$ {#eq-gmm-parameter-count}
+
+where the first term accounts for the independent mixture weights, the second term accounts for the component mean vectors, and $m_{\Sigma}$ denotes the number of covariance parameters associated with the selected covariance structure.
+
+All four covariance configurations are evaluated for mixture models containing between 2 and 10 components, resulting in 36 candidate configurations.
+
+Each configuration is fitted using ten initialisations and a maximum of 300 EM iterations per initialisation.
+
+##### Probabilistic Membership and Assignment Uncertainty
+
+To facilitate comparison with K-Means and DBSCAN, the probabilistic mixture representation is converted into a hard partition by assigning each observation to the component associated with its largest posterior membership probability:
+
+$$
+c_i=\underset{k\in\{1,\ldots,K\}}{\arg\max}\;r_{ik}.
+$$ {#eq-gmm-hard-assignment}
+
+However, retaining only the hard assignments would discard information about the extent to which observations are associated with competing mixture components.
+
+Two complementary quantities are therefore retained to describe assignment uncertainty.
+
+The maximum posterior membership probability is defined as
+
+$$
+r_i^{\max}=\max_k r_{ik}.
+$$ {#eq-gmm-maximum-probability}
+
+Values close to one indicate that the fitted mixture model assigns most of the posterior membership probability to a single component.
+
+The normalised membership entropy is defined as
+
+$$
+H_i=
+-\frac{1}{\log K}
+\sum_{k=1}^{K}r_{ik}\log r_{ik}.
+$$ {#eq-gmm-membership-entropy}
+
+The normalisation ensures that $H_i\in[0,1]$. Values close to zero indicate that posterior membership is concentrated within a single component, whereas values close to one indicate that membership probabilities are distributed approximately uniformly across the components.
+
+These measures provide complementary information about the degree of overlap between mixture components and the ambiguity associated with individual assignments.
+
+Nevertheless, posterior component membership probabilities are conditional on the fitted Gaussian mixture model and its distributional assumptions. They do not represent calibrated probabilities of physical microstructure identity.
+
+#### Density-Based Spatial Clustering of Applications with Noise
+
+Both K-Means and Gaussian Mixture Models require the number of groups to be specified before model fitting. Furthermore, their respective geometric and probabilistic formulations may limit their ability to represent irregularly shaped clusters.
+
+DBSCAN addresses these limitations by defining clusters according to the local density and connectivity of observations within the feature space.
+
+For observation $\mathbf{t}_i$, its $\varepsilon$-neighbourhood is defined as
+
+$$
+\mathcal{N}_{\varepsilon}(\mathbf{t}_i)=
+\left\{
+\mathbf{t}_j:
+\|\mathbf{t}_i-\mathbf{t}_j\|_2\leq\varepsilon
+\right\},
+$$ {#eq-dbscan-neighbourhood}
+
+where $\varepsilon$ denotes the neighbourhood radius.
+
+An observation is classified as a core point if its neighbourhood contains at least a predefined minimum number of observations:
+
+$$
+|\mathcal{N}_{\varepsilon}(\mathbf{t}_i)|
+\geq m_{\mathrm{min}},
+$$ {#eq-dbscan-core-condition}
+
+where $m_{\mathrm{min}}$ denotes the minimum neighbourhood size, including the observation itself.
+
+The resulting observations are classified into three categories:
+
+- Core points, whose neighbourhoods satisfy the minimum density criterion.
+- Border points, which do not satisfy the core point criterion but belong to the neighbourhood of at least one core point.
+- Noise points, which cannot be assigned to a cluster through the density connectivity criterion.
+
+Clusters are constructed by connecting neighbouring core points and incorporating their associated border points.
+
+More formally, observation $\mathbf{t}_j$ is directly density-reachable from observation $\mathbf{t}_i$ if $\mathbf{t}_i$ is a core point and $\mathbf{t}_j\in\mathcal{N}_{\varepsilon}(\mathbf{t}_i)$.
+
+Two observations are density-connected if both are density-reachable from a common observation through sequences of directly density-reachable points.
+
+This formulation allows DBSCAN to identify clusters with irregular geometric structures without requiring the number of clusters to be specified beforehand.
+
+An additional distinction is that observations located outside sufficiently dense regions may remain unassigned. These observations are labelled as noise rather than being forced into an identified cluster.
+
+In the context of SEM image analysis, such observations may represent infrequent intensity and texture patterns. However, density-based noise assignments do not necessarily correspond to physical anomalies.
+
+##### Neighbourhood Parameter Selection
+
+The resulting DBSCAN partition depends strongly on the neighbourhood radius $\varepsilon$ and the minimum neighbourhood size $m_{\mathrm{min}}$.
+
+Small neighbourhood radii may fragment the feature distribution into several small clusters and classify substantial proportions of the observations as noise. Conversely, large neighbourhood radii may connect otherwise distinct groups into a single cluster.
+
+The candidate minimum neighbourhood sizes are defined relative to the dimensionality $q$ of the retained PCA representation:
+
+$$
+\mathcal{M}=
+\left\{
+\max(5,q+1),
+\max(5,2q),
+\max(5,3q)
+\right\}.
+$$ {#eq-dbscan-min-samples}
+
+This configuration provides several local density requirements while accounting approximately for the dimensionality of the feature space.
+
+For each candidate minimum neighbourhood size $m\in\mathcal{M}$, the corresponding nearest-neighbour distance distribution is calculated.
+
+Let $d_{i,m}$ denote the distance between observation $\mathbf{t}_i$ and the $m$-th nearest observation, including $\mathbf{t}_i$ itself in the ordered neighbourhood.
+
+Sorting these distances yields
+
+$$
+d_{(1),m}\leq d_{(2),m}\leq\cdots\leq d_{(N),m}.
+$$
+
+Rather than relying exclusively on the visual identification of an elbow within the resulting distance curves, candidate neighbourhood radii are obtained from several percentiles of the nearest-neighbour distance distribution.
+
+For percentile $p$, the corresponding radius is defined as
+
+$$
+\varepsilon_{m,p}=Q_p(D_m),
+$$ {#eq-dbscan-eps-selection}
+
+where $D_m=\{d_{1,m},\ldots,d_{N,m}\}$ and $Q_p$ denotes the quantile of order $p$.
+
+The evaluated percentile levels are
+
+$$
+p\in
+\{0.50,0.60,0.70,0.80,0.85,0.90,0.95,0.97,0.99\}.
+$$
+
+The combination of three minimum neighbourhood sizes and nine percentile levels results in 27 candidate DBSCAN configurations.
+
+This procedure establishes a systematic, data-dependent range of neighbourhood radii without assuming a particular number of clusters.
+
+Nevertheless, the percentile-based search does not guarantee that the resulting parameter configurations identify a physically meaningful clustering structure. Furthermore, the use of a common neighbourhood radius may limit the ability of DBSCAN to distinguish groups exhibiting substantially different observation densities.
+
+#### Clustering Configuration Summary
+
+The three clustering algorithms provide complementary representations of the reduced feature distribution. Their principal characteristics are compared in @tbl-clustering-method-comparison.
+
+| Characteristic | K-Means | GMM | DBSCAN |
+|:--------------:|:-------:|:---:|:------:|
+| Clustering principle | Centroid proximity | Probability density mixture | Local density connectivity |
+| Number of clusters specified | Yes | Yes | No |
+| Assignment representation | Hard | Probabilistic | Hard |
+| Cluster geometry | Compact, centroid-based | Gaussian components | Potentially irregular |
+| Explicit noise assignments | No | No | Yes |
+| Main parameters | $K$ | $K$ and covariance structure | $\varepsilon$ and $m_{\mathrm{min}}$ |
+
+: Principal methodological differences between the evaluated clustering algorithms. {#tbl-clustering-method-comparison}
+
+The complete set of candidate configurations is summarised in @tbl-clustering-configuration.
+
+| Parameter | K-Means | GMM | DBSCAN |
+|:---------:|:-------:|:---:|:------:|
+| Number of clusters or components | 2–10 | 2–10 | Determined by density |
+| Initialisations per configuration | 20 | 10 | — |
+| Maximum iterations | 300 | 300 | — |
+| Covariance structures | — | Spherical, diagonal, tied, full | — |
+| Covariance regularisation | — | $10^{-6}$ | — |
+| Minimum neighbourhood sizes | — | — | 3 candidates |
+| Neighbourhood radius percentiles | — | — | 9 candidates |
+| **Candidate configurations** | **9** | **36** | **27** |
+
+: Candidate parameter configurations evaluated during the clustering analysis. {#tbl-clustering-configuration}
+
+A total of 72 candidate parameter configurations are considered across the three algorithms.
+
+All clustering models are fitted using the same retained PCA representation to maintain a common basis for comparing the resulting partitions.
+
+Nevertheless, the algorithms optimise different mathematical objectives. The within-cluster sum of squares associated with K-Means, the likelihood associated with Gaussian mixture models and the density connectivity criterion associated with DBSCAN cannot be directly compared as equivalent measures of clustering quality.
+
+The subsequent evaluation therefore combines common internal validation metrics with model-specific criteria and stability assessments to identify a suitable reference partition for spatial mapping and microstructural interpretation.
 
 
 
@@ -886,17 +1258,7 @@ The original numerical descriptors and spatial metadata are preserved throughout
 
 The complete analysis, including image preprocessing, feature extraction, dimensionality reduction, clustering, spatial mapping and anomaly detection, is available in the accompanying Python notebooks.
 
-::: {.content-visible when-format="html"}
+[<i class="bi bi-journal-code" aria-hidden="true"></i> Image preprocessing and feature extraction](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/preprocessing.html)
 
-- [Image preprocessing and feature extraction](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/preprocessing.html)
-- [Microstructure detection and characterisation](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/detection.html)
+[<i class="bi bi-journal-code" aria-hidden="true"></i> Microstructure detection and characterisation](../notebooks-and-scripts/1-applied-data-science/microstructure-detection/detection.html)
 
-:::
-
-::: {.content-visible when-format="pdf"}
-
-```{=latex}
-\noindent\href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/microstructure-detection}{\faGithub\ Project repository}
-```
-
-:::

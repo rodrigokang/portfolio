@@ -18,9 +18,6 @@ book:
         href: https://www.linkedin.com/in/rodrigojuankang/
       - icon: envelope
         href: "mailto:rodrigokang88@gmail.com"
-      - icon: file-pdf
-        text: PDF
-        href: https://raw.githubusercontent.com/rodrigokang/portfolio/main/data-science-across-domains.pdf
 
   chapters:
     - index.qmd
@@ -61,18 +58,5 @@ format:
     theme: cosmo
     code-copy: true
     code-line-numbers: true
-    mermaid:
-      theme: default
-
-  pdf:
-    include-in-header: header.tex
-    latex-engine: xelatex
-    documentclass: book
-    fontsize: 12pt
-    toc: true
-    toc-depth: 4
-    number-sections: true
-    mainfont: "Linux Libertine O"
-    link-citations: true
     mermaid:
       theme: default

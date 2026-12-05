@@ -324,17 +324,7 @@ Once $\tilde{\phi}$ has been computed in the slab, the physical potential is rec
 
 ### Numerical Implementation
 
-::: {.content-visible when-format="html"}
-
 The numerical implementation presented in this section is available in the accompanying Python notebook [here](../notebooks-and-scripts/2-writings-and-essays/2-conformal-geometry-in-3-d/python/1-sphere-tangent-to-a-conducting-plane.html).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-The numerical implementation presented in this section is available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/2-writings-and-essays/2-conformal-geometry-in-3-d/python}{\faGithub}.
-
-:::
 
 The transformed boundary-value problem is solved numerically using the finite difference method on a uniform Cartesian grid. Dirichlet conditions are imposed on the planes $y'=0$ and $y'=1$: the upper boundary is grounded, while the lower boundary follows the radially varying condition in @eq-example1-bc-lower. The lateral boundaries are placed sufficiently far from the region of interest to limit finite-domain effects.
 
@@ -494,17 +484,7 @@ The transformed problem therefore replaces two intersecting curved boundaries wi
 
 ### Numerical Implementation
 
-::: {.content-visible when-format="html"}
-
 The numerical implementation presented in this section is available in the accompanying Python notebook [here](../notebooks-and-scripts/2-writings-and-essays/2-conformal-geometry-in-3-d/python/2-intersecting-spheres.html).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-The numerical implementation presented in this section is available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/2-writings-and-essays/2-conformal-geometry-in-3-d/python}{\faGithub}.
-
-:::
 
 The transformed boundary-value problem is solved using the same finite difference framework introduced in the previous example. The computational domain is discretised on a uniform Cartesian grid covering the transformed region bounded by the planes $x'=1$ and $y'=1$.
 
@@ -553,14 +533,5 @@ More broadly, this work illustrates a recurring principle in applied mathematics
 
 This chapter also led to the Medium article *Before Improving the Algorithm, Improve the Problem: A Lesson from Conformal Geometry and Electrostatics in Three Dimensions*. You can read it [here](https://medium.com/@rodrigokang88/before-improving-the-algorithm-improve-the-problem-0dc4c9865f39).
 
-::: {.content-visible when-format="html"}
-
 For readers interested in a more detailed mathematical treatment, including derivations and additional discussion, the accompanying technical note is available <a href="../technical-notes/conformal-geometry-in-3d/conformal-geometry-in-3d.pdf" download><i class="bi bi-file-earmark-pdf"></i></a>.
 
-:::
-
-::: {.content-visible when-format="pdf"}
-
-For readers interested in a more detailed mathematical treatment, including derivations and additional discussion, the accompanying technical note is available \href{https://raw.githubusercontent.com/rodrigokang/portfolio/main/technical-notes/conformal-geometry-in-3d/conformal-geometry-in-3d.pdf}{\faFilePdf}.
-
-:::

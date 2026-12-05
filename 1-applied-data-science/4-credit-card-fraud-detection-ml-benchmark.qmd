@@ -116,17 +116,7 @@ Taken together, these results indicate that fraudulent transactions are not unif
 
 These findings provide preliminary evidence that fraudulent transactions leave detectable signatures in the available feature space and motivate the supervised learning stage of the analysis.
 
-::: {.content-visible when-format="html"}
-
 Additional implementation details are available in the companion Quarto notebook [here](../notebooks-and-scripts/1-applied-data-science/4-credit-card-fraud-detection-ml-benchmark/r/1-credit-card-fraud-detection-unsupervised.html). A companion Python implementation is also available [here](../notebooks-and-scripts/1-applied-data-science/4-credit-card-fraud-detection-ml-benchmark/python/1-credit-card-fraud-detection-unsupervised.html).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-Additional implementation details, including the companion Quarto and Python notebooks, are available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/4-credit-card-fraud-detection-ml-benchmark}{\faGithub}
-
-:::
 
 ### Supervised Learning Benchmark
 
@@ -219,17 +209,7 @@ The diagnostic plot in @fig-kolmogorov-smirnov-diagnostic-plot shows the empiric
 
 From a modelling point of view, the main conclusion is that tree-based ensemble methods are well suited to this dataset. They can capture nonlinear relationships among the anonymized PCA features without requiring a large amount of manual feature engineering. The original Random Forest is a strong and stable option, while SMOTE makes XGBoost more sensitive to fraudulent transactions. The stronger choice depends on the preferred operating point. For a portfolio project aimed at a practical analytics audience, this is an important distinction: the model is not simply selected because it has the largest headline score, but because its error profile fits the decision context.
 
-::: {.content-visible when-format="html"}
-
 Additional implementation details are available in the companion Quarto notebook [here](../notebooks-and-scripts/1-applied-data-science/4-credit-card-fraud-detection-ml-benchmark/r/2-credit-card-fraud-detection-supervised.html). A companion Python implementation is also available [here](../notebooks-and-scripts/1-applied-data-science/4-credit-card-fraud-detection-ml-benchmark/python/2-credit-card-fraud-detection-supervised.html).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-Additional implementation details, including the companion Quarto and Python notebooks, are available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/4-credit-card-fraud-detection-ml-benchmark}{\faGithub}
-
-:::
 
 ## Results, Discussion, and Limitations
 

@@ -460,17 +460,7 @@ Within these limitations, factor-based risk assessment provides a practical fram
 
 The complete analysis, including data preprocessing, exploratory analysis, model estimation, statistical inference and risk assessment, is available in the accompanying Python notebooks.
 
-::: {.content-visible when-format="html"}
+[<i class="bi bi-journal-code" aria-hidden="true"></i> CAPM implementation](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/capm-model.html)
 
-- [CAPM implementation](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/capm-model.html)
-- [Fama–French three-factor model implementation](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/fama-french-model.html)
+[<i class="bi bi-journal-code" aria-hidden="true"></i> Fama–French three-factor model implementation](../notebooks-and-scripts/1-applied-data-science/equity-risk-assessment/fama-french-model.html)
 
-:::
-
-::: {.content-visible when-format="pdf"}
-
-```{=latex}
-\noindent\href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/equity-risk-assessment}{\faGithub\ Project repository}
-```
-
-:::

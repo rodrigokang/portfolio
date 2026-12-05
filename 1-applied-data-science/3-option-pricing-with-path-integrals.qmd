@@ -127,17 +127,7 @@ Pricing results obtained from the three methods are reported in @tbl-market-comp
 
 The overall conclusions are consistent with those obtained in the controlled experiment. The numerical estimates remain close to the Black-Scholes benchmark, while standard Monte Carlo continues to provide the most accurate approximation among the simulation-based methods considered. At the same time, the exercise demonstrates that the implementation can be applied without modification once the required market inputs have been estimated.
 
-::: {.content-visible when-format="html"}
-
 Additional implementation details are available in the companion Quarto notebook [here](../notebooks-and-scripts/1-applied-data-science/3-option-pricing/r/1-option-pricing-with-path-integrals.html). A companion Python implementation is also available [here](../notebooks-and-scripts/1-applied-data-science/3-option-pricing/python/1-option-pricing-with-path-integrals.html).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-Additional implementation details, including the companion Quarto and Python notebooks, are available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/3-option-pricing}{\faGithub}
-
-:::
 
 ## Results, Discussion, and Limitations
 
@@ -390,14 +380,5 @@ The objective of this chapter was not to build a complete path integral pricing 
 
 ## Further Reading
 
-::: {.content-visible when-format="html"}
-
 For readers interested in a more detailed mathematical treatment, including derivations and additional discussion, the accompanying technical note is available <a href="../technical-notes/option-pricing-with-path-integrals/option-pricing-with-path-integrals.pdf" download><i class="bi bi-file-earmark-pdf"></i></a>.
 
-:::
-
-::: {.content-visible when-format="pdf"}
-
-For readers interested in a more detailed mathematical treatment, including derivations and additional discussion, the accompanying technical note is available \href{https://raw.githubusercontent.com/rodrigokang/portfolio/main/technical-notes/option-pricing-with-path-integrals/option-pricing-with-path-integrals.pdf}{\faFilePdf}.
-
-:::

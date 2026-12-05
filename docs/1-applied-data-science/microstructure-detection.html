@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.8.25">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -54,14 +54,15 @@ div.csl-indent {
 <link href="../1-applied-data-science/7-sediment-source-modeling.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f2c6d6e2b784ddc5de38779acc06f37d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -104,7 +105,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -144,14 +145,15 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Data Science Across Domains</a> 
         <div class="sidebar-tools-main tools-wide">
     <a href="https://github.com/rodrigokang/portfolio" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
     <a href="https://www.linkedin.com/in/rodrigojuankang/" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
     <a href="mailto:rodrigokang88@gmail.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope"></i></a>
-    <a href="https://raw.githubusercontent.com/rodrigokang/portfolio/main/data-science-across-domains.pdf" title="PDF" class="quarto-navigation-tool px-1" aria-label="PDF"><i class="bi bi-file-pdf"></i></a>
 </div>
     </div>
       </div>
@@ -292,6 +294,7 @@ window.Quarto = {
   <li><a href="#patch-extraction" id="toc-patch-extraction" class="nav-link" data-scroll-target="#patch-extraction"><span class="header-section-number">8.3.2</span> Patch Extraction</a></li>
   <li><a href="#intensity-and-texture-descriptors" id="toc-intensity-and-texture-descriptors" class="nav-link" data-scroll-target="#intensity-and-texture-descriptors"><span class="header-section-number">8.3.3</span> Intensity and Texture Descriptors</a></li>
   <li><a href="#feature-selection-and-dimensionality-reduction" id="toc-feature-selection-and-dimensionality-reduction" class="nav-link" data-scroll-target="#feature-selection-and-dimensionality-reduction"><span class="header-section-number">8.3.4</span> Feature Selection and Dimensionality Reduction</a></li>
+  <li><a href="#unsupervised-clustering" id="toc-unsupervised-clustering" class="nav-link" data-scroll-target="#unsupervised-clustering"><span class="header-section-number">8.3.5</span> Unsupervised Clustering</a></li>
   </ul></li>
   <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">8.4</span> Implementation Resources</a></li>
   </ul>
@@ -1431,14 +1434,443 @@ Table&nbsp;8.8: Configuration adopted for feature selection, standardisation and
 <p>The original numerical descriptors and spatial metadata are preserved throughout the transformation, allowing the resulting groups and atypical observations to be interpreted through their original image characteristics.</p>
 </section>
 </section>
+<section id="unsupervised-clustering" class="level3" data-number="8.3.5">
+<h3 data-number="8.3.5" class="anchored" data-anchor-id="unsupervised-clustering"><span class="header-section-number">8.3.5</span> Unsupervised Clustering</h3>
+<p>The reduced feature representation provides a common numerical space in which image patches can be compared according to their intensity and texture characteristics.</p>
+<p>Since the dataset does not contain predefined microstructural categories, unsupervised clustering is used to investigate whether recurring patterns can be identified from the distribution of observations within this space.</p>
+<p>Three clustering algorithms are considered: K-Means, Gaussian Mixture Models (GMM) and Density-Based Spatial Clustering of Applications with Noise (DBSCAN).</p>
+<p>These algorithms describe different aspects of the underlying feature distribution. K-Means partitions observations according to their proximity to representative centroids, GMM introduces a probabilistic representation of potentially overlapping groups, and DBSCAN identifies groups according to local observation density.</p>
+<p>The comparison of these approaches allows the clustering structure to be examined under different mathematical assumptions rather than imposing a single geometric interpretation of the feature space.</p>
+<section id="k-means" class="level4" data-number="8.3.5.1">
+<h4 data-number="8.3.5.1" class="anchored" data-anchor-id="k-means"><span class="header-section-number">8.3.5.1</span> K-Means</h4>
+<p>K-Means partitions a collection of observations into a predefined number of clusters by minimising their squared Euclidean distances to the corresponding cluster centroids.</p>
+<p>Let <span class="math inline">\(\mathbf{t}_i\in\mathbb{R}^{q}\)</span> denote the reduced feature vector associated with patch <span class="math inline">\(i\)</span>, as established in <a href="#eq-pca-reduced-feature-matrix" class="quarto-xref">Equation&nbsp;<span>8.49</span></a>. The objective of K-Means is to determine a partition <span class="math inline">\(\mathcal{C}=\{C_1,\ldots,C_K\}\)</span> and corresponding centroids <span class="math inline">\(\{\boldsymbol{\mu}_1,\ldots,\boldsymbol{\mu}_K\}\)</span> that minimise the within-cluster sum of squares:</p>
+<p><span id="eq-kmeans-objective"><span class="math display">\[
+J(\mathcal{C},\boldsymbol{\mu}_1,\ldots,\boldsymbol{\mu}_K)=
+\sum_{k=1}^{K}\sum_{i\in C_k}
+\|\mathbf{t}_i-\boldsymbol{\mu}_k\|_2^2.
+\tag{8.52}\]</span></span></p>
+<p>For a fixed set of centroids, the optimal assignment of each observation is obtained by selecting the nearest centroid:</p>
+<p><span id="eq-kmeans-assignment"><span class="math display">\[
+c_i=\underset{k\in\{1,\ldots,K\}}{\arg\min}
+\|\mathbf{t}_i-\boldsymbol{\mu}_k\|_2^2.
+\tag{8.53}\]</span></span></p>
+<p>Conversely, for a fixed partition, minimising <a href="#eq-kmeans-objective" class="quarto-xref">Equation&nbsp;<span>8.52</span></a> with respect to centroid <span class="math inline">\(\boldsymbol{\mu}_k\)</span> gives</p>
+<p><span class="math display">\[
+\frac{\partial J}{\partial\boldsymbol{\mu}_k}
+=
+-2\sum_{i\in C_k}(\mathbf{t}_i-\boldsymbol{\mu}_k)=0.
+\]</span></p>
+<p>The corresponding optimal centroid is therefore the arithmetic mean of the observations assigned to the cluster:</p>
+<p><span id="eq-kmeans-centroid"><span class="math display">\[
+\boldsymbol{\mu}_k=
+\frac{1}{|C_k|}
+\sum_{i\in C_k}\mathbf{t}_i.
+\tag{8.54}\]</span></span></p>
+<p>The algorithm alternates between the assignment and centroid update operations until a convergence criterion is satisfied.</p>
+<p>Each operation does not increase the objective function. However, the optimisation problem is non-convex, and the resulting partition may depend on the initial centroid configuration.</p>
+<p>To reduce sensitivity to initialisation, the K-Means++ procedure is adopted. After selecting the first centroid, subsequent centroids are sampled with probabilities proportional to the squared distances between observations and their nearest previously selected centroid.</p>
+<p>For an observation <span class="math inline">\(\mathbf{t}_i\)</span>, this probability is given by</p>
+<p><span id="eq-kmeans-plus-plus"><span class="math display">\[
+p_i=\frac{D_i^2}{\displaystyle\sum_{j=1}^{N}D_j^2},
+\tag{8.55}\]</span></span></p>
+<p>where <span class="math inline">\(D_i\)</span> denotes the distance to the nearest previously selected centroid.</p>
+<p>This procedure favours initial centroid configurations that are dispersed throughout the feature space.</p>
+<p>For each candidate number of clusters, the algorithm is fitted using 20 initialisations, retaining the solution associated with the lowest within-cluster sum of squares. The number of clusters is varied between 2 and 10, with a maximum of 300 iterations per initialisation.</p>
+<p>K-Means provides a direct and interpretable representation of recurring image patterns through representative feature-space centroids. Nevertheless, its Euclidean distance criterion favours compact groups and may be less appropriate for clusters exhibiting elongated, irregular or substantially overlapping distributions.</p>
+</section>
+<section id="gaussian-mixture-models" class="level4" data-number="8.3.5.2">
+<h4 data-number="8.3.5.2" class="anchored" data-anchor-id="gaussian-mixture-models"><span class="header-section-number">8.3.5.2</span> Gaussian Mixture Models</h4>
+<p>Unlike K-Means, which assigns observations to clusters through a geometric distance criterion, Gaussian Mixture Models represent the feature distribution as a weighted combination of multivariate Gaussian probability densities.</p>
+<p>The probability density associated with observation <span class="math inline">\(\mathbf{t}_i\)</span> is expressed as</p>
+<p><span id="eq-gmm-density"><span class="math display">\[
+p(\mathbf{t}_i\mid\boldsymbol{\Theta})=
+\sum_{k=1}^{K}\pi_k
+\mathcal{N}(\mathbf{t}_i\mid\boldsymbol{\mu}_k,\mathbf{\Sigma}_k),
+\tag{8.56}\]</span></span></p>
+<p>where <span class="math inline">\(\boldsymbol{\Theta}\)</span> denotes the complete set of mixture parameters, <span class="math inline">\(\pi_k\)</span> is the mixture weight, <span class="math inline">\(\boldsymbol{\mu}_k\)</span> is the mean vector and <span class="math inline">\(\mathbf{\Sigma}_k\)</span> is the covariance matrix associated with component <span class="math inline">\(k\)</span>.</p>
+<p>The mixture weights satisfy</p>
+<p><span class="math display">\[
+\pi_k\geq0,
+\qquad
+\sum_{k=1}^{K}\pi_k=1.
+\]</span></p>
+<p>The multivariate Gaussian density is defined as</p>
+<p><span id="eq-multivariate-gaussian"><span class="math display">\[
+\mathcal{N}(\mathbf{t}\mid\boldsymbol{\mu}_k,\mathbf{\Sigma}_k)=
+\frac{
+\exp\left[
+-\frac{1}{2}
+(\mathbf{t}-\boldsymbol{\mu}_k)^\mathsf{T}
+\mathbf{\Sigma}_k^{-1}
+(\mathbf{t}-\boldsymbol{\mu}_k)
+\right]
+}{
+(2\pi)^{q/2}|\mathbf{\Sigma}_k|^{1/2}
+}.
+\tag{8.57}\]</span></span></p>
+<p>The covariance matrices allow the mixture components to represent different degrees of dispersion, orientation and dependence between feature-space coordinates.</p>
+<p>Under the Gaussian mixture formulation, each observation is associated with a set of posterior component membership probabilities rather than an exclusively geometric assignment.</p>
+<p>The model parameters are estimated by maximising the log-likelihood function</p>
+<p><span id="eq-gmm-log-likelihood"><span class="math display">\[
+\ell(\boldsymbol{\Theta})=
+\sum_{i=1}^{N}
+\log\left[
+\sum_{k=1}^{K}
+\pi_k\mathcal{N}(\mathbf{t}_i\mid\boldsymbol{\mu}_k,\mathbf{\Sigma}_k)
+\right].
+\tag{8.58}\]</span></span></p>
+<p>Direct optimisation of this expression is complicated by the unknown component memberships. The Expectation-Maximisation (EM) algorithm addresses this difficulty by alternating between the estimation of posterior membership probabilities and the update of the mixture parameters.</p>
+<section id="expectation-maximisation" class="level5" data-number="8.3.5.2.1">
+<h5 data-number="8.3.5.2.1" class="anchored" data-anchor-id="expectation-maximisation"><span class="header-section-number">8.3.5.2.1</span> Expectation-Maximisation</h5>
+<p>During the expectation step, the posterior probability that observation <span class="math inline">\(i\)</span> belongs to component <span class="math inline">\(k\)</span> is calculated as</p>
+<p><span id="eq-gmm-responsibilities"><span class="math display">\[
+r_{ik}=
+\frac{
+\pi_k\mathcal{N}(\mathbf{t}_i\mid\boldsymbol{\mu}_k,\mathbf{\Sigma}_k)
+}{
+\displaystyle\sum_{j=1}^{K}
+\pi_j\mathcal{N}(\mathbf{t}_i\mid\boldsymbol{\mu}_j,\mathbf{\Sigma}_j)
+}.
+\tag{8.59}\]</span></span></p>
+<p>These quantities, commonly referred to as responsibilities, describe the relative contribution of each mixture component to the probability density associated with an observation.</p>
+<p>During the maximisation step, the model parameters are updated using the estimated responsibilities.</p>
+<p>Defining the effective number of observations associated with component <span class="math inline">\(k\)</span> as</p>
+<p><span class="math display">\[
+N_k=\sum_{i=1}^{N}r_{ik},
+\]</span></p>
+<p>the mixture weights and mean vectors are updated according to</p>
+<p><span id="eq-gmm-weight-mean-update"><span class="math display">\[
+\begin{aligned}
+\pi_k^{\mathrm{new}} &amp;=
+\frac{N_k}{N},\\
+\boldsymbol{\mu}_k^{\mathrm{new}} &amp;=
+\frac{1}{N_k}
+\sum_{i=1}^{N}r_{ik}\mathbf{t}_i.
+\end{aligned}
+\tag{8.60}\]</span></span></p>
+<p>For a model with unrestricted component-specific covariance matrices, the covariance update is given by</p>
+<p><span id="eq-gmm-covariance-update"><span class="math display">\[
+\mathbf{\Sigma}_k^{\mathrm{new}}=
+\frac{1}{N_k}
+\sum_{i=1}^{N}
+r_{ik}
+(\mathbf{t}_i-\boldsymbol{\mu}_k^{\mathrm{new}})
+(\mathbf{t}_i-\boldsymbol{\mu}_k^{\mathrm{new}})^\mathsf{T}.
+\tag{8.61}\]</span></span></p>
+<p>The expectation and maximisation steps are repeated until the convergence criterion is satisfied.</p>
+<p>As with K-Means, the optimisation may converge to a local solution. Multiple initialisations are therefore considered to reduce sensitivity to the initial parameter configuration.</p>
+<p>A covariance regularisation term of <span class="math inline">\(10^{-6}\)</span> is added to the covariance diagonals during estimation to reduce numerical difficulties associated with singular or poorly conditioned covariance matrices.</p>
+</section>
+<section id="covariance-structures" class="level5" data-number="8.3.5.2.2">
+<h5 data-number="8.3.5.2.2" class="anchored" data-anchor-id="covariance-structures"><span class="header-section-number">8.3.5.2.2</span> Covariance Structures</h5>
+<p>Four covariance structures are evaluated to examine the extent to which different geometric assumptions influence the representation of the feature distribution.</p>
+<div id="tbl-gmm-covariance-structures" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gmm-covariance-structures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.9: Covariance structures considered in the Gaussian mixture modelling procedure.
+</figcaption>
+<div aria-describedby="tbl-gmm-covariance-structures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 28%">
+<col style="width: 23%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Covariance structure</th>
+<th style="text-align: center;">Mathematical representation</th>
+<th style="text-align: center;">Covariance parameters</th>
+<th style="text-align: center;">Geometric interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Spherical</td>
+<td style="text-align: center;"><span class="math inline">\(\mathbf{\Sigma}_k=\sigma_k^2\mathbf{I}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(K\)</span></td>
+<td style="text-align: center;">Spherical components with component-specific dispersion</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Diagonal</td>
+<td style="text-align: center;"><span class="math inline">\(\mathbf{\Sigma}_k=\operatorname{diag}(\sigma_{k1}^2,\ldots,\sigma_{kq}^2)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(Kq\)</span></td>
+<td style="text-align: center;">Axis-aligned ellipsoidal components</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Tied</td>
+<td style="text-align: center;"><span class="math inline">\(\mathbf{\Sigma}_k=\mathbf{\Sigma}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(q(q+1)/2\)</span></td>
+<td style="text-align: center;">Components sharing a common covariance structure</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Full</td>
+<td style="text-align: center;">Unrestricted <span class="math inline">\(\mathbf{\Sigma}_k\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(Kq(q+1)/2\)</span></td>
+<td style="text-align: center;">Independently oriented ellipsoidal components</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The spherical and diagonal configurations impose increasingly restrictive assumptions on the orientation of the mixture components. The tied covariance configuration allows correlations between coordinates but assumes that all components share the same covariance structure.</p>
+<p>The full covariance configuration provides the greatest geometric flexibility by allowing each component to exhibit an independent covariance matrix. This flexibility, however, increases the number of parameters requiring estimation.</p>
+<p>The total number of free parameters associated with a Gaussian mixture is given by</p>
+<p><span id="eq-gmm-parameter-count"><span class="math display">\[
+m=(K-1)+Kq+m_{\Sigma},
+\tag{8.62}\]</span></span></p>
+<p>where the first term accounts for the independent mixture weights, the second term accounts for the component mean vectors, and <span class="math inline">\(m_{\Sigma}\)</span> denotes the number of covariance parameters associated with the selected covariance structure.</p>
+<p>All four covariance configurations are evaluated for mixture models containing between 2 and 10 components, resulting in 36 candidate configurations.</p>
+<p>Each configuration is fitted using ten initialisations and a maximum of 300 EM iterations per initialisation.</p>
+</section>
+<section id="probabilistic-membership-and-assignment-uncertainty" class="level5" data-number="8.3.5.2.3">
+<h5 data-number="8.3.5.2.3" class="anchored" data-anchor-id="probabilistic-membership-and-assignment-uncertainty"><span class="header-section-number">8.3.5.2.3</span> Probabilistic Membership and Assignment Uncertainty</h5>
+<p>To facilitate comparison with K-Means and DBSCAN, the probabilistic mixture representation is converted into a hard partition by assigning each observation to the component associated with its largest posterior membership probability:</p>
+<p><span id="eq-gmm-hard-assignment"><span class="math display">\[
+c_i=\underset{k\in\{1,\ldots,K\}}{\arg\max}\;r_{ik}.
+\tag{8.63}\]</span></span></p>
+<p>However, retaining only the hard assignments would discard information about the extent to which observations are associated with competing mixture components.</p>
+<p>Two complementary quantities are therefore retained to describe assignment uncertainty.</p>
+<p>The maximum posterior membership probability is defined as</p>
+<p><span id="eq-gmm-maximum-probability"><span class="math display">\[
+r_i^{\max}=\max_k r_{ik}.
+\tag{8.64}\]</span></span></p>
+<p>Values close to one indicate that the fitted mixture model assigns most of the posterior membership probability to a single component.</p>
+<p>The normalised membership entropy is defined as</p>
+<p><span id="eq-gmm-membership-entropy"><span class="math display">\[
+H_i=
+-\frac{1}{\log K}
+\sum_{k=1}^{K}r_{ik}\log r_{ik}.
+\tag{8.65}\]</span></span></p>
+<p>The normalisation ensures that <span class="math inline">\(H_i\in[0,1]\)</span>. Values close to zero indicate that posterior membership is concentrated within a single component, whereas values close to one indicate that membership probabilities are distributed approximately uniformly across the components.</p>
+<p>These measures provide complementary information about the degree of overlap between mixture components and the ambiguity associated with individual assignments.</p>
+<p>Nevertheless, posterior component membership probabilities are conditional on the fitted Gaussian mixture model and its distributional assumptions. They do not represent calibrated probabilities of physical microstructure identity.</p>
+</section>
+</section>
+<section id="density-based-spatial-clustering-of-applications-with-noise" class="level4" data-number="8.3.5.3">
+<h4 data-number="8.3.5.3" class="anchored" data-anchor-id="density-based-spatial-clustering-of-applications-with-noise"><span class="header-section-number">8.3.5.3</span> Density-Based Spatial Clustering of Applications with Noise</h4>
+<p>Both K-Means and Gaussian Mixture Models require the number of groups to be specified before model fitting. Furthermore, their respective geometric and probabilistic formulations may limit their ability to represent irregularly shaped clusters.</p>
+<p>DBSCAN addresses these limitations by defining clusters according to the local density and connectivity of observations within the feature space.</p>
+<p>For observation <span class="math inline">\(\mathbf{t}_i\)</span>, its <span class="math inline">\(\varepsilon\)</span>-neighbourhood is defined as</p>
+<p><span id="eq-dbscan-neighbourhood"><span class="math display">\[
+\mathcal{N}_{\varepsilon}(\mathbf{t}_i)=
+\left\{
+\mathbf{t}_j:
+\|\mathbf{t}_i-\mathbf{t}_j\|_2\leq\varepsilon
+\right\},
+\tag{8.66}\]</span></span></p>
+<p>where <span class="math inline">\(\varepsilon\)</span> denotes the neighbourhood radius.</p>
+<p>An observation is classified as a core point if its neighbourhood contains at least a predefined minimum number of observations:</p>
+<p><span id="eq-dbscan-core-condition"><span class="math display">\[
+|\mathcal{N}_{\varepsilon}(\mathbf{t}_i)|
+\geq m_{\mathrm{min}},
+\tag{8.67}\]</span></span></p>
+<p>where <span class="math inline">\(m_{\mathrm{min}}\)</span> denotes the minimum neighbourhood size, including the observation itself.</p>
+<p>The resulting observations are classified into three categories:</p>
+<ul>
+<li>Core points, whose neighbourhoods satisfy the minimum density criterion.</li>
+<li>Border points, which do not satisfy the core point criterion but belong to the neighbourhood of at least one core point.</li>
+<li>Noise points, which cannot be assigned to a cluster through the density connectivity criterion.</li>
+</ul>
+<p>Clusters are constructed by connecting neighbouring core points and incorporating their associated border points.</p>
+<p>More formally, observation <span class="math inline">\(\mathbf{t}_j\)</span> is directly density-reachable from observation <span class="math inline">\(\mathbf{t}_i\)</span> if <span class="math inline">\(\mathbf{t}_i\)</span> is a core point and <span class="math inline">\(\mathbf{t}_j\in\mathcal{N}_{\varepsilon}(\mathbf{t}_i)\)</span>.</p>
+<p>Two observations are density-connected if both are density-reachable from a common observation through sequences of directly density-reachable points.</p>
+<p>This formulation allows DBSCAN to identify clusters with irregular geometric structures without requiring the number of clusters to be specified beforehand.</p>
+<p>An additional distinction is that observations located outside sufficiently dense regions may remain unassigned. These observations are labelled as noise rather than being forced into an identified cluster.</p>
+<p>In the context of SEM image analysis, such observations may represent infrequent intensity and texture patterns. However, density-based noise assignments do not necessarily correspond to physical anomalies.</p>
+<section id="neighbourhood-parameter-selection" class="level5" data-number="8.3.5.3.1">
+<h5 data-number="8.3.5.3.1" class="anchored" data-anchor-id="neighbourhood-parameter-selection"><span class="header-section-number">8.3.5.3.1</span> Neighbourhood Parameter Selection</h5>
+<p>The resulting DBSCAN partition depends strongly on the neighbourhood radius <span class="math inline">\(\varepsilon\)</span> and the minimum neighbourhood size <span class="math inline">\(m_{\mathrm{min}}\)</span>.</p>
+<p>Small neighbourhood radii may fragment the feature distribution into several small clusters and classify substantial proportions of the observations as noise. Conversely, large neighbourhood radii may connect otherwise distinct groups into a single cluster.</p>
+<p>The candidate minimum neighbourhood sizes are defined relative to the dimensionality <span class="math inline">\(q\)</span> of the retained PCA representation:</p>
+<p><span id="eq-dbscan-min-samples"><span class="math display">\[
+\mathcal{M}=
+\left\{
+\max(5,q+1),
+\max(5,2q),
+\max(5,3q)
+\right\}.
+\tag{8.68}\]</span></span></p>
+<p>This configuration provides several local density requirements while accounting approximately for the dimensionality of the feature space.</p>
+<p>For each candidate minimum neighbourhood size <span class="math inline">\(m\in\mathcal{M}\)</span>, the corresponding nearest-neighbour distance distribution is calculated.</p>
+<p>Let <span class="math inline">\(d_{i,m}\)</span> denote the distance between observation <span class="math inline">\(\mathbf{t}_i\)</span> and the <span class="math inline">\(m\)</span>-th nearest observation, including <span class="math inline">\(\mathbf{t}_i\)</span> itself in the ordered neighbourhood.</p>
+<p>Sorting these distances yields</p>
+<p><span class="math display">\[
+d_{(1),m}\leq d_{(2),m}\leq\cdots\leq d_{(N),m}.
+\]</span></p>
+<p>Rather than relying exclusively on the visual identification of an elbow within the resulting distance curves, candidate neighbourhood radii are obtained from several percentiles of the nearest-neighbour distance distribution.</p>
+<p>For percentile <span class="math inline">\(p\)</span>, the corresponding radius is defined as</p>
+<p><span id="eq-dbscan-eps-selection"><span class="math display">\[
+\varepsilon_{m,p}=Q_p(D_m),
+\tag{8.69}\]</span></span></p>
+<p>where <span class="math inline">\(D_m=\{d_{1,m},\ldots,d_{N,m}\}\)</span> and <span class="math inline">\(Q_p\)</span> denotes the quantile of order <span class="math inline">\(p\)</span>.</p>
+<p>The evaluated percentile levels are</p>
+<p><span class="math display">\[
+p\in
+\{0.50,0.60,0.70,0.80,0.85,0.90,0.95,0.97,0.99\}.
+\]</span></p>
+<p>The combination of three minimum neighbourhood sizes and nine percentile levels results in 27 candidate DBSCAN configurations.</p>
+<p>This procedure establishes a systematic, data-dependent range of neighbourhood radii without assuming a particular number of clusters.</p>
+<p>Nevertheless, the percentile-based search does not guarantee that the resulting parameter configurations identify a physically meaningful clustering structure. Furthermore, the use of a common neighbourhood radius may limit the ability of DBSCAN to distinguish groups exhibiting substantially different observation densities.</p>
+</section>
+</section>
+<section id="clustering-configuration-summary" class="level4" data-number="8.3.5.4">
+<h4 data-number="8.3.5.4" class="anchored" data-anchor-id="clustering-configuration-summary"><span class="header-section-number">8.3.5.4</span> Clustering Configuration Summary</h4>
+<p>The three clustering algorithms provide complementary representations of the reduced feature distribution. Their principal characteristics are compared in <a href="#tbl-clustering-method-comparison" class="quarto-xref">Table&nbsp;<span>8.10</span></a>.</p>
+<div id="tbl-clustering-method-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clustering-method-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.10: Principal methodological differences between the evaluated clustering algorithms.
+</figcaption>
+<div aria-describedby="tbl-clustering-method-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 23%">
+<col style="width: 13%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Characteristic</th>
+<th style="text-align: center;">K-Means</th>
+<th style="text-align: center;">GMM</th>
+<th style="text-align: center;">DBSCAN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Clustering principle</td>
+<td style="text-align: center;">Centroid proximity</td>
+<td style="text-align: center;">Probability density mixture</td>
+<td style="text-align: center;">Local density connectivity</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Number of clusters specified</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Assignment representation</td>
+<td style="text-align: center;">Hard</td>
+<td style="text-align: center;">Probabilistic</td>
+<td style="text-align: center;">Hard</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Cluster geometry</td>
+<td style="text-align: center;">Compact, centroid-based</td>
+<td style="text-align: center;">Gaussian components</td>
+<td style="text-align: center;">Potentially irregular</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Explicit noise assignments</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Main parameters</td>
+<td style="text-align: center;"><span class="math inline">\(K\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(K\)</span> and covariance structure</td>
+<td style="text-align: center;"><span class="math inline">\(\varepsilon\)</span> and <span class="math inline">\(m_{\mathrm{min}}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The complete set of candidate configurations is summarised in <a href="#tbl-clustering-configuration" class="quarto-xref">Table&nbsp;<span>8.11</span></a>.</p>
+<div id="tbl-clustering-configuration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clustering-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.11: Candidate parameter configurations evaluated during the clustering analysis.
+</figcaption>
+<div aria-describedby="tbl-clustering-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 27%">
+<col style="width: 15%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Parameter</th>
+<th style="text-align: center;">K-Means</th>
+<th style="text-align: center;">GMM</th>
+<th style="text-align: center;">DBSCAN</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Number of clusters or components</td>
+<td style="text-align: center;">2–10</td>
+<td style="text-align: center;">2–10</td>
+<td style="text-align: center;">Determined by density</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Initialisations per configuration</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Maximum iterations</td>
+<td style="text-align: center;">300</td>
+<td style="text-align: center;">300</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Covariance structures</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">Spherical, diagonal, tied, full</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Covariance regularisation</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><span class="math inline">\(10^{-6}\)</span></td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Minimum neighbourhood sizes</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">3 candidates</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Neighbourhood radius percentiles</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">9 candidates</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Candidate configurations</strong></td>
+<td style="text-align: center;"><strong>9</strong></td>
+<td style="text-align: center;"><strong>36</strong></td>
+<td style="text-align: center;"><strong>27</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A total of 72 candidate parameter configurations are considered across the three algorithms.</p>
+<p>All clustering models are fitted using the same retained PCA representation to maintain a common basis for comparing the resulting partitions.</p>
+<p>Nevertheless, the algorithms optimise different mathematical objectives. The within-cluster sum of squares associated with K-Means, the likelihood associated with Gaussian mixture models and the density connectivity criterion associated with DBSCAN cannot be directly compared as equivalent measures of clustering quality.</p>
+<p>The subsequent evaluation therefore combines common internal validation metrics with model-specific criteria and stability assessments to identify a suitable reference partition for spatial mapping and microstructural interpretation.</p>
+</section>
+</section>
 </section>
 <section id="implementation-resources" class="level2" data-number="8.4">
 <h2 data-number="8.4" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">8.4</span> Implementation Resources</h2>
 <p>The complete analysis, including image preprocessing, feature extraction, dimensionality reduction, clustering, spatial mapping and anomaly detection, is available in the accompanying Python notebooks.</p>
-<ul>
-<li><a href="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/preprocessing.html">Image preprocessing and feature extraction</a></li>
-<li><a href="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/detection.html">Microstructure detection and characterisation</a></li>
-</ul>
+<p><a href="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/preprocessing.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Image preprocessing and feature extraction</a></p>
+<p><a href="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/detection.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Microstructure detection and characterisation</a></p>
 
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
@@ -1500,13 +1932,14 @@ Table&nbsp;8.8: Configuration adopted for feature selection, standardisation and
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

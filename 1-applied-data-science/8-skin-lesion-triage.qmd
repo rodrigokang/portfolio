@@ -184,17 +184,7 @@ Because the dataset contains multiple images of some lesions, predictions were a
 
 Finally, model performance was examined across relevant demographic subgroups, including biological sex and age category. Although these analyses are exploratory, they provide useful insight into the consistency of predictive performance across different patient populations and help identify potential sources of performance variability that may warrant further investigation.
 
-::: {.content-visible when-format="html"}
-
 The methodology described in this chapter is implemented in the accompanying Python notebook, available [here](../notebooks-and-scripts/1-applied-data-science/8-skin-lesion-triage/python/1-skin-lesion-triage.html).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-The methodology described in this chapter is implemented in the accompanying Python notebook, which is available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/1-skin-lesion-triage}{\faGithub}.
-
-:::
 
 ## Results, Discussion, and Limitations
 

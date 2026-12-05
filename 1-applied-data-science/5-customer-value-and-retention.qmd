@@ -64,17 +64,7 @@ The resulting customer segments constitute the descriptive layer of the analytic
 
 The complete Python implementation of this workflow, including data extraction, feature engineering, clustering diagnostics, segment interpretation, and customer scoring, is available in the companion notebook linked above.
 
-::: {.content-visible when-format="html"}
-
 A complete Python implementation of the RFM analysis presented in this section is available in the companion notebook [here](../notebooks-and-scripts/1-applied-data-science/5-customer-value-and-retention/python/1-rfm-analysis.html).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-A complete Python implementation of the RFM analysis presented in this section is available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/5-customer-value-and-retention}{\faGithub}.
-
-:::
 
 ### Churn Prediction in Non-Contractual Relationships Based on RFM Analysis
 
@@ -90,17 +80,7 @@ Several supervised learning algorithms are evaluated under a common modelling fr
 
 Rather than producing deterministic decisions, the selected classifier estimates the probability that each customer will become inactive during the observation period. These probabilities provide a practical ranking of retention risk that can support targeted marketing campaigns, customer prioritisation, and proactive retention strategies. They also constitute one of the principal inputs for the risk-adjusted customer lifetime value framework developed in the following section.
 
-::: {.content-visible when-format="html"}
-
 A complete Python implementation of the churn prediction model presented in this section is available in the companion notebook [here](../notebooks-and-scripts/1-applied-data-science/5-customer-value-and-retention/python/2-churn-prediction.html).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-A complete Python implementation of the churn prediction model presented in this section is available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/5-customer-value-and-retention}{\faGithub}.
-
-:::
 
 ### Risk-Adjusted Customer Lifetime Value Prediction
 
@@ -116,21 +96,9 @@ Once the target has been constructed, the problem is formulated as a supervised 
 
 The resulting model provides a scalable approximation of the underlying valuation framework. Rather than recomputing the complete economic model for every new customer, organisations can estimate expected customer value directly from observable behavioural characteristics while maintaining consistency with the assumptions adopted throughout the analytical workflow.
 
-::: {.content-visible when-format="html"}
-
 A complete Python implementation of the customer lifetime value model presented in this section is available in the companion notebook [here](../notebooks-and-scripts/1-applied-data-science/5-customer-value-and-retention/python/3-clv-prediction.html).
 
 An interactive Streamlit application implementing the methods presented in this chapter is available [here](https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/5-customer-value-and-retention/dashboard).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-A complete Python implementation of the customer lifetime value model presented in this section is available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/5-customer-value-and-retention}{\faGithub}.
-
-An interactive Streamlit application implementing the methods presented in this chapter is available \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/5-customer-value-and-retention/dashboard}{\faGithub}.
-
-:::
 
 ## Results, Discussion, and Limitations
 

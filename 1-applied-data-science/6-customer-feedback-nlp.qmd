@@ -166,29 +166,9 @@ Second, the sentiment labels are derived directly from customer ratings rather t
 
 Finally, the project deliberately adopts a classical machine learning approach instead of recent transformer-based language models. Large language models can often achieve higher predictive performance, particularly for nuanced linguistic phenomena such as sarcasm or complex contextual relationships. However, they also require substantially greater computational resources, more complex deployment pipelines and longer inference times. Within the objectives of this project, the selected approach provides an effective compromise between predictive performance, computational efficiency and reproducibility while naturally supporting deployment as a lightweight inference service.
 
-::: {.content-visible when-format="html"}
-
 A complete Python implementation of the workflow presented in this chapter is available in the companion notebook [here](../notebooks-and-scripts/1-applied-data-science/6-customer-feedback-nlp/python/1-understanding-customer-feedback-nlp.html).
 
-:::
-
-::: {.content-visible when-format="pdf"}
-
-A complete Python implementation of the workflow presented in this chapter is available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/6-customer-feedback-nlp}{\faGithub}.
-
-:::
-
-::: {.content-visible when-format="html"}
-
 An Azure-compatible deployment implementing the inference service presented in this chapter is available in the project repository [here](https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/6-customer-feedback-nlp).
-
-:::
-
-::: {.content-visible when-format="pdf"}
-
-An Azure-compatible deployment implementing the inference service presented in this chapter is available in the project repository \href{https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/6-customer-feedback-nlp}{\faGithub}.
-
-:::
 
 ## Technical Appendix
 
