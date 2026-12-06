@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; Option Pricing with Path Integrals – Data Science Across Domains</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../2-writings-and-essays/conformal-geometry.html" rel="next">
+<link href="../2-writings-and-essays/data-science-age-of-hype.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f2c6d6e2b784ddc5de38779acc06f37d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../2-writings-and-essays/data-science-age-of-hype.html">Writings &amp; Essays</a></li><li class="breadcrumb-item"><a href="../2-writings-and-essays/option-pricing.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Data Science Across Domains</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/rodrigokang/portfolio" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+    <a href="https://www.linkedin.com/in/rodrigojuankang/" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
+    <a href="mailto:rodrigokang88@gmail.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../portfolio-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Portfolio Structure</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Applied Data Science</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/5-customer-value-and-retention.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Customer Value and Retention</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/4-credit-card-fraud-detection-ml-benchmark.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Credit Card Fraud Detection</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/6-customer-feedback-nlp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Understanding Customer Feedback through NLP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/2-unsupervised-learning-for-asset-allocation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Unsupervised Learning for Asset Allocation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/equity-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/8-skin-lesion-triage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/7-sediment-source-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/microstructure-detection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Writings &amp; Essays</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../2-writings-and-essays/data-science-age-of-hype.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype: Why the scientific method still matters</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../2-writings-and-essays/option-pricing.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../2-writings-and-essays/conformal-geometry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">10.1</span> Introduction</a></li>
+  <li><a href="#from-quantum-mechanics-to-option-pricing" id="toc-from-quantum-mechanics-to-option-pricing" class="nav-link" data-scroll-target="#from-quantum-mechanics-to-option-pricing"><span class="header-section-number">10.2</span> From Quantum Mechanics to Option Pricing</a></li>
+  <li><a href="#the-blackscholes-path-integral" id="toc-the-blackscholes-path-integral" class="nav-link" data-scroll-target="#the-blackscholes-path-integral"><span class="header-section-number">10.3</span> The Black–Scholes Path Integral</a></li>
+  <li><a href="#numerical-evaluation" id="toc-numerical-evaluation" class="nav-link" data-scroll-target="#numerical-evaluation"><span class="header-section-number">10.4</span> Numerical Evaluation</a>
+  <ul class="collapse">
+  <li><a href="#standard-monte-carlo" id="toc-standard-monte-carlo" class="nav-link" data-scroll-target="#standard-monte-carlo"><span class="header-section-number">10.4.1</span> Standard Monte Carlo</a></li>
+  <li><a href="#metropolishastings-sampling" id="toc-metropolishastings-sampling" class="nav-link" data-scroll-target="#metropolishastings-sampling"><span class="header-section-number">10.4.2</span> Metropolis–Hastings Sampling</a></li>
+  <li><a href="#numerical-results" id="toc-numerical-results" class="nav-link" data-scroll-target="#numerical-results"><span class="header-section-number">10.4.3</span> Numerical Results</a></li>
+  </ul></li>
+  <li><a href="#a-market-data-example" id="toc-a-market-data-example" class="nav-link" data-scroll-target="#a-market-data-example"><span class="header-section-number">10.5</span> A Market Data Example</a></li>
+  <li><a href="#discussion-and-final-remarks" id="toc-discussion-and-final-remarks" class="nav-link" data-scroll-target="#discussion-and-final-remarks"><span class="header-section-number">10.6</span> Discussion and Final Remarks</a></li>
+  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">10.7</span> Implementation Resources</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">10.8</span> Further Reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../2-writings-and-essays/data-science-age-of-hype.html">Writings &amp; Essays</a></li><li class="breadcrumb-item"><a href="../2-writings-and-essays/option-pricing.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Abstract
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<p>The path integral formulation, originally developed as an alternative formulation of quantum mechanics, provides a mathematical framework that can also be applied to derivative pricing. The connection arises from the correspondence between the Black–Scholes equation and the Schrödinger equation in imaginary time, allowing option pricing to be interpreted as an integration problem over possible trajectories of the underlying asset.</p>
+<p>This essay examines the mathematical foundations of this correspondence and establishes the connection between the operator representation of the Black–Scholes equation, its path integral formulation and the risk-neutral valuation principle. Rather than presenting an exhaustive mathematical treatment, the discussion focuses on the essential ideas and their computational implications.</p>
+<p>European call options are used to examine two numerical approaches: standard Monte Carlo simulation of asset price trajectories and Metropolis–Hastings sampling of the terminal log-price distribution. Both methods are evaluated against the analytical Black–Scholes solution, first under controlled model parameters and subsequently using inputs derived from historical market data. The numerical experiments illustrate the importance of sampling efficiency, statistical dependence and the distinction between numerical accuracy and model adequacy.</p>
+<p>Beyond these examples, the essay highlights how mathematical formulations developed in theoretical physics can provide alternative perspectives on financial modelling and offer a computational framework for more general derivative pricing problems.</p>
+<p><strong>Keywords:</strong> path integrals; quantum mechanics; Black–Scholes model; option pricing; risk-neutral valuation; Monte Carlo; Metropolis–Hastings.</p>
+</div>
+</div>
+</div>
+<section id="introduction" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">10.1</span> Introduction</h2>
+<p>Mathematical methods developed in one discipline often find applications in seemingly unrelated fields. An interesting example is the path integral formulation of quantum mechanics, developed by Richard Feynman, which provides an alternative perspective on one of the central problems in quantitative finance: option pricing.</p>
+<p>In quantum mechanics, the path integral formulation describes the evolution of a system by considering the contributions of all possible trajectories connecting its initial and final states. A similar idea arises in finance, where the value of a derivative can be expressed as a discounted expectation over possible trajectories of the underlying asset.</p>
+<p>The connection between these two disciplines is mathematical rather than physical. After a suitable change of variables, the Black–Scholes equation takes a form analogous to the Schrödinger equation in imaginary time. This correspondence allows the path integral formalism to be extended to option pricing, providing an alternative route to the familiar risk-neutral valuation formula.</p>
+<p>European call options offer a useful starting point for exploring this connection because their prices are known analytically under the Black–Scholes assumptions. This makes it possible to examine two numerical approaches, standard Monte Carlo and Metropolis–Hastings sampling, against an established analytical benchmark. The analysis also considers an example using historical market data.</p>
+<p>The interest in this formulation lies not in replacing an analytical solution where one already exists, but in providing a mathematical and computational framework for more general pricing problems, particularly those in which the payoff depends on the trajectory of the underlying asset rather than solely on its terminal value.</p>
+</section>
+<section id="from-quantum-mechanics-to-option-pricing" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="from-quantum-mechanics-to-option-pricing"><span class="header-section-number">10.2</span> From Quantum Mechanics to Option Pricing</h2>
+<p>In non-relativistic quantum mechanics, the evolution of a system is governed by the Schrödinger equation,</p>
+<p><span id="eq-schrodinger"><span class="math display">\[
+i\hbar\frac{\partial\psi}{\partial t}
+=
+\hat{H}\psi,
+\tag{10.1}\]</span></span></p>
+<p>where <span class="math inline">\(\psi\)</span> denotes the wave function and <span class="math inline">\(\hat{H}\)</span> is the Hamiltonian operator.</p>
+<p>Rather than solving this differential equation directly, the evolution of the system can be expressed in terms of a propagator, which connects the wave function at two different times:</p>
+<p><span id="eq-quantum-propagator"><span class="math display">\[
+\psi(x_f,t_f)
+=
+\int_{-\infty}^{\infty}
+K(x_f,t_f;x_i,t_i)
+\psi(x_i,t_i)\,dx_i.
+\tag{10.2}\]</span></span></p>
+<p>The propagator <span class="math inline">\(K(x_f,t_f;x_i,t_i)\)</span> represents the transition amplitude between an initial position <span class="math inline">\(x_i\)</span> at time <span class="math inline">\(t_i\)</span> and a final position <span class="math inline">\(x_f\)</span> at time <span class="math inline">\(t_f\)</span>. Feynman’s formulation expresses this quantity as an integral over all possible trajectories connecting these two positions <span class="citation" data-cites="feynman2010quantum"><a href="../references.html#ref-feynman2010quantum" role="doc-biblioref">[1]</a></span>:</p>
+<p><span id="eq-feynman-path-integral"><span class="math display">\[
+K(x_f,t_f;x_i,t_i)
+=
+\int_{x(t_i)=x_i}^{x(t_f)=x_f}
+\mathcal{D}x\,
+\exp\left(\frac{i}{\hbar}\mathcal{S}[x]\right),
+\tag{10.3}\]</span></span></p>
+<p>where <span class="math inline">\(\mathcal{D}x\)</span> denotes the functional integration measure and <span class="math inline">\(\mathcal{S}[x]\)</span> is the classical action associated with a given trajectory.</p>
+<p>The significance of <a href="#eq-feynman-path-integral" class="quarto-xref">Equation&nbsp;<span>10.3</span></a> lies in the change of perspective it introduces. Instead of describing the evolution of the system through a differential equation, the propagator is obtained by aggregating the contributions of all possible paths.</p>
+<p>A similar mathematical structure appears in quantitative finance. Consider a European call option written on a non-dividend-paying asset with price <span class="math inline">\(S\)</span>. Under the Black–Scholes assumptions, the option price <span class="math inline">\(C(S,t)\)</span> satisfies the partial differential equation <span class="citation" data-cites="black1973pricing merton1973theory"><a href="../references.html#ref-black1973pricing" role="doc-biblioref">[2]</a>, <a href="../references.html#ref-merton1973theory" role="doc-biblioref">[3]</a></span></p>
+<p><span id="eq-black-scholes-pde"><span class="math display">\[
+\frac{\partial C}{\partial t}
++
+\frac{1}{2}\sigma^2S^2
+\frac{\partial^2 C}{\partial S^2}
++
+rS\frac{\partial C}{\partial S}
+-
+rC
+=
+0,
+\tag{10.4}\]</span></span></p>
+<p>where <span class="math inline">\(r\)</span> is the continuously compounded risk-free interest rate and <span class="math inline">\(\sigma\)</span> is the volatility of the underlying asset.</p>
+<p>Introducing the logarithmic variable <span class="math inline">\(x=\ln S\)</span> transforms <a href="#eq-black-scholes-pde" class="quarto-xref">Equation&nbsp;<span>10.4</span></a> into an equation with constant coefficients. Expressed in operator form,</p>
+<p><span id="eq-black-scholes-operator"><span class="math display">\[
+\frac{\partial C}{\partial t}
+=
+\hat{H}_{\mathrm{BS}}C,
+\tag{10.5}\]</span></span></p>
+<p>where</p>
+<p><span id="eq-black-scholes-hamiltonian"><span class="math display">\[
+\hat{H}_{\mathrm{BS}}
+=
+-\frac{1}{2}\sigma^2
+\frac{\partial^2}{\partial x^2}
++
+\left(\frac{\sigma^2}{2}-r\right)
+\frac{\partial}{\partial x}
++
+r
+\tag{10.6}\]</span></span></p>
+<p>is known as the Black–Scholes Hamiltonian <span class="citation" data-cites="linetsky1997path baaquie2007quantum"><a href="../references.html#ref-linetsky1997path" role="doc-biblioref">[4]</a>, <a href="../references.html#ref-baaquie2007quantum" role="doc-biblioref">[5]</a></span>.</p>
+<p>The correspondence becomes clearer when time is measured backwards from maturity. Defining <span class="math inline">\(\tau=T-t\)</span>, the pricing equation becomes</p>
+<p><span id="eq-black-scholes-imaginary-time"><span class="math display">\[
+\frac{\partial C}{\partial \tau}
+=
+-\hat{H}_{\mathrm{BS}}C.
+\tag{10.7}\]</span></span></p>
+<p>This equation has a mathematical structure analogous to that obtained from the Schrödinger equation after a transformation to imaginary time, commonly known as a Wick rotation.</p>
+<p>There is, however, an important distinction between the two formulations. In quantum mechanics, trajectories contribute through complex probability amplitudes. In the financial setting, the corresponding kernel is associated with a diffusion process and admits a probabilistic interpretation under the risk-neutral measure.</p>
+<p>This correspondence provides the mathematical basis for introducing path integrals into option pricing. Instead of propagating a quantum state forward in time, the financial problem consists of propagating the payoff at maturity backwards to obtain its present value.</p>
+</section>
+<section id="the-blackscholes-path-integral" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="the-blackscholes-path-integral"><span class="header-section-number">10.3</span> The Black–Scholes Path Integral</h2>
+<p>The operator representation introduced in the previous section allows the option price to be expressed in terms of a propagator. If <span class="math inline">\(F(x_T)\)</span> denotes the payoff at maturity, expressed as a function of the terminal log-price, the solution to <a href="#eq-black-scholes-imaginary-time" class="quarto-xref">Equation&nbsp;<span>10.7</span></a> can be written as</p>
+<p><span id="eq-option-price-propagation"><span class="math display">\[
+C(x,t)
+=
+\int_{-\infty}^{\infty}
+K_{\mathrm{BS}}(x_T,T;x,t)
+F(x_T)\,dx_T,
+\tag{10.8}\]</span></span></p>
+<p>where the Black–Scholes propagator is defined by</p>
+<p><span id="eq-black-scholes-propagator-definition"><span class="math display">\[
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\left\langle x
+\left|
+e^{-\tau\hat{H}_{\mathrm{BS}}}
+\right|
+x_T
+\right\rangle.
+\tag{10.9}\]</span></span></p>
+<p>Following the same construction used in quantum mechanics, the propagator can be expressed as an integral over all possible log-price trajectories connecting the present state to a given terminal state <span class="citation" data-cites="linetsky1997path baaquie2007quantum"><a href="../references.html#ref-linetsky1997path" role="doc-biblioref">[4]</a>, <a href="../references.html#ref-baaquie2007quantum" role="doc-biblioref">[5]</a></span>:</p>
+<p><span id="eq-black-scholes-path-integral"><span class="math display">\[
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\int_{x(t)=x}^{x(T)=x_T}
+\mathcal{D}x\,
+e^{-\mathcal{S}_{\mathrm{BS}}[x]},
+\tag{10.10}\]</span></span></p>
+<p>where <span class="math inline">\(\mathcal{S}_{\mathrm{BS}}[x]\)</span> denotes the action associated with the financial system.</p>
+<p>The meaning of this functional integral becomes clearer when the time remaining until maturity is divided into <span class="math inline">\(N\)</span> equally spaced intervals of length <span class="math inline">\(\Delta t=\tau/N\)</span>. Writing <span class="math inline">\(x_0=x\)</span> and <span class="math inline">\(x_N=x_T\)</span>, the discretised action takes the form</p>
+<p><span id="eq-black-scholes-discrete-action"><span class="math display">\[
+\mathcal{S}_{\mathrm{BS}}^{(N)}
+=
+\frac{1}{2\sigma^2\Delta t}
+\sum_{j=1}^{N}
+\left[
+x_j-x_{j-1}
+-
+\left(r-\frac{\sigma^2}{2}\right)\Delta t
+\right]^2
++
+r\tau.
+\tag{10.11}\]</span></span></p>
+<p>The corresponding path integral is obtained by integrating over the intermediate log-prices:</p>
+<p><span id="eq-black-scholes-discrete-path-integral"><span class="math display">\[
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\lim_{N\rightarrow\infty}
+\left(
+\frac{1}{\sqrt{2\pi\sigma^2\Delta t}}
+\right)^N
+\int_{\mathbb{R}^{N-1}}
+e^{-\mathcal{S}_{\mathrm{BS}}^{(N)}}
+\,dx_1\cdots dx_{N-1}.
+\tag{10.12}\]</span></span></p>
+<p>Each possible trajectory contributes to the propagator with a weight determined by its action. In contrast to the oscillatory weights arising in quantum mechanics, these weights are real and positive.</p>
+<p>For the Black–Scholes model, the action is quadratic in the log-price increments. The elementary transitions are therefore Gaussian, and their convolution can be evaluated analytically. This leads to the propagator</p>
+<p><span id="eq-black-scholes-propagator"><span class="math display">\[
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\frac{e^{-r\tau}}
+{\sqrt{2\pi\sigma^2\tau}}
+\exp\left[
+-\frac{
+\left[
+x_T-x-
+\left(r-\frac{\sigma^2}{2}\right)\tau
+\right]^2
+}
+{2\sigma^2\tau}
+\right].
+\tag{10.13}\]</span></span></p>
+<p>The same expression can be obtained directly from the operator exponential in <a href="#eq-black-scholes-propagator-definition" class="quarto-xref">Equation&nbsp;<span>10.9</span></a>. The agreement between the two derivations establishes their mathematical equivalence within the Black–Scholes framework.</p>
+<p>The Gaussian term in <a href="#eq-black-scholes-propagator" class="quarto-xref">Equation&nbsp;<span>10.13</span></a> is precisely the conditional probability density of the terminal log-price under the risk-neutral measure:</p>
+<p><span id="eq-terminal-log-price-distribution"><span class="math display">\[
+X_T\mid X_t=x
+\sim
+\mathcal{N}
+\left(
+x+\left(r-\frac{\sigma^2}{2}\right)\tau,
+\sigma^2\tau
+\right).
+\tag{10.14}\]</span></span></p>
+<p>Substituting the propagator into <a href="#eq-option-price-propagation" class="quarto-xref">Equation&nbsp;<span>10.8</span></a> therefore recovers the familiar risk-neutral valuation formula,</p>
+<p><span id="eq-risk-neutral-valuation"><span class="math display">\[
+C(x,t)
+=
+e^{-r\tau}
+\mathbb{E}^{\mathbb{Q}}
+\left[
+F(X_T)\mid X_t=x
+\right],
+\tag{10.15}\]</span></span></p>
+<p>where <span class="math inline">\(\mathbb{Q}\)</span> denotes the risk-neutral probability measure.</p>
+<p>For a European call option with strike price <span class="math inline">\(K\)</span>, the payoff is simply</p>
+<p><span id="eq-european-call-payoff"><span class="math display">\[
+F(X_T)
+=
+\max(e^{X_T}-K,0).
+\tag{10.16}\]</span></span></p>
+<p>An important simplification follows from this expression: although the original formulation involves integration over entire trajectories, the European call payoff depends only on the terminal asset price. All intermediate states can therefore be integrated out, reducing the valuation problem to an expectation with respect to a one-dimensional probability distribution.</p>
+<p>This simplification does not generally apply to path-dependent derivatives. For an Asian option, for instance, the payoff depends on an average of the underlying asset price over a specified period. In such cases, the trajectory itself becomes relevant to the valuation problem <span class="citation" data-cites="devreese2010path"><a href="../references.html#ref-devreese2010path" role="doc-biblioref">[6]</a></span>.</p>
+<p>The value of the path integral formulation is therefore not that it produces a different price from the Black–Scholes model, but that it provides a representation of the pricing problem that can accommodate more general payoff structures and stochastic dynamics.</p>
+</section>
+<section id="numerical-evaluation" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="numerical-evaluation"><span class="header-section-number">10.4</span> Numerical Evaluation</h2>
+<p>The analytical tractability of the Black–Scholes path integral provides a useful setting in which to examine numerical integration methods. Although a closed-form solution is available in this particular case, the same approach can be extended to problems where the propagator or the expected payoff cannot be evaluated analytically.</p>
+<p>As the number of time intervals increases, the dimension of the integral appearing in <a href="#eq-black-scholes-discrete-path-integral" class="quarto-xref">Equation&nbsp;<span>10.12</span></a> also increases. Conventional deterministic integration methods can become computationally expensive in such settings. Monte Carlo methods offer an alternative because their statistical convergence rate, under independent sampling and finite variance, is <span class="math inline">\(\mathcal{O}(M^{-1/2})\)</span>, where <span class="math inline">\(M\)</span> is the number of samples <span class="citation" data-cites="rubinstein2016simulation"><a href="../references.html#ref-rubinstein2016simulation" role="doc-biblioref">[7]</a></span>.</p>
+<p>Two approaches are considered here: standard Monte Carlo simulation of asset price trajectories and Metropolis–Hastings sampling of the terminal log-price distribution.</p>
+<section id="standard-monte-carlo" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="standard-monte-carlo"><span class="header-section-number">10.4.1</span> Standard Monte Carlo</h3>
+<p>Under the risk-neutral measure, the underlying asset follows a geometric Brownian motion described by the stochastic differential equation</p>
+<p><span id="eq-gbm"><span class="math display">\[
+dS_t=rS_t\,dt+\sigma S_t\,dW_t,
+\tag{10.17}\]</span></span></p>
+<p>where <span class="math inline">\(W_t\)</span> denotes a standard Brownian motion under <span class="math inline">\(\mathbb{Q}\)</span>.</p>
+<p>Dividing the time horizon into equally spaced intervals of length <span class="math inline">\(\Delta t\)</span>, the exact transition of the asset price between consecutive time points is</p>
+<p><span id="eq-gbm-transition"><span class="math display">\[
+S_{j+1}
+=
+S_j\exp\left[
+\left(r-\frac{\sigma^2}{2}\right)\Delta t
++
+\sigma\sqrt{\Delta t}\,Z_j
+\right],
+\tag{10.18}\]</span></span></p>
+<p>where the <span class="math inline">\(Z_j\)</span> are independent standard normal random variables.</p>
+<p>Although the continuous trajectory is represented at a finite number of time points, <a href="#eq-gbm-transition" class="quarto-xref">Equation&nbsp;<span>10.18</span></a> preserves the exact transition distribution of geometric Brownian motion. Consequently, this time discretisation introduces no bias into the terminal price distribution.</p>
+<p><a href="#fig-simulated-gbm-paths" class="quarto-xref">Figure&nbsp;<span>10.1</span></a> illustrates five possible asset price trajectories generated under identical model parameters. Each trajectory begins at the same initial price but evolves differently due to the stochastic component of the model.</p>
+<div id="fig-simulated-gbm-paths" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-simulated-gbm-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/2-writings-and-essays/option-pricing/output/figures/simulated-gbm-paths.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-simulated-gbm-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.1: Simulated asset price trajectories under risk-neutral geometric Brownian motion.
+</figcaption>
+</figure>
+</div>
+<p>The risk-neutral expectation in <a href="#eq-risk-neutral-valuation" class="quarto-xref">Equation&nbsp;<span>10.15</span></a> can now be approximated by generating <span class="math inline">\(M\)</span> independent trajectories and averaging their discounted terminal payoffs. Taking the initial time as <span class="math inline">\(t=0\)</span>, the resulting Monte Carlo estimator is</p>
+<p><span id="eq-monte-carlo-estimator"><span class="math display">\[
+\widehat{C}_M
+=
+\frac{e^{-rT}}{M}
+\sum_{i=1}^{M}
+\max\left(S_T^{(i)}-K,0\right).
+\tag{10.19}\]</span></span></p>
+<p>For a European call option, simulating the complete trajectory is not strictly necessary because only the terminal asset price enters the payoff function. Nevertheless, retaining the trajectory-based representation illustrates how the same numerical framework can accommodate payoffs that depend on intermediate asset prices.</p>
+</section>
+<section id="metropolishastings-sampling" class="level3" data-number="10.4.2">
+<h3 data-number="10.4.2" class="anchored" data-anchor-id="metropolishastings-sampling"><span class="header-section-number">10.4.2</span> Metropolis–Hastings Sampling</h3>
+<p>Direct Monte Carlo sampling is particularly convenient when the underlying probability distribution is known and straightforward to sample from. This is not always the case in more general integration problems, where the target distribution may have a complicated structure or an unknown normalisation constant.</p>
+<p>Markov Chain Monte Carlo (MCMC) methods address this difficulty by constructing a Markov chain whose stationary distribution coincides with the target probability distribution.</p>
+<p>For the European call option considered here, the intermediate states of the path integral can be integrated out analytically. The target distribution is therefore the normal distribution of the terminal log-price obtained in <a href="#eq-terminal-log-price-distribution" class="quarto-xref">Equation&nbsp;<span>10.14</span></a>:</p>
+<p><span id="eq-mcmc-target-distribution"><span class="math display">\[
+\pi(x)
+\propto
+\exp\left[
+-\frac{(x-\mu_T)^2}{2\sigma_T^2}
+\right],
+\tag{10.20}\]</span></span></p>
+<p>where</p>
+<p><span class="math display">\[
+\mu_T
+=
+\ln S_0+
+\left(r-\frac{\sigma^2}{2}\right)T,
+\qquad
+\sigma_T^2=\sigma^2T.
+\]</span></p>
+<p>The Metropolis–Hastings algorithm generates a candidate state <span class="math inline">\(x'\)</span> from the current state <span class="math inline">\(x\)</span> using a Gaussian random-walk proposal,</p>
+<p><span id="eq-mcmc-proposal"><span class="math display">\[
+x'=x+\beta Z,
+\qquad
+Z\sim\mathcal{N}(0,1),
+\tag{10.21}\]</span></span></p>
+<p>where <span class="math inline">\(\beta\)</span> controls the typical size of the proposed transitions.</p>
+<p>Since the proposal distribution is symmetric, the acceptance probability reduces to</p>
+<p><span id="eq-metropolis-hastings-acceptance"><span class="math display">\[
+\alpha(x,x')
+=
+\min\left(
+1,
+\frac{\pi(x')}{\pi(x)}
+\right).
+\tag{10.22}\]</span></span></p>
+<p>If the proposal is accepted, the chain moves to <span class="math inline">\(x'\)</span>. Otherwise, it remains at its current state. Both accepted and repeated states contribute to the estimation of the expected payoff.</p>
+<p>An important property of <a href="#eq-metropolis-hastings-acceptance" class="quarto-xref">Equation&nbsp;<span>10.22</span></a> is that the normalisation constant of the target density cancels. This allows the algorithm to be applied to distributions that can be evaluated up to a multiplicative constant.</p>
+<p>Once the chain has been generated, the option price is estimated using</p>
+<p><span id="eq-metropolis-hastings-estimator"><span class="math display">\[
+\widehat{C}_{\mathrm{MH}}
+=
+\frac{e^{-rT}}{M}
+\sum_{i=1}^{M}
+\max\left(e^{X^{(i)}}-K,0\right),
+\tag{10.23}\]</span></span></p>
+<p>where <span class="math inline">\(X^{(i)}\)</span> denotes the terminal log-price recorded at the <span class="math inline">\(i\)</span>-th iteration of the Markov chain.</p>
+<p>The two numerical estimators therefore approximate the same risk-neutral expectation. The distinction lies not in the underlying pricing model, but in the mechanism used to generate samples: independent draws in standard Monte Carlo and statistically dependent draws in Metropolis–Hastings.</p>
+</section>
+<section id="numerical-results" class="level3" data-number="10.4.3">
+<h3 data-number="10.4.3" class="anchored" data-anchor-id="numerical-results"><span class="header-section-number">10.4.3</span> Numerical Results</h3>
+<p>The numerical behaviour of both estimators is first examined under a common set of model parameters, summarised in <a href="#tbl-model-parameters" class="quarto-xref">Table&nbsp;<span>10.1</span></a>.</p>
+<div id="tbl-model-parameters" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-parameters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.1: Model parameters used in the controlled pricing experiment.
+</figcaption>
+<div aria-describedby="tbl-model-parameters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Parameter</th>
+<th style="text-align: center;">Symbol</th>
+<th style="text-align: center;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Initial Asset Price</td>
+<td style="text-align: center;"><span class="math inline">\(S_0\)</span></td>
+<td style="text-align: center;">100.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Strike Price</td>
+<td style="text-align: center;"><span class="math inline">\(K\)</span></td>
+<td style="text-align: center;">100.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Time to Maturity (Years)</td>
+<td style="text-align: center;"><span class="math inline">\(T\)</span></td>
+<td style="text-align: center;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Risk-Free Rate</td>
+<td style="text-align: center;"><span class="math inline">\(r\)</span></td>
+<td style="text-align: center;">5.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Annualised Volatility</td>
+<td style="text-align: center;"><span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: center;">20.00%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The analytical Black–Scholes formula provides the reference price,</p>
+<p><span id="eq-black-scholes-formula"><span class="math display">\[
+C_{\mathrm{BS}}
+=
+S_0\Phi(d_1)-Ke^{-rT}\Phi(d_2),
+\tag{10.24}\]</span></span></p>
+<p>where</p>
+<p><span class="math display">\[
+d_1=
+\frac{\ln(S_0/K)+(r+\sigma^2/2)T}
+{\sigma\sqrt{T}},
+\qquad
+d_2=d_1-\sigma\sqrt{T},
+\]</span></p>
+<p>and <span class="math inline">\(\Phi\)</span> denotes the cumulative distribution function of the standard normal distribution.</p>
+<p>Standard Monte Carlo estimation is performed using 10,000 independent trajectories, each represented by 50 time intervals. The Metropolis–Hastings algorithm generates 10,000 chain states using a proposal standard deviation of <span class="math inline">\(\beta=0.15\)</span>. Since the target distribution is known, the chain is initialised with a draw from this distribution, eliminating the need for a burn-in period in this particular experiment.</p>
+<p>The resulting option prices and their absolute deviations from the analytical benchmark are presented in <a href="#tbl-pricing-methods" class="quarto-xref">Table&nbsp;<span>10.2</span></a>.</p>
+<div id="tbl-pricing-methods" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pricing-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.2: Comparison of analytical and numerical option prices under identical model parameters.
+</figcaption>
+<div aria-describedby="tbl-pricing-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Method</th>
+<th style="text-align: center;">Option Price</th>
+<th style="text-align: center;">Absolute Error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Black–Scholes</td>
+<td style="text-align: center;">10.4506</td>
+<td style="text-align: center;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Monte Carlo</td>
+<td style="text-align: center;">10.3655</td>
+<td style="text-align: center;">0.0851</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Metropolis–Hastings</td>
+<td style="text-align: center;">10.4008</td>
+<td style="text-align: center;">0.0497</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Both numerical estimates differ from the analytical price by less than 1%. While Metropolis–Hastings produces the smaller absolute error in this particular experiment, a single realisation is insufficient to establish the relative statistical efficiency of the two methods.</p>
+<p>For standard Monte Carlo, the independence of the simulated trajectories allows the statistical uncertainty of the estimator to be quantified through its estimated standard error,</p>
+<p><span id="eq-monte-carlo-standard-error"><span class="math display">\[
+\widehat{\mathrm{SE}}(\widehat{C}_M)
+=
+\frac{s_Y}{\sqrt{M}},
+\tag{10.25}\]</span></span></p>
+<p>where <span class="math inline">\(s_Y\)</span> is the sample standard deviation of the discounted payoffs.</p>
+<p>The estimated standard error is 0.1458, yielding an approximate 95% confidence interval of <span class="math inline">\([10.0797,\,10.6512]\)</span>. The analytical Black–Scholes price lies within this interval, indicating that the observed discrepancy is consistent with the statistical uncertainty of the Monte Carlo estimator.</p>
+<p>The situation is different for Metropolis–Hastings. <a href="#fig-metropolis-hastings-trace" class="quarto-xref">Figure&nbsp;<span>10.2</span></a> displays the first 500 iterations of the Markov chain, illustrating the dependence between successive states.</p>
+<div id="fig-metropolis-hastings-trace" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-metropolis-hastings-trace-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/2-writings-and-essays/option-pricing/output/figures/metropolis-hastings-trace.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-metropolis-hastings-trace-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.2: First 500 iterations of the Metropolis–Hastings chain sampling the terminal log-price distribution. The dashed line represents the theoretical mean of the target distribution.
+</figcaption>
+</figure>
+</div>
+<p>The algorithm achieves an acceptance rate of 76.85%, while the discounted payoffs exhibit a lag-one autocorrelation of 0.8114. This substantial positive autocorrelation illustrates why the number of MCMC samples cannot be interpreted in the same way as the number of independent Monte Carlo samples.</p>
+<p>In particular, the standard error expression in <a href="#eq-monte-carlo-standard-error" class="quarto-xref">Equation&nbsp;<span>10.25</span></a> cannot be applied directly to the Metropolis–Hastings estimator without accounting for the dependence between observations.</p>
+<p>A further comparison is obtained by examining how both estimators evolve as the number of samples increases. Rather than repeating the simulations for each sample size, cumulative means are computed from the existing sequences of discounted payoffs.</p>
+<div id="fig-convergence-analysis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-convergence-analysis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/2-writings-and-essays/option-pricing/output/figures/convergence-analysis.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-convergence-analysis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.3: Convergence of the Monte Carlo and Metropolis–Hastings estimators towards the analytical Black–Scholes benchmark. The horizontal axis is logarithmic.
+</figcaption>
+</figure>
+</div>
+<p>As shown in <a href="#fig-convergence-analysis" class="quarto-xref">Figure&nbsp;<span>10.3</span></a>, both numerical estimates approach the analytical benchmark as the sample size increases, although neither does so monotonically. Metropolis–Hastings exhibits greater fluctuations at smaller sample sizes in this experiment, consistent with the dependence observed in the Markov chain.</p>
+<p>These results illustrate an important computational trade-off. When direct sampling from the underlying distribution is available, introducing a Markov chain adds statistical dependence without offering a clear advantage. The interest in Metropolis–Hastings lies instead in its applicability to more general problems where direct sampling may not be feasible.</p>
+</section>
+</section>
+<section id="a-market-data-example" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="a-market-data-example"><span class="header-section-number">10.5</span> A Market Data Example</h2>
+<p>The preceding experiment examined the numerical pricing methods under a prescribed set of model parameters. A natural extension is to consider how the same formulation can be applied when some of these parameters are estimated from observed market data.</p>
+<p>Daily prices for Apple Inc.&nbsp;(AAPL) throughout 2023 were obtained from Yahoo Finance. Adjusted closing prices were used to estimate historical volatility, accounting for corporate actions such as stock splits and dividend distributions.</p>
+<p>The daily logarithmic returns were computed as</p>
+<p><span id="eq-market-log-returns"><span class="math display">\[
+R_j
+=
+\ln\left(\frac{P_j}{P_{j-1}}\right),
+\tag{10.26}\]</span></span></p>
+<p>where <span class="math inline">\(P_j\)</span> denotes the adjusted closing price on the <span class="math inline">\(j\)</span>-th trading day.</p>
+<div id="fig-market-log-returns" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-market-log-returns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/2-writings-and-essays/option-pricing/output/figures/market-log-returns.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-market-log-returns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.4: Daily logarithmic returns of AAPL throughout 2023.
+</figcaption>
+</figure>
+</div>
+<p>The variability of the returns shown in <a href="#fig-market-log-returns" class="quarto-xref">Figure&nbsp;<span>10.4</span></a> provides the basis for estimating the annualised historical volatility,</p>
+<p><span id="eq-historical-volatility"><span class="math display">\[
+\widehat{\sigma}
+=
+s_R\sqrt{252},
+\tag{10.27}\]</span></span></p>
+<p>where <span class="math inline">\(s_R\)</span> is the sample standard deviation of the daily logarithmic returns and 252 is the assumed number of trading days per year. The resulting annualised volatility is approximately 19.92%.</p>
+<p>The valuation date is 29 December 2023, the final trading day of the observation period. The unadjusted closing price on that date is taken as the spot price, while the strike price is set equal to the spot price, defining an at-the-money European call option. As in the controlled experiment, a maturity of one year and a constant risk-free interest rate of 5% are assumed.</p>
+<p>The resulting pricing inputs are summarised in <a href="#tbl-market-inputs" class="quarto-xref">Table&nbsp;<span>10.3</span></a>.</p>
+<div id="tbl-market-inputs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-market-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.3: Pricing inputs for the European call option based on historical AAPL data and assumed contract parameters.
+</figcaption>
+<div aria-describedby="tbl-market-inputs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Parameter</th>
+<th style="text-align: center;">Symbol</th>
+<th style="text-align: center;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Underlying Asset</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">AAPL</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Valuation Date</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">29 December 2023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Spot Price (USD)</td>
+<td style="text-align: center;"><span class="math inline">\(S_0\)</span></td>
+<td style="text-align: center;">192.53</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Strike Price (USD)</td>
+<td style="text-align: center;"><span class="math inline">\(K\)</span></td>
+<td style="text-align: center;">192.53</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Time to Maturity (Years)</td>
+<td style="text-align: center;"><span class="math inline">\(T\)</span></td>
+<td style="text-align: center;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Risk-Free Rate</td>
+<td style="text-align: center;"><span class="math inline">\(r\)</span></td>
+<td style="text-align: center;">5.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Annualised Volatility</td>
+<td style="text-align: center;"><span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: center;">19.92%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The three pricing methods are evaluated using these parameters. The number of samples, time discretisation and Metropolis–Hastings proposal standard deviation remain unchanged from the controlled experiment.</p>
+<div id="tbl-market-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-market-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.4: Comparison of option prices obtained using market-derived inputs and assumed contract parameters.
+</figcaption>
+<div aria-describedby="tbl-market-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Method</th>
+<th style="text-align: center;">Option Price (USD)</th>
+<th style="text-align: center;">Absolute Error (USD)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Black–Scholes</td>
+<td style="text-align: center;">20.0643</td>
+<td style="text-align: center;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Monte Carlo</td>
+<td style="text-align: center;">19.8998</td>
+<td style="text-align: center;">0.1646</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Metropolis–Hastings</td>
+<td style="text-align: center;">20.1993</td>
+<td style="text-align: center;">0.1350</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>As shown in <a href="#tbl-market-comparison" class="quarto-xref">Table&nbsp;<span>10.4</span></a>, both numerical estimates remain within 1% of the analytical Black–Scholes price. The transition from prescribed model parameters to inputs estimated from historical observations requires no modification to the underlying numerical methods.</p>
+<p>These results should not, however, be interpreted as an empirical validation of the Black–Scholes model. Historical volatility is used as a proxy for future volatility, the risk-free interest rate is assumed, and dividend payments are not explicitly incorporated into the pricing model. Furthermore, the option prices are compared against an analytical benchmark rather than observed option quotations.</p>
+<p>The example therefore illustrates the application of the numerical formulation using market-derived inputs, while preserving the distinction between numerical accuracy and the empirical adequacy of the pricing model itself.</p>
+</section>
+<section id="discussion-and-final-remarks" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="discussion-and-final-remarks"><span class="header-section-number">10.6</span> Discussion and Final Remarks</h2>
+<p>The path integral formulation offers a different way of looking at a familiar pricing problem. Within the Black–Scholes framework, the differential equation, the operator representation, the path integral and the risk-neutral expectation are mathematically equivalent. Each representation, however, provides a different perspective on the problem and suggests different ways of approaching its solution.</p>
+<p>For European call options, the path integral can be evaluated analytically because the underlying dynamics lead to Gaussian transitions and the payoff depends only on the terminal asset price. From a computational perspective, this makes direct Monte Carlo sampling particularly convenient. Introducing a Markov chain in this setting adds statistical dependence and computational complexity without addressing an underlying sampling difficulty.</p>
+<p>The numerical experiments illustrate this distinction. Although both methods produce estimates close to the analytical benchmark, the dependence between successive Metropolis–Hastings samples changes the statistical properties of the estimator. The accuracy of an individual estimate should therefore not be confused with the efficiency of the sampling procedure.</p>
+<p>The scope of the numerical analysis is deliberately limited. While standard Monte Carlo is implemented through the simulation of complete asset price trajectories, Metropolis–Hastings is applied only to the terminal log-price distribution. The results consequently do not establish how the latter method would perform when sampling entire trajectories or when applied to more general stochastic dynamics.</p>
+<p>The distinction between numerical accuracy and model adequacy is equally important. Even an exact evaluation of the path integral remains subject to the assumptions of the underlying financial model. Constant volatility, constant interest rates and geometric Brownian motion provide mathematical tractability, but constitute simplifications of actual market behaviour.</p>
+<p>The broader interest of path integrals emerges when these simplifying conditions no longer lead to analytically tractable problems. Path-dependent payoffs, alternative stochastic dynamics and higher-dimensional pricing problems provide settings in which numerical integration and more general sampling strategies become relevant. Whether MCMC offers a computational advantage in such settings depends on the structure of the problem.</p>
+<p>Ultimately, the connection between quantum mechanics and quantitative finance illustrates how a mathematical formulation can retain its usefulness beyond the discipline in which it originated. The contribution of the path integral perspective is not a new price for a familiar European option, but a framework through which more general valuation problems can be formulated and approached computationally.</p>
+</section>
+<section id="implementation-resources" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">10.7</span> Implementation Resources</h2>
+<p>The numerical implementation accompanying this essay includes asset price simulation, standard Monte Carlo estimation, Metropolis–Hastings sampling, statistical diagnostics, convergence analysis and the market data example. The complete implementation and numerical results are available in the following Python notebook.</p>
+<p><a href="../notebooks-and-scripts/2-writings-and-essays/option-pricing/option-pricing.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Option pricing implementation</a></p>
+</section>
+<section id="further-reading" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">10.8</span> Further Reading</h2>
+<p>The accompanying technical notes provide a more detailed mathematical treatment of the path integral formulation, covering its origins in quantum mechanics, the analytical derivation of the Black–Scholes propagator through operator methods and functional integration, and its connection with risk-neutral valuation. The notes also discuss numerical integration and Markov Chain Monte Carlo methods.</p>
+<p><a href="../technical-notes/option-pricing/option-pricing.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Option Pricing with Path Integrals — Technical Notes</a></p>
+
+
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-feynman2010quantum" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">R. P. Feynman, A. R. Hibbs, and D. F. Styer, <em>Quantum mechanics and path integrals</em>. Courier Corporation, 2010.</div>
+</div>
+<div id="ref-black1973pricing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">F. Black and M. Scholes, <span>“The pricing of options and corporate liabilities,”</span> <em>Journal of political economy</em>, vol. 81, no. 3, pp. 637–654, 1973.</div>
+</div>
+<div id="ref-merton1973theory" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">R. C. Merton, <span>“Theory of rational option pricing,”</span> <em>The Bell Journal of economics and management science</em>, pp. 141–183, 1973.</div>
+</div>
+<div id="ref-linetsky1997path" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">V. Linetsky, <span>“The path integral approach to financial modeling and options pricing,”</span> <em>Computational Economics</em>, vol. 11, pp. 129–163, 1997.</div>
+</div>
+<div id="ref-baaquie2007quantum" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">B. E. Baaquie, <em>Quantum finance: Path integrals and hamiltonians for options and interest rates</em>. Cambridge University Press, 2007.</div>
+</div>
+<div id="ref-devreese2010path" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">J. P. Devreese, D. Lemmens, and J. Tempere, <span>“Path integral approach to asian options in the black – scholes model,”</span> <em>Physica A: Statistical Mechanics and its Applications</em>, vol. 389, no. 4, pp. 780–788, 2010.</div>
+</div>
+<div id="ref-rubinstein2016simulation" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">R. Y. Rubinstein and D. P. Kroese, <em>Simulation and the monte carlo method</em>. John Wiley &amp; Sons, 2016.</div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../2-writings-and-essays/data-science-age-of-hype.html" class="pagination-link" aria-label="Data Science in the Age of Hype: Why the scientific method still matters">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype: Why the scientific method still matters</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../2-writings-and-essays/conformal-geometry.html" class="pagination-link" aria-label="Conformal Geometry and Electrostatics in Three Dimensions">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

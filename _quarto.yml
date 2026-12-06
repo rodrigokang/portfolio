@@ -39,9 +39,9 @@ book:
 
     - part: "Writings & Essays"
       chapters:
-        - 2-writings-and-essays/1-data-science-age-of-hype.qmd
-        - 1-applied-data-science/3-option-pricing-with-path-integrals.qmd
-        - 2-writings-and-essays/2-conformal-geometry-in-3d.qmd
+        - 2-writings-and-essays/data-science-age-of-hype.qmd
+        - 2-writings-and-essays/option-pricing.qmd
+        - 2-writings-and-essays/conformal-geometry.qmd
 
     - references.qmd
 

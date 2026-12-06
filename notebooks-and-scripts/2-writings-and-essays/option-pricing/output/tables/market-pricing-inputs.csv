@@ -1,0 +1,8 @@
+Parameter,Symbol,Value
+Ticker,-,AAPL
+Valuation Date,-,2023-12-29
+Spot Price,S0,192.52999877929688
+Strike Price,K,192.52999877929688
+Time to Maturity,T,1.0
+Risk-Free Rate,r,0.05
+Historical Volatility,sigma,0.19922225941118302

@@ -1,0 +1,530 @@
+# Option Pricing with Path Integrals
+
+::: {.callout-note appearance="simple" icon=false collapse="false"}
+
+## Abstract
+
+The path integral formulation, originally developed as an alternative formulation of quantum mechanics, provides a mathematical framework that can also be applied to derivative pricing. The connection arises from the correspondence between the Black–Scholes equation and the Schrödinger equation in imaginary time, allowing option pricing to be interpreted as an integration problem over possible trajectories of the underlying asset.
+
+This essay examines the mathematical foundations of this correspondence and establishes the connection between the operator representation of the Black–Scholes equation, its path integral formulation and the risk-neutral valuation principle. Rather than presenting an exhaustive mathematical treatment, the discussion focuses on the essential ideas and their computational implications.
+
+European call options are used to examine two numerical approaches: standard Monte Carlo simulation of asset price trajectories and Metropolis–Hastings sampling of the terminal log-price distribution. Both methods are evaluated against the analytical Black–Scholes solution, first under controlled model parameters and subsequently using inputs derived from historical market data. The numerical experiments illustrate the importance of sampling efficiency, statistical dependence and the distinction between numerical accuracy and model adequacy.
+
+Beyond these examples, the essay highlights how mathematical formulations developed in theoretical physics can provide alternative perspectives on financial modelling and offer a computational framework for more general derivative pricing problems.
+
+**Keywords:** path integrals; quantum mechanics; Black–Scholes model; option pricing; risk-neutral valuation; Monte Carlo; Metropolis–Hastings.
+
+:::
+
+## Introduction
+
+Mathematical methods developed in one discipline often find applications in seemingly unrelated fields. An interesting example is the path integral formulation of quantum mechanics, developed by Richard Feynman, which provides an alternative perspective on one of the central problems in quantitative finance: option pricing.
+
+In quantum mechanics, the path integral formulation describes the evolution of a system by considering the contributions of all possible trajectories connecting its initial and final states. A similar idea arises in finance, where the value of a derivative can be expressed as a discounted expectation over possible trajectories of the underlying asset.
+
+The connection between these two disciplines is mathematical rather than physical. After a suitable change of variables, the Black–Scholes equation takes a form analogous to the Schrödinger equation in imaginary time. This correspondence allows the path integral formalism to be extended to option pricing, providing an alternative route to the familiar risk-neutral valuation formula.
+
+European call options offer a useful starting point for exploring this connection because their prices are known analytically under the Black–Scholes assumptions. This makes it possible to examine two numerical approaches, standard Monte Carlo and Metropolis–Hastings sampling, against an established analytical benchmark. The analysis also considers an example using historical market data.
+
+The interest in this formulation lies not in replacing an analytical solution where one already exists, but in providing a mathematical and computational framework for more general pricing problems, particularly those in which the payoff depends on the trajectory of the underlying asset rather than solely on its terminal value.
+
+## From Quantum Mechanics to Option Pricing
+
+In non-relativistic quantum mechanics, the evolution of a system is governed by the Schrödinger equation,
+
+$$
+i\hbar\frac{\partial\psi}{\partial t}
+=
+\hat{H}\psi,
+$$ {#eq-schrodinger}
+
+where $\psi$ denotes the wave function and $\hat{H}$ is the Hamiltonian operator.
+
+Rather than solving this differential equation directly, the evolution of the system can be expressed in terms of a propagator, which connects the wave function at two different times:
+
+$$
+\psi(x_f,t_f)
+=
+\int_{-\infty}^{\infty}
+K(x_f,t_f;x_i,t_i)
+\psi(x_i,t_i)\,dx_i.
+$$ {#eq-quantum-propagator}
+
+The propagator $K(x_f,t_f;x_i,t_i)$ represents the transition amplitude between an initial position $x_i$ at time $t_i$ and a final position $x_f$ at time $t_f$. Feynman's formulation expresses this quantity as an integral over all possible trajectories connecting these two positions [@feynman2010quantum]:
+
+$$
+K(x_f,t_f;x_i,t_i)
+=
+\int_{x(t_i)=x_i}^{x(t_f)=x_f}
+\mathcal{D}x\,
+\exp\left(\frac{i}{\hbar}\mathcal{S}[x]\right),
+$$ {#eq-feynman-path-integral}
+
+where $\mathcal{D}x$ denotes the functional integration measure and $\mathcal{S}[x]$ is the classical action associated with a given trajectory.
+
+The significance of @eq-feynman-path-integral lies in the change of perspective it introduces. Instead of describing the evolution of the system through a differential equation, the propagator is obtained by aggregating the contributions of all possible paths.
+
+A similar mathematical structure appears in quantitative finance. Consider a European call option written on a non-dividend-paying asset with price $S$. Under the Black–Scholes assumptions, the option price $C(S,t)$ satisfies the partial differential equation [@black1973pricing; @merton1973theory]
+
+$$
+\frac{\partial C}{\partial t}
++
+\frac{1}{2}\sigma^2S^2
+\frac{\partial^2 C}{\partial S^2}
++
+rS\frac{\partial C}{\partial S}
+-
+rC
+=
+0,
+$$ {#eq-black-scholes-pde}
+
+where $r$ is the continuously compounded risk-free interest rate and $\sigma$ is the volatility of the underlying asset.
+
+Introducing the logarithmic variable $x=\ln S$ transforms @eq-black-scholes-pde into an equation with constant coefficients. Expressed in operator form,
+
+$$
+\frac{\partial C}{\partial t}
+=
+\hat{H}_{\mathrm{BS}}C,
+$$ {#eq-black-scholes-operator}
+
+where
+
+$$
+\hat{H}_{\mathrm{BS}}
+=
+-\frac{1}{2}\sigma^2
+\frac{\partial^2}{\partial x^2}
++
+\left(\frac{\sigma^2}{2}-r\right)
+\frac{\partial}{\partial x}
++
+r
+$$ {#eq-black-scholes-hamiltonian}
+
+is known as the Black–Scholes Hamiltonian [@linetsky1997path; @baaquie2007quantum].
+
+The correspondence becomes clearer when time is measured backwards from maturity. Defining $\tau=T-t$, the pricing equation becomes
+
+$$
+\frac{\partial C}{\partial \tau}
+=
+-\hat{H}_{\mathrm{BS}}C.
+$$ {#eq-black-scholes-imaginary-time}
+
+This equation has a mathematical structure analogous to that obtained from the Schrödinger equation after a transformation to imaginary time, commonly known as a Wick rotation.
+
+There is, however, an important distinction between the two formulations. In quantum mechanics, trajectories contribute through complex probability amplitudes. In the financial setting, the corresponding kernel is associated with a diffusion process and admits a probabilistic interpretation under the risk-neutral measure.
+
+This correspondence provides the mathematical basis for introducing path integrals into option pricing. Instead of propagating a quantum state forward in time, the financial problem consists of propagating the payoff at maturity backwards to obtain its present value.
+
+## The Black–Scholes Path Integral
+
+The operator representation introduced in the previous section allows the option price to be expressed in terms of a propagator. If $F(x_T)$ denotes the payoff at maturity, expressed as a function of the terminal log-price, the solution to @eq-black-scholes-imaginary-time can be written as
+
+$$
+C(x,t)
+=
+\int_{-\infty}^{\infty}
+K_{\mathrm{BS}}(x_T,T;x,t)
+F(x_T)\,dx_T,
+$$ {#eq-option-price-propagation}
+
+where the Black–Scholes propagator is defined by
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\left\langle x
+\left|
+e^{-\tau\hat{H}_{\mathrm{BS}}}
+\right|
+x_T
+\right\rangle.
+$$ {#eq-black-scholes-propagator-definition}
+
+Following the same construction used in quantum mechanics, the propagator can be expressed as an integral over all possible log-price trajectories connecting the present state to a given terminal state [@linetsky1997path; @baaquie2007quantum]:
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\int_{x(t)=x}^{x(T)=x_T}
+\mathcal{D}x\,
+e^{-\mathcal{S}_{\mathrm{BS}}[x]},
+$$ {#eq-black-scholes-path-integral}
+
+where $\mathcal{S}_{\mathrm{BS}}[x]$ denotes the action associated with the financial system.
+
+The meaning of this functional integral becomes clearer when the time remaining until maturity is divided into $N$ equally spaced intervals of length $\Delta t=\tau/N$. Writing $x_0=x$ and $x_N=x_T$, the discretised action takes the form
+
+$$
+\mathcal{S}_{\mathrm{BS}}^{(N)}
+=
+\frac{1}{2\sigma^2\Delta t}
+\sum_{j=1}^{N}
+\left[
+x_j-x_{j-1}
+-
+\left(r-\frac{\sigma^2}{2}\right)\Delta t
+\right]^2
++
+r\tau.
+$$ {#eq-black-scholes-discrete-action}
+
+The corresponding path integral is obtained by integrating over the intermediate log-prices:
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\lim_{N\rightarrow\infty}
+\left(
+\frac{1}{\sqrt{2\pi\sigma^2\Delta t}}
+\right)^N
+\int_{\mathbb{R}^{N-1}}
+e^{-\mathcal{S}_{\mathrm{BS}}^{(N)}}
+\,dx_1\cdots dx_{N-1}.
+$$ {#eq-black-scholes-discrete-path-integral}
+
+Each possible trajectory contributes to the propagator with a weight determined by its action. In contrast to the oscillatory weights arising in quantum mechanics, these weights are real and positive.
+
+For the Black–Scholes model, the action is quadratic in the log-price increments. The elementary transitions are therefore Gaussian, and their convolution can be evaluated analytically. This leads to the propagator
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\frac{e^{-r\tau}}
+{\sqrt{2\pi\sigma^2\tau}}
+\exp\left[
+-\frac{
+\left[
+x_T-x-
+\left(r-\frac{\sigma^2}{2}\right)\tau
+\right]^2
+}
+{2\sigma^2\tau}
+\right].
+$$ {#eq-black-scholes-propagator}
+
+The same expression can be obtained directly from the operator exponential in @eq-black-scholes-propagator-definition. The agreement between the two derivations establishes their mathematical equivalence within the Black–Scholes framework.
+
+The Gaussian term in @eq-black-scholes-propagator is precisely the conditional probability density of the terminal log-price under the risk-neutral measure:
+
+$$
+X_T\mid X_t=x
+\sim
+\mathcal{N}
+\left(
+x+\left(r-\frac{\sigma^2}{2}\right)\tau,
+\sigma^2\tau
+\right).
+$$ {#eq-terminal-log-price-distribution}
+
+Substituting the propagator into @eq-option-price-propagation therefore recovers the familiar risk-neutral valuation formula,
+
+$$
+C(x,t)
+=
+e^{-r\tau}
+\mathbb{E}^{\mathbb{Q}}
+\left[
+F(X_T)\mid X_t=x
+\right],
+$$ {#eq-risk-neutral-valuation}
+
+where $\mathbb{Q}$ denotes the risk-neutral probability measure.
+
+For a European call option with strike price $K$, the payoff is simply
+
+$$
+F(X_T)
+=
+\max(e^{X_T}-K,0).
+$$ {#eq-european-call-payoff}
+
+An important simplification follows from this expression: although the original formulation involves integration over entire trajectories, the European call payoff depends only on the terminal asset price. All intermediate states can therefore be integrated out, reducing the valuation problem to an expectation with respect to a one-dimensional probability distribution.
+
+This simplification does not generally apply to path-dependent derivatives. For an Asian option, for instance, the payoff depends on an average of the underlying asset price over a specified period. In such cases, the trajectory itself becomes relevant to the valuation problem [@devreese2010path].
+
+The value of the path integral formulation is therefore not that it produces a different price from the Black–Scholes model, but that it provides a representation of the pricing problem that can accommodate more general payoff structures and stochastic dynamics.
+
+## Numerical Evaluation
+
+The analytical tractability of the Black–Scholes path integral provides a useful setting in which to examine numerical integration methods. Although a closed-form solution is available in this particular case, the same approach can be extended to problems where the propagator or the expected payoff cannot be evaluated analytically.
+
+As the number of time intervals increases, the dimension of the integral appearing in @eq-black-scholes-discrete-path-integral also increases. Conventional deterministic integration methods can become computationally expensive in such settings. Monte Carlo methods offer an alternative because their statistical convergence rate, under independent sampling and finite variance, is $\mathcal{O}(M^{-1/2})$, where $M$ is the number of samples [@rubinstein2016simulation].
+
+Two approaches are considered here: standard Monte Carlo simulation of asset price trajectories and Metropolis–Hastings sampling of the terminal log-price distribution.
+
+### Standard Monte Carlo
+
+Under the risk-neutral measure, the underlying asset follows a geometric Brownian motion described by the stochastic differential equation
+
+$$
+dS_t=rS_t\,dt+\sigma S_t\,dW_t,
+$$ {#eq-gbm}
+
+where $W_t$ denotes a standard Brownian motion under $\mathbb{Q}$.
+
+Dividing the time horizon into equally spaced intervals of length $\Delta t$, the exact transition of the asset price between consecutive time points is
+
+$$
+S_{j+1}
+=
+S_j\exp\left[
+\left(r-\frac{\sigma^2}{2}\right)\Delta t
++
+\sigma\sqrt{\Delta t}\,Z_j
+\right],
+$$ {#eq-gbm-transition}
+
+where the $Z_j$ are independent standard normal random variables.
+
+Although the continuous trajectory is represented at a finite number of time points, @eq-gbm-transition preserves the exact transition distribution of geometric Brownian motion. Consequently, this time discretisation introduces no bias into the terminal price distribution.
+
+@fig-simulated-gbm-paths illustrates five possible asset price trajectories generated under identical model parameters. Each trajectory begins at the same initial price but evolves differently due to the stochastic component of the model.
+
+![Simulated asset price trajectories under risk-neutral geometric Brownian motion.](../notebooks-and-scripts/2-writings-and-essays/option-pricing/output/figures/simulated-gbm-paths.png){#fig-simulated-gbm-paths}
+
+The risk-neutral expectation in @eq-risk-neutral-valuation can now be approximated by generating $M$ independent trajectories and averaging their discounted terminal payoffs. Taking the initial time as $t=0$, the resulting Monte Carlo estimator is
+
+$$
+\widehat{C}_M
+=
+\frac{e^{-rT}}{M}
+\sum_{i=1}^{M}
+\max\left(S_T^{(i)}-K,0\right).
+$$ {#eq-monte-carlo-estimator}
+
+For a European call option, simulating the complete trajectory is not strictly necessary because only the terminal asset price enters the payoff function. Nevertheless, retaining the trajectory-based representation illustrates how the same numerical framework can accommodate payoffs that depend on intermediate asset prices.
+
+### Metropolis–Hastings Sampling
+
+Direct Monte Carlo sampling is particularly convenient when the underlying probability distribution is known and straightforward to sample from. This is not always the case in more general integration problems, where the target distribution may have a complicated structure or an unknown normalisation constant.
+
+Markov Chain Monte Carlo (MCMC) methods address this difficulty by constructing a Markov chain whose stationary distribution coincides with the target probability distribution.
+
+For the European call option considered here, the intermediate states of the path integral can be integrated out analytically. The target distribution is therefore the normal distribution of the terminal log-price obtained in @eq-terminal-log-price-distribution:
+
+$$
+\pi(x)
+\propto
+\exp\left[
+-\frac{(x-\mu_T)^2}{2\sigma_T^2}
+\right],
+$$ {#eq-mcmc-target-distribution}
+
+where
+
+$$
+\mu_T
+=
+\ln S_0+
+\left(r-\frac{\sigma^2}{2}\right)T,
+\qquad
+\sigma_T^2=\sigma^2T.
+$$
+
+The Metropolis–Hastings algorithm generates a candidate state $x'$ from the current state $x$ using a Gaussian random-walk proposal,
+
+$$
+x'=x+\beta Z,
+\qquad
+Z\sim\mathcal{N}(0,1),
+$$ {#eq-mcmc-proposal}
+
+where $\beta$ controls the typical size of the proposed transitions.
+
+Since the proposal distribution is symmetric, the acceptance probability reduces to
+
+$$
+\alpha(x,x')
+=
+\min\left(
+1,
+\frac{\pi(x')}{\pi(x)}
+\right).
+$$ {#eq-metropolis-hastings-acceptance}
+
+If the proposal is accepted, the chain moves to $x'$. Otherwise, it remains at its current state. Both accepted and repeated states contribute to the estimation of the expected payoff.
+
+An important property of @eq-metropolis-hastings-acceptance is that the normalisation constant of the target density cancels. This allows the algorithm to be applied to distributions that can be evaluated up to a multiplicative constant.
+
+Once the chain has been generated, the option price is estimated using
+
+$$
+\widehat{C}_{\mathrm{MH}}
+=
+\frac{e^{-rT}}{M}
+\sum_{i=1}^{M}
+\max\left(e^{X^{(i)}}-K,0\right),
+$$ {#eq-metropolis-hastings-estimator}
+
+where $X^{(i)}$ denotes the terminal log-price recorded at the $i$-th iteration of the Markov chain.
+
+The two numerical estimators therefore approximate the same risk-neutral expectation. The distinction lies not in the underlying pricing model, but in the mechanism used to generate samples: independent draws in standard Monte Carlo and statistically dependent draws in Metropolis–Hastings.
+
+### Numerical Results
+
+The numerical behaviour of both estimators is first examined under a common set of model parameters, summarised in @tbl-model-parameters.
+
+| Parameter | Symbol | Value |
+| :-------------------: | :------: | :------: |
+| Initial Asset Price | $S_0$ | 100.00 |
+| Strike Price | $K$ | 100.00 |
+| Time to Maturity (Years) | $T$ | 1.00 |
+| Risk-Free Rate | $r$ | 5.00% |
+| Annualised Volatility | $\sigma$ | 20.00% |
+
+: Model parameters used in the controlled pricing experiment. {#tbl-model-parameters}
+
+The analytical Black–Scholes formula provides the reference price,
+
+$$
+C_{\mathrm{BS}}
+=
+S_0\Phi(d_1)-Ke^{-rT}\Phi(d_2),
+$$ {#eq-black-scholes-formula}
+
+where
+
+$$
+d_1=
+\frac{\ln(S_0/K)+(r+\sigma^2/2)T}
+{\sigma\sqrt{T}},
+\qquad
+d_2=d_1-\sigma\sqrt{T},
+$$
+
+and $\Phi$ denotes the cumulative distribution function of the standard normal distribution.
+
+Standard Monte Carlo estimation is performed using 10,000 independent trajectories, each represented by 50 time intervals. The Metropolis–Hastings algorithm generates 10,000 chain states using a proposal standard deviation of $\beta=0.15$. Since the target distribution is known, the chain is initialised with a draw from this distribution, eliminating the need for a burn-in period in this particular experiment.
+
+The resulting option prices and their absolute deviations from the analytical benchmark are presented in @tbl-pricing-methods.
+
+| Method | Option Price | Absolute Error |
+| :-------------------: | :-----------: | :-----------: |
+| Black–Scholes | 10.4506 | 0.0000 |
+| Monte Carlo | 10.3655 | 0.0851 |
+| Metropolis–Hastings | 10.4008 | 0.0497 |
+
+: Comparison of analytical and numerical option prices under identical model parameters. {#tbl-pricing-methods}
+
+Both numerical estimates differ from the analytical price by less than 1%. While Metropolis–Hastings produces the smaller absolute error in this particular experiment, a single realisation is insufficient to establish the relative statistical efficiency of the two methods.
+
+For standard Monte Carlo, the independence of the simulated trajectories allows the statistical uncertainty of the estimator to be quantified through its estimated standard error,
+
+$$
+\widehat{\mathrm{SE}}(\widehat{C}_M)
+=
+\frac{s_Y}{\sqrt{M}},
+$$ {#eq-monte-carlo-standard-error}
+
+where $s_Y$ is the sample standard deviation of the discounted payoffs.
+
+The estimated standard error is 0.1458, yielding an approximate 95% confidence interval of $[10.0797,\,10.6512]$. The analytical Black–Scholes price lies within this interval, indicating that the observed discrepancy is consistent with the statistical uncertainty of the Monte Carlo estimator.
+
+The situation is different for Metropolis–Hastings. @fig-metropolis-hastings-trace displays the first 500 iterations of the Markov chain, illustrating the dependence between successive states.
+
+![First 500 iterations of the Metropolis–Hastings chain sampling the terminal log-price distribution. The dashed line represents the theoretical mean of the target distribution.](../notebooks-and-scripts/2-writings-and-essays/option-pricing/output/figures/metropolis-hastings-trace.png){#fig-metropolis-hastings-trace}
+
+The algorithm achieves an acceptance rate of 76.85%, while the discounted payoffs exhibit a lag-one autocorrelation of 0.8114. This substantial positive autocorrelation illustrates why the number of MCMC samples cannot be interpreted in the same way as the number of independent Monte Carlo samples.
+
+In particular, the standard error expression in @eq-monte-carlo-standard-error cannot be applied directly to the Metropolis–Hastings estimator without accounting for the dependence between observations.
+
+A further comparison is obtained by examining how both estimators evolve as the number of samples increases. Rather than repeating the simulations for each sample size, cumulative means are computed from the existing sequences of discounted payoffs.
+
+![Convergence of the Monte Carlo and Metropolis–Hastings estimators towards the analytical Black–Scholes benchmark. The horizontal axis is logarithmic.](../notebooks-and-scripts/2-writings-and-essays/option-pricing/output/figures/convergence-analysis.png){#fig-convergence-analysis}
+
+As shown in @fig-convergence-analysis, both numerical estimates approach the analytical benchmark as the sample size increases, although neither does so monotonically. Metropolis–Hastings exhibits greater fluctuations at smaller sample sizes in this experiment, consistent with the dependence observed in the Markov chain.
+
+These results illustrate an important computational trade-off. When direct sampling from the underlying distribution is available, introducing a Markov chain adds statistical dependence without offering a clear advantage. The interest in Metropolis–Hastings lies instead in its applicability to more general problems where direct sampling may not be feasible.
+
+## A Market Data Example
+
+The preceding experiment examined the numerical pricing methods under a prescribed set of model parameters. A natural extension is to consider how the same formulation can be applied when some of these parameters are estimated from observed market data.
+
+Daily prices for Apple Inc. (AAPL) throughout 2023 were obtained from Yahoo Finance. Adjusted closing prices were used to estimate historical volatility, accounting for corporate actions such as stock splits and dividend distributions.
+
+The daily logarithmic returns were computed as
+
+$$
+R_j
+=
+\ln\left(\frac{P_j}{P_{j-1}}\right),
+$$ {#eq-market-log-returns}
+
+where $P_j$ denotes the adjusted closing price on the $j$-th trading day.
+
+![Daily logarithmic returns of AAPL throughout 2023.](../notebooks-and-scripts/2-writings-and-essays/option-pricing/output/figures/market-log-returns.png){#fig-market-log-returns}
+
+The variability of the returns shown in @fig-market-log-returns provides the basis for estimating the annualised historical volatility,
+
+$$
+\widehat{\sigma}
+=
+s_R\sqrt{252},
+$$ {#eq-historical-volatility}
+
+where $s_R$ is the sample standard deviation of the daily logarithmic returns and 252 is the assumed number of trading days per year. The resulting annualised volatility is approximately 19.92%.
+
+The valuation date is 29 December 2023, the final trading day of the observation period. The unadjusted closing price on that date is taken as the spot price, while the strike price is set equal to the spot price, defining an at-the-money European call option. As in the controlled experiment, a maturity of one year and a constant risk-free interest rate of 5% are assumed.
+
+The resulting pricing inputs are summarised in @tbl-market-inputs.
+
+| Parameter | Symbol | Value |
+| :------------------------: | :------: | :--------------: |
+| Underlying Asset | — | AAPL |
+| Valuation Date | — | 29 December 2023 |
+| Spot Price (USD) | $S_0$ | 192.53 |
+| Strike Price (USD) | $K$ | 192.53 |
+| Time to Maturity (Years) | $T$ | 1.00 |
+| Risk-Free Rate | $r$ | 5.00% |
+| Annualised Volatility | $\sigma$ | 19.92% |
+
+: Pricing inputs for the European call option based on historical AAPL data and assumed contract parameters. {#tbl-market-inputs}
+
+The three pricing methods are evaluated using these parameters. The number of samples, time discretisation and Metropolis–Hastings proposal standard deviation remain unchanged from the controlled experiment.
+
+| Method | Option Price (USD) | Absolute Error (USD) |
+| :-------------------: | :----------------: | :------------------: |
+| Black–Scholes | 20.0643 | 0.0000 |
+| Monte Carlo | 19.8998 | 0.1646 |
+| Metropolis–Hastings | 20.1993 | 0.1350 |
+
+: Comparison of option prices obtained using market-derived inputs and assumed contract parameters. {#tbl-market-comparison}
+
+As shown in @tbl-market-comparison, both numerical estimates remain within 1% of the analytical Black–Scholes price. The transition from prescribed model parameters to inputs estimated from historical observations requires no modification to the underlying numerical methods.
+
+These results should not, however, be interpreted as an empirical validation of the Black–Scholes model. Historical volatility is used as a proxy for future volatility, the risk-free interest rate is assumed, and dividend payments are not explicitly incorporated into the pricing model. Furthermore, the option prices are compared against an analytical benchmark rather than observed option quotations.
+
+The example therefore illustrates the application of the numerical formulation using market-derived inputs, while preserving the distinction between numerical accuracy and the empirical adequacy of the pricing model itself.
+
+## Discussion and Final Remarks
+
+The path integral formulation offers a different way of looking at a familiar pricing problem. Within the Black–Scholes framework, the differential equation, the operator representation, the path integral and the risk-neutral expectation are mathematically equivalent. Each representation, however, provides a different perspective on the problem and suggests different ways of approaching its solution.
+
+For European call options, the path integral can be evaluated analytically because the underlying dynamics lead to Gaussian transitions and the payoff depends only on the terminal asset price. From a computational perspective, this makes direct Monte Carlo sampling particularly convenient. Introducing a Markov chain in this setting adds statistical dependence and computational complexity without addressing an underlying sampling difficulty.
+
+The numerical experiments illustrate this distinction. Although both methods produce estimates close to the analytical benchmark, the dependence between successive Metropolis–Hastings samples changes the statistical properties of the estimator. The accuracy of an individual estimate should therefore not be confused with the efficiency of the sampling procedure.
+
+The scope of the numerical analysis is deliberately limited. While standard Monte Carlo is implemented through the simulation of complete asset price trajectories, Metropolis–Hastings is applied only to the terminal log-price distribution. The results consequently do not establish how the latter method would perform when sampling entire trajectories or when applied to more general stochastic dynamics.
+
+The distinction between numerical accuracy and model adequacy is equally important. Even an exact evaluation of the path integral remains subject to the assumptions of the underlying financial model. Constant volatility, constant interest rates and geometric Brownian motion provide mathematical tractability, but constitute simplifications of actual market behaviour.
+
+The broader interest of path integrals emerges when these simplifying conditions no longer lead to analytically tractable problems. Path-dependent payoffs, alternative stochastic dynamics and higher-dimensional pricing problems provide settings in which numerical integration and more general sampling strategies become relevant. Whether MCMC offers a computational advantage in such settings depends on the structure of the problem.
+
+Ultimately, the connection between quantum mechanics and quantitative finance illustrates how a mathematical formulation can retain its usefulness beyond the discipline in which it originated. The contribution of the path integral perspective is not a new price for a familiar European option, but a framework through which more general valuation problems can be formulated and approached computationally.
+
+## Implementation Resources
+
+The numerical implementation accompanying this essay includes asset price simulation, standard Monte Carlo estimation, Metropolis–Hastings sampling, statistical diagnostics, convergence analysis and the market data example. The complete implementation and numerical results are available in the following Python notebook.
+
+[<i class="bi bi-journal-code" aria-hidden="true"></i> Option pricing implementation](../notebooks-and-scripts/2-writings-and-essays/option-pricing/option-pricing.html)
+
+## Further Reading
+
+The accompanying technical notes provide a more detailed mathematical treatment of the path integral formulation, covering its origins in quantum mechanics, the analytical derivation of the Black–Scholes propagator through operator methods and functional integration, and its connection with risk-neutral valuation. The notes also discuss numerical integration and Markov Chain Monte Carlo methods.
+
+[<i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Option Pricing with Path Integrals — Technical Notes](../technical-notes/option-pricing/option-pricing.pdf)
+

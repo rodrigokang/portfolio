@@ -1,0 +1,6 @@
+Parameter,Symbol,Value
+Initial Asset Price,S0,100.0
+Strike Price,K,100.0
+Time to Maturity,T,1.0
+Risk-Free Rate,r,0.05
+Volatility,sigma,0.2

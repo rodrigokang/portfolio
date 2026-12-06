@@ -1,0 +1,3030 @@
+---
+title: "Option Pricing with Path Integrals"
+subtitle: "Technical Notes"
+
+author: "Rodrigo Kang"
+
+lang: en
+
+bibliography: references.bib
+csl: ieee.csl
+
+nocite: |
+  @black1973pricing
+  @merton1973theory
+  @linetsky1997path
+  @feynman2010quantum
+  @wiener1921average
+  @dash1989path
+  @ziemann2021physics
+  @capuozzo2021path
+  @devreese2010path
+  @montagna2002path
+  @baaquie2007quantum
+  @cowan1998statistical
+  @sakurai1995modern
+  @burden2011numerical
+  @press2007numerical
+  @rubinstein2016simulation
+
+format:
+  pdf:
+    pdf-engine: xelatex
+
+    mainfont: "TeX Gyre Pagella"
+    sansfont: "TeX Gyre Pagella"
+    monofont: "TeX Gyre Pagella"
+
+    fontsize: 11pt
+    linestretch: 1.15
+
+    geometry:
+      - margin=2.8cm
+
+    toc: true
+    toc-depth: 6
+
+    number-sections: true
+    number-depth: 3
+    number-equations: true
+
+    colorlinks: true
+
+    fig-cap-location: bottom
+    tbl-cap-location: bottom
+
+    code-line-numbers: true
+    code-overflow: wrap
+    code-block-font-size: \scriptsize
+
+editor: visual
+---
+
+# Introduction
+
+These notes present the path integral formulation of option pricing, with a particular focus on European call options under the Black–Scholes framework. Their purpose is to document the mathematical ideas and derivations that connect stochastic processes, partial differential equations and functional integrals into a unified pricing framework.
+
+Rather than providing a comprehensive review of the subject, these notes focus on the concepts and derivations that I found most useful for understanding the path integral approach. Wherever possible, mathematical developments are accompanied by their underlying intuition.
+
+The exposition begins with an introduction to path integrals in quantum mechanics and their connection to Green's functions. This framework is then transferred to quantitative finance, where the Black–Scholes propagator is derived analytically using both operator methods and functional integration. The equivalence between these representations leads naturally to the risk-neutral valuation formula.
+
+The final section discusses numerical integration methods, with particular attention to standard Monte Carlo, importance sampling and the Metropolis–Hastings algorithm. The accompanying essay and computational implementation illustrate the application of these methods to option pricing.
+
+
+# Path Integrals in Quantum Mechanics
+
+Before introducing path integrals in option pricing, it is useful to review how they arise in quantum mechanics. Although the financial application leads to a diffusion equation rather than an equation describing quantum mechanical evolution, the two problems share a similar mathematical structure when quantum evolution is expressed in imaginary time.
+
+Throughout this section, we consider a non-relativistic quantum system with a single degree of freedom. The state of the system belongs to a Hilbert space $\mathcal{H}$ and is represented in position space by a wave function $\psi(x,t)$, whose time evolution is governed by the Schrödinger equation
+
+$$
+i\hbar\frac{\partial\psi}{\partial t}
+=
+\hat{H}\psi,
+$$ {#eq-schrodinger-equation}
+
+where $\hat{H}$ denotes the Hamiltonian operator.
+
+Suppose that the wave function $\psi(x,t_i)$ is known at an initial time $t_i$. Solving @eq-schrodinger-equation amounts to determining the wave function at a later time $t_f$. Instead of solving the partial differential equation directly, we introduce a function that propagates the initial state forward in time.
+
+If $K(x_f,t_f;x_i,t_i)$ denotes the transition amplitude between an initial position $x_i$ at time $t_i$ and a final position $x_f$ at time $t_f$, the wave function at the final time can be written as
+
+$$
+\psi(x_f,t_f)
+=
+\int_{-\infty}^{\infty}
+K(x_f,t_f;x_i,t_i)\,
+\psi(x_i,t_i)\,
+dx_i.
+$$ {#eq-propagator-integral}
+
+The function $K(x_f,t_f;x_i,t_i)$ is known as the **propagator**. It is closely related to the Green's function of the Schrödinger equation. Once the propagator is known, the time evolution of the quantum system follows directly from @eq-propagator-integral. Consequently, the central problem becomes finding an explicit expression for $K$.
+
+
+## The Time-Evolution Operator
+
+The path integral formulation developed by Feynman begins by expressing the propagator in terms of the quantum mechanical time-evolution operator. In the Schrödinger picture, the wave function in the position representation is given by
+
+$$
+\psi(x_f,t_f)
+=
+\langle x_f|\psi;t_f\rangle,
+$$ {#eq-wave-function-coordinate}
+
+where $|x_f\rangle$ denotes a generalised eigenstate of the position operator.
+
+The quantum state at time $t_f$ is related to the state at time $t_i$ through the time-evolution operator,
+
+$$
+|\psi;t_f\rangle
+=
+\hat{U}(t_f,t_i)\,
+|\psi;t_i\rangle,
+$$ {#eq-time-evolution-operator}
+
+which immediately gives
+
+$$
+\begin{aligned}
+\psi(x_f,t_f)
+&=
+\langle x_f|\hat{U}(t_f,t_i)|\psi;t_i\rangle \\
+&=
+\int_{-\infty}^{\infty}
+dx_i\,
+\langle x_f|
+\hat{U}(t_f,t_i)
+|x_i\rangle
+\,
+\psi(x_i,t_i).
+\end{aligned}
+$$ {#eq-wave-function-evolution}
+
+Comparing @eq-wave-function-evolution with @eq-propagator-integral, we identify the propagator as the matrix element of the time-evolution operator,
+
+$$
+K(x_f,t_f;x_i,t_i)
+=
+\langle x_f|
+\hat{U}(t_f,t_i)
+|x_i\rangle.
+$$ {#eq-propagator-definition}
+
+The propagator therefore represents a transition amplitude between two position eigenstates at different times. It is generally a complex-valued quantity and should not be interpreted directly as a probability density.
+
+For a time-independent Hamiltonian, the time-evolution operator takes the exponential form
+
+$$
+\hat{U}(t_f,t_i)
+=
+\exp\!\left(
+-\frac{i}{\hbar}
+\hat{H}(t_f-t_i)
+\right),
+$$ {#eq-time-evolution-exponential}
+
+and consequently,
+
+$$
+K(x_f,t_f;x_i,t_i)
+=
+\left\langle
+x_f
+\left|
+\exp\!\left(
+-\frac{i}{\hbar}
+\hat{H}(t_f-t_i)
+\right)
+\right|
+x_i
+\right\rangle.
+$$ {#eq-propagator-exponential}
+
+This expression provides the starting point for Feynman's path integral formulation. The following sections develop an alternative representation of @eq-propagator-exponential in terms of contributions from all possible trajectories connecting the initial and final positions.
+
+## Constructing the Path Integral
+
+The next step is to evaluate the propagator given in @eq-propagator-exponential. Following Feynman's original construction, the idea is to decompose the time evolution into a sequence of short time intervals and then take the continuum limit.
+
+Assume that the time interval between $t_i$ and $t_f$ is divided into $N$ equal subintervals,
+
+$$
+\Delta t=\frac{t_f-t_i}{N},
+$$
+
+so that the time-evolution operator can be written as
+
+$$
+\exp\!\left(
+-\frac{i}{\hbar}\hat{H}(t_f-t_i)
+\right)
+=
+\prod_{k=1}^{N}
+\exp\!\left(
+-\frac{i}{\hbar}\hat{H}\Delta t
+\right).
+$$ {#eq-time-slicing}
+
+Consequently,
+
+$$
+\langle x_f|
+e^{-\frac{i}{\hbar}\hat{H}(t_f-t_i)}
+|x_i\rangle
+=
+\left\langle
+x_f
+\left|
+\prod_{k=1}^{N}
+e^{-\frac{i}{\hbar}\hat{H}\Delta t}
+\right|
+x_i
+\right\rangle.
+$$ {#eq-propagator-time-slicing}
+
+The advantage of this representation is that each elementary evolution operator acts over a short time interval. To separate these operators, we repeatedly insert the completeness relation associated with the position eigenstates,
+
+$$
+\hat{I}
+=
+\int_{-\infty}^{\infty}
+dx\,
+|x\rangle
+\langle x|.
+$$ {#eq-position-completeness}
+
+After inserting this identity between every pair of consecutive operators, the propagator becomes
+
+$$
+\begin{aligned}
+&
+\langle x_f|
+e^{-\frac{i}{\hbar}\hat{H}(t_f-t_i)}
+|x_i\rangle
+\\
+&=
+\int
+dx_1\cdots dx_{N-1}
+\prod_{j=0}^{N-1}
+\left\langle
+x_{j+1}
+\left|
+e^{-\frac{i}{\hbar}\hat{H}\Delta t}
+\right|
+x_j
+\right\rangle,
+\end{aligned}
+$$ {#eq-discrete-propagator}
+
+where all intermediate positions are integrated over the real line and
+
+$$
+x_0=x_i,
+\qquad
+x_N=x_f.
+$$
+
+@eq-discrete-propagator expresses the full propagator as an integral over products of elementary transition amplitudes. Each sequence of intermediate positions represents a discretised trajectory connecting the initial and final states.
+
+The remaining task is to determine the matrix element associated with a single time step.
+
+To proceed, we assume that the Hamiltonian has the standard form
+
+$$
+\hat{H}(\hat{p},\hat{x})
+=
+\frac{\hat{p}^{\,2}}{2m}
++
+V(\hat{x}),
+$$ {#eq-standard-hamiltonian}
+
+where $m$ denotes the mass of the particle and $V$ is its potential energy.
+
+The kinetic and potential energy operators do not generally commute. However, the Baker–Campbell–Hausdorff formula motivates the following first-order approximation for sufficiently small $\Delta t$:
+
+$$
+e^{-\frac{i}{\hbar}\hat{H}\Delta t}
+\approx
+e^{-\frac{i}{\hbar}\frac{\hat{p}^{\,2}}{2m}\Delta t}
+\,
+e^{-\frac{i}{\hbar}V(\hat{x})\Delta t}.
+$$ {#eq-bch-approximation}
+
+Formally, the leading correction is of order $\mathcal{O}(\Delta t^2)$ and involves the commutator between the kinetic and potential energy operators. Under the conditions of the Trotter product formula, the composition of these approximate evolution operators recovers the exact time evolution in the continuum limit.
+
+The kinetic term is naturally expressed in the momentum basis, while the potential term is diagonal in the position basis. This suggests introducing the momentum completeness relation,
+
+$$
+\hat{I}
+=
+\int_{-\infty}^{\infty}
+dp\,
+|p\rangle
+\langle p|,
+$$ {#eq-momentum-completeness}
+
+together with the position-momentum overlap,
+
+$$
+\langle x|p\rangle
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+e^{\frac{i}{\hbar}px}.
+$$ {#eq-position-momentum-overlap}
+
+Using @eq-bch-approximation, the elementary propagator can be approximated by
+
+$$
+\begin{aligned}
+&
+\left\langle
+x_{j+1}
+\left|
+e^{-\frac{i}{\hbar}\hat{H}\Delta t}
+\right|
+x_j
+\right\rangle
+\\
+&\approx
+\int_{-\infty}^{\infty}
+dp_j\,
+\langle x_{j+1}|p_j\rangle
+\langle p_j|x_j\rangle
+\\
+&\qquad\times
+\exp\left[
+-\frac{i\Delta t}{\hbar}
+\left(
+\frac{p_j^2}{2m}
++
+V(x_j)
+\right)
+\right].
+\end{aligned}
+$$
+
+The product of the position-momentum overlaps is
+
+$$
+\langle x_{j+1}|p_j\rangle
+\langle p_j|x_j\rangle
+=
+\frac{1}{2\pi\hbar}
+\exp\left[
+\frac{i}{\hbar}
+p_j(x_{j+1}-x_j)
+\right].
+$$
+
+Substituting this expression into the elementary propagator gives
+
+$$
+\begin{aligned}
+&
+\left\langle
+x_{j+1}
+\left|
+e^{-\frac{i}{\hbar}\hat{H}\Delta t}
+\right|
+x_j
+\right\rangle
+\\
+&\approx
+\int_{-\infty}^{\infty}
+\frac{dp_j}{2\pi\hbar}
+\exp\left[
+\frac{i}{\hbar}
+\left(
+p_j
+\frac{x_{j+1}-x_j}{\Delta t}
+-
+H(p_j,x_j)
+\right)
+\Delta t
+\right],
+\end{aligned}
+$$ {#eq-infinitesimal-propagator}
+
+where
+
+$$
+H(p,x)
+=
+\frac{p^2}{2m}
++
+V(x)
+$$ {#eq-classical-hamiltonian}
+
+is the classical Hamiltonian corresponding to the quantum operator in @eq-standard-hamiltonian.
+
+@eq-infinitesimal-propagator is the key result of the discretisation procedure. It expresses each elementary transition amplitude as an integral over momentum and provides the building block from which the path integral formulation naturally emerges.
+
+
+## The Phase-Space Path Integral
+
+Substituting the elementary propagator given in @eq-infinitesimal-propagator into the discrete representation of the propagator in @eq-discrete-propagator and taking the continuum limit yields
+
+$$
+\begin{aligned}
+K(x_f,t_f;x_i,t_i)
+=
+&
+\lim_{N\rightarrow\infty}
+\int
+dx_1\cdots dx_{N-1}
+\int
+\frac{dp_0}{2\pi\hbar}
+\cdots
+\frac{dp_{N-1}}{2\pi\hbar}
+\\[0.3cm]
+&
+\exp\left[
+\frac{i}{\hbar}
+\sum_{j=0}^{N-1}
+\Delta t
+\left(
+p_j
+\frac{x_{j+1}-x_j}{\Delta t}
+-
+H(p_j,x_j)
+\right)
+\right].
+\end{aligned}
+$$ {#eq-discrete-phase-space}
+
+At this stage, the exponent has the structure of a discretised classical action. As the number of time slices increases indefinitely,
+
+$$
+N\rightarrow\infty,
+\qquad
+\Delta t\rightarrow0,
+$$
+
+the discrete position and momentum variables are formally associated with continuous trajectories,
+
+$$
+x_j
+\longrightarrow
+x(t),
+\qquad
+p_j
+\longrightarrow
+p(t).
+$$
+
+For sufficiently smooth trajectories, the finite difference converges to the corresponding time derivative,
+
+$$
+\frac{x_{j+1}-x_j}{\Delta t}
+\longrightarrow
+\dot{x}(t)
+=
+\frac{dx}{dt}.
+$$
+
+The summation in the exponent can therefore be formally expressed in the continuum notation as
+
+$$
+\sum_{j=0}^{N-1}
+\Delta t
+\left(
+p_j
+\frac{x_{j+1}-x_j}{\Delta t}
+-
+H(p_j,x_j)
+\right)
+\longrightarrow
+\int_{t_i}^{t_f}
+dt
+\left[
+p(t)\dot{x}(t)
+-
+H(p(t),x(t))
+\right].
+$$ {#eq-riemann-limit}
+
+This naturally motivates the definition of the classical action in Hamiltonian form,
+
+$$
+S[p,x]
+=
+\int_{t_i}^{t_f}
+dt\,
+\left[
+p(t)\dot{x}(t)
+-
+H(p(t),x(t))
+\right].
+$$ {#eq-hamiltonian-action}
+
+The action is a functional: it assigns a scalar value to a given trajectory in phase space rather than to an individual point.
+
+Likewise, the multiple integrals over intermediate positions and momenta are formally represented by the functional integration measure
+
+$$
+\mathcal D x\,\mathcal D p
+=
+\lim_{N\rightarrow\infty}
+\left(
+\prod_{k=1}^{N-1}
+dx_k
+\right)
+\left(
+\prod_{j=0}^{N-1}
+\frac{dp_j}{2\pi\hbar}
+\right).
+$$ {#eq-phase-space-measure}
+
+The position variables satisfy the boundary conditions $x(t_i)=x_i$ and $x(t_f)=x_f$, while the momentum variables are integrated without fixed endpoint conditions.
+
+The resulting expression is Feynman's phase-space path integral representation of the propagator,
+
+$$
+K(x_f,t_f;x_i,t_i)
+=
+\int
+\mathcal D x\,
+\mathcal D p\;
+\exp\left(
+\frac{i}{\hbar}
+S[p,x]
+\right).
+$$ {#eq-phase-space-path-integral}
+
+It is important to recognise that the functional measure and the continuum action appearing in @eq-phase-space-path-integral are formal representations of the time-sliced expression in @eq-discrete-phase-space. The paths contributing to the functional integral need not be differentiable in the ordinary sense, so the continuum notation should not be interpreted as requiring a pointwise time derivative along every trajectory.
+
+@eq-phase-space-path-integral is one of the central results of the path integral formulation. Rather than determining the evolution of the system by solving a differential equation directly, the propagator is represented as a sum of contributions from trajectories in phase space connecting the prescribed initial and final positions. Each contribution is weighted by a complex phase determined by the action.
+
+For Hamiltonians that are quadratic in the momentum, the momentum integrations can be performed analytically. This leads to an equivalent formulation involving only trajectories in configuration space.
+
+## From Phase Space to Configuration Space
+
+The phase-space formulation derived in @eq-phase-space-path-integral involves integrations over both position and momentum variables. For Hamiltonians that are quadratic in the momentum, the momentum integrations can be performed analytically, leaving an equivalent path integral that depends only on the particle trajectory.
+
+To simplify the notation, define
+
+$$
+\Delta x_j=x_{j+1}-x_j,
+$$
+
+and consider the momentum integral associated with a single time slice,
+
+$$
+I(\Delta x_j)
+=
+\int_{-\infty}^{\infty}
+\frac{dp_j}{2\pi\hbar}
+\exp\left[
+\frac{i}{\hbar}
+\left(
+p_j\Delta x_j
+-
+\Delta t\frac{p_j^2}{2m}
+-
+\Delta t V(x_j)
+\right)
+\right].
+$$ {#eq-momentum-integral}
+
+The exponent is quadratic in $p_j$. Completing the square gives
+
+$$
+\begin{aligned}
+&
+-\frac{\Delta t}{2m}p_j^2
++
+\Delta x_j\,p_j
+-
+\Delta t V(x_j)
+\\
+&=
+-\frac{\Delta t}{2m}
+\left(
+p_j-\frac{m\Delta x_j}{\Delta t}
+\right)^2
++
+\frac{m(\Delta x_j)^2}{2\Delta t}
+-
+\Delta t V(x_j).
+\end{aligned}
+$$ {#eq-completing-the-square}
+
+Introducing the shifted momentum variable
+
+$$
+q_j
+=
+p_j-\frac{m\Delta x_j}{\Delta t},
+$$
+
+the momentum integral can be rewritten as
+
+$$
+\begin{aligned}
+I(\Delta x_j)
+=
+&
+\exp\left[
+\frac{i}{\hbar}
+\left(
+\frac{m(\Delta x_j)^2}{2\Delta t}
+-
+\Delta t V(x_j)
+\right)
+\right]
+\\
+&
+\times
+\int_{-\infty}^{\infty}
+\frac{dq_j}{2\pi\hbar}
+\exp\left(
+-\frac{i\Delta t}{2m\hbar}q_j^2
+\right).
+\end{aligned}
+$$
+
+The remaining integral is an oscillatory Gaussian integral, also known as a Fresnel integral. Unlike an ordinary Gaussian integral, it is not absolutely convergent. Its value can be obtained by introducing a positive damping parameter $\varepsilon$ and subsequently taking the limit $\varepsilon\rightarrow0^+$.
+
+For $a>0$,
+
+$$
+\begin{aligned}
+\int_{-\infty}^{\infty}
+e^{-iaq^2}\,dq
+&=
+\lim_{\varepsilon\rightarrow0^+}
+\int_{-\infty}^{\infty}
+e^{-(\varepsilon+ia)q^2}\,dq
+\\
+&=
+\lim_{\varepsilon\rightarrow0^+}
+\sqrt{\frac{\pi}{\varepsilon+ia}}
+\\
+&=
+\sqrt{\frac{\pi}{a}}\,
+e^{-i\pi/4}.
+\end{aligned}
+$$
+
+Taking $a=\Delta t/(2m\hbar)$ allows the momentum integral to be evaluated analytically,
+
+$$
+I(\Delta x_j)
+=
+\sqrt{\frac{m}{2\pi i\hbar\Delta t}}
+\exp\left[
+\frac{i\Delta t}{\hbar}
+\left(
+\frac{m}{2}
+\left(
+\frac{\Delta x_j}{\Delta t}
+\right)^2
+-
+V(x_j)
+\right)
+\right].
+$$ {#eq-gaussian-integral}
+
+Substituting @eq-gaussian-integral into @eq-discrete-phase-space removes all momentum integrations,
+
+$$
+\begin{aligned}
+K(x_f,t_f;x_i,t_i)
+=
+&
+\lim_{N\rightarrow\infty}
+\int
+dx_1\cdots dx_{N-1}
+\left(
+\frac{m}{2\pi i\hbar\Delta t}
+\right)^{N/2}
+\\[0.3cm]
+&
+\exp\left[
+\frac{i\Delta t}{\hbar}
+\sum_{j=0}^{N-1}
+\left(
+\frac{m}{2}
+\left(
+\frac{\Delta x_j}{\Delta t}
+\right)^2
+-
+V(x_j)
+\right)
+\right].
+\end{aligned}
+$$ {#eq-discrete-configuration-path-integral}
+
+The expression in the exponent now depends exclusively on the position variables and their increments. In the continuum notation, the discretised action is formally expressed as
+
+$$
+\sum_{j=0}^{N-1}
+\Delta t
+\left(
+\frac{m}{2}
+\left(
+\frac{\Delta x_j}{\Delta t}
+\right)^2
+-
+V(x_j)
+\right)
+\longrightarrow
+\int_{t_i}^{t_f}
+L(x,\dot{x})\,dt,
+$$ {#eq-lagrangian-limit}
+
+where
+
+$$
+L(x,\dot{x})
+=
+\frac{m}{2}\dot{x}^{\,2}
+-
+V(x)
+$$ {#eq-lagrangian}
+
+is the classical Lagrangian.
+
+The corresponding Lagrangian action is therefore
+
+$$
+S[x]
+=
+\int_{t_i}^{t_f}
+L(x,\dot{x})\,dt.
+$$ {#eq-lagrangian-action}
+
+Similarly, the integration over the intermediate positions and the associated normalisation factors are formally combined into the configuration-space integration measure,
+
+$$
+\mathcal D x
+=
+\lim_{N\rightarrow\infty}
+\left(
+\frac{m}{2\pi i\hbar\Delta t}
+\right)^{N/2}
+\prod_{k=1}^{N-1}
+dx_k.
+$$ {#eq-configuration-measure}
+
+The propagator can therefore be written entirely in terms of trajectories in configuration space,
+
+$$
+K(x_f,t_f;x_i,t_i)
+=
+\int
+\mathcal D x\;
+\exp\left(
+\frac{i}{\hbar}S[x]
+\right),
+$$ {#eq-configuration-path-integral}
+
+where the integration is restricted to trajectories satisfying the boundary conditions
+
+$$
+x(t_i)=x_i,
+\qquad
+x(t_f)=x_f.
+$$
+
+As in the phase-space formulation, the continuum expression in @eq-configuration-path-integral should be understood through its time-sliced representation in @eq-discrete-configuration-path-integral. The functional measure is a formal notation for the limiting integration procedure rather than an ordinary measure over differentiable trajectories.
+
+@eq-configuration-path-integral is the configuration-space version of Feynman's path integral. Rather than following a single classical trajectory, the propagator is obtained by combining contributions from trajectories connecting the prescribed initial and final positions. Each trajectory contributes through a complex phase determined by its action.
+
+This representation establishes the connection between the differential equation governing quantum mechanical evolution and an integral formulation based on trajectories. In the following section, a related construction is developed for the Black–Scholes equation, where the oscillatory phase factors are replaced by real, positive weights associated with a diffusion process.
+
+# Path Integrals in Option Pricing
+
+The mathematical framework developed in the previous section can now be transferred to quantitative finance. The connection is based on the observation that, after a suitable change of variables, the Black–Scholes equation exhibits a mathematical structure analogous to that of the Schrödinger equation in imaginary time. This correspondence makes it possible to reinterpret option pricing as a propagation problem and introduce a path integral representation.
+
+Throughout this section, we consider a European call option written on a non-dividend-paying asset with price $S$. Under the Black–Scholes assumptions, the option price $C(S,t)$ satisfies the partial differential equation
+
+$$
+\frac{\partial C}{\partial t}
++
+\frac12\sigma^2S^2
+\frac{\partial^2C}{\partial S^2}
++
+rS
+\frac{\partial C}{\partial S}
+-
+rC
+=
+0,
+$$ {#eq-black-scholes-pde}
+
+where $r$ denotes the continuously compounded risk-free interest rate and $\sigma$ is the volatility of the underlying asset. Both parameters are assumed to be constant.
+
+Introducing the logarithmic variable
+
+$$
+x=\ln S,
+$$ {#eq-log-price}
+
+and expressing the option price in logarithmic coordinates, the derivatives with respect to $S$ become
+
+$$
+\frac{\partial C}{\partial S}
+=
+\frac1S
+\frac{\partial C}{\partial x},
+$$
+
+and
+
+$$
+\begin{aligned}
+\frac{\partial^2C}{\partial S^2}
+&=
+\frac{\partial}{\partial S}
+\left(
+\frac1S
+\frac{\partial C}{\partial x}
+\right)
+\\
+&=
+-\frac1{S^2}
+\frac{\partial C}{\partial x}
++
+\frac1{S^2}
+\frac{\partial^2C}{\partial x^2}.
+\end{aligned}
+$$ {#eq-log-price-derivatives}
+
+Substituting these expressions into @eq-black-scholes-pde gives
+
+$$
+\frac{\partial C}{\partial t}
++
+\frac12\sigma^2
+\frac{\partial^2C}{\partial x^2}
++
+\left(
+r-\frac{\sigma^2}{2}
+\right)
+\frac{\partial C}{\partial x}
+-
+rC
+=
+0.
+$$ {#eq-black-scholes-log}
+
+The logarithmic transformation removes the dependence of the differential coefficients on the underlying asset price. Rearranging terms gives
+
+$$
+\frac{\partial C}{\partial t}
+=
+\hat H_{\mathrm{BS}}\,C,
+$$ {#eq-black-scholes-hamiltonian-form}
+
+where
+
+$$
+\hat H_{\mathrm{BS}}
+=
+-\frac12\sigma^2
+\frac{\partial^2}{\partial x^2}
++
+\left(
+\frac{\sigma^2}{2}-r
+\right)
+\frac{\partial}{\partial x}
++
+r
+$$ {#eq-black-scholes-hamiltonian}
+
+is known as the **Black–Scholes Hamiltonian**.
+
+Unlike a conventional quantum mechanical Hamiltonian, $\hat H_{\mathrm{BS}}$ is not generally self-adjoint under the standard inner product. Nevertheless, its differential structure allows many of the operator methods developed in quantum mechanics to be adapted to the financial setting.
+
+
+## A Quantum Mechanical Interpretation
+
+Writing the pricing equation in the form of @eq-black-scholes-hamiltonian-form reveals a mathematical analogy with quantum mechanics. To establish this correspondence, consider the time-dependent Schrödinger equation,
+
+$$
+i\hbar
+\frac{\partial\psi}{\partial t}
+=
+\hat H\psi.
+$$
+
+Introducing an imaginary-time variable $u$ through the transformation
+
+$$
+t
+\longrightarrow
+-iu,
+$$ {#eq-wick-rotation}
+
+commonly known as a **Wick rotation**, gives
+
+$$
+\hbar
+\frac{\partial\psi}{\partial u}
+=
+-\hat H\psi,
+$$
+
+or, equivalently,
+
+$$
+\frac{\partial\psi}{\partial u}
+=
+-\frac1\hbar\hat H\psi.
+$$
+
+For a Hamiltonian of the form introduced in @eq-standard-hamiltonian, this transformation converts the Schrödinger equation into an equation of diffusion type.
+
+In option pricing, it is natural to introduce the time remaining until maturity,
+
+$$
+\tau=T-t,
+$$ {#eq-time-to-maturity}
+
+where $T$ denotes the maturity date.
+
+Since
+
+$$
+\frac{\partial}{\partial t}
+=
+-\frac{\partial}{\partial\tau},
+$$
+
+the Black–Scholes equation in operator form becomes
+
+$$
+\frac{\partial C}{\partial\tau}
+=
+-\hat H_{\mathrm{BS}}\,C.
+$$
+
+The two equations now exhibit an analogous mathematical structure. In both cases, evolution is governed by an exponential operator with a real exponent involving the corresponding Hamiltonian.
+
+If $F(x)$ denotes the payoff function expressed in logarithmic coordinates, the terminal condition of the pricing problem is
+
+$$
+C(x,T)=F(x).
+$$
+
+For a European call option with strike price $K$,
+
+$$
+F(x)=\max(e^x-K,0).
+$$
+
+Since the Black–Scholes Hamiltonian is independent of time, the solution can formally be written as
+
+$$
+C(x,t)
+=
+e^{-\tau\hat H_{\mathrm{BS}}}
+F(x).
+$$
+
+Following the operator construction developed in quantum mechanics, we may introduce a propagator by expressing the action of the exponential operator in position space. Inserting the completeness relation gives
+
+$$
+C(x,t)
+=
+\int_{-\infty}^{\infty}
+K_{\mathrm{BS}}(x_T,T;x,t)\,
+F(x_T)\,
+dx_T,
+$$ {#eq-black-scholes-propagator}
+
+where
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\left\langle
+x
+\left|
+e^{-\tau\hat H_{\mathrm{BS}}}
+\right|
+x_T
+\right\rangle.
+$$ {#eq-black-scholes-propagator-definition}
+
+The order of the arguments in the matrix element reflects the structure of the pricing problem. The terminal payoff is known at maturity, and the operator propagates this information backwards to the valuation date.
+
+Although its mathematical role is analogous to that of the quantum mechanical propagator, its interpretation is different. Rather than representing a complex transition amplitude, the Black–Scholes propagator corresponds to a discounted transition density under the risk-neutral measure.
+
+Our next goal is to derive an explicit analytical expression for @eq-black-scholes-propagator-definition. We begin with a direct operator-based calculation before recovering the same result using the path integral formalism.
+
+
+## Deriving the Black–Scholes Propagator
+
+Having introduced the Black–Scholes propagator, the next step is to obtain an explicit analytical expression. The strategy closely parallels the derivation presented in quantum mechanics: rather than evaluating the operator exponential directly, we first express it in a basis where the Hamiltonian acts diagonally.
+
+We introduce a Fourier basis with the normalisation convention
+
+$$
+\langle x|p\rangle
+=
+\frac{e^{ipx}}{\sqrt{2\pi}},
+$$
+
+where $p$ is the Fourier variable conjugate to the log-price $x$. In contrast to the momentum variable introduced in quantum mechanics, it has no physical momentum interpretation.
+
+With this convention, the corresponding completeness relation is
+
+$$
+\hat I
+=
+\int_{-\infty}^{\infty}
+dp\,
+|p\rangle
+\langle p|,
+$$ {#eq-momentum-completeness-bs}
+
+which, when inserted into @eq-black-scholes-propagator-definition, gives
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\int_{-\infty}^{\infty}
+dp\,
+\langle x|
+e^{-\tau\hat H_{\mathrm{BS}}}
+|p\rangle
+\langle p|x_T\rangle.
+$$ {#eq-black-scholes-propagator-momentum}
+
+The plane waves are generalised eigenfunctions of the differential operators appearing in the Black–Scholes Hamiltonian. In particular,
+
+$$
+\frac{\partial}{\partial x}
+e^{ipx}
+=
+ip\,e^{ipx},
+$$
+
+and
+
+$$
+\frac{\partial^2}{\partial x^2}
+e^{ipx}
+=
+-p^2e^{ipx}.
+$$
+
+Consequently, the action of the Black–Scholes Hamiltonian on a plane wave is
+
+$$
+\hat H_{\mathrm{BS}}
+e^{ipx}
+=
+\left[
+\frac{\sigma^2p^2}{2}
++
+i\left(
+\frac{\sigma^2}{2}-r
+\right)p
++
+r
+\right]
+e^{ipx}.
+$$ {#eq-black-scholes-plane-wave}
+
+Since the plane waves are generalised eigenfunctions of the Hamiltonian, the exponential operator acts multiplicatively,
+
+$$
+e^{-\tau\hat H_{\mathrm{BS}}}
+e^{ipx}
+=
+\exp\left[
+-\tau
+\left(
+\frac{\sigma^2p^2}{2}
++
+i\left(
+\frac{\sigma^2}{2}-r
+\right)p
++
+r
+\right)
+\right]
+e^{ipx}.
+$$ {#eq-black-scholes-operator-action}
+
+It follows that
+
+$$
+\begin{aligned}
+&
+\langle x|
+e^{-\tau\hat H_{\mathrm{BS}}}
+|p\rangle
+\\
+&=
+\frac{e^{ipx}}{\sqrt{2\pi}}
+\exp\left[
+-\tau
+\left(
+\frac{\sigma^2p^2}{2}
++
+i\left(
+\frac{\sigma^2}{2}-r
+\right)p
++
+r
+\right)
+\right].
+\end{aligned}
+$$
+
+Using the conjugate Fourier overlap,
+
+$$
+\langle p|x_T\rangle
+=
+\frac{e^{-ipx_T}}{\sqrt{2\pi}},
+$$
+
+and substituting these expressions into @eq-black-scholes-propagator-momentum leads to
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\int_{-\infty}^{\infty}
+\frac{dp}{2\pi}
+\exp\left[
+-\tau
+\left(
+\frac{\sigma^2p^2}{2}
++
+i\left(
+\frac{\sigma^2}{2}-r
+\right)p
++
+r
+\right)
++
+ip(x-x_T)
+\right].
+$$ {#eq-black-scholes-gaussian}
+
+To simplify the notation, introduce the risk-neutral log-price drift
+
+$$
+b=r-\frac{\sigma^2}{2},
+$$
+
+so that the exponent becomes
+
+$$
+-\frac{\tau\sigma^2}{2}p^2
+-ip(x_T-x-b\tau)
+-r\tau.
+$$
+
+The remaining integral is Gaussian with a complex linear term. Completing the square gives
+
+$$
+\begin{aligned}
+&
+-\frac{\tau\sigma^2}{2}p^2
+-ip(x_T-x-b\tau)
+-r\tau
+\\
+&=
+-\frac{\tau\sigma^2}{2}
+\left(
+p+
+\frac{i(x_T-x-b\tau)}
+{\tau\sigma^2}
+\right)^2
+\\
+&
+\qquad
+-
+\frac{(x_T-x-b\tau)^2}
+{2\tau\sigma^2}
+-r\tau.
+\end{aligned}
+$$ {#eq-black-scholes-completing-square}
+
+For $a>0$ and real $\lambda$, the Fourier transform of a Gaussian satisfies
+
+$$
+\int_{-\infty}^{\infty}
+\frac{dp}{2\pi}
+\exp\left(
+-\frac{a}{2}p^2-ip\lambda
+\right)
+=
+\frac1{\sqrt{2\pi a}}
+\exp\left(
+-\frac{\lambda^2}{2a}
+\right).
+$$
+
+Taking
+
+$$
+a=\tau\sigma^2,
+\qquad
+\lambda=x_T-x-b\tau,
+$$
+
+the momentum integration can therefore be performed analytically, yielding
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\frac{e^{-r\tau}}
+{\sqrt{2\pi\tau\sigma^2}}
+\exp\left[
+-\frac{(x_T-x-b\tau)^2}
+{2\tau\sigma^2}
+\right].
+$$
+
+Finally, substituting the definition of $b$ gives
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\frac{e^{-r\tau}}
+{\sqrt{2\pi\tau\sigma^2}}
+\exp\left[
+-
+\frac{
+\left[
+x_T-x-
+\left(
+r-\frac{\sigma^2}{2}
+\right)\tau
+\right]^2
+}
+{2\tau\sigma^2}
+\right].
+$$ {#eq-black-scholes-propagator-analytic}
+
+The propagator obtained in @eq-black-scholes-propagator-analytic is the fundamental solution kernel of the Black–Scholes pricing equation in logarithmic coordinates. Its structure consists of a Gaussian transition density multiplied by the discount factor $e^{-r\tau}$.
+
+As a consistency check, integrating the propagator over all possible terminal log-prices gives
+
+$$
+\int_{-\infty}^{\infty}
+K_{\mathrm{BS}}(x_T,T;x,t)\,
+dx_T
+=
+e^{-r\tau}.
+$$
+
+The propagator is therefore not itself a normalised probability density. Removing the discount factor recovers a Gaussian density with conditional mean
+
+$$
+x+
+\left(
+r-\frac{\sigma^2}{2}
+\right)\tau
+$$
+
+and conditional variance
+
+$$
+\sigma^2\tau.
+$$
+
+In the following section, we will recover exactly the same propagator using the path integral formulation. Although the final expression is identical, the trajectory-based representation provides a useful framework for extending the analysis to pricing problems where analytical solutions are no longer available.
+
+## Deriving the Propagator Using Path Integrals
+
+The propagator obtained in @eq-black-scholes-propagator-analytic can also be derived directly using the path integral formalism developed in the context of quantum mechanics. Although both approaches lead to the same result, the trajectory-based representation provides a framework that can be extended to problems for which no closed-form solution is available.
+
+Our starting point is the Black–Scholes Hamiltonian,
+
+$$
+\hat H_{\mathrm{BS}}
+=
+-\frac12\sigma^2
+\frac{\partial^2}{\partial x^2}
+-b\frac{\partial}{\partial x}
++r,
+$$
+
+where, as defined in the previous section,
+
+$$
+b=r-\frac{\sigma^2}{2}.
+$$
+
+The evolution operator associated with the pricing equation is generated by $-\hat H_{\mathrm{BS}}$. To construct the configuration-space path integral, we introduce the corresponding real symbol by replacing the spatial derivative with a real variable $p$:
+
+$$
+H_{\mathrm{BS}}(p)
+=
+\frac12\sigma^2p^2
++
+bp
+-
+r.
+$$ {#eq-black-scholes-classical-hamiltonian}
+
+Unlike the Fourier variable introduced in the previous section, $p$ is now a real dual variable used to construct the Lagrangian through a Legendre transformation. The quadratic dependence on $p$ ensures that this transformation is well defined for $\sigma>0$.
+
+The associated Hamilton's equations are
+
+$$
+\dot x
+=
+\frac{\partial H_{\mathrm{BS}}}{\partial p}
+=
+\sigma^2p+b,
+$$
+
+and
+
+$$
+\dot p
+=
+-\frac{\partial H_{\mathrm{BS}}}{\partial x}
+=
+0.
+$$ {#eq-black-scholes-hamilton-equations}
+
+Solving the first equation for $p$ gives
+
+$$
+p
+=
+\frac{\dot x-b}{\sigma^2}.
+$$
+
+The corresponding Euclidean Lagrangian is obtained through the Legendre transformation,
+
+$$
+\begin{aligned}
+L_{\mathrm{BS}}
+&=
+p\dot x-H_{\mathrm{BS}}(p)
+\\
+&=
+p(\sigma^2p+b)
+-
+\left(
+\frac12\sigma^2p^2+bp-r
+\right)
+\\
+&=
+\frac12\sigma^2p^2+r.
+\end{aligned}
+$$
+
+Eliminating the dual variable gives
+
+$$
+L_{\mathrm{BS}}(x,\dot x)
+=
+\frac1{2\sigma^2}
+(\dot x-b)^2
++
+r.
+$$ {#eq-black-scholes-lagrangian}
+
+Equivalently, substituting the definition of $b$,
+
+$$
+L_{\mathrm{BS}}(x,\dot x)
+=
+\frac1{2\sigma^2}
+\left(
+\dot x-r+\frac{\sigma^2}{2}
+\right)^2
++
+r.
+$$
+
+This expression determines the exponential weight associated with a trajectory in the path integral formulation. The quadratic term measures deviations from the risk-neutral log-price drift, while the constant term accounts for discounting.
+
+Unlike the classical trajectories associated with Hamilton's equations, the stochastic trajectories contributing to the financial path integral are not generally differentiable. The continuous Lagrangian should therefore be understood through its discretised representation.
+
+Consider a time interval $\Delta t$ connecting two consecutive log-prices $x_{j-1}$ and $x_j$. Replacing the time derivative formally with the finite difference
+
+$$
+\dot x
+\longrightarrow
+\frac{x_j-x_{j-1}}{\Delta t}
+$$
+
+gives the discretised Lagrangian,
+
+$$
+L_{\mathrm{BS}}(x_j,x_{j-1};\Delta t)
+=
+\frac1{2\sigma^2}
+\left(
+\frac{x_j-x_{j-1}}{\Delta t}
+-b
+\right)^2
++r.
+$$
+
+The elementary discounted transition kernel can consequently be expressed as
+
+$$
+\begin{aligned}
+&
+\langle x_{j-1}|
+e^{-\Delta t\hat H_{\mathrm{BS}}}
+|x_j\rangle
+\\
+&=
+\frac1{\sqrt{2\pi\Delta t\sigma^2}}
+\exp\left[
+-\Delta t\,
+L_{\mathrm{BS}}
+(x_j,x_{j-1};\Delta t)
+\right].
+\end{aligned}
+$$ {#eq-black-scholes-short-time-propagator}
+
+Substituting the discretised Lagrangian into @eq-black-scholes-short-time-propagator gives
+
+$$
+\begin{aligned}
+&
+\langle x_{j-1}|
+e^{-\Delta t\hat H_{\mathrm{BS}}}
+|x_j\rangle
+\\
+&=
+\frac{e^{-r\Delta t}}
+{\sqrt{2\pi\sigma^2\Delta t}}
+\exp\left[
+-
+\frac{
+(x_j-x_{j-1}-b\Delta t)^2
+}
+{2\sigma^2\Delta t}
+\right].
+\end{aligned}
+$$
+
+This expression agrees with the analytical propagator derived in @eq-black-scholes-propagator-analytic when evaluated over a time interval of length $\Delta t$. For the constant-coefficient Black–Scholes model, the elementary kernel is therefore exact for any $\Delta t>0$.
+
+The complete propagator can now be reconstructed by composing these elementary kernels and integrating over the intermediate log-prices.
+
+
+### From the Discrete Action to a Constrained Gaussian Integral
+
+Following a construction analogous to that used in quantum mechanics, we divide the time remaining until maturity into $N$ equal intervals of length
+
+$$
+\Delta t
+=
+\frac{\tau}{N},
+$$
+
+so that
+
+$$
+\tau=N\Delta t.
+$$
+
+The corresponding time points are
+
+$$
+t_j=t+j\Delta t,
+\qquad
+j=0,\ldots,N,
+$$
+
+with boundary conditions
+
+$$
+x_0=x,
+\qquad
+x_N=x_T.
+$$
+
+Since the Black–Scholes Hamiltonian is independent of time, the exponential evolution operator can be decomposed as
+
+$$
+e^{-\tau\hat H_{\mathrm{BS}}}
+=
+\prod_{j=1}^{N}
+e^{-\Delta t\hat H_{\mathrm{BS}}}.
+$$
+
+Inserting the position completeness relation between consecutive operators gives
+
+$$
+\begin{aligned}
+&
+K_{\mathrm{BS}}(x_T,T;x,t)
+\\
+&=
+\int
+dx_1\cdots dx_{N-1}
+\prod_{j=1}^{N}
+\langle x_{j-1}|
+e^{-\Delta t\hat H_{\mathrm{BS}}}
+|x_j\rangle.
+\end{aligned}
+$$
+
+Substituting the elementary kernel from @eq-black-scholes-short-time-propagator and taking the continuum limit yields
+
+$$
+\begin{aligned}
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+&
+\lim_{N\rightarrow\infty}
+\left(
+\frac1{\sqrt{2\pi\Delta t\sigma^2}}
+\right)^N
+\\[0.2cm]
+&
+\left(
+\prod_{j=1}^{N-1}
+\int_{-\infty}^{\infty}
+dx_j
+\right)
+\\[0.2cm]
+&
+\times
+\exp\left[
+-\Delta t
+\sum_{j=1}^{N}
+L_{\mathrm{BS}}
+(x_j,x_{j-1};\Delta t)
+\right].
+\end{aligned}
+$$ {#eq-black-scholes-discrete-path-integral}
+
+The exponent defines the discretised action,
+
+$$
+S_{\mathrm{BS}}^{(N)}
+=
+\Delta t
+\sum_{j=1}^{N}
+L_{\mathrm{BS}}
+(x_j,x_{j-1};\Delta t).
+$$
+
+In the continuum notation, the action is formally represented as
+
+$$
+S_{\mathrm{BS}}[x]
+=
+\int_t^T
+L_{\mathrm{BS}}(x,\dot x)\,ds,
+$$
+
+where the functional depends on the entire log-price trajectory.
+
+The configuration-space path integral can therefore be written as
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\int
+\mathcal D x\;
+e^{-S_{\mathrm{BS}}[x]},
+$$ {#eq-black-scholes-path-integral}
+
+where the functional integration measure is formally defined by
+
+$$
+\mathcal D x
+=
+\lim_{N\rightarrow\infty}
+\left(
+\frac1{\sqrt{2\pi\Delta t\sigma^2}}
+\right)^N
+\prod_{j=1}^{N-1}
+dx_j.
+$$ {#eq-black-scholes-measure}
+
+The continuum representation should be understood through the time-sliced expression in @eq-black-scholes-discrete-path-integral. In the Black–Scholes model, the elementary transition kernels are exact, and their composition recovers the full propagator for any finite partition.
+
+To evaluate the path integral analytically, we return to the discretised action. Substituting the expression for the Lagrangian gives
+
+$$
+S_{\mathrm{BS}}^{(N)}
+=
+\frac1{2\sigma^2\Delta t}
+\sum_{j=1}^{N}
+\left(
+x_j-x_{j-1}-b\Delta t
+\right)^2
++
+r\tau.
+$$ {#eq-black-scholes-discrete-action}
+
+The constant term follows directly from
+
+$$
+\Delta t
+\sum_{j=1}^{N}
+r
+=
+rN\Delta t
+=
+r\tau.
+$$
+
+The quadratic form appearing in @eq-black-scholes-discrete-action suggests introducing the centred log-price increments
+
+$$
+z_j
+=
+x_j-x_{j-1}-b\Delta t.
+$$ {#eq-black-scholes-z-variable}
+
+For the independent integration variables $x_1,\ldots,x_{N-1}$, the transformation to $z_1,\ldots,z_{N-1}$ has a triangular Jacobian matrix with unit diagonal entries. Its determinant is therefore equal to one, giving
+
+$$
+dx_1\cdots dx_{N-1}
+=
+dz_1\cdots dz_{N-1}.
+$$
+
+Expressed in terms of these variables, the path integral becomes
+
+$$
+\begin{aligned}
+\int
+\mathcal D x\;
+e^{-S_{\mathrm{BS}}[x]}
+=
+&
+\lim_{N\rightarrow\infty}
+e^{-r\tau}
+\left(
+\frac1{\sqrt{2\pi\sigma^2\Delta t}}
+\right)^N
+\\[0.2cm]
+&
+\times
+\int
+dz_1\cdots dz_{N-1}
+\\[0.2cm]
+&
+\times
+\exp\left[
+-\frac1{2\sigma^2\Delta t}
+\sum_{j=1}^{N}
+z_j^2
+\right].
+\end{aligned}
+$$ {#eq-black-scholes-z-integral}
+
+At first sight, the quadratic exponent suggests a product of independent Gaussian integrals. However, the terminal log-price is fixed by the boundary condition
+
+$$
+x_N=x_T,
+$$ {#eq-black-scholes-boundary-condition}
+
+which introduces a constraint relating all $N$ increments.
+
+Indeed, summing the centred increments defined in @eq-black-scholes-z-variable gives
+
+$$
+\begin{aligned}
+\sum_{j=1}^{N}z_j
+&=
+\sum_{j=1}^{N}
+(x_j-x_{j-1}-b\Delta t)
+\\
+&=
+x_N-x_0-bN\Delta t
+\\
+&=
+x_T-x-b\tau.
+\end{aligned}
+$$
+
+Defining
+
+$$
+\sum_{j=1}^{N}
+z_j
+=
+x_T-x-b\tau
+\equiv
+\lambda,
+$$ {#eq-black-scholes-lambda}
+
+the final increment can be expressed in terms of the remaining increments as
+
+$$
+z_N
+=
+\lambda-
+\sum_{j=1}^{N-1}
+z_j.
+$$
+
+Consequently, only $N-1$ increments are independent integration variables when the endpoints of the trajectory are fixed.
+
+Rather than substituting the expression for $z_N$ directly into the exponential, it is more convenient to introduce an additional integration over $z_N$ and enforce the constraint through a Dirac delta,
+
+$$
+\delta\left(
+\lambda-
+\sum_{j=1}^{N}
+z_j
+\right).
+$$
+
+The path integral can thus be rewritten as
+
+$$
+\begin{aligned}
+\int
+\mathcal D x\;
+e^{-S_{\mathrm{BS}}[x]}
+=
+&
+\lim_{N\rightarrow\infty}
+e^{-r\tau}
+\left(
+\frac1{\sqrt{2\pi\sigma^2\Delta t}}
+\right)^N
+\\[0.2cm]
+&
+\times
+\int_{\mathbb R^N}
+dz_1\cdots dz_N
+\\[0.2cm]
+&
+\times
+\delta\left(
+\lambda-
+\sum_{j=1}^{N}
+z_j
+\right)
+\\[0.2cm]
+&
+\times
+\exp\left[
+-\frac1{2\sigma^2\Delta t}
+\sum_{j=1}^{N}
+z_j^2
+\right].
+\end{aligned}
+$$
+
+This representation separates the Gaussian structure of the integrand from the constraint imposed by the fixed endpoints. Introducing the Fourier representation of the Dirac delta will allow the multidimensional integral to be decomposed into elementary Gaussian integrals, providing a direct analytical evaluation of the Black–Scholes path integral.
+
+### Recovering the Black–Scholes Propagator
+
+The constrained Gaussian integral obtained in the previous section can be evaluated by expressing the Dirac delta through its Fourier representation,
+
+$$
+\delta\left(
+\lambda-\sum_{j=1}^{N}z_j
+\right)
+=
+\int_{-\infty}^{\infty}
+\frac{dp}{2\pi}
+\exp\left[
+-ip
+\left(
+\lambda-\sum_{j=1}^{N}z_j
+\right)
+\right],
+$$ {#eq-dirac-delta-fourier}
+
+where $p$ is an auxiliary Fourier variable introduced to enforce the constraint on the increments.
+
+The exponential in @eq-dirac-delta-fourier can be factorised as
+
+$$
+\exp\left[
+-ip
+\left(
+\lambda-\sum_{j=1}^{N}z_j
+\right)
+\right]
+=
+e^{-ip\lambda}
+\prod_{j=1}^{N}
+e^{ipz_j}.
+$$
+
+Substituting this representation into the constrained Gaussian integral separates the integrations over the individual increments. Since each increment has the same Gaussian structure, the path integral becomes
+
+$$
+\begin{aligned}
+\int
+\mathcal D x\;
+e^{-S_{\mathrm{BS}}[x]}
+=
+&
+\lim_{N\rightarrow\infty}
+e^{-r\tau}
+\int_{-\infty}^{\infty}
+\frac{dp}{2\pi}
+e^{-ip\lambda}
+\\[0.3cm]
+&
+\times
+\left[
+\frac{1}{\sqrt{2\pi\Delta t\sigma^2}}
+\int_{-\infty}^{\infty}
+dz\,
+\exp\left(
+-\frac{z^2}{2\sigma^2\Delta t}
++
+ipz
+\right)
+\right]^N.
+\end{aligned}
+$$ {#eq-constrained-gaussian}
+
+The advantage of this representation is that the original constraint no longer needs to be handled explicitly within the integrations over the increments. Instead, it is encoded in the remaining Fourier integral.
+
+The integral over $z$ is Gaussian with a complex linear term. Completing the square gives
+
+$$
+-\frac{z^2}{2\sigma^2\Delta t}
++
+ipz
+=
+-
+\frac{
+\left(
+z-i\sigma^2\Delta t\,p
+\right)^2
+}
+{2\sigma^2\Delta t}
+-
+\frac{\sigma^2\Delta t}{2}p^2.
+$$ {#eq-gaussian-completing-square}
+
+Using the Fourier transform of a Gaussian distribution, we obtain
+
+$$
+\frac{1}{\sqrt{2\pi\Delta t\sigma^2}}
+\int_{-\infty}^{\infty}
+dz\,
+\exp\left(
+-\frac{z^2}{2\sigma^2\Delta t}
++
+ipz
+\right)
+=
+\exp\left(
+-\frac{\sigma^2\Delta t}{2}p^2
+\right).
+$$ {#eq-elementary-gaussian}
+
+This expression is also the characteristic function of a centred Gaussian random variable with variance $\sigma^2\Delta t$.
+
+Substituting @eq-elementary-gaussian into @eq-constrained-gaussian gives
+
+$$
+\begin{aligned}
+\int
+\mathcal D x\;
+e^{-S_{\mathrm{BS}}[x]}
+=
+&
+\lim_{N\rightarrow\infty}
+e^{-r\tau}
+\int_{-\infty}^{\infty}
+\frac{dp}{2\pi}
+e^{-ip\lambda}
+\\
+&
+\times
+\left[
+\exp\left(
+-\frac{\sigma^2\Delta t}{2}p^2
+\right)
+\right]^N.
+\end{aligned}
+$$
+
+Since
+
+$$
+\begin{aligned}
+\left[
+\exp\left(
+-\frac{\sigma^2\Delta t}{2}p^2
+\right)
+\right]^N
+&=
+\exp\left(
+-\frac{N\sigma^2\Delta t}{2}p^2
+\right)
+\\
+&=
+\exp\left(
+-\frac{\tau\sigma^2}{2}p^2
+\right),
+\end{aligned}
+$$
+
+the dependence on the number of time slices disappears. The continuum limit therefore yields
+
+$$
+\int
+\mathcal D x\;
+e^{-S_{\mathrm{BS}}[x]}
+=
+e^{-r\tau}
+\int_{-\infty}^{\infty}
+\frac{dp}{2\pi}
+\exp\left(
+-ip\lambda
+-
+\frac{\tau\sigma^2}{2}p^2
+\right).
+$$ {#eq-final-gaussian}
+
+The original multidimensional path integral has thus been reduced to a single Gaussian Fourier integral.
+
+Completing the square once more,
+
+$$
+\begin{aligned}
+&
+-\frac{\tau\sigma^2}{2}p^2
+-ip\lambda
+\\
+&=
+-\frac{\tau\sigma^2}{2}
+\left(
+p+
+\frac{i\lambda}{\tau\sigma^2}
+\right)^2
+-
+\frac{\lambda^2}
+{2\tau\sigma^2},
+\end{aligned}
+$$ {#eq-final-completing-square}
+
+and using the Gaussian Fourier transform introduced in the operator-based derivation, the remaining integration can be evaluated analytically:
+
+$$
+\int
+\mathcal D x\;
+e^{-S_{\mathrm{BS}}[x]}
+=
+\frac{e^{-r\tau}}
+{\sqrt{2\pi\tau\sigma^2}}
+\exp\left(
+-
+\frac{\lambda^2}
+{2\tau\sigma^2}
+\right).
+$$ {#eq-black-scholes-propagator-lambda}
+
+Finally, recalling the definition of $\lambda$ from @eq-black-scholes-lambda,
+
+$$
+\begin{aligned}
+\lambda
+&=
+x_T-x-b\tau
+\\
+&=
+x_T-x-
+\left(
+r-\frac{\sigma^2}{2}
+\right)\tau,
+\end{aligned}
+$$
+
+we recover the Black–Scholes propagator,
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\frac{e^{-r\tau}}
+{\sqrt{2\pi\tau\sigma^2}}
+\exp\left[
+-
+\frac{
+\left[
+x_T-x-
+\left(
+r-\frac{\sigma^2}{2}
+\right)\tau
+\right]^2
+}
+{2\tau\sigma^2}
+\right].
+$$ {#eq-black-scholes-propagator-path-integral}
+
+This is exactly the same expression previously obtained through the operator formalism in @eq-black-scholes-propagator-analytic.
+
+The disappearance of $N$ during the calculation reflects a fundamental property of Gaussian transitions: the sum of independent Gaussian increments is itself Gaussian, with a variance equal to the sum of the individual variances. In the present case,
+
+$$
+\sum_{j=1}^{N}
+\sigma^2\Delta t
+=
+\sigma^2\tau.
+$$
+
+The path integral formulation therefore recovers the exact propagator for any finite partition of the time interval. The continuum representation provides a functional interpretation of this composition rather than a correction to the finite-step transition density.
+
+The agreement between the two derivations demonstrates that the operator and path integral formulations provide equivalent representations of the Black–Scholes pricing problem. The interest in the latter lies in its explicit representation of the intermediate trajectories, which becomes particularly relevant when considering path-dependent payoffs or more general stochastic dynamics.
+
+
+## Recovering the Risk-Neutral Valuation Formula
+
+The path integral derivation has led to the same propagator obtained previously through the operator formalism,
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+\frac{e^{-r\tau}}
+{\sqrt{2\pi\tau\sigma^2}}
+\exp\left[
+-
+\frac{
+\left[
+x_T-x-
+\left(
+r-\frac{\sigma^2}{2}
+\right)\tau
+\right]^2
+}
+{2\tau\sigma^2}
+\right].
+$$ {#eq-black-scholes-propagator-final}
+
+The option price is obtained by propagating the payoff at maturity back to the valuation date. Substituting @eq-black-scholes-propagator-final into @eq-black-scholes-propagator gives
+
+$$
+\begin{aligned}
+C(x,t)
+=
+&
+e^{-r\tau}
+\int_{-\infty}^{\infty}
+\frac{1}
+{\sqrt{2\pi\tau\sigma^2}}
+\\
+&
+\times
+\exp\left[
+-
+\frac{
+\left[
+x_T-x-
+\left(
+r-\frac{\sigma^2}{2}
+\right)\tau
+\right]^2
+}
+{2\tau\sigma^2}
+\right]
+F(x_T)\,dx_T.
+\end{aligned}
+$$ {#eq-option-price-convolution}
+
+The Gaussian term appearing in @eq-option-price-convolution is the conditional probability density of the terminal log-price under the risk-neutral measure,
+
+$$
+f_{(x,t)}(x_T)
+=
+\frac{1}
+{\sqrt{2\pi\tau\sigma^2}}
+\exp\left[
+-
+\frac{
+\left[
+x_T-x-
+\left(
+r-\frac{\sigma^2}{2}
+\right)\tau
+\right]^2
+}
+{2\tau\sigma^2}
+\right].
+$$ {#eq-log-price-density}
+
+In particular, this density satisfies the normalisation condition
+
+$$
+\int_{-\infty}^{\infty}
+f_{(x,t)}(x_T)\,dx_T
+=
+1.
+$$
+
+Its conditional mean and variance are
+
+$$
+\mathbb E^{\mathbb Q}
+[X_T\mid X_t=x]
+=
+x+
+\left(
+r-\frac{\sigma^2}{2}
+\right)\tau,
+$$
+
+and
+
+$$
+\operatorname{Var}^{\mathbb Q}
+(X_T\mid X_t=x)
+=
+\sigma^2\tau,
+$$
+
+respectively, where $\mathbb Q$ denotes the risk-neutral probability measure.
+
+Consequently,
+
+$$
+X_T\mid X_t=x
+\sim
+\mathcal N
+\left(
+x+
+\left(
+r-\frac{\sigma^2}{2}
+\right)\tau,
+\sigma^2\tau
+\right)
+$$
+
+under $\mathbb Q$.
+
+The Black–Scholes propagator can therefore be interpreted as a discounted conditional probability density,
+
+$$
+K_{\mathrm{BS}}(x_T,T;x,t)
+=
+e^{-r\tau}
+f_{(x,t)}(x_T).
+$$
+
+Using this notation, the pricing equation becomes
+
+$$
+C(x,t)
+=
+e^{-r\tau}
+\int_{-\infty}^{\infty}
+F(x_T)
+f_{(x,t)}(x_T)\,
+dx_T.
+$$
+
+By the definition of conditional expectation,
+
+$$
+C(x,t)
+=
+e^{-r\tau}
+\mathbb E^{\mathbb Q}
+\left[
+F(X_T)\mid X_t=x
+\right].
+$$ {#eq-risk-neutral-pricing}
+
+@eq-risk-neutral-pricing is the familiar **risk-neutral valuation formula**. From the perspective developed in these notes, it arises naturally from integrating the payoff function against the Black–Scholes propagator.
+
+For a European call option with strike price $K$, the payoff at maturity is
+
+$$
+F(X_T)
+=
+\max(e^{X_T}-K,0).
+$$
+
+Since $X_T=\ln S_T$, the pricing equation can equivalently be expressed in terms of the underlying asset price,
+
+$$
+C(S,t)
+=
+e^{-r(T-t)}
+\mathbb E^{\mathbb Q}
+\left[
+\max(S_T-K,0)
+\mid S_t=S
+\right].
+$$
+
+Evaluating this expectation analytically recovers the classical Black–Scholes formula.
+
+The path integral formulation has therefore connected three equivalent descriptions of the same pricing problem: the Black–Scholes partial differential equation, the functional integral over possible log-price trajectories and the discounted expectation under the risk-neutral measure.
+
+For a European call option, the intermediate states can be integrated out because the payoff depends only on the terminal asset price. This reduces the original path integral to a one-dimensional expectation.
+
+For more general derivatives, the payoff may depend explicitly on intermediate asset prices. In such cases, the trajectory-based representation becomes particularly useful, and numerical integration methods may be required to evaluate the corresponding expectation.
+
+# Numerical Evaluation of Path Integrals
+
+The previous sections focused on the Black–Scholes model, for which the propagator can be derived analytically. While this analytical result provides valuable insight into the mathematical structure of the path integral formulation, its usefulness extends beyond problems admitting closed-form solutions.
+
+For many derivatives with path-dependent payoffs or more general underlying asset dynamics, the corresponding expectations cannot be evaluated analytically. In these situations, numerical integration becomes a central component of the pricing problem.
+
+Recall that the discretised Black–Scholes propagator derived in @eq-black-scholes-discrete-path-integral can be interpreted as a multidimensional integral over the intermediate log-prices of the underlying asset. Although this particular integral can be evaluated analytically, its structure illustrates a general computational difficulty: as the number of time slices increases, so does the dimension of the integration problem.
+
+Conventional deterministic quadrature methods can become computationally expensive in high-dimensional settings. This motivates the introduction of statistical integration methods, particularly Monte Carlo and its extensions.
+
+
+## Why Monte Carlo?
+
+High-dimensional integration is one of the settings where Monte Carlo methods become particularly attractive. To understand their statistical properties, consider the problem of estimating an expectation
+
+$$
+I
+=
+\mathbb E[g(X)],
+$$
+
+where $X$ is a random variable with a known probability distribution and $g(X)$ is a function with finite variance.
+
+Given $M$ independent samples $X_1,\ldots,X_M$ drawn from this distribution, the standard Monte Carlo estimator is
+
+$$
+\widehat I_M
+=
+\frac1M
+\sum_{j=1}^{M}
+g(X_j).
+$$
+
+By linearity of expectation,
+
+$$
+\begin{aligned}
+\mathbb E[\widehat I_M]
+&=
+\frac1M
+\sum_{j=1}^{M}
+\mathbb E[g(X_j)]
+\\
+&=
+I.
+\end{aligned}
+$$
+
+The estimator is therefore unbiased.
+
+Since the samples are independent and identically distributed, its variance is
+
+$$
+\begin{aligned}
+\operatorname{Var}(\widehat I_M)
+&=
+\frac1{M^2}
+\sum_{j=1}^{M}
+\operatorname{Var}(g(X_j))
+\\
+&=
+\frac{\operatorname{Var}(g(X))}{M}.
+\end{aligned}
+$$
+
+Consequently, its root-mean-square error is
+
+$$
+\sqrt{
+\mathbb E
+\left[
+(\widehat I_M-I)^2
+\right]
+}
+=
+\sqrt{
+\frac{\operatorname{Var}(g(X))}{M}
+}.
+$$
+
+Under independent sampling and finite variance, the statistical error of standard Monte Carlo integration therefore decreases at the rate
+
+$$
+\mathcal O\!\left(
+\frac1{\sqrt M}
+\right),
+$$ {#eq-monte-carlo-convergence}
+
+where $M$ denotes the number of samples.
+
+Although this convergence rate is relatively slow in one dimension, its exponent does not explicitly depend on the dimensionality of the integration problem. The variance of the estimator and the computational cost of generating each sample may nevertheless depend on the dimension.
+
+By contrast, conventional deterministic quadrature methods often require evaluating the integrand over a multidimensional grid. If $n$ evaluation points are used along each coordinate, a full tensor-product grid in $d$ dimensions contains
+
+$$
+n^d
+$$
+
+points. This exponential growth in the number of evaluations is one manifestation of the curse of dimensionality.
+
+Monte Carlo integration avoids the need to construct such a grid by replacing deterministic evaluations with random samples.
+
+To illustrate the basic idea, consider the integral
+
+$$
+I
+=
+\int_a^b
+f(x)\,dx,
+$$
+
+where $a$ and $b$ denote the integration bounds.
+
+If $X$ is uniformly distributed over $[a,b]$, its probability density is
+
+$$
+q(x)
+=
+\frac1{b-a},
+\qquad
+a\leq x\leq b.
+$$
+
+The integral can therefore be expressed as
+
+$$
+\begin{aligned}
+I
+&=
+(b-a)
+\int_a^b
+f(x)
+\frac1{b-a}
+\,dx
+\\
+&=
+(b-a)
+\mathbb E[f(X)].
+\end{aligned}
+$$
+
+Approximating the expectation using independent uniform samples gives the basic Monte Carlo estimator,
+
+$$
+\int_a^b
+f(x)\,dx
+\approx
+\frac{b-a}{M}
+\sum_{j=1}^{M}
+f(x_j),
+$$ {#eq-basic-monte-carlo}
+
+where
+
+$$
+x_j
+\sim
+\mathcal U(a,b),
+\qquad
+j=1,\ldots,M.
+$$
+
+This estimator is straightforward to implement and can be generalised to multidimensional integration domains.
+
+However, uniform sampling may become inefficient when the integrand is concentrated in a relatively small region of the integration domain. Many samples may then fall in regions where the integrand is nearly zero, while relatively few samples explore the regions making substantial contributions to the integral.
+
+Such a situation can arise in path integral formulations, where the exponential weights associated with different trajectories may vary considerably. This motivates the introduction of sampling distributions adapted to the structure of the integrand.
+
+
+## Importance Sampling
+
+The limitation of uniform Monte Carlo integration is that samples are distributed evenly throughout the integration domain, regardless of the structure of the integrand. When the contribution to the integral is concentrated in a relatively small region, this sampling strategy may result in a large estimator variance.
+
+A different approach consists of generating samples preferentially in regions making substantial contributions to the integral, while correcting for the non-uniform sampling distribution. This technique is known as **importance sampling**.
+
+Suppose that we wish to evaluate
+
+$$
+I
+=
+\int
+f(x)\,dx,
+$$
+
+where the integrand is absolutely integrable.
+
+Introducing a normalised probability density $q(x)$ that is strictly positive wherever $f(x)$ is nonzero, the integral can be rewritten as
+
+$$
+\begin{aligned}
+I
+&=
+\int
+\frac{f(x)}{q(x)}
+q(x)\,dx
+\\
+&=
+\mathbb E_q
+\left[
+\frac{f(X)}{q(X)}
+\right],
+\end{aligned}
+$$ {#eq-importance-sampling}
+
+where the expectation is taken with respect to the sampling distribution $q(x)$.
+
+Drawing $M$ independent samples from this distribution gives the importance sampling estimator,
+
+$$
+\widehat I_{\mathrm{IS}}
+=
+\frac1M
+\sum_{j=1}^{M}
+\frac{f(x_j)}{q(x_j)},
+\qquad
+x_j\sim q.
+$$
+
+The factor $1/q(x_j)$ compensates for the non-uniform probability with which each sample is generated.
+
+By construction,
+
+$$
+\mathbb E_q
+[\widehat I_{\mathrm{IS}}]
+=
+I.
+$$
+
+The estimator is therefore unbiased under the stated conditions.
+
+Assuming independent samples and finite variance, its variance is
+
+$$
+\operatorname{Var}_q
+(\widehat I_{\mathrm{IS}})
+=
+\frac1M
+\operatorname{Var}_q
+\left(
+\frac{f(X)}{q(X)}
+\right).
+$$
+
+Using the definition of variance,
+
+$$
+\begin{aligned}
+\operatorname{Var}_q
+(\widehat I_{\mathrm{IS}})
+&=
+\frac1M
+\left[
+\mathbb E_q
+\left(
+\frac{f(X)^2}{q(X)^2}
+\right)
+-
+I^2
+\right]
+\\
+&=
+\frac1M
+\left[
+\int
+\frac{f(x)^2}{q(x)}
+\,dx
+-
+I^2
+\right].
+\end{aligned}
+$$
+
+This expression reveals the importance of selecting an appropriate sampling distribution. Although the convergence rate remains proportional to $M^{-1/2}$, the variance depends explicitly on the choice of $q(x)$.
+
+For a non-negative integrand, an ideal sampling distribution would be
+
+$$
+q^*(x)
+=
+\frac{f(x)}{I},
+$$
+
+assuming $I>0$.
+
+Indeed, substituting this distribution into the estimator gives
+
+$$
+\frac{f(x)}{q^*(x)}
+=
+I,
+$$
+
+so that
+
+$$
+\widehat I_{\mathrm{IS}}
+=
+\frac1M
+\sum_{j=1}^{M}
+I
+=
+I.
+$$
+
+The estimator would therefore have zero variance.
+
+In practice, however, this ideal distribution cannot generally be constructed because its normalisation constant is precisely the integral that we wish to evaluate.
+
+Nevertheless, this theoretical result provides useful guidance: a suitable importance sampling distribution should approximate the structure of the integrand while remaining sufficiently straightforward to evaluate and sample from. An inappropriate sampling distribution may instead increase the variance or even produce an estimator with infinite variance.
+
+The connection with option pricing becomes clearer by recalling the risk-neutral valuation formula derived in @eq-risk-neutral-pricing. The option price can be written as
+
+$$
+C(x,t)
+=
+e^{-r\tau}
+\int_{-\infty}^{\infty}
+F(x_T)
+f_{(x,t)}(x_T)\,
+dx_T,
+$$
+
+where $f_{(x,t)}(x_T)$ is the conditional risk-neutral density of the terminal log-price.
+
+Rather than sampling directly from this density, we may introduce an alternative sampling distribution $q(x_T)$ and write
+
+$$
+C(x,t)
+=
+e^{-r\tau}
+\mathbb E_q
+\left[
+F(X_T)
+\frac{f_{(x,t)}(X_T)}{q(X_T)}
+\right].
+$$
+
+The ratio
+
+$$
+w(x_T)
+=
+\frac{f_{(x,t)}(x_T)}
+{q(x_T)}
+$$
+
+is known as the importance weight. It corrects for the difference between the risk-neutral density and the distribution from which samples are generated.
+
+A suitable choice of $q(x_T)$ can improve the estimation of option prices whose expected payoffs are dominated by relatively unlikely events.
+
+Importance sampling thus addresses the problem of selecting an effective sampling distribution. A related but distinct problem arises when direct sampling from a desired probability distribution is difficult.
+
+An alternative strategy consists of constructing a Markov chain whose stationary distribution coincides with the target distribution. This leads to **Markov Chain Monte Carlo (MCMC)** methods, of which the Metropolis–Hastings algorithm is a fundamental example.
+
+## The Metropolis–Hastings Algorithm
+
+One of the most widely used Markov Chain Monte Carlo (MCMC) methods is the **Metropolis–Hastings algorithm**. Rather than generating independent samples directly from a probability distribution, the algorithm constructs a Markov chain whose stationary distribution coincides with the desired target distribution.
+
+Suppose that the target probability density is $\pi(x)$. In many applications, this density is known only up to a multiplicative constant,
+
+$$
+\pi(x)
+=
+\frac{f(x)}{\mathcal Z},
+$$
+
+where
+
+$$
+\mathcal Z
+=
+\int
+f(x)\,dx
+$$
+
+is the normalisation constant.
+
+Direct sampling from $\pi(x)$ may be difficult, particularly when the target distribution is multidimensional or its normalisation constant cannot be evaluated analytically. The Metropolis–Hastings algorithm addresses this difficulty by introducing a proposal distribution $q(y\mid x)$, which generates a candidate state $y$ conditional on the current state $x$.
+
+The candidate is accepted with probability
+
+$$
+\alpha(x,y)
+=
+\min\left(
+1,
+\frac{
+\pi(y)q(x\mid y)
+}{
+\pi(x)q(y\mid x)
+}
+\right).
+$$
+
+Substituting the expression for the target density gives
+
+$$
+\begin{aligned}
+\alpha(x,y)
+&=
+\min\left(
+1,
+\frac{
+f(y)q(x\mid y)/\mathcal Z
+}{
+f(x)q(y\mid x)/\mathcal Z
+}
+\right)
+\\
+&=
+\min\left(
+1,
+\frac{
+f(y)q(x\mid y)
+}{
+f(x)q(y\mid x)
+}
+\right).
+\end{aligned}
+$$
+
+The normalisation constant cancels from the acceptance probability. This is one of the principal advantages of the Metropolis–Hastings algorithm: the target density needs to be evaluated only up to a multiplicative constant.
+
+A particularly simple implementation is obtained using a symmetric random-walk proposal. Starting from an initial state $x_0$, each iteration generates a candidate according to
+
+$$
+y=x_j+\beta\varepsilon,
+$$ {#eq-metropolis-proposal}
+
+where $\varepsilon$ is drawn from a symmetric distribution centred at zero and $\beta>0$ controls the typical step size.
+
+For example, a Gaussian random-walk proposal is obtained by choosing
+
+$$
+\varepsilon\sim\mathcal N(0,1).
+$$
+
+The resulting proposal density satisfies
+
+$$
+q(y\mid x)
+=
+q(x\mid y).
+$$
+
+Consequently, the Metropolis–Hastings acceptance probability reduces to
+
+$$
+A(x_j,y)
+=
+\min\left(
+1,
+\frac{f(y)}{f(x_j)}
+\right).
+$$ {#eq-metropolis-acceptance}
+
+If the proposal is accepted, the chain moves to the candidate state. Otherwise, it remains at its current state. Both accepted proposals and repeated states form part of the Markov chain and must be retained when estimating expectations.
+
+The mathematical justification of this construction follows from a condition known as **detailed balance**.
+
+For distinct states $x$ and $y$, the transition density associated with accepted proposals is
+
+$$
+P(x,y)
+=
+q(y\mid x)\alpha(x,y).
+$$
+
+Detailed balance requires that
+
+$$
+\pi(x)P(x,y)
+=
+\pi(y)P(y,x).
+$$
+
+Substituting the Metropolis–Hastings acceptance probability into the left-hand side gives
+
+$$
+\begin{aligned}
+\pi(x)P(x,y)
+&=
+\pi(x)q(y\mid x)
+\min\left(
+1,
+\frac{
+\pi(y)q(x\mid y)
+}{
+\pi(x)q(y\mid x)
+}
+\right)
+\\
+&=
+\min\left(
+\pi(x)q(y\mid x),
+\pi(y)q(x\mid y)
+\right).
+\end{aligned}
+$$
+
+Similarly,
+
+$$
+\pi(y)P(y,x)
+=
+\min\left(
+\pi(y)q(x\mid y),
+\pi(x)q(y\mid x)
+\right).
+$$
+
+The two expressions are identical, establishing the detailed balance condition.
+
+Together with the probability of remaining at the current state following a rejected proposal, this construction defines a transition kernel that preserves the target distribution $\pi(x)$.
+
+Detailed balance is sufficient to establish stationarity, but stationarity alone does not guarantee convergence from an arbitrary initial state. Under suitable ergodicity conditions, the distribution of the chain converges to the target distribution, and averages computed along the chain converge to the corresponding expectations.
+
+Suppose that we wish to evaluate
+
+$$
+I
+=
+\mathbb E_{\pi}[g(X)].
+$$
+
+Given a sequence of $M$ states generated by the Markov chain after any initial transient period, the corresponding estimator is
+
+$$
+\widehat I_{\mathrm{MH}}
+=
+\frac1M
+\sum_{j=1}^{M}
+g(x_j).
+$$
+
+Although this expression resembles the standard Monte Carlo estimator, its statistical properties are different because consecutive states of the Markov chain are generally dependent.
+
+To examine the effect of this dependence, assume that the chain is stationary and define
+
+$$
+Y_j=g(X_j).
+$$
+
+Let
+
+$$
+\gamma_k
+=
+\operatorname{Cov}_{\pi}(Y_j,Y_{j+k})
+$$
+
+denote the autocovariance at lag $k$, and
+
+$$
+\rho_k
+=
+\frac{\gamma_k}{\gamma_0}
+$$
+
+the corresponding autocorrelation, where $\gamma_0=\operatorname{Var}_{\pi}(Y_j)>0$.
+
+The variance of the sample mean is
+
+$$
+\operatorname{Var}(\widehat I_{\mathrm{MH}})
+=
+\frac1{M^2}
+\sum_{i=1}^{M}
+\sum_{j=1}^{M}
+\operatorname{Cov}(Y_i,Y_j).
+$$
+
+Collecting the covariance terms according to their lag gives
+
+$$
+\operatorname{Var}(\widehat I_{\mathrm{MH}})
+=
+\frac1{M^2}
+\left[
+M\gamma_0
++
+2\sum_{k=1}^{M-1}
+(M-k)\gamma_k
+\right].
+$$
+
+Expressing the autocovariances in terms of the autocorrelation function yields
+
+$$
+\operatorname{Var}(\widehat I_{\mathrm{MH}})
+=
+\frac{\gamma_0}{M}
+\left[
+1+
+2\sum_{k=1}^{M-1}
+\left(
+1-\frac{k}{M}
+\right)
+\rho_k
+\right].
+$$
+
+This expression is exact for a stationary chain with finite variance.
+
+For sufficiently large $M$, provided that the autocorrelation sequence is absolutely summable, the variance can be approximated by
+
+$$
+\operatorname{Var}(\widehat I_{\mathrm{MH}})
+\approx
+\frac{\gamma_0}{M}
+\left(
+1+
+2\sum_{k=1}^{\infty}
+\rho_k
+\right).
+$$
+
+The quantity
+
+$$
+\tau_{\mathrm{int}}
+=
+1+
+2\sum_{k=1}^{\infty}
+\rho_k
+$$
+
+is known as the integrated autocorrelation time under the convention adopted here.
+
+When $\tau_{\mathrm{int}}>0$, the variance can therefore be expressed approximately as
+
+$$
+\operatorname{Var}(\widehat I_{\mathrm{MH}})
+\approx
+\frac{\gamma_0}{M_{\mathrm{eff}}},
+$$
+
+where
+
+$$
+M_{\mathrm{eff}}
+=
+\frac{M}{\tau_{\mathrm{int}}}
+$$
+
+is known as the **effective sample size**.
+
+The effective sample size represents the approximate number of independent observations that would produce the same estimator variance as the correlated samples generated by the Markov chain.
+
+When positive autocorrelation dominates, $\tau_{\mathrm{int}}>1$, and consequently
+
+$$
+M_{\mathrm{eff}}<M.
+$$
+
+Generating a large number of Markov chain states does not therefore necessarily produce the same statistical precision as generating an equal number of independent observations. Furthermore, the effective sample size depends on the function $g$ whose expectation is being estimated.
+
+The parameter $\beta$ introduced in @eq-metropolis-proposal controls the balance between exploration and acceptance. Very small values generally produce high acceptance rates but slow movement through the state space. Conversely, excessively large values may result in frequent rejections, causing the chain to remain at the same state for extended periods.
+
+In both cases, the resulting samples may exhibit substantial autocorrelation. The proposal scale should therefore be selected by considering the statistical efficiency of the chain rather than its acceptance rate alone.
+
+Algorithm @alg-metropolis-hastings summarises the procedure for a symmetric random-walk proposal.
+
+::: {#alg-metropolis-hastings}
+
+**Metropolis–Hastings sampling**
+
+**Input**
+
+- Unnormalised target density $f(x)$
+- Number of iterations $N$
+- Step size parameter $\beta$
+
+**Output**
+
+- Markov chain $\{x_0,x_1,\ldots,x_N\}$ with target stationary density proportional to $f(x)$
+
+1. Choose an initial state $x_0$ such that $f(x_0)>0$.
+
+2. For each iteration $j=0,\ldots,N-1$:
+
+   a. Draw a random perturbation $\varepsilon$ from a symmetric distribution centred at zero.
+
+   b. Generate a candidate state
+
+   $$
+   y=x_j+\beta\varepsilon.
+   $$
+
+   c. Compute the acceptance probability
+
+   $$
+   \alpha
+   =
+   \min\left(
+   1,
+   \frac{f(y)}{f(x_j)}
+   \right).
+   $$
+
+   d. Draw a uniform random number
+
+   $$
+   u\sim\mathcal U(0,1).
+   $$
+
+   e. If $u<\alpha$, accept the proposal and set
+
+   $$
+   x_{j+1}=y.
+   $$
+
+   Otherwise, reject the proposal and set
+
+   $$
+   x_{j+1}=x_j.
+   $$
+
+3. Return the complete sequence of chain states, including repeated states.
+
+**Practical note**
+
+When the initial state is not drawn from the target distribution, an initial portion of the chain is commonly discarded as a *burn-in* period to reduce the influence of the starting point. Discarding these iterations does not guarantee convergence to the stationary distribution. Appropriate convergence and sampling efficiency diagnostics should also be considered.
+
+If the initial state is drawn directly from the target distribution, the chain is stationary from its first iteration and no burn-in period is required for this purpose. The successive states may nevertheless remain statistically dependent.
+
+:::
+
+The connection with option pricing follows directly from the risk-neutral valuation formula derived in @eq-risk-neutral-pricing.
+
+For a European call option, the target distribution is the conditional distribution of the terminal log-price,
+
+$$
+\pi(x_T)
+=
+f_{(x,t)}(x_T).
+$$
+
+Taking the initial valuation time as $t=0$, this distribution is Gaussian with mean
+
+$$
+\mu_T
+=
+\ln S_0+
+\left(
+r-\frac{\sigma^2}{2}
+\right)T
+$$
+
+and variance
+
+$$
+\sigma_T^2
+=
+\sigma^2T.
+$$
+
+The corresponding unnormalised target density can be expressed as
+
+$$
+f(x_T)
+=
+\exp\left[
+-\frac{(x_T-\mu_T)^2}{2\sigma_T^2}
+\right].
+$$
+
+For a symmetric proposal, the acceptance probability becomes
+
+$$
+A(x,y)
+=
+\min\left[
+1,
+\exp\left(
+-\frac{
+(y-\mu_T)^2-(x-\mu_T)^2
+}{
+2\sigma_T^2
+}
+\right)
+\right].
+$$
+
+Once the Markov chain has been generated, the European call option price can be approximated by
+
+$$
+\widehat C_{\mathrm{MH}}
+=
+\frac{e^{-rT}}{M}
+\sum_{j=1}^{M}
+\max(e^{x_j}-K,0).
+$$
+
+In this setting, however, the target distribution is known analytically and can be sampled directly. Standard Monte Carlo therefore avoids the additional statistical dependence introduced by the Markov chain.
+
+The application of Metropolis–Hastings to the terminal log-price distribution should consequently be understood as an illustration of the sampling methodology rather than an attempt to improve upon direct Monte Carlo estimation.
+
+Its broader relevance lies in problems where the target distribution is more complicated and direct sampling is not readily available. In particular, a discretised path integral may define a multidimensional target distribution over intermediate asset prices. Under an appropriate probabilistic formulation, MCMC methods provide one possible approach to sampling such distributions.
+
+The accompanying computational implementation examines the simpler terminal distribution case, allowing the numerical estimates to be compared with the analytical Black–Scholes solution.
+
+
+# Final Remarks
+
+The Black–Scholes model provides a useful setting for studying path integrals because its propagator can be derived analytically through both operator methods and functional integration.
+
+The mathematical development presented in these notes establishes a connection between several representations of the same pricing problem: partial differential equations, exponential evolution operators, functional integrals and conditional expectations under the risk-neutral measure.
+
+The analytical evaluation of the Black–Scholes path integral also reveals the probabilistic structure underlying the formulation. The quadratic action leads to Gaussian transition densities, whose composition recovers the exact conditional distribution of the terminal log-price.
+
+For more general stochastic dynamics or payoff structures, analytical evaluation may no longer be possible. In these situations, numerical integration becomes necessary, and the choice of sampling methodology depends on the mathematical and statistical properties of the problem.
+
+Standard Monte Carlo, importance sampling and Markov Chain Monte Carlo address different aspects of numerical integration. Their suitability depends on factors such as the dimensionality of the integration domain, the availability of direct sampling methods, the variance of the estimator and the dependence between generated samples.
+
+The accompanying essay and computational implementation illustrate these considerations by comparing standard Monte Carlo and Metropolis–Hastings estimates against the analytical Black–Scholes benchmark.
+
+The value of the path integral formulation lies not in replacing established analytical solutions, but in providing a mathematical framework through which more general derivative pricing problems can be formulated and approached computationally.
+
+
+# References
+
+::: {#refs}
+:::
+
