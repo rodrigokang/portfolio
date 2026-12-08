@@ -528,3 +528,7 @@ The accompanying technical notes provide a more detailed mathematical treatment 
 
 [<i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Option Pricing with Path Integrals — Technical Notes](../technical-notes/option-pricing/option-pricing.pdf)
 
+A complementary article published on Medium presents a more concise treatment of the mathematical connection between quantum mechanics and option pricing, highlighting the path integral formulation, the numerical experiments and their statistical implications.
+
+[<i class="bi bi-medium" aria-hidden="true"></i> Option Pricing with Path Integrals: From Quantum Mechanics to the Black–Scholes Model](https://medium.com/@rodrigokang88/option-pricing-with-path-integrals-from-quantum-mechanics-to-the-black-scholes-model-ba75d2db1c78)
+
