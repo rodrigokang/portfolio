@@ -48,9 +48,11 @@ format:
 editor: visual
 ---
 
+These notes retain the original mathematical development of the approach. The computational examples have been updated to reflect the current numerical implementations.
+
 # The Invariance of Laplace's Equation
 
-The study of harmonic functions is closely connected with the geometry of the underlying space. Since the Laplacian depends explicitly on the coordinate system, a natural question arises: under what transformations of space is Laplace's equation preserved?
+The study of harmonic functions is closely connected with the geometry of the underlying space. Since the coordinate expression of the Laplacian depends on the chosen coordinates, a natural question arises: under what transformations of space is Laplace's equation preserved?
 
 The objective of this chapter is to answer this question by deriving the conditions that a coordinate transformation must satisfy in order to map harmonic functions into harmonic functions. We first motivate the problem through electrostatics and then investigate the invariance of the Laplacian, beginning with the classical two-dimensional case before extending the analysis to three dimensions.
 
@@ -112,7 +114,7 @@ preserves the form of Laplace's equation. In other words, we ask under what circ
 
 Figure [-@fig-conformal-transformation] illustrates the geometric setting. A region $R$ with boundary $\partial R$ is mapped into a transformed region $R'$ by the transformation $f(x,y,z)$. Our objective is to identify the class of transformations for which harmonic functions remain harmonic after the mapping.
 
-![Schematic representation of a conformal transformation $f(x,y,z)$ mapping a region $R$ with boundary $\partial R$ in the $(x,y,z)$ coordinate system into a transformed region $R'$ with boundary $\partial R'$ in the $(x',y',z')$ coordinate system.](figures/conformal-transformation.png){#fig-conformal-transformation}
+![Schematic representation of a general coordinate transformation $f(x,y,z)$ mapping a region $R$ with boundary $\partial R$ in the $(x,y,z)$ coordinate system into a transformed region $R'$ with boundary $\partial R'$ in the $(x',y',z')$ coordinate system.](figures/conformal-transformation.png){#fig-conformal-transformation}
 
 # Coordinate Transformations Preserving Laplace's Equation
 
@@ -342,7 +344,7 @@ $$
 \end{aligned}
 $$ {#eq-sum-second-derivative-2d-1}
 
-The expression above simplifies considerably if the transformation is conformal. In two dimensions, conformality is equivalent to the Cauchy--Riemann equations,
+The expression above simplifies considerably if the transformation is conformal. For a smooth, locally invertible, orientation-preserving conformal map in two dimensions, the Cauchy--Riemann equations hold (orientation-reversing maps satisfy the corresponding anti-holomorphic relations),
 
 $$
 \begin{aligned}
@@ -462,7 +464,7 @@ $$
 (x,y,z)\longmapsto(x',y',z')
 $$
 
-be a continuously differentiable transformation in $\mathbb{R}^3$. Applying the chain rule to the first derivatives of the scalar field $\phi$ gives
+be a twice continuously differentiable, locally invertible transformation in $\mathbb{R}^3$. Applying the chain rule to the first derivatives of the scalar field $\phi$ gives
 
 $$
 \begin{aligned}
@@ -751,7 +753,7 @@ $$
 \end{aligned}
 $$ {#eq-second-derivative-z-chain-rule-3d}
 
-Applying the same procedure to the derivatives with respect to $y$ and $z$, and adding the resulting expressions, we obtain the transformed Laplacian. Assuming that the coordinate functions are twice continuously differentiable, the mixed second derivatives commute, allowing like terms to be grouped together. The resulting expression is
+Applying the same procedure to the derivatives with respect to $y$ and $z$, and adding the resulting expressions, we obtain the transformed Laplacian. Assuming that the potential and coordinate functions are twice continuously differentiable, the mixed second derivatives commute, allowing like terms to be grouped together. The resulting expression is
 
 $$
 \begin{aligned}
@@ -834,7 +836,7 @@ $$
 \end{aligned}
 $$ {#eq-laplacian-chain-rule-3d}
 
-To identify the transformations that preserve the form of Laplace's equation, we now impose a set of first-order differential relations that play the role of the Cauchy-Riemann equations in three dimensions. As in the two-dimensional case, these relations will be shown to imply both the orthogonality of the transformed coordinate gradients and the harmonicity of the coordinate functions, which are precisely the conditions required to simplify @eq-laplacian-chain-rule-3d.
+To identify transformations that preserve the form of Laplace's equation, we first consider a particular set of first-order differential relations, analogous in form to the Cauchy--Riemann equations. These relations will be shown to imply orthogonality and harmonicity of the coordinate functions. In three dimensions, however, this system is a sufficient condition restricted to orientation-preserving transformations with unit conformal factor; it is not the general conformality condition. The general case is developed in the next chapter.
 
 For convenience, we introduce the notation
 
@@ -1213,7 +1215,13 @@ $$
 \right].
 $$ {#eq-laplacian-simplified}
 
-Equation @eq-laplacian-simplified shows that the Laplace operator is preserved up to the positive scaling factor given by the Jacobian determinant. Consequently, harmonic functions remain harmonic under such transformations.
+Equation @eq-laplacian-simplified shows that the Laplace operator is preserved under this particular system. In fact, for a non-singular transformation these relations are more restrictive than general conformality. Writing $A$ for the Jacobian matrix, the three cyclic cross-product relations give $A=\operatorname{cof} A$. Hence
+
+$$
+AA^T=(\det A)I.
+$$
+
+Taking determinants yields $(\det A)^2=(\det A)^3$. Since the determinant is nonzero, $\det A=1$ and $AA^T=I$. Thus the system describes orientation-preserving local isometries, rather than all conformal transformations or even all transformations that preserve harmonicity under composition.
 
 We may therefore conclude that the transformation
 
@@ -1233,7 +1241,7 @@ preserves Laplace's equation provided that the following conditions are satisfie
 2. They satisfy the three-dimensional Cauchy-Riemann system given by @eq-cauchy-riemann-3d-x1, @eq-cauchy-riemann-3d-x2, and @eq-cauchy-riemann-3d-x3.  
 3. The Jacobian determinant of the transformation is nonzero.
 
-The three-dimensional Cauchy-Riemann system therefore provides a sufficient set of conditions for conformal coordinate transformations that preserve the structure of Laplace's equation. This result extends the classical two-dimensional theory and establishes the mathematical foundation for the geometric interpretation developed in the following sections.
+The particular three-dimensional system therefore provides sufficient, but not necessary, conditions for preserving Laplace's equation under direct composition. In particular, uniform dilations with a non-unit scale factor also preserve harmonicity but do not satisfy this unscaled system. The more general conformality condition is examined below.
 
 # Conformal Transformations in Three Dimensions
 
@@ -1269,7 +1277,7 @@ $$
 \partial_{ii}^{2}\phi(\mathbf{x})=0.
 $$ {#eq-laplace-original}
 
-Our objective is to determine the conditions under which the transformed field also satisfies Laplace's equation,
+In the following chain-rule calculations, the same symbol $\phi$ is used for the scalar field expressed in either set of coordinates, with no additional scaling. Our objective is to determine the conditions under which the transformed field also satisfies Laplace's equation,
 
 $$
 \partial_{i'i'}^{2}\phi(\mathbf{x}')=0.
@@ -1363,20 +1371,12 @@ As we shall see, this property does not hold in arbitrary dimension. In what fol
 
 ### The Two-Dimensional Case
 
-In two dimensions, conformality implies the classical Cauchy-Riemann relations,
+In two dimensions, conformality implies the classical Cauchy--Riemann relations or their orientation-reversing counterparts. Let $s=\operatorname{sgn}(\det J)$, which is constant on a connected domain where the Jacobian is non-singular. Then
 
 $$
 \begin{cases}
-\nabla x'_1
-=
-(\partial_1x'_1,\partial_2x'_1)
-=
-(\mp\partial_2x'_2,\mp\partial_1x'_2),\\[1ex]
-\nabla x'_2
-=
-(\partial_1x'_2,\partial_2x'_2)
-=
-(\mp\partial_2x'_1,\mp\partial_1x'_1).
+\partial_1x'_1=s\,\partial_2x'_2,\\[1ex]
+\partial_2x'_1=-s\,\partial_1x'_2.
 \end{cases}
 $$ {#eq-cauchy-riemann-2d}
 
@@ -1413,78 +1413,46 @@ $$ {#eq-conformal-factor-2d}
 
 Therefore, every two-dimensional conformal transformation preserves Laplace's equation up to the positive scale factor $\Omega^{2}(x)$; equivalently, the Laplacians in the original and transformed coordinate systems are proportional.
 
-A fundamental result in complex analysis, known as the **Riemann Mapping Theorem**, states that if $C$ is a simple closed curve bounding a simply connected region $R\subset\mathbb{C}$, and $C'$ is the boundary of the unit disk $R'\subset\mathbb{C}$, then there exists an analytic function $f(z)$ that establishes a one-to-one correspondence between $R$ and $R'$, mapping each point of $R$ to a unique point of $R'$ and each point of $C$ to the corresponding point of $C'$.
+A fundamental result in complex analysis, known as the **Riemann Mapping Theorem**, states that every nonempty simply connected proper domain $R\subsetneq\mathbb{C}$ is conformally equivalent to the open unit disk. When its boundary is a Jordan curve, the conformal bijection extends to a homeomorphism of the closures (Carathéodory's theorem).
 
-Consequently, every simply connected region in the complex plane is conformally equivalent to the unit disk. From the viewpoint of potential theory, solving Laplace's equation on the unit disk is therefore equivalent to solving it on any simply connected planar region. The proof of the theorem lies beyond the scope of this work. It is worth emphasizing, however, that the theorem guarantees the existence of the conformal transformation but does not provide a constructive procedure for obtaining it. Consequently, although the problem can always be reduced to the unit disk, determining the required conformal mapping is, in general, a nontrivial task.
+From the viewpoint of potential theory, a planar boundary-value problem on such a domain can therefore be reformulated on the unit disk, with the boundary data transformed accordingly. The proof of these theorems lies beyond the scope of this work. Their existence results do not in general provide an explicit formula for the required mapping.
 
 ### The Three-Dimensional Case
 
-In three dimensions, the definition of a conformal transformation leads to the generalized Cauchy-Riemann relations
+In three dimensions, the definition of a conformal transformation leads to the following cyclic cross-product relations. With $s=\operatorname{sgn}(\det J)$, the gradients form an orthogonal frame of common length $\Omega(x)$, so that
 
 $$
+\begin{aligned}
 \partial_i x'_1
-=
-\pm
-\varepsilon_{ijk}
-\frac{1}{\Omega(x)}
-\,
-\partial_jx'_2
-\partial_kx'_3.
-$$
-
-$$
+&=\frac{s}{\Omega(x)}\varepsilon_{ijk}\partial_jx'_2\partial_kx'_3,\\[1ex]
 \partial_i x'_2
-=
-\pm
-\varepsilon_{ijk}
-\frac{1}{\Omega(x)}
-\,
-\partial_jx'_1
-\partial_kx'_3.
-$$
-
-$$
+&=\frac{s}{\Omega(x)}\varepsilon_{ijk}\partial_jx'_3\partial_kx'_1,\\[1ex]
 \partial_i x'_3
-=
-\pm
-\varepsilon_{ijk}
-\frac{1}{\Omega(x)}
-\,
-\partial_jx'_1
-\partial_kx'_2.
+&=\frac{s}{\Omega(x)}\varepsilon_{ijk}\partial_jx'_1\partial_kx'_2.
+\end{aligned}
 $$ {#eq-cauchy-riemann-3d}
 
 Differentiating @eq-cauchy-riemann-3d and using the fact that the contraction of a completely antisymmetric tensor with a symmetric tensor vanishes, we obtain
 
 $$
-\begin{cases}
+\begin{aligned}
 \partial_{ii}^{2}x'_1
-=
-\pm
-\varepsilon_{ijk}
-\partial_i\!\left(\dfrac{1}{\Omega(x)}\right)
-\partial_jx'_2
-\partial_kx'_3,
-\\[1.2ex]
+&=s\varepsilon_{ijk}\partial_i\!\left(\frac{1}{\Omega}\right)\partial_jx'_2\partial_kx'_3,\\[1ex]
 \partial_{ii}^{2}x'_2
-=
-\pm
-\varepsilon_{ijk}
-\partial_i\!\left(\dfrac{1}{\Omega(x)}\right)
-\partial_jx'_1
-\partial_kx'_3,
-\\[1.2ex]
+&=s\varepsilon_{ijk}\partial_i\!\left(\frac{1}{\Omega}\right)\partial_jx'_3\partial_kx'_1,\\[1ex]
 \partial_{ii}^{2}x'_3
-=
-\pm
-\varepsilon_{ijk}
-\partial_i\!\left(\dfrac{1}{\Omega(x)}\right)
-\partial_jx'_1
-\partial_kx'_2.
-\end{cases}
+&=s\varepsilon_{ijk}\partial_i\!\left(\frac{1}{\Omega}\right)\partial_jx'_1\partial_kx'_2.
+\end{aligned}
 $$ {#eq-harmonic-coordinate-functions-3d}
 
-These expressions vanish simultaneously if and only if the conformal factor is constant,
+Substituting the cyclic relations back into these expressions gives
+
+$$
+\Delta x'_j=-\nabla\log\Omega\cdot\nabla x'_j,
+\qquad j=1,2,3.
+$$
+
+Since the three coordinate gradients form a basis, their Laplacians vanish simultaneously if and only if $\nabla\Omega=0$. On a connected domain this is equivalent to
 
 $$
 \Omega(x)=\Omega=\mathrm{const}.
@@ -1501,7 +1469,7 @@ $$
 j=1,2,3.
 $$ {#eq-conformal-factor-3d}
 
-Substituting @eq-harmonic-coordinate-functions-3d into @eq-laplacian-transformation yields
+When the conformal factor is constant, the first term in @eq-laplacian-transformation vanishes, yielding
 
 $$
 \partial_{ii}^{2}\phi
@@ -1514,7 +1482,7 @@ $$ {#eq-laplacian-transformation-3d}
 
 Therefore, in three dimensions, Laplace's equation remains invariant under conformal transformations whose conformal factor is constant.
 
-It is now natural to ask which conformal transformations satisfy this additional requirement. A classical theorem due to Liouville states that every conformal transformation in three dimensions is obtained as a composition of translations, rotations, dilations, and inversions, which are respectively given by
+It is now natural to ask which conformal transformations satisfy this additional requirement. Liouville's theorem states that sufficiently smooth conformal maps on connected domains in three-dimensional Euclidean space are restrictions of Möbius transformations, obtained by composing translations, orthogonal transformations, positive dilations and inversions, which are respectively given by
 
 $$
 x'_i=x_i+c_i,
@@ -1610,7 +1578,7 @@ R_{ji}R_{ki}
 \Omega=1.
 $$ {#eq-rotation-conformal-factor}
 
-Hence, rotations also possess a unit conformal factor.
+Hence, rotations also possess a unit conformal factor. The same calculation applies to orientation-reversing orthogonal transformations; a proper rotation has determinant $+1$.
 
 #### Dilation
 
@@ -1705,8 +1673,6 @@ $$
 \Omega(x)=\frac{1}{r^2}.
 $$ {#eq-inversion-conformal-factor}
 
-Unlike translations, rotations, and dilations, the conformal factor associated with inversion depends on position rather than remaining constant.
-
 Unlike translations, rotations, and dilations, the conformal factor associated with an inversion depends on position rather than remaining constant. Consequently, inversion does not preserve Laplace's equation in the sense established above.
 
 Nevertheless, it is still possible to recover an invariance property by introducing an appropriate scaling of the scalar field.
@@ -1742,7 +1708,7 @@ $$
 \end{aligned}
 $$ {#eq-inversion-laplacian}
 
-On the other hand,
+On the other hand, using $\Delta'(1/r')=0$ away from the origin,
 
 $$
 \begin{aligned}
@@ -1821,63 +1787,79 @@ $$ {#eq-kelvin-potential}
 
 satisfies an equivalent Laplace equation after multiplication by the appropriate scaling factor.
 
-This result provides a powerful tool for solving electrostatic boundary-value problems.
+Equivalently, in the notation adopted for the electrostatic examples,
 
-As an illustration, consider a sphere tangent to the plane $z=0$ at the origin. Suppose that the sphere is held at the constant potential $g$, while the plane is maintained at the constant potential $f$.
+$$
+\phi(\mathbf r)=\frac{1}{r}\tilde\phi(\mathbf r'),
+\qquad
+\mathbf r'=\frac{\mathbf r}{r^2}.
+$$ {#eq-kelvin-reconstruction}
+
+The preceding identity therefore reads
+
+$$
+\Delta\phi(\mathbf r)=\frac{1}{r^5}\Delta'\tilde\phi(\mathbf r'),
+\qquad r\ne0.
+$$
+
+To reconstruct the electric field, introduce the radial unit vector $\mathbf n=\mathbf r/r$. The Jacobian of inversion is
+
+$$
+J=\frac{1}{r^2}(I-2\mathbf n\mathbf n^T).
+$$
+
+Defining $\mathbf E=-\nabla\phi$ and $\tilde{\mathbf E}=-\nabla'\tilde\phi$, differentiation of @eq-kelvin-reconstruction gives
+
+$$
+\begin{aligned}
+\mathbf E(\mathbf r)
+&=\frac{\tilde\phi(\mathbf r')}{r^2}\mathbf n
++\frac{1}{r}J^T\tilde{\mathbf E}(\mathbf r')\\
+&=\frac{\tilde\phi(\mathbf r')}{r^2}\mathbf n
++\frac{1}{r^3}\left[\tilde{\mathbf E}(\mathbf r')
+-2(\mathbf n\cdot\tilde{\mathbf E}(\mathbf r'))\mathbf n\right].
+\end{aligned}
+$$ {#eq-kelvin-field-reconstruction}
+
+Both the coordinate inversion and the Kelvin scaling must therefore be taken into account when reconstructing the physical electric field.
+
+As an illustration, consider a sphere tangent to the plane $z=0$ at the origin. Suppose that the sphere is held at constant potential $g$, while the plane is maintained at constant potential $f$.
 
 The surface of the sphere is described by
 
 $$
-1
-=
-\frac{z}{x^2+y^2+z^2}.
+1=\frac{z}{x^2+y^2+z^2}.
 $$ {#eq-tangent-sphere}
 
-Applying the inversion @eq-inversion,
-
-$$
-x'_i
-=
-\frac{x_i}{r^2},
-$$
-
-maps the sphere onto a plane, while the plane $z=0$ remains invariant. Consequently, the original boundary-value problem is transformed into Laplace's equation in the region bounded by two parallel planes.
-
-The transformed problem becomes
+Applying inversion @eq-inversion maps the sphere onto $z'=1$, while the plane $z=0$ remains invariant away from the origin. The region exterior to the sphere and above the plane becomes $0<z'<1$. The transformed boundary-value problem is
 
 $$
 \begin{cases}
-\Delta'\tilde{\phi}=0,\\[0.6em]
-\tilde{\phi}\big|_{R'}
-=
-\dfrac{f}{r'},\\[1.2em]
-\tilde{\phi}
-=
-\dfrac{\phi}{r'}.
+\Delta'\tilde\phi=0,&0<z'<1,\\[0.6em]
+\tilde\phi(x',y',0)=\dfrac{f}{\sqrt{x'^2+y'^2}},\\[1.2em]
+\tilde\phi(x',y',1)=\dfrac{g}{\sqrt{x'^2+y'^2+1}}.
 \end{cases}
 $$ {#eq-transformed-boundary-value-problem}
 
-Once the transformed problem has been solved, the solution in the original geometry is recovered by applying the inverse transformation.
+Once the transformed problem has been solved, the original potential is recovered using @eq-kelvin-reconstruction. Inversion is a bijection away from its centre. Restricted to a sphere passing through that centre, it maps the sphere minus the centre onto a plane, a relation analogous to stereographic projection. The full spatial inversion is not itself a stereographic projection.
 
-Since inversion is a bijective transformation, every point in the original domain corresponds to a unique point in the transformed domain, and vice versa. Geometrically, inversion may be interpreted as a stereographic projection relating the sphere and the plane.
-
-Moreover, the exterior of the sphere is mapped onto the region between the two planes. This can be verified by considering any point on the sphere's axis located at a distance from the origin greater than the sphere's radius. Its image under inversion lies precisely in the region bounded by the two planes, demonstrating the equivalence of the two geometries under this transformation.
+Indeed, the inequalities $z>0$ and $r^2>z$ become $z'>0$ and $z'<1$, respectively, establishing the correspondence between the original domain and the slab.
 
 ## Illustrative Examples
 
 The theoretical results developed in the previous sections can now be applied to electrostatic boundary-value problems whose geometries make direct analytical solutions difficult or impractical to obtain. In each example, a conformal transformation is used to map the original domain onto a simpler geometry, where Laplace's equation can be solved more conveniently.
 
-The transformed problem is discretized and solved numerically using the finite difference method (FDM), and the corresponding implementation is carried out in Python. Once the numerical solution has been obtained in the transformed domain, the inverse conformal transformation is applied to recover the potential in the original geometry.
+The transformed problem is discretized and solved numerically using the finite difference method (FDM), and the corresponding implementation is carried out in Python. Once the numerical solution has been obtained in the transformed domain, the Kelvin transformation is applied to reconstruct the potential in the original geometry.
 
 The two examples presented below illustrate how conformal transformations and numerical methods complement one another, combining geometric simplification with computational techniques to solve problems that would otherwise be considerably more difficult to analyze.
 
 ### Example 1: Sphere Tangent to a Conducting Plane
 
-Consider a sphere of radius $1/2$ centred at $(0,1/2,0)$ and tangent to the plane $y=0$, as shown in Figure [-@fig-sphere-tangent-to-conducting-plane]. The sphere is held at zero potential, while the plane is maintained at a constant potential $V$. Because Laplace's equation is linear, the numerical implementation is carried out with $V=1$ without loss of generality; the solution for any other value of $V$ is obtained by a simple rescaling.
+Consider a sphere of radius $1/2$ centred at $(0,1/2,0)$ and tangent to the plane $y=0$, as shown in Figure [-@fig-sphere-tangent-to-conducting-plane]. The sphere is held at zero potential, while the plane is maintained at a constant potential $V$. The physical domain is the exterior of the sphere above the plane. The conditions at different potentials are idealised and apply away from the point of tangency. Because Laplace's equation is linear, the numerical implementation is carried out with $V=1$ without loss of generality; the solution for any other value of $V$ is obtained by a simple rescaling.
 
 Applying the inversion introduced in the previous section transforms the spherical boundary into a plane while leaving the supporting plane invariant. Consequently, the original exterior boundary-value problem is converted into an equivalent problem posed in the slab bounded by two parallel planes. The original and transformed geometries are illustrated in Figure [-@fig-sphere-tangent-to-conducting-plane].
 
-![Transformation of a sphere tangent to a conducting plane into an equivalent boundary-value problem between two parallel planes under inversion. The sphere, held at zero potential, is mapped onto the plane $y'=1$, while the conducting plane remains invariant and becomes the lower boundary of the transformed domain. The boundary condition on the lower plane follows from the Kelvin transformation of the potential.](figures/sphere-plane.png){#fig-sphere-tangent-to-conducting-plane width=90%}
+![Transformation of a sphere tangent to a conducting plane into an equivalent boundary-value problem between two parallel planes under inversion. The sphere, held at zero potential, is mapped onto the plane $y'=1$, while the conducting plane remains invariant and becomes the lower boundary of the transformed domain. The boundary condition on the lower plane follows from the Kelvin transformation of the potential.](figures/sphere-tangent-to-conducting-plane.png){#fig-sphere-tangent-to-conducting-plane width=90%}
 
 The surface of the sphere is described by
 
@@ -2013,210 +1995,180 @@ $$ {#eq-parallel-planes-boundary-value-problem}
 
 #### Computational Strategy
 
-The numerical implementation follows the analytical development presented in the previous sections. First, the original electrostatic configuration is mapped onto a simpler computational domain using the inversion transformation. This converts the original boundary-value problem into an equivalent problem defined between two parallel conducting planes, where Laplace's equation can be solved efficiently on a structured Cartesian grid.
+The numerical implementation exploits both axial symmetry and an analytical decomposition of the singular transformed potential. In cylindrical coordinates about the $y'$-axis,
 
-The transformed problem is then discretized using the finite difference method and solved subject to the prescribed Dirichlet boundary conditions. Once the potential has been obtained in the transformed coordinates, the inverse transformation is applied to reconstruct the electrostatic potential in the original physical domain. Finally, the electric field is evaluated from the reconstructed potential, allowing the electrostatic behaviour of the original configuration to be analysed.
+$$
+\rho'=\sqrt{x'^2+z'^2},
+$$
 
-The overall computational procedure is summarized in Equation [-@eq-computational-workflow].
+and the transformed potential depends only on $\rho'$ and $y'$. Rather than assigning a finite value to the singular boundary condition at the transformed origin, we write
+
+$$
+\tilde\phi(\rho',y')=\frac{V}{\sqrt{\rho'^2+y'^2}}-u(\rho',y').
+$$ {#eq-sphere-singular-decomposition}
+
+The first term is harmonic away from the origin, so the regular correction $u$ satisfies the same axisymmetric Laplace equation. The original three-dimensional physical problem can therefore be solved using two computational coordinates.
+
+The overall computational procedure is summarised in @eq-computational-workflow.
 
 $$
 \begin{aligned}
-\text{Original Geometry}
-&\longrightarrow
-\text{Inversion Transformation}
-\\[0.4em]
-&\longrightarrow
-\text{Finite Difference Solution}
-\\[0.4em]
-&\longrightarrow
-\text{Inverse Transformation}
-\\[0.4em]
-&\longrightarrow
-\text{Electric Field Reconstruction}
+\text{Original geometry}&\longrightarrow\text{Inversion and Kelvin scaling}\\
+&\longrightarrow\text{Analytical separation of the singularity}\\
+&\longrightarrow\text{Finite difference solution for }u\\
+&\longrightarrow\text{Reconstruction of physical quantities}.
 \end{aligned}
 $$ {#eq-computational-workflow}
-
-The following sections describe each stage of this workflow together with the numerical validation of the reconstructed solution.
 
 #### Numerical Implementation
 
 ##### Computational Domain
 
-The inversion transformation converts the original electrostatic problem into a rectangular computational domain bounded by two parallel conducting planes. Since the boundaries become aligned with the coordinate axes, Laplace's equation can be solved on a structured Cartesian grid without introducing geometric approximations associated with the curved surface of the sphere.
-
-The transformed domain is truncated at a sufficiently large radial distance so that the artificial outer boundary has negligible influence on the solution within the region of interest. Uniform grid spacing is adopted in both transformed coordinates, providing a straightforward finite difference discretization and allowing the numerical convergence of the solution to be assessed systematically.
+The unbounded radial direction is truncated at $\rho'_{\max}=8$. The reference grid contains $241\times81$ nodes, including the boundaries, in the radial and vertical directions, respectively. Each coordinate is uniformly spaced, with $\Delta\rho'=8/240$ and $\Delta y'=1/80$.
 
 ##### Finite Difference Discretization
 
-Following the axisymmetric formulation derived in the previous section, the transformed potential depends only on the radial coordinate $\rho'$ and the vertical coordinate $y'$. Laplace's equation therefore becomes
+The regular correction satisfies
 
 $$
-\frac{\partial^2\Phi'}{\partial\rho'^2}
-+
-\frac{1}{\rho'}
-\frac{\partial\Phi'}{\partial\rho'}
-+
-\frac{\partial^2\Phi'}{\partial y'^2}
-=0.
+\frac{\partial^2u}{\partial\rho'^2}
++\frac{1}{\rho'}\frac{\partial u}{\partial\rho'}
++\frac{\partial^2u}{\partial y'^2}=0.
 $$ {#eq-laplace-axisymmetric}
 
-The differential equation is discretized using second-order central finite differences. For an interior node $(\rho'_i,y'_j)$, the discrete equation is
+For an interior node $(\rho'_i,y'_j)$ with $\rho'_i>0$, the central finite difference equation is
 
 $$
 \begin{aligned}
-&
-\frac{\Phi'_{i+1,j}-2\Phi'_{i,j}+\Phi'_{i-1,j}}
-{\Delta\rho'^2}
-+
-\frac{1}{\rho'_i}
-\frac{\Phi'_{i+1,j}-\Phi'_{i-1,j}}
-{2\Delta\rho'}
-\\[0.6em]
-&\qquad
-+
-\frac{\Phi'_{i,j+1}-2\Phi'_{i,j}+\Phi'_{i,j-1}}
-{\Delta y'^2}
-=0.
+&\frac{u_{i+1,j}-2u_{i,j}+u_{i-1,j}}{\Delta\rho'^2}
++\frac{u_{i+1,j}-u_{i-1,j}}{2\rho'_i\Delta\rho'}\\
+&\qquad+\frac{u_{i,j+1}-2u_{i,j}+u_{i,j-1}}{\Delta y'^2}=0.
 \end{aligned}
 $$ {#eq-fdm-laplace}
 
-Equation [-@eq-fdm-laplace] is assembled over all interior nodes, producing a sparse linear system whose unknowns correspond to the transformed potential. The resulting system is solved using a sparse direct solver.
-
-To assess numerical convergence, the computation is repeated on progressively refined meshes. The comparison between consecutive grid resolutions is summarized in Table [-@tbl-grid-convergence].
-
-| $N_\rho$  | $N_y$ | $\Delta\rho'$ | $\Delta y'$ | Relative $L^2$ Difference  | Maximum Difference  |
-|:---------:|:-----:|:-------------:|:-----------:|:--------------------------:|:-------------------:|
-| 41        | 21    | 0.2500        | 0.0250      | 0.03116                    | 0.09957             |
-| 81        | 41    | 0.1250        | 0.0125      | 0.01892                    | 0.08864             |
-| 161       | 81    | 0.0625        | 0.00625     | 0.01029                    | 0.06220             |
-| 321       | 161   | 0.03125       | 0.003125    | —                          | —                   |
-
-: Grid convergence study for the finite difference solution. The relative $L^2$ difference and the maximum pointwise difference are computed between consecutive mesh refinements. {#tbl-grid-convergence}
-
-Both error measures decrease monotonically as the mesh is refined, indicating that the numerical solution approaches a mesh-independent limit. The finest grid is therefore adopted for the reconstruction of the electrostatic potential in the original geometry.
+On the symmetry axis, regularity implies that the radial part of the Laplacian tends to twice the second radial derivative. Using the even extension of $u$ across the axis, the radial stencil becomes $4(u_{1,j}-u_{0,j})/\Delta\rho'^2$. The sparse negative discrete Laplacian is assembled using Kronecker products and solved using a sparse direct solver.
 
 ##### Boundary Conditions
 
-The lower and upper boundaries of the transformed domain correspond to the conducting sphere and the conducting plane, respectively. Since both conductors are maintained at prescribed electric potentials, Dirichlet boundary conditions are imposed directly on these surfaces,
+Substitution of @eq-sphere-singular-decomposition into the transformed Dirichlet conditions yields
 
 $$
-\Phi'(\rho',0)=0,
+u(\rho',0)=0,
 $$ {#eq-lower-bc}
 
-and
-
 $$
-\Phi'\left(\rho',\frac{1}{2}\right)=V.
+u(\rho',1)=\frac{V}{\sqrt{\rho'^2+1}}.
 $$ {#eq-upper-bc}
 
-Along the symmetry axis, the solution satisfies the Neumann condition
+Along the symmetry axis,
 
 $$
-\left.
-\frac{\partial\Phi'}{\partial\rho'}
-\right|_{\rho'=0}
-=0,
+\frac{\partial u}{\partial\rho'}(0,y')=0.
 $$ {#eq-axis-bc}
 
-while the outer boundary is assigned its asymptotic potential obtained from the analytical transformation. Together, Equations [-@eq-lower-bc]–[-@eq-axis-bc] define a well-posed boundary-value problem for the transformed Laplace equation.
+At the artificial outer boundary, the approximate Dirichlet condition is
 
-The accuracy of the numerical solution is evaluated by monitoring both the residual of Equation [-@eq-fdm-laplace] and the error in the imposed boundary conditions. The resulting validation metrics are summarized in Table [-@tbl-numerical-summary].
+$$
+u(\rho'_{\max},y')=\frac{Vy'}{\sqrt{\rho_{\max}'^2+y'^2}}.
+$$
 
-| Quantity              | Value                |
-|:---------------------:|:--------------------:|
-| Maximum Residual      | $5.55\times10^{-11}$ |
-| Mean Residual         | $4.75\times10^{-13}$ |
-| Lower Boundary Error  | $0$                  |
-| Upper Boundary Error  | $0$                  |
-| Outer Boundary Error  | $0$                  |
-
-: Summary of the numerical validation. Boundary errors correspond to the maximum deviation from the prescribed Dirichlet conditions. {#tbl-numerical-summary}
-
-The residual remains several orders of magnitude smaller than the imposed potential scale, while the prescribed boundary values are recovered to numerical precision. These results confirm the internal consistency of the finite difference implementation.
+This approximation is consistent with the two prescribed boundary values and the decay of the correction at large radial distances. Its influence is assessed by increasing the extent of the computational domain at fixed grid spacing.
 
 ##### Numerical Solution Procedure
 
-The numerical calculation begins by constructing the transformed computational grid and imposing the boundary conditions described above. Equation [-@eq-fdm-laplace] is then assembled at each interior node, producing a sparse linear system for the transformed electrostatic potential.
-
-After the transformed solution has been obtained, the residual and boundary-condition errors are evaluated to verify the numerical accuracy of the calculation. The solution is subsequently reconstructed in the original physical domain by applying the inverse inversion transformation to each point of a regular Cartesian grid. Since the transformed mesh does not map onto a uniform Cartesian lattice, interpolation is employed to evaluate the potential at the transformed coordinates corresponding to each physical point.
-
-Finally, the electric field is computed from the reconstructed potential according to
+After solving the discrete system, the original potential is reconstructed using the Kelvin transformation. The singular contribution simplifies exactly because $rr'=1$:
 
 $$
-\mathbf{E}
-=
--\nabla\Phi.
+\phi(\mathbf r)=V-\frac{u(\mathbf r')}{r}.
+$$ {#eq-sphere-original-potential}
+
+Only the regular correction is interpolated numerically, using bilinear interpolation. Points whose inverted coordinates fall outside the truncated domain are excluded, rather than extrapolated.
+
+The electric field is given by
+
+$$
+\mathbf E=-\nabla\phi.
 $$ {#eq-electric-field}
 
-The reconstructed potential, equipotential contours and electric field obtained through this procedure are presented in the following section.
+Differentiating @eq-sphere-original-potential yields
+
+$$
+\begin{aligned}
+\mathbf E(\mathbf r)&=-\frac{u(\mathbf r')}{r^2}\mathbf n\\
+&\quad+\frac{1}{r^3}\left[\nabla'u(\mathbf r')-2(\mathbf n\cdot\nabla'u(\mathbf r'))\mathbf n\right].
+\end{aligned}
+$$ {#eq-sphere-field-reconstruction}
+
+The field is consequently reconstructed using the regular correction and its gradient.
 
 #### Numerical Results
 
 ##### Solution in the Transformed Domain
 
-The numerical solution of Laplace's equation in the transformed domain is shown in Figure [-@fig-transformed-potential].
+The following results correspond to $V=1$. Figure @fig-transformed-potential shows the reconstructed transformed potential, including the analytical singular contribution. It vanishes on the upper plane and increases towards the transformed origin on the lower plane.
 
-![Numerical solution of Laplace's equation in the transformed domain.](python/output-sphere-conducting-plane/figures/transformed-potential.png){#fig-transformed-potential}
-
-The potential varies smoothly between the two conducting boundaries while remaining nearly uniform in the radial direction away from the symmetry axis. This behaviour is consistent with the analytical transformation, which converts the original sphere-plane geometry into a slab bounded by two parallel conductors. Since the transformed boundaries are planar, the numerical solution can be represented accurately on a structured Cartesian grid without requiring geometric corrections.
-
-The quality of the numerical solution can be evaluated through the residual of the discrete Laplace equation, shown in Figure [-@fig-residual-map].
-
-![Residual distribution of the discrete Laplace operator over the transformed computational domain.](python/output-sphere-conducting-plane/figures/residual-map.png){#fig-residual-map}
-
-The residual remains several orders of magnitude smaller than the imposed potential throughout the computational domain. This observation agrees with the values reported in Table [-@tbl-numerical-summary] and confirms that the discrete solution satisfies Equation [-@eq-fdm-laplace] to high numerical accuracy.
-
-The convergence study presented in Table [-@tbl-grid-convergence] provides an additional verification. Both the relative $L^2$ difference and the maximum pointwise difference decrease systematically as the mesh is refined, indicating that the reconstructed solution is approaching a grid-independent limit. Although the convergence is not perfectly asymptotic, the observed behaviour is consistent with the increased spatial gradients introduced by the conformal transformation near the image of the tangency point.
+![Electrostatic potential in the transformed axisymmetric domain. The upper colour-scale limit is the 98th percentile of the finite potential values.](../../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-sphere-conducting-plane/figures/transformed-potential.png){#fig-transformed-potential}
 
 ##### Solution in the Original Domain
 
-After solving the transformed boundary-value problem, the inverse inversion transformation is applied to reconstruct the electrostatic potential in the original physical geometry. The resulting potential distribution is shown in Figure [-@fig-original-potential].
+Figure @fig-original-potential shows the reconstructed potential and equipotential lines. The concentration of the equipotential lines near the tangency point reflects the rapid variation in the potential between the two conductors.
 
-![Reconstructed electrostatic potential in the original physical domain.](python/output-sphere-conducting-plane/figures/original-potential.png){#fig-original-potential}
+![Reconstructed electrostatic potential and equipotential lines in the original axisymmetric domain.](../../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-sphere-conducting-plane/figures/original-potential.png){#fig-original-potential}
 
-The reconstructed solution preserves the prescribed potentials on both conducting surfaces while recovering the curvature of the original geometry. Away from the sphere, the potential varies smoothly towards the conducting plane, whereas the equipotential surfaces become progressively distorted in the vicinity of the sphere.
+![Magnitude and direction of the reconstructed electric field. Arrows are normalised, and the upper colour-scale limit is the 99th percentile of the field magnitude.](../../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-sphere-conducting-plane/figures/electric-field.png){#fig-electric-field}
 
-The corresponding equipotential contours are displayed in Figure [-@fig-original-equipotentials].
+The electric field in Figure @fig-electric-field is directed from the positively biased plane towards the grounded sphere, increasing in magnitude in the narrowing gap.
 
-![Equipotential contours reconstructed in the original physical domain.](python/output-sphere-conducting-plane/figures/original-equipotentials.png){#fig-original-equipotentials}
+##### Surface Charge Density
 
-The conformal transformation reproduces the characteristic deformation of the equipotential surfaces around the conducting sphere while maintaining continuity throughout the exterior region. As expected from electrostatic theory, the contours become increasingly concentrated near the contact region, indicating a larger local potential gradient.
+On the spherical conductor the induced surface charge density is $\sigma=\varepsilon_0\mathbf E\cdot\hat{\mathbf n}_s$, where $\hat{\mathbf n}_s$ is the outward unit normal. The grounded sphere maps to $y'=1$; there $\tilde\phi=0$ and its tangential derivatives vanish. Inversion maps the outward normal to the direction of decreasing $y'$ with a positive length scaling. Thus
 
-The electric field obtained from Equation [-@eq-electric-field] is presented in Figure [-@fig-electric-field].
+$$
+\frac{\sigma}{\varepsilon_0}=\frac{1}{r^3}\left.\frac{\partial\tilde\phi}{\partial y'}\right|_{y'=1}
+=-V-(\rho'^2+1)^{3/2}\frac{\partial u}{\partial y'}(\rho',1).
+$$ {#eq-sphere-charge-density}
 
-![Electric field reconstructed in the original physical domain.](python/output-sphere-conducting-plane/figures/electric-field.png){#fig-electric-field}
+The original polar angle $\theta$, measured from the uppermost point of the sphere, satisfies $\rho'=\tan(\theta/2)$. Hence the reference domain covers $0\leq\theta\leq2\arctan(8)\approx165.75^\circ$.
 
-The field lines intersect both conducting surfaces approximately orthogonally, as required by electrostatic equilibrium. Their increasing concentration near the tangency point reflects the strong enhancement of the electric field associated with the local geometric distortion introduced by the sphere-plane contact.
+![Surface charge density relative to the vacuum permittivity as a function of the polar angle on the grounded sphere.](../../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-sphere-conducting-plane/figures/sphere-charge.png){#fig-sphere-charge}
 
-Additional insight into the reconstructed solution is obtained from one-dimensional sections through the potential field. Figure [-@fig-radial-profiles] presents radial profiles evaluated at several heights above the conducting plane, while Figure [-@fig-vertical-profiles] shows vertical profiles extracted at different radial positions.
+The charge density is negative and increases in magnitude towards the point of tangency. No extrapolation is performed beyond the accessible angular range. The total induced charge is not evaluated because the idealised contact at different potentials leads to a divergent charge integral.
 
-![Radial potential profiles evaluated at selected heights.](python/output-sphere-conducting-plane/figures/radial-profiles.png){#fig-radial-profiles}
+##### Numerical Validation
 
-The radial profiles illustrate how the influence of the conducting sphere decreases with increasing radial distance. Close to the sphere, the potential changes rapidly, whereas farther away it approaches the nearly uniform behaviour expected above an infinite conducting plane.
+Table @tbl-numerical-summary reports the numerical consistency checks for the reference solution.
 
-![Vertical potential profiles evaluated at selected radial positions.](python/output-sphere-conducting-plane/figures/vertical-profiles.png){#fig-vertical-profiles}
+| Quantity | Value |
+|:---:|:---:|
+| Relative algebraic residual | $1.72\times10^{-15}$ |
+| Lower, upper and outer boundary errors (each) | $0$ |
+| Minimum reconstructed potential | $2.22\times10^{-16}$ |
+| Maximum reconstructed potential | $1$ |
+| Radial field on the symmetry axis | $0$ |
+| Tangential field on the conducting plane | $0$ |
+| Maximum sampled $\sigma/\varepsilon_0$ | $-2.46646$ |
 
-The vertical profiles exhibit a smooth transition between the prescribed conductor potentials without introducing visible interpolation artefacts. Their monotonic behaviour confirms that the inverse mapping preserves the regularity of the numerical solution and accurately reconstructs the electrostatic potential throughout the physical domain.
+: Numerical consistency checks for the reference sphere–plane solution. {#tbl-numerical-summary}
 
-Taken together, Figures [-@fig-original-potential]-[-@fig-vertical-profiles] demonstrate that the inversion transformation successfully transfers the numerical solution obtained in the transformed domain back to the original geometry while preserving the principal electrostatic features of the problem.
+The sensitivity study compares the reference solution with a coarser grid, a finer grid and an enlarged domain at the reference grid spacing. The potential and field are compared at common interior points, and the surface charge density over a common portion of the sphere.
+
+| Configuration ($N_\rho\times N_y$, $\rho'_{\max}$) | Potential RMS | Field RMS | Charge RMS ($\sigma/\varepsilon_0$) |
+|:---:|:---:|:---:|:---:|
+| $121\times41$, $8$ | $3.09\times10^{-5}$ | $4.93\times10^{-4}$ | $1.01\times10^{-3}$ |
+| $481\times161$, $8$ | $9.46\times10^{-6}$ | $1.23\times10^{-4}$ | $2.55\times10^{-4}$ |
+| $361\times81$, $12$ | $1.10\times10^{-9}$ | $7.14\times10^{-8}$ | $5.46\times10^{-8}$ |
+
+: Root mean square differences with respect to the reference configuration ($241\times81$, $\rho'_{\max}=8$). {#tbl-grid-convergence}
 
 #### Discussion
 
-The inversion transformation converts the original sphere-plane geometry into a boundary-value problem defined between two parallel conducting planes, considerably simplifying the numerical solution of Laplace's equation. Rather than discretizing a domain bounded by curved surfaces, the finite difference method operates on a structured Cartesian grid, allowing the transformed problem to be solved using standard sparse linear algebra techniques.
-
-The numerical validation demonstrates that the finite difference formulation provides a consistent approximation of the transformed electrostatic problem. As shown in Table [-@tbl-grid-convergence], the differences between consecutive mesh refinements decrease monotonically, indicating convergence towards a mesh-independent solution. Furthermore, the residuals reported in Table [-@tbl-numerical-summary] remain well below the prescribed potential scale, while the boundary conditions are satisfied to numerical precision.
-
-Application of the inverse transformation reconstructs the electrostatic potential in the original physical domain without introducing visible numerical artefacts. The reconstructed equipotential surfaces and electric field recover the characteristic behaviour expected for a conducting sphere in contact with an infinite conducting plane. In particular, the concentration of equipotential contours and electric field lines near the tangency point reflects the strong local enhancement of the electric field produced by the geometric singularity.
-
-Although the inversion transformation greatly simplifies the geometry, numerical accuracy still depends on the discretization of the transformed domain and on the truncation of the computational boundary. The convergence study indicates that these effects remain small for the grid resolutions considered here, making the reconstructed solution sufficiently accurate for the analysis of the electrostatic field.
-
-Overall, this example illustrates how conformal transformations and numerical methods complement one another. The analytical mapping removes the geometric complexity of the original boundary-value problem, while the finite difference method provides an efficient numerical solution in the transformed coordinates. The combination of both techniques makes it possible to analyse electrostatic configurations that are difficult to treat directly in their original geometry while preserving the physical interpretation of the solution.
+Inversion replaces the curved boundary with a plane, axial symmetry reduces the computational dimensionality, and the analytical decomposition permits the numerical treatment of a regular function. The consistency checks confirm that the discrete system and imposed boundary conditions are satisfied. For the configurations and sampling regions examined, spatial discretisation has a greater influence than domain truncation. These comparisons measure numerical sensitivity, not absolute error or a demonstrated convergence order. Accuracy near the contact singularity remains limited by the discretisation, differentiation, interpolation and finite computational domain.
 
 ### Example 2: Intersecting Spheres
 
-Consider two spheres of radius $1/2$, centred at $(0,1/2,0)$ and $(1/2,0,0)$, respectively. Their intersection forms a lens-shaped region, as illustrated in @fig-intersecting-spheres. The upper spherical surface is maintained at a potential of $1\,\mathrm{V}$, whereas the lower spherical surface is held at $0\,\mathrm{V}$. The objective is to determine the electrostatic potential within the lens-shaped region bounded by these two conducting surfaces.
+Consider two spheres of radius $1/2$, centred at $(0,1/2,0)$ and $(1/2,0,0)$, respectively. Their intersection forms a lens-shaped region, as illustrated in @fig-intersecting-spheres. The boundary associated with the first sphere is maintained at unit potential, whereas that associated with the second sphere is grounded. The spheres intersect orthogonally, and the different prescribed potentials apply away from their circular intersection. The objective is to determine the electrostatic potential within the lens-shaped region bounded by these two conducting surfaces.
 
-![Transformation of two intersecting spheres into an equivalent boundary-value problem in the first quadrant under inversion. The sphere centred at $(0,1/2,0)$ is maintained at a potential of $1\,\mathrm{V}$ and is mapped onto the plane $y'=1$, while the sphere centred at $(1/2,0,0)$ is held at $0\,\mathrm{V}$ and is mapped onto the plane $x'=1$. The lens-shaped region enclosed by the two spheres is therefore transformed into the first quadrant of the inverted coordinates.](figures/intersecting-spheres.png){#fig-intersecting-spheres width=90%}
+![Inversion of two orthogonally intersecting spheres into perpendicular planes. Their common interior is mapped onto a quarter-space, with transformed boundary conditions obtained by Kelvin scaling.](figures/intersecting-spheres.png){#fig-intersecting-spheres width=90%}
 
 To simplify the geometry, we again employ the inversion introduced in the previous section together with the Kelvin transformation of the potential,
 
@@ -2233,7 +2185,7 @@ Equivalently, the inverse Kelvin transformation is given by
 $$
 \tilde{\phi}(\mathbf{r}')
 =
-r'
+\frac{1}{r'}
 \,
 \phi\!\left(\frac{\mathbf{r}'}{r'^2}\right).
 $$ {#eq-inverse-kelvin-transform-example2}
@@ -2318,7 +2270,7 @@ x'
 1.
 $$ {#eq-second-transformed-plane}
 
-Consequently, the inversion maps the lens-shaped region bounded by the two conducting spheres onto the first quadrant, bounded by the mutually perpendicular planes $y'=1$ and $x'=1$. Since the Kelvin transformation preserves harmonic functions, Laplace's equation retains its form in the transformed coordinates. The transformed boundary-value problem is therefore
+Consequently, the inversion maps the lens-shaped region bounded by the two conducting spheres onto the quarter-space $x'>1$, $y'>1$, $z'\in\mathbb R$, bounded by the mutually perpendicular planes $y'=1$ and $x'=1$. Since the Kelvin transformation preserves harmonic functions, Laplace's equation retains its form in the transformed coordinates. The transformed boundary-value problem is therefore
 
 $$
 \begin{cases}
@@ -2326,13 +2278,13 @@ $$
 &
 x'>1,\;y'>1,
 \\[0.3em]
-\tilde{\phi}(x',1,z')=1,
+\tilde{\phi}(x',1,z')=\dfrac{1}{\sqrt{x'^2+1+z'^2}},
 &
-x'\ge1,
+x'>1,
 \\[0.3em]
 \tilde{\phi}(1,y',z')=0,
 &
-y'\ge1.
+y'>1.
 \end{cases}
 $$ {#eq-intersecting-spheres-boundary-value-problem}
 
@@ -2342,102 +2294,108 @@ The transformed geometry consists of two mutually perpendicular conducting plane
 
 ##### Computational Domain
 
-Following the inversion described in the previous section, the electrostatic problem defined on the intersecting conducting spheres is transformed into a first-quadrant domain bounded by two mutually perpendicular conducting planes. Since the transformed geometry is unbounded, the computational domain is truncated by introducing finite outer boundaries sufficiently far from the region of interest. The resulting rectangular domain provides a convenient setting for the numerical solution of Laplace's equation using a structured Cartesian grid.
+The transformed quarter-space is unbounded in three dimensions. Unlike the sphere–plane configuration, the boundary conditions do not admit an axisymmetric reduction. The domain is truncated to
 
-The truncation distance is selected so that the artificial boundaries have a negligible influence on the solution near the conductors. A uniform discretization is employed in both coordinate directions, producing a regular mesh that simplifies the implementation of the finite difference scheme.
+$$
+1\leq x'\leq L_x,\qquad 1\leq y'\leq L_y,\qquad -L_z\leq z'\leq L_z.
+$$
+
+The reference configuration uses $L_x=L_y=8$, $L_z=6$, with a uniform Cartesian grid of $57\times57\times97$ nodes and spacing $h=0.125$ in all directions.
 
 ##### Finite Difference Discretization
 
-Laplace's equation is discretized using the classical five-point finite difference stencil on the uniform Cartesian grid [-@eq-laplace-transformed],
+The three-dimensional Laplacian is discretised using the standard seven-point stencil:
 
 $$
-\frac{\partial^2 \phi}{\partial x'^2}
-+
-\frac{\partial^2 \phi}{\partial y'^2}
-=
-0.
-$$ {#eq-laplace-transformed}
+\begin{aligned}
+\Delta'\tilde\phi_{i,j,k}\approx\frac{1}{h^2}\big(&\tilde\phi_{i+1,j,k}+\tilde\phi_{i-1,j,k}\\
+&+\tilde\phi_{i,j+1,k}+\tilde\phi_{i,j-1,k}\\
+&+\tilde\phi_{i,j,k+1}+\tilde\phi_{i,j,k-1}-6\tilde\phi_{i,j,k}\big).
+\end{aligned}
+$$ {#eq-spheres-fdm-laplace}
 
-Second-order central differences are used to approximate the spatial derivatives, resulting in a sparse linear system for the nodal values of the transformed potential. The discretization provides second-order accuracy in the grid spacing while preserving the simplicity of the numerical implementation.
-
-The resulting coefficient matrix is assembled in sparse format and solved using a direct sparse linear solver available in the SciPy scientific computing library.
+The sparse matrix representing the negative discrete Laplacian is assembled using Kronecker products. After imposing the Dirichlet boundary values, the resulting symmetric positive-definite system is solved using the conjugate gradient method with relative tolerance $10^{-10}$.
 
 ##### Boundary Conditions
 
-The transformed geometry naturally separates the physical and artificial boundaries.
-
-The conducting surfaces become two perpendicular planes, on which Dirichlet boundary conditions are prescribed by [-@eq-bottom-boundary] and [-@eq-left-boundary],
+The Dirichlet conditions on the physical boundaries are those of @eq-intersecting-spheres-boundary-value-problem:
 
 $$
-\phi=1,
-\qquad y'=0.
+\tilde\phi(x',1,z')=\frac{1}{\sqrt{x'^2+1+z'^2}},
+\qquad x'>1,
 $$ {#eq-bottom-boundary}
 
-and
-
 $$
-\phi=0,
-\qquad x'=0.
+\tilde\phi(1,y',z')=0,
+\qquad y'>1.
 $$ {#eq-left-boundary}
 
-Since the computational domain is truncated at finite distances, homogeneous Neumann conditions are imposed on the outer boundaries according to [-@eq-neumann-boundary],
+The potentials are discontinuous along the common edge of the two planes. As a numerical convention, their arithmetic mean is assigned to the edge nodes:
 
 $$
-\frac{\partial \phi}{\partial n}=0.
-$$ {#eq-neumann-boundary}
+\tilde\phi(1,1,z')=\frac{1}{2\sqrt{2+z'^2}}.
+$$
 
-These conditions approximate the asymptotic behaviour of the potential at infinity while minimizing reflections introduced by the finite computational domain.
+An approximate Dirichlet condition is imposed on the artificial outer boundaries. Defining $\theta=\operatorname{atan2}(x'-1,y'-1)$ and $r'=\sqrt{x'^2+y'^2+z'^2}$, this condition takes the form
+
+$$
+\tilde\phi_{\mathrm{outer}}=\frac{2\theta}{\pi r'}.
+$$
+
+This approximation matches the conducting boundary values away from the common edge and is consistent with the decay of the transformed potential as $r'$ increases.
 
 ##### Numerical Solution Procedure
 
-Once the transformed boundary-value problem has been assembled, the sparse linear system is solved to obtain the electrostatic potential throughout the transformed domain. The resulting discrete solution is subsequently interpolated using bilinear interpolation in order to evaluate the potential at arbitrary locations.
-
-The inverse conformal transformation is then applied to map the numerical solution back to the original intersecting-sphere geometry. Finally, the electric field is reconstructed by evaluating the gradient of the transformed potential and applying the Jacobian of the inversion through the multivariable chain rule. This procedure produces both the potential distribution and the corresponding electric field in the original physical domain.
+The discrete transformed potential is interpolated using trilinear interpolation and reconstructed in the original domain using @eq-kelvin-transform-example2. The electric field is recovered using @eq-kelvin-field-reconstruction, with the transformed gradient approximated by finite differences. No extrapolation is performed beyond the truncated transformed domain.
 
 #### Numerical Results
 
 ##### Solution in the Transformed Domain
 
-Figure @fig-intersecting-spheres-transformed-potential shows the numerical solution obtained in the transformed domain. As expected, the equipotential lines smoothly connect the two conducting boundaries while remaining orthogonal to their surfaces. The solution varies monotonically between the prescribed boundary values, and no numerical oscillations or artificial distortions are observed throughout the computational region.
+Although the solution is three-dimensional, Figure @fig-intersecting-spheres-transformed-potential shows its central cross-section at $z'=0$. The transformed potential vanishes on $x'=1$ and follows the spatially varying Kelvin-scaled boundary condition on $y'=1$. The potential varies smoothly in the interior away from the discontinuity at the intersection.
 
-The regularity of the transformed geometry allows the finite difference method to recover a smooth harmonic solution despite the considerably more complicated geometry of the original problem.
-
-![Numerical solution of Laplace's equation in the transformed first-quadrant domain. The colour map represents the electrostatic potential, while the contour lines highlight the equipotential distribution between the conducting boundaries.](python/outputs-intersecting-spheres/figures/transformed-potential.png){#fig-intersecting-spheres-transformed-potential}
+![Electrostatic potential in the transformed quarter-space on the central plane $z'=0$.](../../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-intersecting-spheres/figures/transformed-potential.png){#fig-intersecting-spheres-transformed-potential}
 
 ##### Solution in the Original Domain
 
-The interpolated solution is mapped back to the original geometry through the inverse transformation. The reconstructed potential is shown in Figure @fig-intersecting-spheres-original-potential, where the equipotential surfaces recover the expected distribution around the intersecting conducting spheres.
+The reconstructed potential and electric field are shown in Figures @fig-intersecting-spheres-original-potential and @fig-intersecting-spheres-original-electric-field. Equipotential lines become concentrated near the circular intersection, where the different imposed boundary potentials produce large gradients. The uncoloured region near the inversion centre corresponds to points whose inverted coordinates fall outside the truncated computational domain.
 
-The electric field, illustrated in Figure @fig-intersecting-spheres-original-electric-field, is obtained from the reconstructed potential. As expected from electrostatic theory, the field is everywhere normal to the equipotential surfaces and becomes increasingly concentrated near the narrow gap between the conductors, where the potential gradient reaches its largest values.
+![Reconstructed electrostatic potential and equipotential lines in the central cross-section of the lens-shaped domain.](../../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-intersecting-spheres/figures/original-potential.png){#fig-intersecting-spheres-original-potential}
 
-A small undefined region appears near the inversion centre. This region corresponds to points whose inverse images lie outside the truncated computational domain and therefore represents a numerical consequence of the finite truncation rather than a limitation of the inversion itself. Increasing the truncation distance reduces the size of this region.
-
-![Reconstructed electrostatic potential in the original intersecting-sphere geometry obtained by applying the inverse conformal transformation to the numerical solution.](python/outputs-intersecting-spheres/figures/original-potential.png){#fig-intersecting-spheres-original-potential}
-
-![Reconstructed electric field in the original intersecting-sphere geometry. Colours indicate the field magnitude, while the arrows show the local field direction.](python/outputs-intersecting-spheres/figures/original-electric-field.png){#fig-intersecting-spheres-original-electric-field}
+![Magnitude and direction of the reconstructed electric field in the central cross-section. Arrows are normalised, and the upper colour-scale limit is the 99th percentile of the field magnitude.](../../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-intersecting-spheres/figures/original-electric-field.png){#fig-intersecting-spheres-original-electric-field}
 
 ##### Results and Discussion
 
-The numerical results demonstrate the effectiveness of combining conformal inversion with a finite difference solution of Laplace's equation. Rather than discretizing the complex intersecting-sphere geometry directly, the inversion transforms the problem into a simple rectangular computational domain on which a standard finite difference scheme can be applied efficiently.
+The principal numerical consistency checks are reported in Table @tbl-intersecting-spheres-validation. Reflection symmetry about $z'=0$ is preserved to floating-point precision. In addition, exchanging $x$ and $y$ interchanges the two original boundary potentials; for the bounded harmonic solution, uniqueness implies
 
-The reconstructed solution satisfies the prescribed boundary conditions and exhibits the expected qualitative behaviour of both the electrostatic potential and the electric field. Numerical validation confirms machine-precision agreement with the imposed Dirichlet conditions, negligible symmetry errors, and reconstructed potentials confined to the expected interval between the prescribed conductor potentials.
+$$
+\phi(x,y,z)+\phi(y,x,z)=1.
+$$
 
-Table @tbl-intersecting-spheres-validation summarizes the principal validation metrics obtained for the numerical solution. The imposed Dirichlet boundary conditions are satisfied exactly within machine precision, while the complementary symmetry introduced by the inversion is preserved with residuals of approximately $1.36\times10^{-13}$. Moreover, the reconstructed potential remains bounded between the prescribed conductor potentials, indicating that neither the interpolation procedure nor the inverse transformation introduces spurious numerical artefacts.
+The deviation from this complementary symmetry is measured at the sampled interior points.
 
-|                Metric                 |         Value          |
-|:-------------------------------------:|:----------------------:|
-| Bottom Dirichlet error                |          $0$           |
-| Left Dirichlet error                  |          $0$           |
-| Right Neumann error                   |          $0$           |
-| Top Neumann error                     |          $0$           |
-| Transformed symmetry error            | $1.36\times10^{-13}$   |
-| Original symmetry error               | $1.36\times10^{-13}$   |
-| Minimum reconstructed potential       |          $0$           |
-| Maximum reconstructed potential       |          $1$           |
+| Metric | Value |
+|:---:|:---:|
+| Relative algebraic residual | $9.02\times10^{-11}$ |
+| Grounded boundary error | $0$ |
+| Unit-potential boundary error | $0$ |
+| Reflection symmetry error | $5.55\times10^{-16}$ |
+| Complementary symmetry error | $2.33\times10^{-4}$ |
+| Minimum reconstructed potential | $1.33\times10^{-5}$ |
+| Maximum reconstructed potential | $1.0006$ |
 
-: Numerical validation metrics for the finite difference solution and the reconstructed electrostatic potential. {#tbl-intersecting-spheres-validation}
+: Numerical consistency checks for the reference intersecting-spheres solution. {#tbl-intersecting-spheres-validation}
 
-Overall, this example illustrates how conformal transformations can substantially simplify the numerical treatment of electrostatic boundary-value problems while preserving the essential physical characteristics of the original configuration.
+The small numerical overshoot above unit potential is retained rather than clipped. The sensitivity analysis compares the reconstructed potential at 729 common interior points, using a coarser grid and a larger domain at the reference spacing.
+
+| Configuration ($L_x=L_y$, $L_z$, $h$) | RMS difference | Maximum difference |
+|:---:|:---:|:---:|
+| Coarser grid ($8$, $6$, $0.25$) | $1.48\times10^{-3}$ | $6.41\times10^{-3}$ |
+| Larger domain ($10$, $8$, $0.125$) | $3.74\times10^{-5}$ | $9.82\times10^{-5}$ |
+
+: Differences in the reconstructed potential relative to the reference solution. {#tbl-intersecting-spheres-sensitivity}
+
+For the configurations examined, spatial discretisation has a greater influence than domain truncation on the sampled potential. These comparisons do not establish absolute accuracy, and the sensitivity of the reconstructed electric field has not been quantified. Inversion simplifies the geometry without eliminating the discontinuity of the boundary potentials or the limitations associated with numerical reconstruction.
 
 # References
 
