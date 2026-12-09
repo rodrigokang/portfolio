@@ -556,15 +556,15 @@ The field is therefore reconstructed using the regular correction and its gradie
 
 The following results correspond to an applied potential of $V=1$.
 
-![Electrostatic potential in the transformed axisymmetric domain. The upper limit of the colour scale corresponds to the 98th percentile of the finite potential values.](../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/output-sphere-conducting-plane/figures/transformed-potential.png){#fig-example1-transformed-potential}
+![Electrostatic potential in the transformed axisymmetric domain. The upper limit of the colour scale corresponds to the 98th percentile of the finite potential values.](../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-sphere-conducting-plane/figures/transformed-potential.png){#fig-example1-transformed-potential}
 
 @fig-example1-transformed-potential shows the reconstructed potential in the transformed domain. The potential vanishes on the upper boundary and follows the prescribed radial variation on the lower boundary. The singular contribution increases towards the transformed origin, while the potential decreases with radial distance.
 
-![Reconstructed electrostatic potential and equipotential lines in the original axisymmetric domain.](../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/output-sphere-conducting-plane/figures/original-potential.png){#fig-example1-original-potential}
+![Reconstructed electrostatic potential and equipotential lines in the original axisymmetric domain.](../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-sphere-conducting-plane/figures/original-potential.png){#fig-example1-original-potential}
 
 @fig-example1-original-potential presents the reconstructed potential surrounding the sphere and above the conducting plane. The equipotential lines become increasingly concentrated near the point of tangency, reflecting the rapid spatial variation of the potential in this region.
 
-![Magnitude and direction of the reconstructed electric field. Arrows are normalised, and the upper limit of the colour scale corresponds to the 99th percentile of the field magnitude.](../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/output-sphere-conducting-plane/figures/electric-field.png){#fig-example1-electric-field}
+![Magnitude and direction of the reconstructed electric field. Arrows are normalised, and the upper limit of the colour scale corresponds to the 99th percentile of the field magnitude.](../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-sphere-conducting-plane/figures/electric-field.png){#fig-example1-electric-field}
 
 The electric field shown in @fig-example1-electric-field is directed from the positively biased plane towards the grounded sphere. Its magnitude increases in the narrowing region between the two conducting surfaces.
 
@@ -610,7 +610,7 @@ $$ {#eq-example1-surface-angle}
 
 where $\theta=0$ corresponds to the uppermost point of the sphere and $\theta=\pi$ corresponds to the point of tangency.
 
-![Surface charge density relative to the vacuum permittivity as a function of the polar angle on the grounded sphere.](../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/output-sphere-conducting-plane/figures/sphere-charge.png){#fig-example1-surface-charge}
+![Surface charge density relative to the vacuum permittivity as a function of the polar angle on the grounded sphere.](../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-sphere-conducting-plane/figures/sphere-charge.png){#fig-example1-surface-charge}
 
 As shown in @fig-example1-surface-charge, the induced surface charge density is negative and its magnitude increases towards the point of tangency.
 
