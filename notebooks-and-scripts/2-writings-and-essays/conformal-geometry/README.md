@@ -2,7 +2,9 @@
 
 This directory contains the computational implementations accompanying the essay **Conformal Geometry and Electrostatics in Three Dimensions**, part of the portfolio *Data Science Across Domains*.
 
-The implementations examine the numerical solution of electrostatic boundary-value problems using conformal transformations, finite difference methods, sparse linear systems and the reconstruction of electrostatic potentials and electric fields in the original geometries.
+The implementations examine the numerical solution of electrostatic boundary-value problems by combining conformal transformations, analytical treatment of singularities, finite difference methods and sparse linear algebra.
+
+The computational approach takes advantage of the geometric properties and symmetries of each problem to reconstruct electrostatic potentials, electric fields and, where applicable, surface charge densities in the original geometries.
 
 ## Directory Structure
 
@@ -14,13 +16,13 @@ conformal-geometry/
 ├── requirements.txt
 ├── output-sphere-conducting-plane/
 │   ├── figures/
-│   └── results/
+│   └── tables/
 └── outputs-intersecting-spheres/
     ├── figures/
     └── tables/
 ```
 
-The output directories are created automatically when the notebooks are executed. Figures are saved in PNG format and numerical results in CSV format.
+The output directories are created automatically when the notebooks are executed. Figures are saved in PNG format and numerical validation results in CSV format.
 
 ## Environment Setup
 
@@ -53,7 +55,11 @@ The notebooks can be executed independently. No external datasets are required.
 
 ## Reproducibility
 
-The computational domains, grid resolutions, boundary conditions and numerical methods are defined explicitly within each notebook. Numerical results may vary slightly across library versions and computing platforms. Execution times depend on the hardware and software environment.
+The computational domains, grid resolutions, boundary conditions and numerical methods are defined explicitly within each notebook.
+
+Both implementations include numerical consistency checks and sensitivity analyses to examine the influence of spatial discretisation and domain truncation.
+
+Numerical results may vary slightly across library versions and computing platforms. Execution times depend on the hardware and software environment.
 
 ## Author
 

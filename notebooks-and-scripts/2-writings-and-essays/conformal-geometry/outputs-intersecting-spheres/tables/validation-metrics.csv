@@ -1,9 +1,8 @@
 Metric,Value
-Bottom Dirichlet error,0.0
-Left Dirichlet error,0.0
-Right Neumann error,0.0
-Top Neumann error,0.0
-Transformed symmetry error,1.362243651215067e-13
-Original symmetry error,1.362243651215067e-13
-Minimum original potential,0.0
-Maximum original potential,1.0
+Relative algebraic residual,9.017350239799183e-11
+Grounded boundary error,0.0
+Unit-potential boundary error,0.0
+Reflection symmetry error,5.551115123125783e-16
+Complementary symmetry error,0.0002327495495129117
+Minimum reconstructed potential,1.325362662921466e-05
+Maximum reconstructed potential,1.000599998414303
