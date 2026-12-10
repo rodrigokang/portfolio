@@ -1,0 +1,8 @@
+source_diagnosis,train,validation,test
+akiec,150,42,36
+bcc,223,51,53
+bkl,504,110,113
+df,47,13,13
+mel,445,82,87
+nv,3787,810,806
+vasc,73,12,13

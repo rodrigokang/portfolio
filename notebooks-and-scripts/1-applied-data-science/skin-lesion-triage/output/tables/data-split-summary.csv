@@ -1,0 +1,4 @@
+split,image_count,positive_image_count,lesion_count,positive_lesion_count,positive_image_percentage,positive_lesion_percentage
+train,7014,1372,5229,818,19.560878243512974,15.643526486899981
+validation,1506,299,1120,175,19.8539176626826,15.625
+test,1495,283,1121,176,18.929765886287626,15.700267618198037
