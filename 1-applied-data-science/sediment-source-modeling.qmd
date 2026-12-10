@@ -1,0 +1,773 @@
+# Sediment Source Modeling
+
+Effective sediment management requires an understanding of not only how much material is transported through a river system, but also where it originates. Identifying the sources of sediment can help guide erosion control, protect water quality and prioritise interventions across agricultural land and river catchments.
+
+This project evaluates four sediment source apportionment models using experimental data from two river catchments in Fukushima, Japan. The analysis combines deterministic deconvolution methods originally developed for petroleum production allocation with probabilistic sediment fingerprinting approaches, examining their ability to estimate source contributions, identify dominant sources and quantify uncertainty.
+
+## Problem Definition
+
+Sediment transported through a river catchment may originate from agricultural land, forested areas, riverbanks and other landscape units. Although the accumulated material can be sampled and analysed, determining the relative contribution of each source is considerably more difficult.
+
+From an environmental management perspective, this distinction is important. Sediment originating predominantly from agricultural land may call for changes in soil management and erosion control practices, whereas substantial contributions from riverbanks may indicate a need for channel stabilisation. Identifying the main sediment sources can therefore help direct resources towards the processes and areas most relevant to the problem.
+
+The dataset used in this project originates from the Mano and Niida river catchments in Fukushima Prefecture, Japan. Following the Fukushima Daiichi nuclear accident in 2011, extensive soil decontamination was undertaken in affected agricultural areas. Distinguishing sediment contributions from decontaminated and non-decontaminated land became particularly relevant for understanding erosion processes and informing environmental management decisions @batista2022evaluate.
+
+Sediment fingerprinting addresses this problem by exploiting differences in the geochemical and colour properties of potential source materials. These properties provide representative signatures that can be compared with those measured in a sediment mixture. The unknown source contributions are then estimated from the observed fingerprint, making source apportionment an inverse problem.
+
+The overall process is illustrated in @fig-sediment-source-apportionment-workflow.
+
+![Sediment source apportionment using representative source fingerprints to estimate the relative contributions of different landscape units.](figures/sediment-source-apportionment-workflow.png){#fig-sediment-source-apportionment-workflow}
+
+The central question addressed in this project is: **How accurately can sediment source contributions be recovered from measured fingerprints, and how reliable are these estimates for supporting environmental management decisions?**
+
+The analysis focuses on three related objectives:
+
+- Assess whether geochemical deconvolution methods developed for petroleum production allocation can be adapted to sediment source apportionment.
+- Compare the accuracy of deterministic and probabilistic mixing models in estimating source proportions and identifying dominant sediment sources.
+- Evaluate the uncertainty associated with probabilistic estimates and its implications for the reliability of source apportionment.
+
+Evaluating these models under field conditions is challenging because the true source contributions are rarely known. To address this limitation, the project uses laboratory-prepared mixtures with known compositions, complemented by virtual mixtures for the evaluation of probabilistic models.
+
+The objective is not to estimate actual sediment fluxes or radioactive contamination within the Fukushima catchments. Rather, it is to assess the reliability of alternative source apportionment methods under controlled conditions before considering their application to environmental management.
+
+## Modelling Approach
+
+Sediment source apportionment shares a common mathematical structure with production allocation in the oil and gas industry. When fluids from multiple reservoirs or production zones are commingled, determining the contribution of each source becomes important for monitoring reservoir performance, assessing operational interventions and planning future production.
+
+Geochemical production allocation provides an alternative to conventional production logging by estimating individual source contributions from the chemical fingerprints of the commingled fluid. McCaffrey et al. @mccaffrey2011geochemical demonstrated the operational and economic value of this approach, reporting substantial reductions in monitoring costs across several field applications.
+
+Sandoval et al. @sandoval2022original subsequently developed a ratio-based deconvolution framework to improve the reliability of production allocation when geochemical measurements are affected by analytical variability.
+
+Although petroleum production allocation and sediment source apportionment serve different practical purposes, both involve recovering unknown source contributions from an observed mixture. This common structure motivates the adaptation of petroleum geochemical methods to environmental fingerprinting data.
+
+The analysis also considers two probabilistic approaches inspired by Batista, Laceby and Evrard @batista2022evaluate, allowing the comparison to extend beyond estimation accuracy to the uncertainty associated with the recovered source proportions.
+
+### Geochemical Mixing and Source Apportionment
+
+Consider a mixture formed by $K$ potential sources, each characterised by a set of $D$ tracers. Under a linear mixing assumption, the observed fingerprint can be represented as
+
+$$
+\mathbf{b} = \mathbf{A}\mathbf{x} + \boldsymbol{\varepsilon},
+$$ {#eq-linear-mixing}
+
+where:
+
+- $\mathbf{b} \in \mathbb{R}^{D}$ is the observed mixture fingerprint.
+- $\mathbf{A} \in \mathbb{R}^{D \times K}$ contains the representative source fingerprints.
+- $\mathbf{x} \in \mathbb{R}^{K}$ contains the unknown source proportions.
+- $\boldsymbol{\varepsilon} \in \mathbb{R}^{D}$ accounts for measurement discrepancies and departures from the assumed mixing model.
+
+The source proportions must satisfy two physical constraints:
+
+$$
+x_k \geq 0, \qquad \sum_{k=1}^{K}x_k = 1.
+$$ {#eq-compositional-constraints}
+
+These constraints define the feasible region of the inverse problem. For the four sediment sources considered in this project, the feasible region corresponds to a three-dimensional simplex.
+
+The reliability of the recovered proportions depends on how well the selected tracers distinguish the potential sources, how representative the source fingerprints are, and how adequately the mixing model describes the observed data.
+
+Different deconvolution approaches address these considerations through different objective functions and representations of uncertainty.
+
+### Geochemical Mixing and Source Apportionment
+
+Consider a mixture formed by $K$ potential sources, each characterised by a set of $D$ tracers. Under a linear mixing assumption, the observed fingerprint can be represented as
+
+$$
+\mathbf{b} = \mathbf{A}\mathbf{x} + \boldsymbol{\varepsilon},
+$$ {#eq-linear-mixing}
+
+where:
+
+- $\mathbf{b} \in \mathbb{R}^{D}$ is the observed mixture fingerprint.
+- $\mathbf{A} \in \mathbb{R}^{D \times K}$ contains the representative source fingerprints.
+- $\mathbf{x} \in \mathbb{R}^{K}$ contains the unknown source proportions.
+- $\boldsymbol{\varepsilon} \in \mathbb{R}^{D}$ accounts for measurement discrepancies and departures from the assumed mixing model.
+
+The source proportions must satisfy two physical constraints:
+
+$$
+x_k \geq 0, \qquad \sum_{k=1}^{K}x_k = 1.
+$$ {#eq-compositional-constraints}
+
+These constraints define the feasible region of the inverse problem. For the four sediment sources considered in this project, the feasible region corresponds to a three-dimensional simplex.
+
+The reliability of the recovered proportions depends on how well the selected tracers distinguish the potential sources, how representative the source fingerprints are, and how adequately the mixing model describes the observed data.
+
+Different deconvolution approaches address these considerations through different objective functions and representations of uncertainty.
+
+### Deterministic Mixing Models
+
+Deterministic mixing models represent each sediment source using a fixed fingerprint and estimate the source composition that best reproduces the observed mixture.
+
+The two deterministic formulations considered in this project differ primarily in how discrepancies between observed and reconstructed fingerprints are measured.
+
+#### McCaffrey-Style Constrained Least Squares
+
+The production allocation method described by McCaffrey et al. @mccaffrey2011geochemical is based on a linear mixing model in which source contributions are estimated by minimising reconstruction errors.
+
+The adaptation implemented in this project formulates the estimation as a constrained least-squares problem:
+
+$$
+\hat{\mathbf{x}} = \underset{\mathbf{x}}{\operatorname{argmin}}\left\|\mathbf{A}\mathbf{x}-\mathbf{b}\right\|_2^2,
+$$ {#eq-mccaffrey-objective}
+
+subject to the compositional constraints defined in @eq-compositional-constraints.
+
+The optimisation problem is convex, providing a computationally straightforward approach to source apportionment.
+
+Tracer measurements are log-transformed and scaled before optimisation to reduce differences in magnitude. The resulting formulation assumes approximate linear mixing in the transformed fingerprint space rather than strict physical mass balance in the original measurement space.
+
+This approach provides a useful reference model against which more elaborate deconvolution methods can be assessed.
+
+#### Sandoval-Style Ratio-Based Deconvolution
+
+An alternative approach is to estimate source proportions from the relative relationships between tracers rather than their individual magnitudes.
+
+Inspired by the ratio-based production allocation framework developed by Sandoval et al. @sandoval2022original, this project implements a deterministic formulation that minimises discrepancies between observed and reconstructed tracer log-ratios:
+
+$$
+\hat{\mathbf{x}} = \underset{\mathbf{x}}{\operatorname{argmin}}\frac{2}{D(D-1)}\sum_{i<j}\left[\log\left(\frac{(\mathbf{A}\mathbf{x})_i}{(\mathbf{A}\mathbf{x})_j}\right)-\log\left(\frac{b_i}{b_j}\right)\right]^2,
+$$ {#eq-sandoval-objective}
+
+subject to the same compositional constraints.
+
+Unlike direct fingerprint matching, the ratio-based objective is invariant to a common positive scaling of the observed mixture fingerprint. This property is useful when relative tracer information is more reliable than absolute measurement magnitudes.
+
+The objective function can be expressed equivalently using the centred log-ratio (CLR) transformation:
+
+$$
+J(\mathbf{x}) = \frac{2}{D-1}\left\|\operatorname{clr}(\mathbf{A}\mathbf{x})-\operatorname{clr}(\mathbf{b})\right\|_2^2,
+$$ {#eq-sandoval-clr-objective}
+
+where
+
+$$
+\operatorname{clr}(\mathbf{v})_i = \log(v_i)-\frac{1}{D}\sum_{j=1}^{D}\log(v_j).
+$$ {#eq-clr-transformation}
+
+This equivalence reduces the computational cost of evaluating the log-ratio discrepancies from $O(D^2)$ to $O(D)$ without changing the optimisation criterion.
+
+The formulation differs from the original maximum likelihood algorithm proposed by Sandoval et al. It retains the principle of ratio-based reconstruction while providing a simpler deterministic model suitable for the comparative analysis undertaken here.
+
+### Probabilistic Mixing Models
+
+A representative fingerprint provides a convenient description of a sediment source, but does not explicitly account for the variability observed among samples from the same source.
+
+From a management perspective, this distinction is important. Two mixtures may have similar estimated source contributions while differing substantially in the uncertainty associated with those estimates. A point estimate alone cannot communicate this difference.
+
+Following the experimental framework of Batista, Laceby and Evrard @batista2022evaluate, two probabilistic approaches are considered to assess how source variability influences the recovered compositions.
+
+#### Bootstrapped Mixing Model
+
+The Bootstrapped Mixing Model (BMM) propagates variability in source fingerprints through repeated constrained optimisation.
+
+Each sediment source is characterised by a multivariate normal distribution in log-transformed fingerprint space:
+
+$$
+\mathbf{a}_k \sim \mathcal{N}(\boldsymbol{\mu}_k,\boldsymbol{\Sigma}_k),
+$$ {#eq-source-distribution}
+
+where $\boldsymbol{\mu}_k$ and $\boldsymbol{\Sigma}_k$ represent the mean fingerprint and covariance matrix of source $k$.
+
+At each Monte Carlo iteration, a stochastic source matrix is generated and the corresponding constrained least-squares problem is solved:
+
+$$
+\hat{\mathbf{x}}^{(t)} = \underset{\mathbf{x}}{\operatorname{argmin}}\left\|\mathbf{A}^{(t)}\mathbf{x}-\mathbf{b}^{(t)}\right\|_2^2.
+$$ {#eq-bmm-objective}
+
+The resulting ensemble of solutions provides empirical distributions of source proportions, from which mean compositions and marginal uncertainty intervals can be obtained.
+
+Although the BMM retains the name used in the original publication, the implementation relies on parametric Monte Carlo sampling rather than non-parametric resampling of individual source observations.
+
+This approach allows the sensitivity of source apportionment estimates to fingerprint variability to be examined explicitly.
+
+#### Bayesian Mixing Model
+
+Bayesian inference provides an alternative approach to representing uncertainty by estimating the posterior distribution of source proportions conditional on the observed mixture fingerprint:
+
+$$
+p(\mathbf{x}\mid\mathbf{b}) \propto p(\mathbf{b}\mid\mathbf{x})p(\mathbf{x}).
+$$ {#eq-bayesian-mixing}
+
+A symmetric Dirichlet distribution is used as the prior:
+
+$$
+\mathbf{x}\sim\operatorname{Dirichlet}(1,\ldots,1),
+$$ {#eq-dirichlet-prior}
+
+which is uniform over the simplex and naturally satisfies the compositional constraints.
+
+The likelihood describes the observed fingerprint through a Gaussian model whose mean and marginal variances depend on the source proportions:
+
+$$
+p(\mathbf{b}\mid\mathbf{x}) = \prod_{j=1}^{D}\mathcal{N}\left(b_j\mid\mu_j(\mathbf{x}),v_j(\mathbf{x})\right),
+$$ {#eq-bayesian-likelihood}
+
+where
+
+$$
+\mu_j(\mathbf{x}) = \sum_{k=1}^{K}x_k\mu_{kj},
+$$
+
+and
+
+$$
+v_j(\mathbf{x}) = \sum_{k=1}^{K}x_k^2\sigma_{kj}^2.
+$$
+
+Unlike the MixSIAR framework used by Batista et al., the posterior distribution is approximated through importance sampling. Candidate compositions are generated from the prior and weighted according to their likelihood given the observed fingerprint.
+
+The resulting posterior distributions provide an alternative representation of uncertainty, allowing the reliability and precision of Bayesian estimates to be compared with those obtained through Monte Carlo optimisation.
+
+The main characteristics of the four modelling approaches are summarised in @tbl-mixing-model-characteristics.
+
+| Model | Estimation method | Source representation | Output |
+|:---:|:---:|:---:|:---:|
+| McCaffrey | Constrained least squares | Fixed fingerprints | Point estimates |
+| Sandoval | Constrained log-ratio optimisation | Fixed fingerprints | Point estimates |
+| BMM | Monte Carlo constrained optimisation | Multivariate source distributions | Empirical distributions |
+| Bayesian | Importance sampling | Source means and marginal variances | Posterior distributions |
+
+: Main characteristics of the implemented sediment source apportionment models. {#tbl-mixing-model-characteristics}
+
+The comparison therefore considers two complementary aspects of source apportionment: the accuracy with which source contributions can be recovered and the extent to which uncertainty can be represented. Both are relevant when assessing whether model outputs provide sufficiently reliable information for environmental management.
+
+## Methodology and Implementation
+
+The four mixing models are implemented in three independent Python notebooks using a common experimental dataset. This structure accommodates the different modelling assumptions while maintaining consistent data preparation and evaluation criteria.
+
+All four models are evaluated against laboratory mixtures with known source proportions. Virtual mixtures provide an additional controlled benchmark for the two probabilistic approaches.
+
+### Dataset and Study Context
+
+The analysis uses the experimental sediment fingerprinting dataset published by Batista, Laceby and Evrard @batista2022evaluate. Soil samples were collected in the Mano and Niida river catchments in Fukushima Prefecture, Japan, during two sampling campaigns in 2015 and 2019.
+
+The dataset contains 70 source samples distributed across four potential sediment sources, as summarised in @tbl-sediment-source-samples.
+
+| Sediment source | Description | Number of samples |
+|:---:|:---:|:---:|
+| Subsurface | Exposed subsurface soils and channel banks | 9 |
+| Decontaminated | Agricultural soils subjected to remediation | 13 |
+| Cropland | Non-decontaminated agricultural soils | 18 |
+| Forest | Soils from forested areas | 30 |
+| **Total** | | **70** |
+
+: Distribution of samples across the four sediment source categories. {#tbl-sediment-source-samples}
+
+The source samples were analysed using colour spectrophotometry and X-ray fluorescence, providing complementary information about their physical and geochemical characteristics.
+
+In addition to the source samples, the dataset contains 79 laboratory mixtures prepared using known proportions of the four sediment sources. These mixtures provide an experimental benchmark against which the estimated source contributions can be evaluated directly.
+
+The availability of known mixture compositions is particularly valuable because it allows model performance to be assessed without relying solely on fingerprint reconstruction errors. A model may reproduce the observed fingerprint accurately while recovering an incorrect source composition.
+
+### Tracer Discrimination
+
+Reliable source apportionment depends on the ability of the measured fingerprints to distinguish between potential sediment sources. If two sources exhibit similar tracer signatures, their individual contributions may be difficult to estimate, regardless of the optimisation or inference method employed.
+
+The analysis retains the nine tracers selected in the original study by Batista et al. @batista2022evaluate, combining five geochemical and four colour parameters.
+
+| Tracer category | Selected parameters |
+|:---:|:---:|
+| Geochemical | Si, Zn, Mn, K, Ti |
+| Colour | $L$, $h$, $y$, $C^*$ |
+
+: Selected tracers used across the four sediment source apportionment models. {#tbl-selected-tracers}
+
+The discriminatory power of the selected tracer suite is examined using two complementary statistical methods:
+
+- The Kruskal–Wallis test assesses whether individual tracer distributions differ across sediment sources.
+- Linear Discriminant Analysis (LDA) examines the combined ability of the selected tracers to distinguish between source categories.
+
+LDA classification performance is evaluated using five-fold stratified cross-validation, with standardisation performed independently within each training fold. Out-of-fold predictions are used to identify potential confusion between sediment sources.
+
+This analysis evaluates the discriminatory characteristics of the predefined tracer suite rather than performing a new feature selection procedure. Classification performance provides useful diagnostic information but does not directly establish the accuracy of mixture deconvolution.
+
+### Model Implementation
+
+The deterministic models use representative source fingerprints, while the probabilistic models incorporate statistical descriptions of within-source variability.
+
+For the McCaffrey-style model, tracer measurements are log-transformed and representative source signatures are scaled to comparable numerical ranges. The Sandoval-style model retains arithmetic mean source signatures in the original measurement space and evaluates reconstruction discrepancies through tracer log-ratios.
+
+Both deterministic models are solved using Sequential Least Squares Programming (SLSQP), enforcing non-negativity and the unit-sum constraint throughout optimisation. Since the ratio-based objective is not necessarily convex, the Sandoval-style implementation uses multiple initial compositions to reduce sensitivity to initialisation.
+
+The BMM characterises each source using a multivariate normal distribution fitted to log-transformed fingerprints. Source proportions are estimated through 2,500 Monte Carlo iterations per mixture, with each iteration involving a new stochastic source matrix and a constrained least-squares solution.
+
+The Bayesian model uses the estimated source means and marginal variances to construct its Gaussian likelihood. Posterior inference is performed through importance sampling using 25,000 candidate compositions drawn from a Dirichlet prior, followed by 2,500 posterior resamples per mixture.
+
+The main implementation settings are summarised in @tbl-model-implementation.
+
+| Model | Fingerprint representation | Computational method |
+|:---:|:---:|:---:|
+| McCaffrey | Scaled log-transformed signatures | SLSQP |
+| Sandoval | Log-ratios of reconstructed and observed fingerprints | Multi-start SLSQP |
+| BMM | Multivariate normal distributions in log space | 2,500 Monte Carlo iterations |
+| Bayesian | Gaussian likelihood in log space and Dirichlet prior | 25,000 candidates and 2,500 posterior resamples |
+
+: Main computational settings of the implemented mixing models. {#tbl-model-implementation}
+
+An additional set of 79 virtual mixtures is generated for the probabilistic models by combining independently sampled source fingerprints according to the known laboratory source proportions.
+
+The virtual mixtures are generated once and retained as fixed observations during subsequent estimation. Both probabilistic models therefore operate on the same simulated dataset without reusing the stochastic source matrices employed during mixture generation.
+
+This design allows model performance to be examined under controlled simulation conditions while retaining uncertainty associated with source fingerprint variability. The virtual mixtures remain conditional on the assumed statistical distributions and mixing formulation and do not constitute independent field validation.
+
+Random seeds are explicitly defined throughout the probabilistic implementations to support computational reproducibility.
+
+### Model Evaluation
+
+Model evaluation considers three complementary aspects of sediment source apportionment: the accuracy of estimated source proportions, the identification of dominant sediment sources and the reliability of uncertainty estimates.
+
+The first two aspects are evaluated across all four mixing models using the laboratory mixtures. Uncertainty quantification is assessed separately for the two probabilistic models using both laboratory and virtual mixtures.
+
+For the probabilistic approaches, mean compositions are used as point estimates because they preserve the non-negativity and unit-sum constraints of the individual simulated compositions.
+
+The point-estimate evaluation metrics are summarised in @tbl-point-estimate-evaluation-metrics.
+
+| Metric | Interpretation | Preferred value |
+|:---:|:---:|:---:|
+| Mean Absolute Error (MAE) | Average absolute error in source proportions | Lower |
+| Root Mean Squared Error (RMSE) | Estimation error with greater emphasis on large deviations | Lower |
+| Nash–Sutcliffe Efficiency (NSE) | Performance relative to a mean-value reference | Closer to 1 |
+| Aitchison Distance | Discrepancy between known and estimated compositions in log-ratio space | Lower |
+| Dominant Source Accuracy | Proportion of mixtures with correctly identified largest source contributions | Higher |
+
+: Metrics used to evaluate point estimates of sediment source contributions. {#tbl-point-estimate-evaluation-metrics}
+
+Source-level errors and biases are also examined to identify systematic differences in estimation performance across sediment source categories.
+
+Dominant-source identification is particularly relevant from an environmental management perspective. Even when the exact source composition cannot be recovered accurately, identifying the largest contributor may provide useful information for prioritising erosion control and catchment management interventions.
+
+For the probabilistic models, the evaluation is extended to include the metrics presented in @tbl-probabilistic-evaluation-metrics.
+
+| Metric | Interpretation | Preferred value |
+|:---:|:---:|:---:|
+| 50% Interval Coverage ($P_{50}$) | Fraction of known proportions within the central 50% intervals | Close to 0.50 |
+| 95% Interval Coverage ($P_{95}$) | Fraction of known proportions within the central 95% intervals | Close to 0.95 |
+| 50% Interval Width ($W_{50}$) | Average width of the central 50% intervals | Lower, subject to adequate coverage |
+| 95% Interval Width ($W_{95}$) | Average width of the central 95% intervals | Lower, subject to adequate coverage |
+| Continuous Ranked Probability Score (CRPS) | Agreement between estimated marginal distributions and known proportions | Lower |
+
+: Metrics used to evaluate uncertainty quantification in the probabilistic mixing models. {#tbl-probabilistic-evaluation-metrics}
+
+Interval coverage and width are interpreted jointly. Wide uncertainty intervals may encompass most known source proportions while providing limited information for decision making. Conversely, narrow intervals may appear informative but underestimate the uncertainty associated with the recovered compositions.
+
+The effective sample size (ESS) is additionally examined for the Bayesian model to assess the numerical quality of the importance sampling approximation.
+
+Since some known source proportions are exactly zero, a small positive threshold of $10^{-12}$ is applied when calculating the Aitchison distance. The resulting values are sensitive to this numerical threshold and are therefore interpreted alongside the other estimation metrics.
+
+Rather than selecting a model solely on the basis of a single performance metric, the evaluation examines the trade-offs between estimation accuracy, uncertainty and the practical usefulness of the recovered source contributions.
+
+## Tracer Discrimination
+
+Before estimating source contributions, it is important to assess whether the selected fingerprints provide sufficient information to distinguish the four sediment sources. Limited separation between sources may introduce uncertainty into the recovered compositions, regardless of the deconvolution method employed.
+
+### Individual Tracer Discrimination
+
+The Kruskal–Wallis test results are presented in @tbl-kruskal-tracers, with tracers ranked according to their p-values.
+
+| Tracer | H-statistic | p-value |
+|:---:|:---:|:---:|
+| $L$ | 51.647 | $3.56 \times 10^{-11}$ |
+| $h$ | 45.480 | $7.32 \times 10^{-10}$ |
+| Si | 43.607 | $1.83 \times 10^{-9}$ |
+| $C^*$ | 34.421 | $1.61 \times 10^{-7}$ |
+| K | 33.015 | $3.20 \times 10^{-7}$ |
+| $y$ | 23.563 | $3.08 \times 10^{-5}$ |
+| Mn | 13.278 | 0.0041 |
+| Zn | 12.499 | 0.0059 |
+| Ti | 9.213 | 0.0266 |
+
+: Kruskal–Wallis test results for the selected sediment tracers. {#tbl-kruskal-tracers}
+
+All nine tracers exhibit statistically significant differences between source groups at the individual 5% significance level, without adjustment for multiple comparisons. The colour parameters $L$ and $h$, together with silicon (Si), provide the strongest statistical evidence of differences between sources.
+
+These results highlight the complementary value of geochemical and colour measurements. However, statistically significant differences do not necessarily imply that individual tracers can distinguish every pair of sediment sources.
+
+### Multivariate Source Discrimination
+
+The combined discriminatory power of the nine tracers is examined through Linear Discriminant Analysis (LDA). The projection of the source samples onto the first two discriminant directions is shown in @fig-lda-selected-tracers.
+
+![LDA projection of sediment source samples using the nine selected tracers.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-batista/figures/lda-selected-tracers.png){#fig-lda-selected-tracers width=85%}
+
+Five-fold stratified cross-validation yields a mean classification accuracy of 87.14%, with a standard deviation of 5.3 percentage points. Overall, 61 of the 70 source samples are correctly classified using out-of-fold predictions.
+
+The classification results are examined in greater detail through the confusion matrix presented in @fig-lda-confusion-matrix.
+
+![Confusion matrix obtained from out-of-fold LDA predictions.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-batista/figures/lda-confusion-matrix.png){#fig-lda-confusion-matrix width=85%}
+
+Forest samples are particularly well distinguished, with 29 of the 30 samples correctly classified. The main classification difficulty arises between decontaminated soils and cropland, suggesting that these sources share similar fingerprint characteristics.
+
+This observation is consistent with the findings of Batista et al. @batista2022evaluate, who also identified difficulties in distinguishing the contributions of these two agricultural source categories.
+
+From a management perspective, such overlap is relevant because distinguishing sediment originating from remediated and non-remediated agricultural land is one of the motivations for fingerprinting in the Fukushima catchments.
+
+Although the classification results indicate that the selected tracers contain useful source information, they should not be interpreted as a direct measure of deconvolution accuracy. Furthermore, the tracer suite was selected in the original study using the available source samples, meaning that cross-validation does not constitute a fully independent assessment of the tracer selection process.
+
+The recovery of source proportions must therefore be evaluated directly against mixtures with known compositions.
+
+## Deterministic Source Apportionment
+
+The two deterministic mixing models are evaluated against the 79 laboratory mixtures to assess their ability to recover known sediment source compositions.
+
+Both approaches estimate source contributions subject to the same compositional constraints, but differ in the representation of source fingerprints and the criterion used to measure reconstruction discrepancies.
+
+Their performance provides a reference against which the probabilistic approaches can subsequently be assessed.
+
+### McCaffrey-Style Mixing Model
+
+The constrained least-squares approach provides an initial assessment of how effectively sediment source proportions can be recovered through direct fingerprint matching.
+
+The agreement between known and estimated source proportions is shown in @fig-mccaffrey-estimated-vs-true.
+
+![Known and estimated sediment source proportions obtained using the McCaffrey-style mixing model.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-mccaffrey/figures/estimated-vs-true.png){#fig-mccaffrey-estimated-vs-true width=80%}
+
+The model achieves an overall MAE of 0.0793, corresponding to an average absolute estimation error of approximately 7.9 percentage points. The NSE of 0.8683 indicates substantially better performance than the equal-contribution reference.
+
+However, estimation accuracy varies across sediment sources, as shown in @tbl-mccaffrey-source-metrics.
+
+| Sediment source | MAE | RMSE | Mean error |
+|:---:|:---:|:---:|:---:|
+| Subsurface | 0.0768 | 0.1037 | -0.0601 |
+| Decontaminated | 0.1234 | 0.1517 | +0.1106 |
+| Cropland | 0.0693 | 0.0975 | -0.0532 |
+| Forest | 0.0478 | 0.0625 | +0.0028 |
+
+: Source-level estimation errors for the McCaffrey-style mixing model. {#tbl-mccaffrey-source-metrics}
+
+Forest contributions are recovered with the lowest estimation error and negligible systematic bias. In contrast, decontaminated soils are overestimated by an average of 11.1 percentage points, while contributions from subsurface material and cropland tend to be underestimated.
+
+These patterns are partly consistent with the difficulties identified during the tracer discrimination analysis. However, the compositional constraints also introduce dependencies between estimation errors: overestimating one source necessarily requires underestimating one or more of the remaining sources.
+
+The recovered compositions are examined geometrically in @fig-mccaffrey-ternary-compositions. Since the original compositions contain four components, three complementary ternary diagrams are constructed by aggregating pairs of sources while retaining Subsurface as a common component.
+
+![Ternary representation of known and estimated sediment source compositions obtained using the McCaffrey-style mixing model.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-mccaffrey/figures/ternary-composition-diagrams.png){#fig-mccaffrey-ternary-compositions width=100%}
+
+Each diagram preserves the unit-sum constraint, although differences between the aggregated sources cannot be distinguished within an individual representation.
+
+The model correctly identifies the dominant sediment source in 66 of the 79 laboratory mixtures, corresponding to an accuracy of 83.54%.
+
+![Dominant-source confusion matrix for the McCaffrey-style mixing model.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-mccaffrey/figures/dominant-confusion.png){#fig-mccaffrey-dominant-confusion width=80%}
+
+As shown in @fig-mccaffrey-dominant-confusion, five mixtures dominated by subsurface material are incorrectly attributed to decontaminated soils. In an operational setting, such errors could lead to different interpretations of sediment transport processes and, consequently, different management priorities.
+
+The results demonstrate that a relatively simple constrained optimisation approach can recover the general composition of sediment mixtures with reasonable accuracy under the experimental conditions considered. Nevertheless, systematic source-level biases remain relevant limitations.
+
+### Sandoval-Style Mixing Model
+
+The ratio-based approach provides an alternative to direct fingerprint matching by estimating source compositions from the relative relationships between tracers.
+
+The agreement between known and estimated source proportions is presented in @fig-sandoval-estimated-vs-true.
+
+![Known and estimated sediment source proportions obtained using the Sandoval-style mixing model.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-sandoval/figures/estimated-vs-true.png){#fig-sandoval-estimated-vs-true width=80%}
+
+The model achieves an overall MAE of 0.0620 and an NSE of 0.9166. Compared with the constrained least-squares approach, the mean absolute estimation error decreases by approximately 22%.
+
+The improvement is not uniform across sediment sources, as shown in @tbl-sandoval-source-metrics.
+
+| Sediment source | MAE | RMSE | Mean error |
+|:---:|:---:|:---:|:---:|
+| Subsurface | 0.0656 | 0.0866 | -0.0384 |
+| Decontaminated | 0.0609 | 0.0909 | -0.0151 |
+| Cropland | 0.0799 | 0.1055 | +0.0515 |
+| Forest | 0.0415 | 0.0545 | +0.0019 |
+
+: Source-level estimation errors for the Sandoval-style mixing model. {#tbl-sandoval-source-metrics}
+
+The most substantial improvement occurs for decontaminated soils, for which the MAE decreases by approximately 51%. The pronounced overestimation observed in the McCaffrey-style results is replaced by a comparatively small negative bias.
+
+This improvement is particularly relevant to the Fukushima case study, where distinguishing sediment contributions from remediated agricultural land is an important environmental management concern.
+
+Cropland, however, exhibits a higher estimation error and a tendency towards overestimation. Forest remains the source recovered with the greatest accuracy.
+
+The corresponding ternary diagrams are presented in @fig-sandoval-ternary-compositions.
+
+![Ternary representation of known and estimated sediment source compositions obtained using the Sandoval-style mixing model.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-sandoval/figures/ternary-composition-diagrams.png){#fig-sandoval-ternary-compositions width=100%}
+
+The model correctly identifies the dominant sediment source in 67 of the 79 laboratory mixtures, corresponding to an accuracy of 84.81%.
+
+![Dominant-source confusion matrix for the Sandoval-style mixing model.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-sandoval/figures/dominant-confusion.png){#fig-sandoval-dominant-confusion width=80%}
+
+As shown in @fig-sandoval-dominant-confusion, all 18 mixtures dominated by cropland are correctly identified, despite the increase in source-level estimation error for this category. Conversely, the correct identification of mixtures dominated by decontaminated soils decreases from 19 to 16.
+
+This distinction illustrates that accurately estimating source proportions and correctly identifying the dominant source are related but different modelling objectives.
+
+Since the ratio-based objective relies on relative tracer information, reconstruction errors can also be examined for individual tracer pairs.
+
+![Root mean squared reconstruction errors for the 36 unique tracer log-ratios.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-sandoval/figures/pairwise-log-ratio-errors.png){#fig-sandoval-log-ratio-errors width=85%}
+
+As shown in @fig-sandoval-log-ratio-errors, zinc (Zn) appears in four of the five tracer pairs with the largest reconstruction errors. The largest discrepancy occurs for the Si/Zn ratio, with an RMSE of 0.0615 in log-ratio space.
+
+These results provide a basis for investigating potentially problematic tracer relationships in future fingerprinting analyses. However, reconstruction discrepancies alone are insufficient to establish that a particular tracer should be excluded.
+
+Overall, the ratio-based formulation provides more accurate point estimates than the constrained least-squares approach for the experimental dataset considered. Nevertheless, the models also differ in their preprocessing and source fingerprint representation, meaning that the improvement cannot be attributed exclusively to the ratio-based objective function.
+
+Neither deterministic approach explicitly quantifies the uncertainty associated with individual source contributions. This limitation motivates the subsequent evaluation of probabilistic mixing models.
+
+## Probabilistic Source Apportionment
+
+The probabilistic mixing models extend source apportionment beyond deterministic point estimates by providing distributions of potential source contributions.
+
+From an environmental management perspective, this additional information is valuable when deciding whether the estimated contribution of a particular source is sufficiently well constrained to justify an intervention.
+
+Both models are evaluated using the 79 laboratory mixtures and the independently generated set of 79 virtual mixtures. The analysis examines not only the accuracy of the recovered compositions but also the reliability and precision of their associated uncertainty intervals.
+
+### Bootstrapped Mixing Model
+
+The Bootstrapped Mixing Model (BMM) accounts for within-source fingerprint variability through repeated constrained optimisation. Rather than recovering a single composition, the model generates a distribution of possible source contributions.
+
+For the laboratory mixtures, the mean estimated compositions achieve an MAE of 0.1688 and an NSE of 0.5203. The dominant sediment source is correctly identified in 63 of the 79 mixtures, corresponding to an accuracy of 79.75%.
+
+Although these point estimates are less accurate than those obtained from the deterministic models, the BMM provides additional information about the variability of the recovered proportions.
+
+The empirical coverage and average width of the uncertainty intervals are summarised in @tbl-bmm-uncertainty.
+
+| Nominal interval | Empirical coverage | Mean interval width |
+|:---:|:---:|:---:|
+| 50% | 43.35% | 0.2771 |
+| 95% | 96.52% | 0.6751 |
+
+: Empirical coverage and average uncertainty interval width for the BMM using laboratory mixtures. {#tbl-bmm-uncertainty}
+
+The central 95% intervals encompass most known source proportions. However, this high coverage is accompanied by an average interval width of approximately 67.5 percentage points.
+
+The results therefore indicate a limitation in the precision of the recovered source contributions. Although the model frequently encompasses the known proportions, the uncertainty intervals may be too wide to distinguish between competing management priorities.
+
+This illustrates the difference between representing uncertainty and providing sufficiently precise information for decision making.
+
+### Bayesian Mixing Model
+
+The Bayesian mixing model provides an alternative representation of source proportion uncertainty through posterior inference.
+
+For the laboratory mixtures, the posterior mean compositions achieve an MAE of 0.1507 and an NSE of 0.6206. The dominant sediment source is correctly identified in 66 of the 79 mixtures, corresponding to an accuracy of 83.54%.
+
+The Bayesian approach therefore improves point-estimate accuracy relative to the BMM. However, its uncertainty intervals exhibit substantially different coverage characteristics, as shown in @tbl-bayesian-uncertainty.
+
+| Nominal interval | Empirical coverage | Mean interval width |
+|:---:|:---:|:---:|
+| 50% | 25.00% | 0.1694 |
+| 95% | 52.22% | 0.4500 |
+
+: Empirical coverage and average uncertainty interval width for the Bayesian model using laboratory mixtures. {#tbl-bayesian-uncertainty}
+
+The posterior intervals are narrower than those obtained from the BMM but encompass considerably fewer known source proportions. In particular, the empirical coverage of the nominal 95% intervals is only 52.22%.
+
+A partial explanation for this undercoverage arises from the continuous Dirichlet prior. Of the 316 known source proportions associated with the laboratory mixtures, 108 are exactly zero.
+
+Since the Dirichlet distribution generates strictly positive proportions with probability one, the central posterior intervals cannot encompass exact zero contributions.
+
+The effect of this structural limitation is examined in @tbl-coverage-boundary-compositions.
+
+| Model | Zero contributions | Positive contributions |
+|:---:|:---:|:---:|
+| BMM | 100.00% | 94.71% |
+| Bayesian | 0.00% | 79.33% |
+
+: Empirical coverage of the central 95% uncertainty intervals according to whether the known laboratory source contributions are zero or positive. {#tbl-coverage-boundary-compositions}
+
+When exact zero contributions are excluded, Bayesian coverage increases substantially but remains below the nominal level. This suggests that the treatment of boundary compositions explains part, but not all, of the observed undercoverage.
+
+Similar difficulties were identified by Batista et al. @batista2022evaluate when comparing BMM and MixSIAR, particularly in mixtures containing absent sediment sources.
+
+The numerical quality of the posterior approximation is additionally examined through the effective sample size (ESS), presented in @fig-bayesian-effective-sample-size.
+
+![Effective sample size of the Bayesian importance sampling approximation for laboratory and virtual mixtures.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-batista/figures/effective-sample-size.png){#fig-bayesian-effective-sample-size width=85%}
+
+The median effective sample sizes for laboratory and virtual mixtures are approximately 4,307 and 3,261, respectively, out of 25,000 prior candidates. Although some virtual mixtures exhibit considerable weight concentration, the results do not indicate widespread importance weight degeneracy.
+
+The observed undercoverage should therefore not be attributed exclusively to the numerical inference procedure. The assumptions underlying the prior distribution, Gaussian likelihood and fingerprint representation also influence the reliability of posterior uncertainty estimates.
+
+### Laboratory and Virtual Mixture Performance
+
+The independently generated virtual mixtures provide an additional benchmark for examining probabilistic model performance under controlled simulation conditions.
+
+The agreement between known and mean estimated source proportions is presented in @fig-probabilistic-estimated-vs-true.
+
+![Known and mean estimated source proportions for the BMM and Bayesian models using laboratory and virtual mixtures.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-batista/figures/estimated-vs-true.png){#fig-probabilistic-estimated-vs-true width=100%}
+
+The overall point-estimate performance is summarised in @tbl-probabilistic-point-estimates.
+
+| Metric | BMM Laboratory | BMM Virtual | Bayesian Laboratory | Bayesian Virtual |
+|:---:|:---:|:---:|:---:|:---:|
+| MAE | 0.1688 | 0.1727 | 0.1507 | 0.1368 |
+| RMSE | 0.2072 | 0.2235 | 0.1843 | 0.1819 |
+| NSE | 0.5203 | 0.4418 | 0.6206 | 0.6305 |
+| Dominant source accuracy | 79.75% | 67.09% | 83.54% | 75.95% |
+| Mean Aitchison distance | 18.6360 | 18.6548 | 18.5500 | 18.4381 |
+
+: Point-estimate performance of the probabilistic mixing models for laboratory and virtual mixtures. {#tbl-probabilistic-point-estimates}
+
+The Bayesian model achieves lower estimation errors than the BMM for both mixture types. However, both approaches exhibit lower dominant-source accuracy for virtual mixtures, illustrating that performance under simulated conditions is not necessarily more favourable than under laboratory conditions.
+
+The differences in uncertainty quantification are examined through the marginal intervals presented in @fig-source-proportion-intervals.
+
+![Median source proportion estimates and central 50% and 95% uncertainty intervals for selected laboratory mixtures. Black crosses indicate known source proportions.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-batista/figures/source-proportion-intervals.png){#fig-source-proportion-intervals width=100%}
+
+The figure illustrates the main trade-off between the two approaches. The BMM generally produces wider intervals, whereas the Bayesian model provides more concentrated distributions that may fail to encompass the known source proportions.
+
+The corresponding probabilistic evaluation metrics are summarised in @tbl-probabilistic-performance.
+
+| Metric | BMM Laboratory | BMM Virtual | Bayesian Laboratory | Bayesian Virtual |
+|:---:|:---:|:---:|:---:|:---:|
+| $P_{50}$ | 0.4335 | 0.4873 | 0.2500 | 0.2722 |
+| $P_{95}$ | 0.9652 | 0.9747 | 0.5222 | 0.5506 |
+| $W_{50}$ | 0.2771 | 0.2985 | 0.1694 | 0.1522 |
+| $W_{95}$ | 0.6751 | 0.7331 | 0.4500 | 0.4047 |
+| CRPS | 0.1031 | 0.1098 | 0.1021 | 0.0954 |
+
+: Probabilistic performance of the BMM and Bayesian mixing models for laboratory and virtual mixtures. {#tbl-probabilistic-performance}
+
+The coverage patterns observed for laboratory mixtures are also evident in the virtual mixtures. The BMM provides high empirical coverage at the expense of precision, while the Bayesian model produces narrower intervals with substantial undercoverage.
+
+These differences are further examined at the individual source level in @fig-probabilistic-interval-coverage.
+
+![Empirical coverage of the central 50% and 95% uncertainty intervals by sediment source, model and mixture type.](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-batista/figures/interval-coverage.png){#fig-probabilistic-interval-coverage width=100%}
+
+Despite the considerable differences in interval coverage and width, the two approaches yield similar CRPS values for laboratory mixtures. The Bayesian model achieves a lower CRPS for virtual mixtures.
+
+This result is particularly informative because CRPS evaluates the complete marginal distribution rather than a single point estimate or uncertainty interval. Neither interval coverage nor interval width alone provides a sufficient description of probabilistic model performance.
+
+A similar trade-off between accuracy and precision was documented by Batista et al. @batista2022evaluate, although the present implementations differ from the original modelling frameworks.
+
+From a practical perspective, these results indicate that uncertainty estimates must be assessed before they are used to support management decisions. Wide intervals may provide insufficient resolution to prioritise interventions, while poorly calibrated narrow intervals may create unwarranted confidence in the estimated source contributions.
+
+The probabilistic approaches therefore provide complementary information to the deterministic models, but their usefulness remains conditional on the statistical assumptions and empirical reliability of the estimated distributions.
+
+## Model Comparison
+
+The four mixing models address the same inverse problem but differ in their representation of source fingerprints, estimation criteria and treatment of uncertainty.
+
+Their comparative assessment considers three aspects relevant to sediment management: the accuracy of recovered source proportions, the identification of dominant sediment sources and the reliability of uncertainty estimates.
+
+To ensure a common experimental basis, the comparison across all four models is restricted to the 79 laboratory mixtures.
+
+### Source Proportion Estimation
+
+The point-estimate performance of the four mixing models is summarised in @tbl-model-comparison.
+
+| Metric | McCaffrey | Sandoval | BMM | Bayesian |
+|:---:|:---:|:---:|:---:|:---:|
+| MAE | 0.0793 | **0.0620** | 0.1688 | 0.1507 |
+| RMSE | 0.1086 | **0.0864** | 0.2072 | 0.1843 |
+| NSE | 0.8683 | **0.9166** | 0.5203 | 0.6206 |
+| Dominant source accuracy | 83.54% | **84.81%** | 79.75% | 83.54% |
+| Mean Aitchison distance | 16.6797 | **14.3363** | 18.6360 | 18.5500 |
+
+: Comparative performance of the four sediment source apportionment models using laboratory mixtures. Bold values indicate the best observed performance for each metric. {#tbl-model-comparison}
+
+The Sandoval-style model achieves the lowest estimation errors across the laboratory mixtures, followed by the McCaffrey-style approach. Both deterministic models outperform the probabilistic approaches in terms of point-estimate accuracy.
+
+These results demonstrate the potential of adapting geochemical deconvolution methods developed for petroleum production allocation to sediment source apportionment. In particular, the ratio-based formulation reduces the mean absolute estimation error by approximately 22% relative to the constrained least-squares approach.
+
+The comparison also illustrates that greater statistical complexity does not necessarily lead to more accurate point estimates. The probabilistic approaches explicitly incorporate source variability, but this additional modelling capability does not translate into lower estimation errors for the dataset considered.
+
+Since the four models differ in both their preprocessing and statistical assumptions, the results reflect the performance of the complete modelling workflows rather than the isolated effect of their estimation algorithms.
+
+### Dominant Source Identification
+
+The differences between models become less pronounced when performance is assessed in terms of dominant-source identification.
+
+Despite the substantial differences in MAE, all four models correctly identify the largest sediment contributor in approximately 80% to 85% of the laboratory mixtures. The Bayesian model, for example, achieves the same dominant-source accuracy as the McCaffrey-style model despite exhibiting considerably larger proportion estimation errors.
+
+This distinction has practical implications. If the management objective is to identify the main sediment contributor, a model may provide useful information without recovering the complete source composition with high accuracy.
+
+However, identifying the dominant source alone may be insufficient when management decisions depend on the magnitude of individual contributions or when several sources contribute comparable amounts of sediment.
+
+Model evaluation should therefore reflect the intended use of the recovered source information rather than relying on a single measure of predictive performance.
+
+### Uncertainty Quantification
+
+The principal advantage of the probabilistic approaches lies in their ability to represent uncertainty rather than in their point-estimate performance.
+
+The BMM provides substantially higher empirical interval coverage than the Bayesian model, although its wide uncertainty intervals limit the precision with which individual source contributions can be established.
+
+The Bayesian approach produces narrower posterior distributions and more accurate mean compositions than the BMM, but its considerable undercoverage limits the reliability of the reported uncertainty intervals.
+
+These findings illustrate a trade-off between the precision and empirical reliability of uncertainty estimates. Similar behaviour was reported by Batista et al. @batista2022evaluate in their comparison of bootstrapped and Bayesian sediment fingerprinting models.
+
+The deterministic approaches do not explicitly quantify uncertainty. Consequently, their superior point-estimate performance should not be interpreted as evidence that their solutions are necessarily more reliable under variations in source fingerprints or measurement conditions.
+
+### Model Suitability
+
+The comparative strengths and limitations of the four approaches are summarised in @tbl-model-suitability.
+
+| Model | Main strength | Main limitation |
+|:---:|:---:|:---:|
+| McCaffrey | Computational simplicity and accurate point estimates | Source-level bias and no explicit uncertainty quantification |
+| Sandoval | Highest observed point-estimate accuracy | No explicit uncertainty quantification |
+| BMM | Propagation of correlated source variability and high 95% interval coverage | Wide uncertainty intervals |
+| Bayesian | Posterior inference and narrower uncertainty intervals | Substantial interval undercoverage |
+
+: Comparative strengths and limitations of the implemented sediment source apportionment models. {#tbl-model-suitability}
+
+For the experimental dataset considered, the Sandoval-style approach provides the most accurate estimates of source compositions, while the probabilistic models reveal additional information about the uncertainty associated with source apportionment.
+
+The choice of modelling approach should ultimately depend on the information required for decision making. Recovering accurate source proportions, identifying the largest sediment contributor and establishing reliable uncertainty estimates are complementary objectives that are not necessarily best addressed by the same model.
+
+## Environmental Management Implications
+
+Sediment source apportionment can support environmental management by identifying the landscape units that contribute most substantially to sediment transport. Rather than applying uniform erosion control measures across an entire catchment, source information can help direct limited resources towards more targeted interventions.
+
+The experimental results suggest that deterministic deconvolution methods can provide useful estimates of sediment source contributions under controlled conditions. In particular, the Sandoval-style model combines relatively low estimation errors with a strong ability to identify dominant sediment sources.
+
+The management implications of source identification depend on the origin of the transported material, as illustrated in @tbl-sediment-management-implications.
+
+| Sediment source | Management consideration | Potential intervention |
+|:---:|:---:|:---:|
+| Cropland | Agricultural soil erosion | Improve soil conservation and runoff control practices |
+| Forest | Sediment mobilisation from forested areas | Investigate vegetation cover and land management practices |
+| Subsurface | Channel-bank and subsurface erosion | Assess riverbank stabilisation and channel management measures |
+| Decontaminated | Sediment mobilisation from remediated land | Monitor erosion and evaluate post-remediation soil stability |
+
+: Potential management applications of sediment source apportionment. These interventions are illustrative and require supporting field evidence. {#tbl-sediment-management-implications}
+
+In agricultural catchments, identifying the origin of transported sediment can contribute to soil conservation, water quality protection and the management of sediment accumulation in irrigation infrastructure and reservoirs.
+
+For the Fukushima case study, distinguishing between decontaminated and non-decontaminated agricultural soils is particularly relevant. Reliable estimates of their relative contributions could support investigations into post-remediation erosion processes and help identify areas requiring further monitoring.
+
+However, management decisions depend not only on the estimated source proportions but also on their reliability. The probabilistic results demonstrate two contrasting limitations: uncertainty intervals that are too wide to support a clear distinction between competing sources, and narrower intervals that do not adequately encompass known source contributions.
+
+These findings suggest that deterministic estimates and probabilistic uncertainty assessments can provide complementary information. Deterministic models may serve as an initial screening tool, while probabilistic approaches can help identify situations in which source contributions remain poorly constrained.
+
+The value of sediment fingerprinting therefore lies not simply in recovering numerical proportions, but in providing evidence that can inform the prioritisation of environmental monitoring, erosion control and catchment management resources.
+
+The present analysis establishes model performance against mixtures with known compositions. Applying these methods to actual catchment sediments would require additional field validation, an assessment of tracer conservativeness and consideration of the processes governing sediment mobilisation and transport.
+
+## Conclusion and Limitations
+
+This project examined the applicability of deterministic and probabilistic geochemical mixing models to sediment source apportionment using experimental mixtures with known compositions.
+
+The results demonstrate the potential of transferring quantitative methods originally developed for petroleum production allocation to environmental management problems. In particular, the Sandoval-style ratio-based formulation achieved the highest point-estimate accuracy, reducing the mean absolute estimation error by approximately 22% relative to the constrained least-squares approach.
+
+Although the probabilistic models produced less accurate point estimates, they provided additional insight into the uncertainty associated with sediment source contributions. The BMM exhibited high empirical coverage at the expense of precision, while the Bayesian model produced narrower intervals but substantially underestimated uncertainty. The treatment of exact zero contributions was identified as an important structural limitation of the continuous Dirichlet prior.
+
+The findings highlight that model suitability depends on the information required for decision making. Accurate source proportion estimates, reliable identification of dominant sources and meaningful uncertainty quantification represent complementary objectives rather than interchangeable measures of model performance.
+
+Several limitations should be considered when interpreting the results:
+
+- The evaluation is based on laboratory and virtual mixtures rather than naturally transported sediment. Performance under controlled conditions does not guarantee equivalent accuracy in open environmental systems.
+- The selected tracer suite was adopted from the original study. Alternative tracer selection procedures and their influence on deconvolution accuracy were not investigated.
+- The McCaffrey-style and probabilistic formulations assume approximate linear mixing in log-transformed fingerprint space, which does not necessarily preserve physical mass balance.
+- The probabilistic models rely on estimated source distributions and simplifying statistical assumptions, including conditional independence between tracers in the Bayesian likelihood.
+- The continuous Dirichlet prior cannot explicitly represent absent sediment sources, limiting the coverage of central posterior intervals for boundary compositions.
+- The comparison reflects the performance of complete modelling workflows, including preprocessing and statistical assumptions, rather than the isolated effects of individual estimation algorithms.
+
+Further evaluation using independent field observations, alternative fingerprint representations and improved uncertainty models would help establish the reliability of these approaches under natural sediment transport conditions.
+
+Overall, the analysis illustrates how constrained optimisation, compositional data analysis, Monte Carlo simulation and Bayesian inference can be applied to a common inverse problem. Their practical value lies in the ability to recover source information from indirect measurements and assess whether that information is sufficiently reliable to support environmental management decisions.
+
+## Implementation Resources
+
+The complete analysis, including data preprocessing, tracer discrimination, constrained optimisation, Monte Carlo simulation, Bayesian inference and model evaluation, is available in the accompanying Python notebooks.
+
+[<i class="bi bi-journal-code" aria-hidden="true"></i> McCaffrey-style constrained least-squares implementation](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/mccaffrey.html)
+
+[<i class="bi bi-journal-code" aria-hidden="true"></i> Sandoval-style ratio-based deconvolution implementation](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/sandoval.html)
+
+[<i class="bi bi-journal-code" aria-hidden="true"></i> Batista-style probabilistic mixing models implementation](../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/batista.html)
+
+## Further Reading
+
+A more detailed treatment of the mathematical and statistical foundations of geochemical deconvolution, including constrained optimisation, probabilistic mixing models, maximum likelihood estimation and compositional data analysis, is available in the accompanying technical notes.
+
+[<i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Geochemical Mixing Models and Deconvolution](../technical-notes/geochemical-deconvolution/geochemical-deconvolution.pdf)

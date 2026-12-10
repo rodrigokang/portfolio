@@ -1,0 +1,2 @@
+model,mae,rmse,nse,dominant_source_accuracy,mean_aitchison_distance
+McCaffrey constrained least squares,0.07931915238059707,0.10859650345537233,0.868269657906556,0.8354430379746836,16.679671091545355

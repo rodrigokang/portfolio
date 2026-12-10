@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Sediment Source Modeling – Data Science Across Domains</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../1-applied-data-science/microstructure-detection.html" rel="next">
+<link href="../1-applied-data-science/8-skin-lesion-triage.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/5-customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/sediment-source-modeling.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Data Science Across Domains</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/rodrigokang/portfolio" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+    <a href="https://www.linkedin.com/in/rodrigojuankang/" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
+    <a href="mailto:rodrigokang88@gmail.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../portfolio-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Portfolio Structure</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Applied Data Science</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/5-customer-value-and-retention.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Customer Value and Retention</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/4-credit-card-fraud-detection-ml-benchmark.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Credit Card Fraud Detection</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/6-customer-feedback-nlp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Understanding Customer Feedback through NLP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/2-unsupervised-learning-for-asset-allocation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Unsupervised Learning for Asset Allocation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/equity-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/8-skin-lesion-triage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/sediment-source-modeling.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/microstructure-detection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Writings &amp; Essays</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../2-writings-and-essays/data-science-age-of-hype.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype: Why the scientific method still matters</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../2-writings-and-essays/option-pricing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../2-writings-and-essays/conformal-geometry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#problem-definition" id="toc-problem-definition" class="nav-link active" data-scroll-target="#problem-definition"><span class="header-section-number">7.1</span> Problem Definition</a></li>
+  <li><a href="#modelling-approach" id="toc-modelling-approach" class="nav-link" data-scroll-target="#modelling-approach"><span class="header-section-number">7.2</span> Modelling Approach</a>
+  <ul class="collapse">
+  <li><a href="#geochemical-mixing-and-source-apportionment" id="toc-geochemical-mixing-and-source-apportionment" class="nav-link" data-scroll-target="#geochemical-mixing-and-source-apportionment"><span class="header-section-number">7.2.1</span> Geochemical Mixing and Source Apportionment</a></li>
+  <li><a href="#geochemical-mixing-and-source-apportionment-1" id="toc-geochemical-mixing-and-source-apportionment-1" class="nav-link" data-scroll-target="#geochemical-mixing-and-source-apportionment-1"><span class="header-section-number">7.2.2</span> Geochemical Mixing and Source Apportionment</a></li>
+  <li><a href="#deterministic-mixing-models" id="toc-deterministic-mixing-models" class="nav-link" data-scroll-target="#deterministic-mixing-models"><span class="header-section-number">7.2.3</span> Deterministic Mixing Models</a></li>
+  <li><a href="#probabilistic-mixing-models" id="toc-probabilistic-mixing-models" class="nav-link" data-scroll-target="#probabilistic-mixing-models"><span class="header-section-number">7.2.4</span> Probabilistic Mixing Models</a></li>
+  </ul></li>
+  <li><a href="#methodology-and-implementation" id="toc-methodology-and-implementation" class="nav-link" data-scroll-target="#methodology-and-implementation"><span class="header-section-number">7.3</span> Methodology and Implementation</a>
+  <ul class="collapse">
+  <li><a href="#dataset-and-study-context" id="toc-dataset-and-study-context" class="nav-link" data-scroll-target="#dataset-and-study-context"><span class="header-section-number">7.3.1</span> Dataset and Study Context</a></li>
+  <li><a href="#tracer-discrimination" id="toc-tracer-discrimination" class="nav-link" data-scroll-target="#tracer-discrimination"><span class="header-section-number">7.3.2</span> Tracer Discrimination</a></li>
+  <li><a href="#model-implementation" id="toc-model-implementation" class="nav-link" data-scroll-target="#model-implementation"><span class="header-section-number">7.3.3</span> Model Implementation</a></li>
+  <li><a href="#model-evaluation" id="toc-model-evaluation" class="nav-link" data-scroll-target="#model-evaluation"><span class="header-section-number">7.3.4</span> Model Evaluation</a></li>
+  </ul></li>
+  <li><a href="#tracer-discrimination-1" id="toc-tracer-discrimination-1" class="nav-link" data-scroll-target="#tracer-discrimination-1"><span class="header-section-number">7.4</span> Tracer Discrimination</a>
+  <ul class="collapse">
+  <li><a href="#individual-tracer-discrimination" id="toc-individual-tracer-discrimination" class="nav-link" data-scroll-target="#individual-tracer-discrimination"><span class="header-section-number">7.4.1</span> Individual Tracer Discrimination</a></li>
+  <li><a href="#multivariate-source-discrimination" id="toc-multivariate-source-discrimination" class="nav-link" data-scroll-target="#multivariate-source-discrimination"><span class="header-section-number">7.4.2</span> Multivariate Source Discrimination</a></li>
+  </ul></li>
+  <li><a href="#deterministic-source-apportionment" id="toc-deterministic-source-apportionment" class="nav-link" data-scroll-target="#deterministic-source-apportionment"><span class="header-section-number">7.5</span> Deterministic Source Apportionment</a>
+  <ul class="collapse">
+  <li><a href="#mccaffrey-style-mixing-model" id="toc-mccaffrey-style-mixing-model" class="nav-link" data-scroll-target="#mccaffrey-style-mixing-model"><span class="header-section-number">7.5.1</span> McCaffrey-Style Mixing Model</a></li>
+  <li><a href="#sandoval-style-mixing-model" id="toc-sandoval-style-mixing-model" class="nav-link" data-scroll-target="#sandoval-style-mixing-model"><span class="header-section-number">7.5.2</span> Sandoval-Style Mixing Model</a></li>
+  </ul></li>
+  <li><a href="#probabilistic-source-apportionment" id="toc-probabilistic-source-apportionment" class="nav-link" data-scroll-target="#probabilistic-source-apportionment"><span class="header-section-number">7.6</span> Probabilistic Source Apportionment</a>
+  <ul class="collapse">
+  <li><a href="#bootstrapped-mixing-model-1" id="toc-bootstrapped-mixing-model-1" class="nav-link" data-scroll-target="#bootstrapped-mixing-model-1"><span class="header-section-number">7.6.1</span> Bootstrapped Mixing Model</a></li>
+  <li><a href="#bayesian-mixing-model-1" id="toc-bayesian-mixing-model-1" class="nav-link" data-scroll-target="#bayesian-mixing-model-1"><span class="header-section-number">7.6.2</span> Bayesian Mixing Model</a></li>
+  <li><a href="#laboratory-and-virtual-mixture-performance" id="toc-laboratory-and-virtual-mixture-performance" class="nav-link" data-scroll-target="#laboratory-and-virtual-mixture-performance"><span class="header-section-number">7.6.3</span> Laboratory and Virtual Mixture Performance</a></li>
+  </ul></li>
+  <li><a href="#model-comparison" id="toc-model-comparison" class="nav-link" data-scroll-target="#model-comparison"><span class="header-section-number">7.7</span> Model Comparison</a>
+  <ul class="collapse">
+  <li><a href="#source-proportion-estimation" id="toc-source-proportion-estimation" class="nav-link" data-scroll-target="#source-proportion-estimation"><span class="header-section-number">7.7.1</span> Source Proportion Estimation</a></li>
+  <li><a href="#dominant-source-identification" id="toc-dominant-source-identification" class="nav-link" data-scroll-target="#dominant-source-identification"><span class="header-section-number">7.7.2</span> Dominant Source Identification</a></li>
+  <li><a href="#uncertainty-quantification" id="toc-uncertainty-quantification" class="nav-link" data-scroll-target="#uncertainty-quantification"><span class="header-section-number">7.7.3</span> Uncertainty Quantification</a></li>
+  <li><a href="#model-suitability" id="toc-model-suitability" class="nav-link" data-scroll-target="#model-suitability"><span class="header-section-number">7.7.4</span> Model Suitability</a></li>
+  </ul></li>
+  <li><a href="#environmental-management-implications" id="toc-environmental-management-implications" class="nav-link" data-scroll-target="#environmental-management-implications"><span class="header-section-number">7.8</span> Environmental Management Implications</a></li>
+  <li><a href="#conclusion-and-limitations" id="toc-conclusion-and-limitations" class="nav-link" data-scroll-target="#conclusion-and-limitations"><span class="header-section-number">7.9</span> Conclusion and Limitations</a></li>
+  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">7.10</span> Implementation Resources</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">7.11</span> Further Reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/5-customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/sediment-source-modeling.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Effective sediment management requires an understanding of not only how much material is transported through a river system, but also where it originates. Identifying the sources of sediment can help guide erosion control, protect water quality and prioritise interventions across agricultural land and river catchments.</p>
+<p>This project evaluates four sediment source apportionment models using experimental data from two river catchments in Fukushima, Japan. The analysis combines deterministic deconvolution methods originally developed for petroleum production allocation with probabilistic sediment fingerprinting approaches, examining their ability to estimate source contributions, identify dominant sources and quantify uncertainty.</p>
+<section id="problem-definition" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="problem-definition"><span class="header-section-number">7.1</span> Problem Definition</h2>
+<p>Sediment transported through a river catchment may originate from agricultural land, forested areas, riverbanks and other landscape units. Although the accumulated material can be sampled and analysed, determining the relative contribution of each source is considerably more difficult.</p>
+<p>From an environmental management perspective, this distinction is important. Sediment originating predominantly from agricultural land may call for changes in soil management and erosion control practices, whereas substantial contributions from riverbanks may indicate a need for channel stabilisation. Identifying the main sediment sources can therefore help direct resources towards the processes and areas most relevant to the problem.</p>
+<p>The dataset used in this project originates from the Mano and Niida river catchments in Fukushima Prefecture, Japan. Following the Fukushima Daiichi nuclear accident in 2011, extensive soil decontamination was undertaken in affected agricultural areas. Distinguishing sediment contributions from decontaminated and non-decontaminated land became particularly relevant for understanding erosion processes and informing environmental management decisions <span class="citation" data-cites="batista2022evaluate"><a href="../references.html#ref-batista2022evaluate" role="doc-biblioref">[1]</a></span>.</p>
+<p>Sediment fingerprinting addresses this problem by exploiting differences in the geochemical and colour properties of potential source materials. These properties provide representative signatures that can be compared with those measured in a sediment mixture. The unknown source contributions are then estimated from the observed fingerprint, making source apportionment an inverse problem.</p>
+<p>The overall process is illustrated in <a href="#fig-sediment-source-apportionment-workflow" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>.</p>
+<div id="fig-sediment-source-apportionment-workflow" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sediment-source-apportionment-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/sediment-source-apportionment-workflow.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sediment-source-apportionment-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Sediment source apportionment using representative source fingerprints to estimate the relative contributions of different landscape units.
+</figcaption>
+</figure>
+</div>
+<p>The central question addressed in this project is: <strong>How accurately can sediment source contributions be recovered from measured fingerprints, and how reliable are these estimates for supporting environmental management decisions?</strong></p>
+<p>The analysis focuses on three related objectives:</p>
+<ul>
+<li>Assess whether geochemical deconvolution methods developed for petroleum production allocation can be adapted to sediment source apportionment.</li>
+<li>Compare the accuracy of deterministic and probabilistic mixing models in estimating source proportions and identifying dominant sediment sources.</li>
+<li>Evaluate the uncertainty associated with probabilistic estimates and its implications for the reliability of source apportionment.</li>
+</ul>
+<p>Evaluating these models under field conditions is challenging because the true source contributions are rarely known. To address this limitation, the project uses laboratory-prepared mixtures with known compositions, complemented by virtual mixtures for the evaluation of probabilistic models.</p>
+<p>The objective is not to estimate actual sediment fluxes or radioactive contamination within the Fukushima catchments. Rather, it is to assess the reliability of alternative source apportionment methods under controlled conditions before considering their application to environmental management.</p>
+</section>
+<section id="modelling-approach" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="modelling-approach"><span class="header-section-number">7.2</span> Modelling Approach</h2>
+<p>Sediment source apportionment shares a common mathematical structure with production allocation in the oil and gas industry. When fluids from multiple reservoirs or production zones are commingled, determining the contribution of each source becomes important for monitoring reservoir performance, assessing operational interventions and planning future production.</p>
+<p>Geochemical production allocation provides an alternative to conventional production logging by estimating individual source contributions from the chemical fingerprints of the commingled fluid. McCaffrey et al. <span class="citation" data-cites="mccaffrey2011geochemical"><a href="../references.html#ref-mccaffrey2011geochemical" role="doc-biblioref">[2]</a></span> demonstrated the operational and economic value of this approach, reporting substantial reductions in monitoring costs across several field applications.</p>
+<p>Sandoval et al. <span class="citation" data-cites="sandoval2022original"><a href="../references.html#ref-sandoval2022original" role="doc-biblioref">[3]</a></span> subsequently developed a ratio-based deconvolution framework to improve the reliability of production allocation when geochemical measurements are affected by analytical variability.</p>
+<p>Although petroleum production allocation and sediment source apportionment serve different practical purposes, both involve recovering unknown source contributions from an observed mixture. This common structure motivates the adaptation of petroleum geochemical methods to environmental fingerprinting data.</p>
+<p>The analysis also considers two probabilistic approaches inspired by Batista, Laceby and Evrard <span class="citation" data-cites="batista2022evaluate"><a href="../references.html#ref-batista2022evaluate" role="doc-biblioref">[1]</a></span>, allowing the comparison to extend beyond estimation accuracy to the uncertainty associated with the recovered source proportions.</p>
+<section id="geochemical-mixing-and-source-apportionment" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="geochemical-mixing-and-source-apportionment"><span class="header-section-number">7.2.1</span> Geochemical Mixing and Source Apportionment</h3>
+<p>Consider a mixture formed by <span class="math inline">\(K\)</span> potential sources, each characterised by a set of <span class="math inline">\(D\)</span> tracers. Under a linear mixing assumption, the observed fingerprint can be represented as</p>
+<p><span id="eq-linear-mixing"><span class="math display">\[
+\mathbf{b} = \mathbf{A}\mathbf{x} + \boldsymbol{\varepsilon},
+\tag{7.1}\]</span></span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(\mathbf{b} \in \mathbb{R}^{D}\)</span> is the observed mixture fingerprint.</li>
+<li><span class="math inline">\(\mathbf{A} \in \mathbb{R}^{D \times K}\)</span> contains the representative source fingerprints.</li>
+<li><span class="math inline">\(\mathbf{x} \in \mathbb{R}^{K}\)</span> contains the unknown source proportions.</li>
+<li><span class="math inline">\(\boldsymbol{\varepsilon} \in \mathbb{R}^{D}\)</span> accounts for measurement discrepancies and departures from the assumed mixing model.</li>
+</ul>
+<p>The source proportions must satisfy two physical constraints:</p>
+<p><span id="eq-compositional-constraints"><span class="math display">\[
+x_k \geq 0, \qquad \sum_{k=1}^{K}x_k = 1.
+\tag{7.2}\]</span></span></p>
+<p>These constraints define the feasible region of the inverse problem. For the four sediment sources considered in this project, the feasible region corresponds to a three-dimensional simplex.</p>
+<p>The reliability of the recovered proportions depends on how well the selected tracers distinguish the potential sources, how representative the source fingerprints are, and how adequately the mixing model describes the observed data.</p>
+<p>Different deconvolution approaches address these considerations through different objective functions and representations of uncertainty.</p>
+</section>
+<section id="geochemical-mixing-and-source-apportionment-1" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="geochemical-mixing-and-source-apportionment-1"><span class="header-section-number">7.2.2</span> Geochemical Mixing and Source Apportionment</h3>
+<p>Consider a mixture formed by <span class="math inline">\(K\)</span> potential sources, each characterised by a set of <span class="math inline">\(D\)</span> tracers. Under a linear mixing assumption, the observed fingerprint can be represented as</p>
+<p><span id="eq-linear-mixing"><span class="math display">\[
+\mathbf{b} = \mathbf{A}\mathbf{x} + \boldsymbol{\varepsilon},
+\tag{7.3}\]</span></span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(\mathbf{b} \in \mathbb{R}^{D}\)</span> is the observed mixture fingerprint.</li>
+<li><span class="math inline">\(\mathbf{A} \in \mathbb{R}^{D \times K}\)</span> contains the representative source fingerprints.</li>
+<li><span class="math inline">\(\mathbf{x} \in \mathbb{R}^{K}\)</span> contains the unknown source proportions.</li>
+<li><span class="math inline">\(\boldsymbol{\varepsilon} \in \mathbb{R}^{D}\)</span> accounts for measurement discrepancies and departures from the assumed mixing model.</li>
+</ul>
+<p>The source proportions must satisfy two physical constraints:</p>
+<p><span id="eq-compositional-constraints"><span class="math display">\[
+x_k \geq 0, \qquad \sum_{k=1}^{K}x_k = 1.
+\tag{7.4}\]</span></span></p>
+<p>These constraints define the feasible region of the inverse problem. For the four sediment sources considered in this project, the feasible region corresponds to a three-dimensional simplex.</p>
+<p>The reliability of the recovered proportions depends on how well the selected tracers distinguish the potential sources, how representative the source fingerprints are, and how adequately the mixing model describes the observed data.</p>
+<p>Different deconvolution approaches address these considerations through different objective functions and representations of uncertainty.</p>
+</section>
+<section id="deterministic-mixing-models" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="deterministic-mixing-models"><span class="header-section-number">7.2.3</span> Deterministic Mixing Models</h3>
+<p>Deterministic mixing models represent each sediment source using a fixed fingerprint and estimate the source composition that best reproduces the observed mixture.</p>
+<p>The two deterministic formulations considered in this project differ primarily in how discrepancies between observed and reconstructed fingerprints are measured.</p>
+<section id="mccaffrey-style-constrained-least-squares" class="level4" data-number="7.2.3.1">
+<h4 data-number="7.2.3.1" class="anchored" data-anchor-id="mccaffrey-style-constrained-least-squares"><span class="header-section-number">7.2.3.1</span> McCaffrey-Style Constrained Least Squares</h4>
+<p>The production allocation method described by McCaffrey et al. <span class="citation" data-cites="mccaffrey2011geochemical"><a href="../references.html#ref-mccaffrey2011geochemical" role="doc-biblioref">[2]</a></span> is based on a linear mixing model in which source contributions are estimated by minimising reconstruction errors.</p>
+<p>The adaptation implemented in this project formulates the estimation as a constrained least-squares problem:</p>
+<p><span id="eq-mccaffrey-objective"><span class="math display">\[
+\hat{\mathbf{x}} = \underset{\mathbf{x}}{\operatorname{argmin}}\left\|\mathbf{A}\mathbf{x}-\mathbf{b}\right\|_2^2,
+\tag{7.5}\]</span></span></p>
+<p>subject to the compositional constraints defined in <a href="#eq-compositional-constraints" class="quarto-xref">Equation&nbsp;<span>7.4</span></a>.</p>
+<p>The optimisation problem is convex, providing a computationally straightforward approach to source apportionment.</p>
+<p>Tracer measurements are log-transformed and scaled before optimisation to reduce differences in magnitude. The resulting formulation assumes approximate linear mixing in the transformed fingerprint space rather than strict physical mass balance in the original measurement space.</p>
+<p>This approach provides a useful reference model against which more elaborate deconvolution methods can be assessed.</p>
+</section>
+<section id="sandoval-style-ratio-based-deconvolution" class="level4" data-number="7.2.3.2">
+<h4 data-number="7.2.3.2" class="anchored" data-anchor-id="sandoval-style-ratio-based-deconvolution"><span class="header-section-number">7.2.3.2</span> Sandoval-Style Ratio-Based Deconvolution</h4>
+<p>An alternative approach is to estimate source proportions from the relative relationships between tracers rather than their individual magnitudes.</p>
+<p>Inspired by the ratio-based production allocation framework developed by Sandoval et al. <span class="citation" data-cites="sandoval2022original"><a href="../references.html#ref-sandoval2022original" role="doc-biblioref">[3]</a></span>, this project implements a deterministic formulation that minimises discrepancies between observed and reconstructed tracer log-ratios:</p>
+<p><span id="eq-sandoval-objective"><span class="math display">\[
+\hat{\mathbf{x}} = \underset{\mathbf{x}}{\operatorname{argmin}}\frac{2}{D(D-1)}\sum_{i&lt;j}\left[\log\left(\frac{(\mathbf{A}\mathbf{x})_i}{(\mathbf{A}\mathbf{x})_j}\right)-\log\left(\frac{b_i}{b_j}\right)\right]^2,
+\tag{7.6}\]</span></span></p>
+<p>subject to the same compositional constraints.</p>
+<p>Unlike direct fingerprint matching, the ratio-based objective is invariant to a common positive scaling of the observed mixture fingerprint. This property is useful when relative tracer information is more reliable than absolute measurement magnitudes.</p>
+<p>The objective function can be expressed equivalently using the centred log-ratio (CLR) transformation:</p>
+<p><span id="eq-sandoval-clr-objective"><span class="math display">\[
+J(\mathbf{x}) = \frac{2}{D-1}\left\|\operatorname{clr}(\mathbf{A}\mathbf{x})-\operatorname{clr}(\mathbf{b})\right\|_2^2,
+\tag{7.7}\]</span></span></p>
+<p>where</p>
+<p><span id="eq-clr-transformation"><span class="math display">\[
+\operatorname{clr}(\mathbf{v})_i = \log(v_i)-\frac{1}{D}\sum_{j=1}^{D}\log(v_j).
+\tag{7.8}\]</span></span></p>
+<p>This equivalence reduces the computational cost of evaluating the log-ratio discrepancies from <span class="math inline">\(O(D^2)\)</span> to <span class="math inline">\(O(D)\)</span> without changing the optimisation criterion.</p>
+<p>The formulation differs from the original maximum likelihood algorithm proposed by Sandoval et al.&nbsp;It retains the principle of ratio-based reconstruction while providing a simpler deterministic model suitable for the comparative analysis undertaken here.</p>
+</section>
+</section>
+<section id="probabilistic-mixing-models" class="level3" data-number="7.2.4">
+<h3 data-number="7.2.4" class="anchored" data-anchor-id="probabilistic-mixing-models"><span class="header-section-number">7.2.4</span> Probabilistic Mixing Models</h3>
+<p>A representative fingerprint provides a convenient description of a sediment source, but does not explicitly account for the variability observed among samples from the same source.</p>
+<p>From a management perspective, this distinction is important. Two mixtures may have similar estimated source contributions while differing substantially in the uncertainty associated with those estimates. A point estimate alone cannot communicate this difference.</p>
+<p>Following the experimental framework of Batista, Laceby and Evrard <span class="citation" data-cites="batista2022evaluate"><a href="../references.html#ref-batista2022evaluate" role="doc-biblioref">[1]</a></span>, two probabilistic approaches are considered to assess how source variability influences the recovered compositions.</p>
+<section id="bootstrapped-mixing-model" class="level4" data-number="7.2.4.1">
+<h4 data-number="7.2.4.1" class="anchored" data-anchor-id="bootstrapped-mixing-model"><span class="header-section-number">7.2.4.1</span> Bootstrapped Mixing Model</h4>
+<p>The Bootstrapped Mixing Model (BMM) propagates variability in source fingerprints through repeated constrained optimisation.</p>
+<p>Each sediment source is characterised by a multivariate normal distribution in log-transformed fingerprint space:</p>
+<p><span id="eq-source-distribution"><span class="math display">\[
+\mathbf{a}_k \sim \mathcal{N}(\boldsymbol{\mu}_k,\boldsymbol{\Sigma}_k),
+\tag{7.9}\]</span></span></p>
+<p>where <span class="math inline">\(\boldsymbol{\mu}_k\)</span> and <span class="math inline">\(\boldsymbol{\Sigma}_k\)</span> represent the mean fingerprint and covariance matrix of source <span class="math inline">\(k\)</span>.</p>
+<p>At each Monte Carlo iteration, a stochastic source matrix is generated and the corresponding constrained least-squares problem is solved:</p>
+<p><span id="eq-bmm-objective"><span class="math display">\[
+\hat{\mathbf{x}}^{(t)} = \underset{\mathbf{x}}{\operatorname{argmin}}\left\|\mathbf{A}^{(t)}\mathbf{x}-\mathbf{b}^{(t)}\right\|_2^2.
+\tag{7.10}\]</span></span></p>
+<p>The resulting ensemble of solutions provides empirical distributions of source proportions, from which mean compositions and marginal uncertainty intervals can be obtained.</p>
+<p>Although the BMM retains the name used in the original publication, the implementation relies on parametric Monte Carlo sampling rather than non-parametric resampling of individual source observations.</p>
+<p>This approach allows the sensitivity of source apportionment estimates to fingerprint variability to be examined explicitly.</p>
+</section>
+<section id="bayesian-mixing-model" class="level4" data-number="7.2.4.2">
+<h4 data-number="7.2.4.2" class="anchored" data-anchor-id="bayesian-mixing-model"><span class="header-section-number">7.2.4.2</span> Bayesian Mixing Model</h4>
+<p>Bayesian inference provides an alternative approach to representing uncertainty by estimating the posterior distribution of source proportions conditional on the observed mixture fingerprint:</p>
+<p><span id="eq-bayesian-mixing"><span class="math display">\[
+p(\mathbf{x}\mid\mathbf{b}) \propto p(\mathbf{b}\mid\mathbf{x})p(\mathbf{x}).
+\tag{7.11}\]</span></span></p>
+<p>A symmetric Dirichlet distribution is used as the prior:</p>
+<p><span id="eq-dirichlet-prior"><span class="math display">\[
+\mathbf{x}\sim\operatorname{Dirichlet}(1,\ldots,1),
+\tag{7.12}\]</span></span></p>
+<p>which is uniform over the simplex and naturally satisfies the compositional constraints.</p>
+<p>The likelihood describes the observed fingerprint through a Gaussian model whose mean and marginal variances depend on the source proportions:</p>
+<p><span id="eq-bayesian-likelihood"><span class="math display">\[
+p(\mathbf{b}\mid\mathbf{x}) = \prod_{j=1}^{D}\mathcal{N}\left(b_j\mid\mu_j(\mathbf{x}),v_j(\mathbf{x})\right),
+\tag{7.13}\]</span></span></p>
+<p>where</p>
+<p><span class="math display">\[
+\mu_j(\mathbf{x}) = \sum_{k=1}^{K}x_k\mu_{kj},
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+v_j(\mathbf{x}) = \sum_{k=1}^{K}x_k^2\sigma_{kj}^2.
+\]</span></p>
+<p>Unlike the MixSIAR framework used by Batista et al., the posterior distribution is approximated through importance sampling. Candidate compositions are generated from the prior and weighted according to their likelihood given the observed fingerprint.</p>
+<p>The resulting posterior distributions provide an alternative representation of uncertainty, allowing the reliability and precision of Bayesian estimates to be compared with those obtained through Monte Carlo optimisation.</p>
+<p>The main characteristics of the four modelling approaches are summarised in <a href="#tbl-mixing-model-characteristics" class="quarto-xref">Table&nbsp;<span>7.1</span></a>.</p>
+<div id="tbl-mixing-model-characteristics" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mixing-model-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.1: Main characteristics of the implemented sediment source apportionment models.
+</figcaption>
+<div aria-describedby="tbl-mixing-model-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Model</th>
+<th style="text-align: center;">Estimation method</th>
+<th style="text-align: center;">Source representation</th>
+<th style="text-align: center;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">McCaffrey</td>
+<td style="text-align: center;">Constrained least squares</td>
+<td style="text-align: center;">Fixed fingerprints</td>
+<td style="text-align: center;">Point estimates</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Sandoval</td>
+<td style="text-align: center;">Constrained log-ratio optimisation</td>
+<td style="text-align: center;">Fixed fingerprints</td>
+<td style="text-align: center;">Point estimates</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">BMM</td>
+<td style="text-align: center;">Monte Carlo constrained optimisation</td>
+<td style="text-align: center;">Multivariate source distributions</td>
+<td style="text-align: center;">Empirical distributions</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Bayesian</td>
+<td style="text-align: center;">Importance sampling</td>
+<td style="text-align: center;">Source means and marginal variances</td>
+<td style="text-align: center;">Posterior distributions</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The comparison therefore considers two complementary aspects of source apportionment: the accuracy with which source contributions can be recovered and the extent to which uncertainty can be represented. Both are relevant when assessing whether model outputs provide sufficiently reliable information for environmental management.</p>
+</section>
+</section>
+</section>
+<section id="methodology-and-implementation" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="methodology-and-implementation"><span class="header-section-number">7.3</span> Methodology and Implementation</h2>
+<p>The four mixing models are implemented in three independent Python notebooks using a common experimental dataset. This structure accommodates the different modelling assumptions while maintaining consistent data preparation and evaluation criteria.</p>
+<p>All four models are evaluated against laboratory mixtures with known source proportions. Virtual mixtures provide an additional controlled benchmark for the two probabilistic approaches.</p>
+<section id="dataset-and-study-context" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="dataset-and-study-context"><span class="header-section-number">7.3.1</span> Dataset and Study Context</h3>
+<p>The analysis uses the experimental sediment fingerprinting dataset published by Batista, Laceby and Evrard <span class="citation" data-cites="batista2022evaluate"><a href="../references.html#ref-batista2022evaluate" role="doc-biblioref">[1]</a></span>. Soil samples were collected in the Mano and Niida river catchments in Fukushima Prefecture, Japan, during two sampling campaigns in 2015 and 2019.</p>
+<p>The dataset contains 70 source samples distributed across four potential sediment sources, as summarised in <a href="#tbl-sediment-source-samples" class="quarto-xref">Table&nbsp;<span>7.2</span></a>.</p>
+<div id="tbl-sediment-source-samples" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sediment-source-samples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.2: Distribution of samples across the four sediment source categories.
+</figcaption>
+<div aria-describedby="tbl-sediment-source-samples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Sediment source</th>
+<th style="text-align: center;">Description</th>
+<th style="text-align: center;">Number of samples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Subsurface</td>
+<td style="text-align: center;">Exposed subsurface soils and channel banks</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Decontaminated</td>
+<td style="text-align: center;">Agricultural soils subjected to remediation</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Cropland</td>
+<td style="text-align: center;">Non-decontaminated agricultural soils</td>
+<td style="text-align: center;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Forest</td>
+<td style="text-align: center;">Soils from forested areas</td>
+<td style="text-align: center;">30</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Total</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><strong>70</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The source samples were analysed using colour spectrophotometry and X-ray fluorescence, providing complementary information about their physical and geochemical characteristics.</p>
+<p>In addition to the source samples, the dataset contains 79 laboratory mixtures prepared using known proportions of the four sediment sources. These mixtures provide an experimental benchmark against which the estimated source contributions can be evaluated directly.</p>
+<p>The availability of known mixture compositions is particularly valuable because it allows model performance to be assessed without relying solely on fingerprint reconstruction errors. A model may reproduce the observed fingerprint accurately while recovering an incorrect source composition.</p>
+</section>
+<section id="tracer-discrimination" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="tracer-discrimination"><span class="header-section-number">7.3.2</span> Tracer Discrimination</h3>
+<p>Reliable source apportionment depends on the ability of the measured fingerprints to distinguish between potential sediment sources. If two sources exhibit similar tracer signatures, their individual contributions may be difficult to estimate, regardless of the optimisation or inference method employed.</p>
+<p>The analysis retains the nine tracers selected in the original study by Batista et al. <span class="citation" data-cites="batista2022evaluate"><a href="../references.html#ref-batista2022evaluate" role="doc-biblioref">[1]</a></span>, combining five geochemical and four colour parameters.</p>
+<div id="tbl-selected-tracers" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-selected-tracers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.3: Selected tracers used across the four sediment source apportionment models.
+</figcaption>
+<div aria-describedby="tbl-selected-tracers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Tracer category</th>
+<th style="text-align: center;">Selected parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Geochemical</td>
+<td style="text-align: center;">Si, Zn, Mn, K, Ti</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Colour</td>
+<td style="text-align: center;"><span class="math inline">\(L\)</span>, <span class="math inline">\(h\)</span>, <span class="math inline">\(y\)</span>, <span class="math inline">\(C^*\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The discriminatory power of the selected tracer suite is examined using two complementary statistical methods:</p>
+<ul>
+<li>The Kruskal–Wallis test assesses whether individual tracer distributions differ across sediment sources.</li>
+<li>Linear Discriminant Analysis (LDA) examines the combined ability of the selected tracers to distinguish between source categories.</li>
+</ul>
+<p>LDA classification performance is evaluated using five-fold stratified cross-validation, with standardisation performed independently within each training fold. Out-of-fold predictions are used to identify potential confusion between sediment sources.</p>
+<p>This analysis evaluates the discriminatory characteristics of the predefined tracer suite rather than performing a new feature selection procedure. Classification performance provides useful diagnostic information but does not directly establish the accuracy of mixture deconvolution.</p>
+</section>
+<section id="model-implementation" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="model-implementation"><span class="header-section-number">7.3.3</span> Model Implementation</h3>
+<p>The deterministic models use representative source fingerprints, while the probabilistic models incorporate statistical descriptions of within-source variability.</p>
+<p>For the McCaffrey-style model, tracer measurements are log-transformed and representative source signatures are scaled to comparable numerical ranges. The Sandoval-style model retains arithmetic mean source signatures in the original measurement space and evaluates reconstruction discrepancies through tracer log-ratios.</p>
+<p>Both deterministic models are solved using Sequential Least Squares Programming (SLSQP), enforcing non-negativity and the unit-sum constraint throughout optimisation. Since the ratio-based objective is not necessarily convex, the Sandoval-style implementation uses multiple initial compositions to reduce sensitivity to initialisation.</p>
+<p>The BMM characterises each source using a multivariate normal distribution fitted to log-transformed fingerprints. Source proportions are estimated through 2,500 Monte Carlo iterations per mixture, with each iteration involving a new stochastic source matrix and a constrained least-squares solution.</p>
+<p>The Bayesian model uses the estimated source means and marginal variances to construct its Gaussian likelihood. Posterior inference is performed through importance sampling using 25,000 candidate compositions drawn from a Dirichlet prior, followed by 2,500 posterior resamples per mixture.</p>
+<p>The main implementation settings are summarised in <a href="#tbl-model-implementation" class="quarto-xref">Table&nbsp;<span>7.4</span></a>.</p>
+<div id="tbl-model-implementation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-implementation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.4: Main computational settings of the implemented mixing models.
+</figcaption>
+<div aria-describedby="tbl-model-implementation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Model</th>
+<th style="text-align: center;">Fingerprint representation</th>
+<th style="text-align: center;">Computational method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">McCaffrey</td>
+<td style="text-align: center;">Scaled log-transformed signatures</td>
+<td style="text-align: center;">SLSQP</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Sandoval</td>
+<td style="text-align: center;">Log-ratios of reconstructed and observed fingerprints</td>
+<td style="text-align: center;">Multi-start SLSQP</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">BMM</td>
+<td style="text-align: center;">Multivariate normal distributions in log space</td>
+<td style="text-align: center;">2,500 Monte Carlo iterations</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Bayesian</td>
+<td style="text-align: center;">Gaussian likelihood in log space and Dirichlet prior</td>
+<td style="text-align: center;">25,000 candidates and 2,500 posterior resamples</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>An additional set of 79 virtual mixtures is generated for the probabilistic models by combining independently sampled source fingerprints according to the known laboratory source proportions.</p>
+<p>The virtual mixtures are generated once and retained as fixed observations during subsequent estimation. Both probabilistic models therefore operate on the same simulated dataset without reusing the stochastic source matrices employed during mixture generation.</p>
+<p>This design allows model performance to be examined under controlled simulation conditions while retaining uncertainty associated with source fingerprint variability. The virtual mixtures remain conditional on the assumed statistical distributions and mixing formulation and do not constitute independent field validation.</p>
+<p>Random seeds are explicitly defined throughout the probabilistic implementations to support computational reproducibility.</p>
+</section>
+<section id="model-evaluation" class="level3" data-number="7.3.4">
+<h3 data-number="7.3.4" class="anchored" data-anchor-id="model-evaluation"><span class="header-section-number">7.3.4</span> Model Evaluation</h3>
+<p>Model evaluation considers three complementary aspects of sediment source apportionment: the accuracy of estimated source proportions, the identification of dominant sediment sources and the reliability of uncertainty estimates.</p>
+<p>The first two aspects are evaluated across all four mixing models using the laboratory mixtures. Uncertainty quantification is assessed separately for the two probabilistic models using both laboratory and virtual mixtures.</p>
+<p>For the probabilistic approaches, mean compositions are used as point estimates because they preserve the non-negativity and unit-sum constraints of the individual simulated compositions.</p>
+<p>The point-estimate evaluation metrics are summarised in <a href="#tbl-point-estimate-evaluation-metrics" class="quarto-xref">Table&nbsp;<span>7.5</span></a>.</p>
+<div id="tbl-point-estimate-evaluation-metrics" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-point-estimate-evaluation-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.5: Metrics used to evaluate point estimates of sediment source contributions.
+</figcaption>
+<div aria-describedby="tbl-point-estimate-evaluation-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Metric</th>
+<th style="text-align: center;">Interpretation</th>
+<th style="text-align: center;">Preferred value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Mean Absolute Error (MAE)</td>
+<td style="text-align: center;">Average absolute error in source proportions</td>
+<td style="text-align: center;">Lower</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Root Mean Squared Error (RMSE)</td>
+<td style="text-align: center;">Estimation error with greater emphasis on large deviations</td>
+<td style="text-align: center;">Lower</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Nash–Sutcliffe Efficiency (NSE)</td>
+<td style="text-align: center;">Performance relative to a mean-value reference</td>
+<td style="text-align: center;">Closer to 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Aitchison Distance</td>
+<td style="text-align: center;">Discrepancy between known and estimated compositions in log-ratio space</td>
+<td style="text-align: center;">Lower</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Dominant Source Accuracy</td>
+<td style="text-align: center;">Proportion of mixtures with correctly identified largest source contributions</td>
+<td style="text-align: center;">Higher</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Source-level errors and biases are also examined to identify systematic differences in estimation performance across sediment source categories.</p>
+<p>Dominant-source identification is particularly relevant from an environmental management perspective. Even when the exact source composition cannot be recovered accurately, identifying the largest contributor may provide useful information for prioritising erosion control and catchment management interventions.</p>
+<p>For the probabilistic models, the evaluation is extended to include the metrics presented in <a href="#tbl-probabilistic-evaluation-metrics" class="quarto-xref">Table&nbsp;<span>7.6</span></a>.</p>
+<div id="tbl-probabilistic-evaluation-metrics" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-probabilistic-evaluation-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.6: Metrics used to evaluate uncertainty quantification in the probabilistic mixing models.
+</figcaption>
+<div aria-describedby="tbl-probabilistic-evaluation-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Metric</th>
+<th style="text-align: center;">Interpretation</th>
+<th style="text-align: center;">Preferred value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">50% Interval Coverage (<span class="math inline">\(P_{50}\)</span>)</td>
+<td style="text-align: center;">Fraction of known proportions within the central 50% intervals</td>
+<td style="text-align: center;">Close to 0.50</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">95% Interval Coverage (<span class="math inline">\(P_{95}\)</span>)</td>
+<td style="text-align: center;">Fraction of known proportions within the central 95% intervals</td>
+<td style="text-align: center;">Close to 0.95</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">50% Interval Width (<span class="math inline">\(W_{50}\)</span>)</td>
+<td style="text-align: center;">Average width of the central 50% intervals</td>
+<td style="text-align: center;">Lower, subject to adequate coverage</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">95% Interval Width (<span class="math inline">\(W_{95}\)</span>)</td>
+<td style="text-align: center;">Average width of the central 95% intervals</td>
+<td style="text-align: center;">Lower, subject to adequate coverage</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Continuous Ranked Probability Score (CRPS)</td>
+<td style="text-align: center;">Agreement between estimated marginal distributions and known proportions</td>
+<td style="text-align: center;">Lower</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Interval coverage and width are interpreted jointly. Wide uncertainty intervals may encompass most known source proportions while providing limited information for decision making. Conversely, narrow intervals may appear informative but underestimate the uncertainty associated with the recovered compositions.</p>
+<p>The effective sample size (ESS) is additionally examined for the Bayesian model to assess the numerical quality of the importance sampling approximation.</p>
+<p>Since some known source proportions are exactly zero, a small positive threshold of <span class="math inline">\(10^{-12}\)</span> is applied when calculating the Aitchison distance. The resulting values are sensitive to this numerical threshold and are therefore interpreted alongside the other estimation metrics.</p>
+<p>Rather than selecting a model solely on the basis of a single performance metric, the evaluation examines the trade-offs between estimation accuracy, uncertainty and the practical usefulness of the recovered source contributions.</p>
+</section>
+</section>
+<section id="tracer-discrimination-1" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="tracer-discrimination-1"><span class="header-section-number">7.4</span> Tracer Discrimination</h2>
+<p>Before estimating source contributions, it is important to assess whether the selected fingerprints provide sufficient information to distinguish the four sediment sources. Limited separation between sources may introduce uncertainty into the recovered compositions, regardless of the deconvolution method employed.</p>
+<section id="individual-tracer-discrimination" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="individual-tracer-discrimination"><span class="header-section-number">7.4.1</span> Individual Tracer Discrimination</h3>
+<p>The Kruskal–Wallis test results are presented in <a href="#tbl-kruskal-tracers" class="quarto-xref">Table&nbsp;<span>7.7</span></a>, with tracers ranked according to their p-values.</p>
+<div id="tbl-kruskal-tracers" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-kruskal-tracers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.7: Kruskal–Wallis test results for the selected sediment tracers.
+</figcaption>
+<div aria-describedby="tbl-kruskal-tracers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Tracer</th>
+<th style="text-align: center;">H-statistic</th>
+<th style="text-align: center;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(L\)</span></td>
+<td style="text-align: center;">51.647</td>
+<td style="text-align: center;"><span class="math inline">\(3.56 \times 10^{-11}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(h\)</span></td>
+<td style="text-align: center;">45.480</td>
+<td style="text-align: center;"><span class="math inline">\(7.32 \times 10^{-10}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Si</td>
+<td style="text-align: center;">43.607</td>
+<td style="text-align: center;"><span class="math inline">\(1.83 \times 10^{-9}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(C^*\)</span></td>
+<td style="text-align: center;">34.421</td>
+<td style="text-align: center;"><span class="math inline">\(1.61 \times 10^{-7}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">K</td>
+<td style="text-align: center;">33.015</td>
+<td style="text-align: center;"><span class="math inline">\(3.20 \times 10^{-7}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(y\)</span></td>
+<td style="text-align: center;">23.563</td>
+<td style="text-align: center;"><span class="math inline">\(3.08 \times 10^{-5}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Mn</td>
+<td style="text-align: center;">13.278</td>
+<td style="text-align: center;">0.0041</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Zn</td>
+<td style="text-align: center;">12.499</td>
+<td style="text-align: center;">0.0059</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ti</td>
+<td style="text-align: center;">9.213</td>
+<td style="text-align: center;">0.0266</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>All nine tracers exhibit statistically significant differences between source groups at the individual 5% significance level, without adjustment for multiple comparisons. The colour parameters <span class="math inline">\(L\)</span> and <span class="math inline">\(h\)</span>, together with silicon (Si), provide the strongest statistical evidence of differences between sources.</p>
+<p>These results highlight the complementary value of geochemical and colour measurements. However, statistically significant differences do not necessarily imply that individual tracers can distinguish every pair of sediment sources.</p>
+</section>
+<section id="multivariate-source-discrimination" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="multivariate-source-discrimination"><span class="header-section-number">7.4.2</span> Multivariate Source Discrimination</h3>
+<p>The combined discriminatory power of the nine tracers is examined through Linear Discriminant Analysis (LDA). The projection of the source samples onto the first two discriminant directions is shown in <a href="#fig-lda-selected-tracers" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>.</p>
+<div id="fig-lda-selected-tracers" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lda-selected-tracers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-batista/figures/lda-selected-tracers.png" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lda-selected-tracers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: LDA projection of sediment source samples using the nine selected tracers.
+</figcaption>
+</figure>
+</div>
+<p>Five-fold stratified cross-validation yields a mean classification accuracy of 87.14%, with a standard deviation of 5.3 percentage points. Overall, 61 of the 70 source samples are correctly classified using out-of-fold predictions.</p>
+<p>The classification results are examined in greater detail through the confusion matrix presented in <a href="#fig-lda-confusion-matrix" class="quarto-xref">Figure&nbsp;<span>7.3</span></a>.</p>
+<div id="fig-lda-confusion-matrix" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lda-confusion-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-batista/figures/lda-confusion-matrix.png" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lda-confusion-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.3: Confusion matrix obtained from out-of-fold LDA predictions.
+</figcaption>
+</figure>
+</div>
+<p>Forest samples are particularly well distinguished, with 29 of the 30 samples correctly classified. The main classification difficulty arises between decontaminated soils and cropland, suggesting that these sources share similar fingerprint characteristics.</p>
+<p>This observation is consistent with the findings of Batista et al. <span class="citation" data-cites="batista2022evaluate"><a href="../references.html#ref-batista2022evaluate" role="doc-biblioref">[1]</a></span>, who also identified difficulties in distinguishing the contributions of these two agricultural source categories.</p>
+<p>From a management perspective, such overlap is relevant because distinguishing sediment originating from remediated and non-remediated agricultural land is one of the motivations for fingerprinting in the Fukushima catchments.</p>
+<p>Although the classification results indicate that the selected tracers contain useful source information, they should not be interpreted as a direct measure of deconvolution accuracy. Furthermore, the tracer suite was selected in the original study using the available source samples, meaning that cross-validation does not constitute a fully independent assessment of the tracer selection process.</p>
+<p>The recovery of source proportions must therefore be evaluated directly against mixtures with known compositions.</p>
+</section>
+</section>
+<section id="deterministic-source-apportionment" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="deterministic-source-apportionment"><span class="header-section-number">7.5</span> Deterministic Source Apportionment</h2>
+<p>The two deterministic mixing models are evaluated against the 79 laboratory mixtures to assess their ability to recover known sediment source compositions.</p>
+<p>Both approaches estimate source contributions subject to the same compositional constraints, but differ in the representation of source fingerprints and the criterion used to measure reconstruction discrepancies.</p>
+<p>Their performance provides a reference against which the probabilistic approaches can subsequently be assessed.</p>
+<section id="mccaffrey-style-mixing-model" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="mccaffrey-style-mixing-model"><span class="header-section-number">7.5.1</span> McCaffrey-Style Mixing Model</h3>
+<p>The constrained least-squares approach provides an initial assessment of how effectively sediment source proportions can be recovered through direct fingerprint matching.</p>
+<p>The agreement between known and estimated source proportions is shown in <a href="#fig-mccaffrey-estimated-vs-true" class="quarto-xref">Figure&nbsp;<span>7.4</span></a>.</p>
+<div id="fig-mccaffrey-estimated-vs-true" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mccaffrey-estimated-vs-true-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-mccaffrey/figures/estimated-vs-true.png" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mccaffrey-estimated-vs-true-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.4: Known and estimated sediment source proportions obtained using the McCaffrey-style mixing model.
+</figcaption>
+</figure>
+</div>
+<p>The model achieves an overall MAE of 0.0793, corresponding to an average absolute estimation error of approximately 7.9 percentage points. The NSE of 0.8683 indicates substantially better performance than the equal-contribution reference.</p>
+<p>However, estimation accuracy varies across sediment sources, as shown in <a href="#tbl-mccaffrey-source-metrics" class="quarto-xref">Table&nbsp;<span>7.8</span></a>.</p>
+<div id="tbl-mccaffrey-source-metrics" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mccaffrey-source-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.8: Source-level estimation errors for the McCaffrey-style mixing model.
+</figcaption>
+<div aria-describedby="tbl-mccaffrey-source-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Sediment source</th>
+<th style="text-align: center;">MAE</th>
+<th style="text-align: center;">RMSE</th>
+<th style="text-align: center;">Mean error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Subsurface</td>
+<td style="text-align: center;">0.0768</td>
+<td style="text-align: center;">0.1037</td>
+<td style="text-align: center;">-0.0601</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Decontaminated</td>
+<td style="text-align: center;">0.1234</td>
+<td style="text-align: center;">0.1517</td>
+<td style="text-align: center;">+0.1106</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Cropland</td>
+<td style="text-align: center;">0.0693</td>
+<td style="text-align: center;">0.0975</td>
+<td style="text-align: center;">-0.0532</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Forest</td>
+<td style="text-align: center;">0.0478</td>
+<td style="text-align: center;">0.0625</td>
+<td style="text-align: center;">+0.0028</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Forest contributions are recovered with the lowest estimation error and negligible systematic bias. In contrast, decontaminated soils are overestimated by an average of 11.1 percentage points, while contributions from subsurface material and cropland tend to be underestimated.</p>
+<p>These patterns are partly consistent with the difficulties identified during the tracer discrimination analysis. However, the compositional constraints also introduce dependencies between estimation errors: overestimating one source necessarily requires underestimating one or more of the remaining sources.</p>
+<p>The recovered compositions are examined geometrically in <a href="#fig-mccaffrey-ternary-compositions" class="quarto-xref">Figure&nbsp;<span>7.5</span></a>. Since the original compositions contain four components, three complementary ternary diagrams are constructed by aggregating pairs of sources while retaining Subsurface as a common component.</p>
+<div id="fig-mccaffrey-ternary-compositions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mccaffrey-ternary-compositions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-mccaffrey/figures/ternary-composition-diagrams.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mccaffrey-ternary-compositions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.5: Ternary representation of known and estimated sediment source compositions obtained using the McCaffrey-style mixing model.
+</figcaption>
+</figure>
+</div>
+<p>Each diagram preserves the unit-sum constraint, although differences between the aggregated sources cannot be distinguished within an individual representation.</p>
+<p>The model correctly identifies the dominant sediment source in 66 of the 79 laboratory mixtures, corresponding to an accuracy of 83.54%.</p>
+<div id="fig-mccaffrey-dominant-confusion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mccaffrey-dominant-confusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-mccaffrey/figures/dominant-confusion.png" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mccaffrey-dominant-confusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.6: Dominant-source confusion matrix for the McCaffrey-style mixing model.
+</figcaption>
+</figure>
+</div>
+<p>As shown in <a href="#fig-mccaffrey-dominant-confusion" class="quarto-xref">Figure&nbsp;<span>7.6</span></a>, five mixtures dominated by subsurface material are incorrectly attributed to decontaminated soils. In an operational setting, such errors could lead to different interpretations of sediment transport processes and, consequently, different management priorities.</p>
+<p>The results demonstrate that a relatively simple constrained optimisation approach can recover the general composition of sediment mixtures with reasonable accuracy under the experimental conditions considered. Nevertheless, systematic source-level biases remain relevant limitations.</p>
+</section>
+<section id="sandoval-style-mixing-model" class="level3" data-number="7.5.2">
+<h3 data-number="7.5.2" class="anchored" data-anchor-id="sandoval-style-mixing-model"><span class="header-section-number">7.5.2</span> Sandoval-Style Mixing Model</h3>
+<p>The ratio-based approach provides an alternative to direct fingerprint matching by estimating source compositions from the relative relationships between tracers.</p>
+<p>The agreement between known and estimated source proportions is presented in <a href="#fig-sandoval-estimated-vs-true" class="quarto-xref">Figure&nbsp;<span>7.7</span></a>.</p>
+<div id="fig-sandoval-estimated-vs-true" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sandoval-estimated-vs-true-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-sandoval/figures/estimated-vs-true.png" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sandoval-estimated-vs-true-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.7: Known and estimated sediment source proportions obtained using the Sandoval-style mixing model.
+</figcaption>
+</figure>
+</div>
+<p>The model achieves an overall MAE of 0.0620 and an NSE of 0.9166. Compared with the constrained least-squares approach, the mean absolute estimation error decreases by approximately 22%.</p>
+<p>The improvement is not uniform across sediment sources, as shown in <a href="#tbl-sandoval-source-metrics" class="quarto-xref">Table&nbsp;<span>7.9</span></a>.</p>
+<div id="tbl-sandoval-source-metrics" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sandoval-source-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.9: Source-level estimation errors for the Sandoval-style mixing model.
+</figcaption>
+<div aria-describedby="tbl-sandoval-source-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Sediment source</th>
+<th style="text-align: center;">MAE</th>
+<th style="text-align: center;">RMSE</th>
+<th style="text-align: center;">Mean error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Subsurface</td>
+<td style="text-align: center;">0.0656</td>
+<td style="text-align: center;">0.0866</td>
+<td style="text-align: center;">-0.0384</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Decontaminated</td>
+<td style="text-align: center;">0.0609</td>
+<td style="text-align: center;">0.0909</td>
+<td style="text-align: center;">-0.0151</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Cropland</td>
+<td style="text-align: center;">0.0799</td>
+<td style="text-align: center;">0.1055</td>
+<td style="text-align: center;">+0.0515</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Forest</td>
+<td style="text-align: center;">0.0415</td>
+<td style="text-align: center;">0.0545</td>
+<td style="text-align: center;">+0.0019</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The most substantial improvement occurs for decontaminated soils, for which the MAE decreases by approximately 51%. The pronounced overestimation observed in the McCaffrey-style results is replaced by a comparatively small negative bias.</p>
+<p>This improvement is particularly relevant to the Fukushima case study, where distinguishing sediment contributions from remediated agricultural land is an important environmental management concern.</p>
+<p>Cropland, however, exhibits a higher estimation error and a tendency towards overestimation. Forest remains the source recovered with the greatest accuracy.</p>
+<p>The corresponding ternary diagrams are presented in <a href="#fig-sandoval-ternary-compositions" class="quarto-xref">Figure&nbsp;<span>7.8</span></a>.</p>
+<div id="fig-sandoval-ternary-compositions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sandoval-ternary-compositions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-sandoval/figures/ternary-composition-diagrams.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sandoval-ternary-compositions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.8: Ternary representation of known and estimated sediment source compositions obtained using the Sandoval-style mixing model.
+</figcaption>
+</figure>
+</div>
+<p>The model correctly identifies the dominant sediment source in 67 of the 79 laboratory mixtures, corresponding to an accuracy of 84.81%.</p>
+<div id="fig-sandoval-dominant-confusion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sandoval-dominant-confusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-sandoval/figures/dominant-confusion.png" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sandoval-dominant-confusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.9: Dominant-source confusion matrix for the Sandoval-style mixing model.
+</figcaption>
+</figure>
+</div>
+<p>As shown in <a href="#fig-sandoval-dominant-confusion" class="quarto-xref">Figure&nbsp;<span>7.9</span></a>, all 18 mixtures dominated by cropland are correctly identified, despite the increase in source-level estimation error for this category. Conversely, the correct identification of mixtures dominated by decontaminated soils decreases from 19 to 16.</p>
+<p>This distinction illustrates that accurately estimating source proportions and correctly identifying the dominant source are related but different modelling objectives.</p>
+<p>Since the ratio-based objective relies on relative tracer information, reconstruction errors can also be examined for individual tracer pairs.</p>
+<div id="fig-sandoval-log-ratio-errors" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sandoval-log-ratio-errors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-sandoval/figures/pairwise-log-ratio-errors.png" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sandoval-log-ratio-errors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.10: Root mean squared reconstruction errors for the 36 unique tracer log-ratios.
+</figcaption>
+</figure>
+</div>
+<p>As shown in <a href="#fig-sandoval-log-ratio-errors" class="quarto-xref">Figure&nbsp;<span>7.10</span></a>, zinc (Zn) appears in four of the five tracer pairs with the largest reconstruction errors. The largest discrepancy occurs for the Si/Zn ratio, with an RMSE of 0.0615 in log-ratio space.</p>
+<p>These results provide a basis for investigating potentially problematic tracer relationships in future fingerprinting analyses. However, reconstruction discrepancies alone are insufficient to establish that a particular tracer should be excluded.</p>
+<p>Overall, the ratio-based formulation provides more accurate point estimates than the constrained least-squares approach for the experimental dataset considered. Nevertheless, the models also differ in their preprocessing and source fingerprint representation, meaning that the improvement cannot be attributed exclusively to the ratio-based objective function.</p>
+<p>Neither deterministic approach explicitly quantifies the uncertainty associated with individual source contributions. This limitation motivates the subsequent evaluation of probabilistic mixing models.</p>
+</section>
+</section>
+<section id="probabilistic-source-apportionment" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="probabilistic-source-apportionment"><span class="header-section-number">7.6</span> Probabilistic Source Apportionment</h2>
+<p>The probabilistic mixing models extend source apportionment beyond deterministic point estimates by providing distributions of potential source contributions.</p>
+<p>From an environmental management perspective, this additional information is valuable when deciding whether the estimated contribution of a particular source is sufficiently well constrained to justify an intervention.</p>
+<p>Both models are evaluated using the 79 laboratory mixtures and the independently generated set of 79 virtual mixtures. The analysis examines not only the accuracy of the recovered compositions but also the reliability and precision of their associated uncertainty intervals.</p>
+<section id="bootstrapped-mixing-model-1" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="bootstrapped-mixing-model-1"><span class="header-section-number">7.6.1</span> Bootstrapped Mixing Model</h3>
+<p>The Bootstrapped Mixing Model (BMM) accounts for within-source fingerprint variability through repeated constrained optimisation. Rather than recovering a single composition, the model generates a distribution of possible source contributions.</p>
+<p>For the laboratory mixtures, the mean estimated compositions achieve an MAE of 0.1688 and an NSE of 0.5203. The dominant sediment source is correctly identified in 63 of the 79 mixtures, corresponding to an accuracy of 79.75%.</p>
+<p>Although these point estimates are less accurate than those obtained from the deterministic models, the BMM provides additional information about the variability of the recovered proportions.</p>
+<p>The empirical coverage and average width of the uncertainty intervals are summarised in <a href="#tbl-bmm-uncertainty" class="quarto-xref">Table&nbsp;<span>7.10</span></a>.</p>
+<div id="tbl-bmm-uncertainty" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bmm-uncertainty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.10: Empirical coverage and average uncertainty interval width for the BMM using laboratory mixtures.
+</figcaption>
+<div aria-describedby="tbl-bmm-uncertainty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Nominal interval</th>
+<th style="text-align: center;">Empirical coverage</th>
+<th style="text-align: center;">Mean interval width</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">50%</td>
+<td style="text-align: center;">43.35%</td>
+<td style="text-align: center;">0.2771</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">95%</td>
+<td style="text-align: center;">96.52%</td>
+<td style="text-align: center;">0.6751</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The central 95% intervals encompass most known source proportions. However, this high coverage is accompanied by an average interval width of approximately 67.5 percentage points.</p>
+<p>The results therefore indicate a limitation in the precision of the recovered source contributions. Although the model frequently encompasses the known proportions, the uncertainty intervals may be too wide to distinguish between competing management priorities.</p>
+<p>This illustrates the difference between representing uncertainty and providing sufficiently precise information for decision making.</p>
+</section>
+<section id="bayesian-mixing-model-1" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="bayesian-mixing-model-1"><span class="header-section-number">7.6.2</span> Bayesian Mixing Model</h3>
+<p>The Bayesian mixing model provides an alternative representation of source proportion uncertainty through posterior inference.</p>
+<p>For the laboratory mixtures, the posterior mean compositions achieve an MAE of 0.1507 and an NSE of 0.6206. The dominant sediment source is correctly identified in 66 of the 79 mixtures, corresponding to an accuracy of 83.54%.</p>
+<p>The Bayesian approach therefore improves point-estimate accuracy relative to the BMM. However, its uncertainty intervals exhibit substantially different coverage characteristics, as shown in <a href="#tbl-bayesian-uncertainty" class="quarto-xref">Table&nbsp;<span>7.11</span></a>.</p>
+<div id="tbl-bayesian-uncertainty" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bayesian-uncertainty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.11: Empirical coverage and average uncertainty interval width for the Bayesian model using laboratory mixtures.
+</figcaption>
+<div aria-describedby="tbl-bayesian-uncertainty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Nominal interval</th>
+<th style="text-align: center;">Empirical coverage</th>
+<th style="text-align: center;">Mean interval width</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">50%</td>
+<td style="text-align: center;">25.00%</td>
+<td style="text-align: center;">0.1694</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">95%</td>
+<td style="text-align: center;">52.22%</td>
+<td style="text-align: center;">0.4500</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The posterior intervals are narrower than those obtained from the BMM but encompass considerably fewer known source proportions. In particular, the empirical coverage of the nominal 95% intervals is only 52.22%.</p>
+<p>A partial explanation for this undercoverage arises from the continuous Dirichlet prior. Of the 316 known source proportions associated with the laboratory mixtures, 108 are exactly zero.</p>
+<p>Since the Dirichlet distribution generates strictly positive proportions with probability one, the central posterior intervals cannot encompass exact zero contributions.</p>
+<p>The effect of this structural limitation is examined in <a href="#tbl-coverage-boundary-compositions" class="quarto-xref">Table&nbsp;<span>7.12</span></a>.</p>
+<div id="tbl-coverage-boundary-compositions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-coverage-boundary-compositions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.12: Empirical coverage of the central 95% uncertainty intervals according to whether the known laboratory source contributions are zero or positive.
+</figcaption>
+<div aria-describedby="tbl-coverage-boundary-compositions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Model</th>
+<th style="text-align: center;">Zero contributions</th>
+<th style="text-align: center;">Positive contributions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">BMM</td>
+<td style="text-align: center;">100.00%</td>
+<td style="text-align: center;">94.71%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Bayesian</td>
+<td style="text-align: center;">0.00%</td>
+<td style="text-align: center;">79.33%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>When exact zero contributions are excluded, Bayesian coverage increases substantially but remains below the nominal level. This suggests that the treatment of boundary compositions explains part, but not all, of the observed undercoverage.</p>
+<p>Similar difficulties were identified by Batista et al. <span class="citation" data-cites="batista2022evaluate"><a href="../references.html#ref-batista2022evaluate" role="doc-biblioref">[1]</a></span> when comparing BMM and MixSIAR, particularly in mixtures containing absent sediment sources.</p>
+<p>The numerical quality of the posterior approximation is additionally examined through the effective sample size (ESS), presented in <a href="#fig-bayesian-effective-sample-size" class="quarto-xref">Figure&nbsp;<span>7.11</span></a>.</p>
+<div id="fig-bayesian-effective-sample-size" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bayesian-effective-sample-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-batista/figures/effective-sample-size.png" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bayesian-effective-sample-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.11: Effective sample size of the Bayesian importance sampling approximation for laboratory and virtual mixtures.
+</figcaption>
+</figure>
+</div>
+<p>The median effective sample sizes for laboratory and virtual mixtures are approximately 4,307 and 3,261, respectively, out of 25,000 prior candidates. Although some virtual mixtures exhibit considerable weight concentration, the results do not indicate widespread importance weight degeneracy.</p>
+<p>The observed undercoverage should therefore not be attributed exclusively to the numerical inference procedure. The assumptions underlying the prior distribution, Gaussian likelihood and fingerprint representation also influence the reliability of posterior uncertainty estimates.</p>
+</section>
+<section id="laboratory-and-virtual-mixture-performance" class="level3" data-number="7.6.3">
+<h3 data-number="7.6.3" class="anchored" data-anchor-id="laboratory-and-virtual-mixture-performance"><span class="header-section-number">7.6.3</span> Laboratory and Virtual Mixture Performance</h3>
+<p>The independently generated virtual mixtures provide an additional benchmark for examining probabilistic model performance under controlled simulation conditions.</p>
+<p>The agreement between known and mean estimated source proportions is presented in <a href="#fig-probabilistic-estimated-vs-true" class="quarto-xref">Figure&nbsp;<span>7.12</span></a>.</p>
+<div id="fig-probabilistic-estimated-vs-true" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-probabilistic-estimated-vs-true-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-batista/figures/estimated-vs-true.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-probabilistic-estimated-vs-true-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.12: Known and mean estimated source proportions for the BMM and Bayesian models using laboratory and virtual mixtures.
+</figcaption>
+</figure>
+</div>
+<p>The overall point-estimate performance is summarised in <a href="#tbl-probabilistic-point-estimates" class="quarto-xref">Table&nbsp;<span>7.13</span></a>.</p>
+<div id="tbl-probabilistic-point-estimates" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-probabilistic-point-estimates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.13: Point-estimate performance of the probabilistic mixing models for laboratory and virtual mixtures.
+</figcaption>
+<div aria-describedby="tbl-probabilistic-point-estimates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Metric</th>
+<th style="text-align: center;">BMM Laboratory</th>
+<th style="text-align: center;">BMM Virtual</th>
+<th style="text-align: center;">Bayesian Laboratory</th>
+<th style="text-align: center;">Bayesian Virtual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">MAE</td>
+<td style="text-align: center;">0.1688</td>
+<td style="text-align: center;">0.1727</td>
+<td style="text-align: center;">0.1507</td>
+<td style="text-align: center;">0.1368</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">RMSE</td>
+<td style="text-align: center;">0.2072</td>
+<td style="text-align: center;">0.2235</td>
+<td style="text-align: center;">0.1843</td>
+<td style="text-align: center;">0.1819</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">NSE</td>
+<td style="text-align: center;">0.5203</td>
+<td style="text-align: center;">0.4418</td>
+<td style="text-align: center;">0.6206</td>
+<td style="text-align: center;">0.6305</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Dominant source accuracy</td>
+<td style="text-align: center;">79.75%</td>
+<td style="text-align: center;">67.09%</td>
+<td style="text-align: center;">83.54%</td>
+<td style="text-align: center;">75.95%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Mean Aitchison distance</td>
+<td style="text-align: center;">18.6360</td>
+<td style="text-align: center;">18.6548</td>
+<td style="text-align: center;">18.5500</td>
+<td style="text-align: center;">18.4381</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The Bayesian model achieves lower estimation errors than the BMM for both mixture types. However, both approaches exhibit lower dominant-source accuracy for virtual mixtures, illustrating that performance under simulated conditions is not necessarily more favourable than under laboratory conditions.</p>
+<p>The differences in uncertainty quantification are examined through the marginal intervals presented in <a href="#fig-source-proportion-intervals" class="quarto-xref">Figure&nbsp;<span>7.13</span></a>.</p>
+<div id="fig-source-proportion-intervals" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-source-proportion-intervals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-batista/figures/source-proportion-intervals.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-source-proportion-intervals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.13: Median source proportion estimates and central 50% and 95% uncertainty intervals for selected laboratory mixtures. Black crosses indicate known source proportions.
+</figcaption>
+</figure>
+</div>
+<p>The figure illustrates the main trade-off between the two approaches. The BMM generally produces wider intervals, whereas the Bayesian model provides more concentrated distributions that may fail to encompass the known source proportions.</p>
+<p>The corresponding probabilistic evaluation metrics are summarised in <a href="#tbl-probabilistic-performance" class="quarto-xref">Table&nbsp;<span>7.14</span></a>.</p>
+<div id="tbl-probabilistic-performance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-probabilistic-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.14: Probabilistic performance of the BMM and Bayesian mixing models for laboratory and virtual mixtures.
+</figcaption>
+<div aria-describedby="tbl-probabilistic-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Metric</th>
+<th style="text-align: center;">BMM Laboratory</th>
+<th style="text-align: center;">BMM Virtual</th>
+<th style="text-align: center;">Bayesian Laboratory</th>
+<th style="text-align: center;">Bayesian Virtual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(P_{50}\)</span></td>
+<td style="text-align: center;">0.4335</td>
+<td style="text-align: center;">0.4873</td>
+<td style="text-align: center;">0.2500</td>
+<td style="text-align: center;">0.2722</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(P_{95}\)</span></td>
+<td style="text-align: center;">0.9652</td>
+<td style="text-align: center;">0.9747</td>
+<td style="text-align: center;">0.5222</td>
+<td style="text-align: center;">0.5506</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(W_{50}\)</span></td>
+<td style="text-align: center;">0.2771</td>
+<td style="text-align: center;">0.2985</td>
+<td style="text-align: center;">0.1694</td>
+<td style="text-align: center;">0.1522</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(W_{95}\)</span></td>
+<td style="text-align: center;">0.6751</td>
+<td style="text-align: center;">0.7331</td>
+<td style="text-align: center;">0.4500</td>
+<td style="text-align: center;">0.4047</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">CRPS</td>
+<td style="text-align: center;">0.1031</td>
+<td style="text-align: center;">0.1098</td>
+<td style="text-align: center;">0.1021</td>
+<td style="text-align: center;">0.0954</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The coverage patterns observed for laboratory mixtures are also evident in the virtual mixtures. The BMM provides high empirical coverage at the expense of precision, while the Bayesian model produces narrower intervals with substantial undercoverage.</p>
+<p>These differences are further examined at the individual source level in <a href="#fig-probabilistic-interval-coverage" class="quarto-xref">Figure&nbsp;<span>7.14</span></a>.</p>
+<div id="fig-probabilistic-interval-coverage" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-probabilistic-interval-coverage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/output-batista/figures/interval-coverage.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-probabilistic-interval-coverage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.14: Empirical coverage of the central 50% and 95% uncertainty intervals by sediment source, model and mixture type.
+</figcaption>
+</figure>
+</div>
+<p>Despite the considerable differences in interval coverage and width, the two approaches yield similar CRPS values for laboratory mixtures. The Bayesian model achieves a lower CRPS for virtual mixtures.</p>
+<p>This result is particularly informative because CRPS evaluates the complete marginal distribution rather than a single point estimate or uncertainty interval. Neither interval coverage nor interval width alone provides a sufficient description of probabilistic model performance.</p>
+<p>A similar trade-off between accuracy and precision was documented by Batista et al. <span class="citation" data-cites="batista2022evaluate"><a href="../references.html#ref-batista2022evaluate" role="doc-biblioref">[1]</a></span>, although the present implementations differ from the original modelling frameworks.</p>
+<p>From a practical perspective, these results indicate that uncertainty estimates must be assessed before they are used to support management decisions. Wide intervals may provide insufficient resolution to prioritise interventions, while poorly calibrated narrow intervals may create unwarranted confidence in the estimated source contributions.</p>
+<p>The probabilistic approaches therefore provide complementary information to the deterministic models, but their usefulness remains conditional on the statistical assumptions and empirical reliability of the estimated distributions.</p>
+</section>
+</section>
+<section id="model-comparison" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="model-comparison"><span class="header-section-number">7.7</span> Model Comparison</h2>
+<p>The four mixing models address the same inverse problem but differ in their representation of source fingerprints, estimation criteria and treatment of uncertainty.</p>
+<p>Their comparative assessment considers three aspects relevant to sediment management: the accuracy of recovered source proportions, the identification of dominant sediment sources and the reliability of uncertainty estimates.</p>
+<p>To ensure a common experimental basis, the comparison across all four models is restricted to the 79 laboratory mixtures.</p>
+<section id="source-proportion-estimation" class="level3" data-number="7.7.1">
+<h3 data-number="7.7.1" class="anchored" data-anchor-id="source-proportion-estimation"><span class="header-section-number">7.7.1</span> Source Proportion Estimation</h3>
+<p>The point-estimate performance of the four mixing models is summarised in <a href="#tbl-model-comparison" class="quarto-xref">Table&nbsp;<span>7.15</span></a>.</p>
+<div id="tbl-model-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.15: Comparative performance of the four sediment source apportionment models using laboratory mixtures. Bold values indicate the best observed performance for each metric.
+</figcaption>
+<div aria-describedby="tbl-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Metric</th>
+<th style="text-align: center;">McCaffrey</th>
+<th style="text-align: center;">Sandoval</th>
+<th style="text-align: center;">BMM</th>
+<th style="text-align: center;">Bayesian</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">MAE</td>
+<td style="text-align: center;">0.0793</td>
+<td style="text-align: center;"><strong>0.0620</strong></td>
+<td style="text-align: center;">0.1688</td>
+<td style="text-align: center;">0.1507</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">RMSE</td>
+<td style="text-align: center;">0.1086</td>
+<td style="text-align: center;"><strong>0.0864</strong></td>
+<td style="text-align: center;">0.2072</td>
+<td style="text-align: center;">0.1843</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">NSE</td>
+<td style="text-align: center;">0.8683</td>
+<td style="text-align: center;"><strong>0.9166</strong></td>
+<td style="text-align: center;">0.5203</td>
+<td style="text-align: center;">0.6206</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Dominant source accuracy</td>
+<td style="text-align: center;">83.54%</td>
+<td style="text-align: center;"><strong>84.81%</strong></td>
+<td style="text-align: center;">79.75%</td>
+<td style="text-align: center;">83.54%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Mean Aitchison distance</td>
+<td style="text-align: center;">16.6797</td>
+<td style="text-align: center;"><strong>14.3363</strong></td>
+<td style="text-align: center;">18.6360</td>
+<td style="text-align: center;">18.5500</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The Sandoval-style model achieves the lowest estimation errors across the laboratory mixtures, followed by the McCaffrey-style approach. Both deterministic models outperform the probabilistic approaches in terms of point-estimate accuracy.</p>
+<p>These results demonstrate the potential of adapting geochemical deconvolution methods developed for petroleum production allocation to sediment source apportionment. In particular, the ratio-based formulation reduces the mean absolute estimation error by approximately 22% relative to the constrained least-squares approach.</p>
+<p>The comparison also illustrates that greater statistical complexity does not necessarily lead to more accurate point estimates. The probabilistic approaches explicitly incorporate source variability, but this additional modelling capability does not translate into lower estimation errors for the dataset considered.</p>
+<p>Since the four models differ in both their preprocessing and statistical assumptions, the results reflect the performance of the complete modelling workflows rather than the isolated effect of their estimation algorithms.</p>
+</section>
+<section id="dominant-source-identification" class="level3" data-number="7.7.2">
+<h3 data-number="7.7.2" class="anchored" data-anchor-id="dominant-source-identification"><span class="header-section-number">7.7.2</span> Dominant Source Identification</h3>
+<p>The differences between models become less pronounced when performance is assessed in terms of dominant-source identification.</p>
+<p>Despite the substantial differences in MAE, all four models correctly identify the largest sediment contributor in approximately 80% to 85% of the laboratory mixtures. The Bayesian model, for example, achieves the same dominant-source accuracy as the McCaffrey-style model despite exhibiting considerably larger proportion estimation errors.</p>
+<p>This distinction has practical implications. If the management objective is to identify the main sediment contributor, a model may provide useful information without recovering the complete source composition with high accuracy.</p>
+<p>However, identifying the dominant source alone may be insufficient when management decisions depend on the magnitude of individual contributions or when several sources contribute comparable amounts of sediment.</p>
+<p>Model evaluation should therefore reflect the intended use of the recovered source information rather than relying on a single measure of predictive performance.</p>
+</section>
+<section id="uncertainty-quantification" class="level3" data-number="7.7.3">
+<h3 data-number="7.7.3" class="anchored" data-anchor-id="uncertainty-quantification"><span class="header-section-number">7.7.3</span> Uncertainty Quantification</h3>
+<p>The principal advantage of the probabilistic approaches lies in their ability to represent uncertainty rather than in their point-estimate performance.</p>
+<p>The BMM provides substantially higher empirical interval coverage than the Bayesian model, although its wide uncertainty intervals limit the precision with which individual source contributions can be established.</p>
+<p>The Bayesian approach produces narrower posterior distributions and more accurate mean compositions than the BMM, but its considerable undercoverage limits the reliability of the reported uncertainty intervals.</p>
+<p>These findings illustrate a trade-off between the precision and empirical reliability of uncertainty estimates. Similar behaviour was reported by Batista et al. <span class="citation" data-cites="batista2022evaluate"><a href="../references.html#ref-batista2022evaluate" role="doc-biblioref">[1]</a></span> in their comparison of bootstrapped and Bayesian sediment fingerprinting models.</p>
+<p>The deterministic approaches do not explicitly quantify uncertainty. Consequently, their superior point-estimate performance should not be interpreted as evidence that their solutions are necessarily more reliable under variations in source fingerprints or measurement conditions.</p>
+</section>
+<section id="model-suitability" class="level3" data-number="7.7.4">
+<h3 data-number="7.7.4" class="anchored" data-anchor-id="model-suitability"><span class="header-section-number">7.7.4</span> Model Suitability</h3>
+<p>The comparative strengths and limitations of the four approaches are summarised in <a href="#tbl-model-suitability" class="quarto-xref">Table&nbsp;<span>7.16</span></a>.</p>
+<div id="tbl-model-suitability" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-suitability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.16: Comparative strengths and limitations of the implemented sediment source apportionment models.
+</figcaption>
+<div aria-describedby="tbl-model-suitability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Model</th>
+<th style="text-align: center;">Main strength</th>
+<th style="text-align: center;">Main limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">McCaffrey</td>
+<td style="text-align: center;">Computational simplicity and accurate point estimates</td>
+<td style="text-align: center;">Source-level bias and no explicit uncertainty quantification</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Sandoval</td>
+<td style="text-align: center;">Highest observed point-estimate accuracy</td>
+<td style="text-align: center;">No explicit uncertainty quantification</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">BMM</td>
+<td style="text-align: center;">Propagation of correlated source variability and high 95% interval coverage</td>
+<td style="text-align: center;">Wide uncertainty intervals</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Bayesian</td>
+<td style="text-align: center;">Posterior inference and narrower uncertainty intervals</td>
+<td style="text-align: center;">Substantial interval undercoverage</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>For the experimental dataset considered, the Sandoval-style approach provides the most accurate estimates of source compositions, while the probabilistic models reveal additional information about the uncertainty associated with source apportionment.</p>
+<p>The choice of modelling approach should ultimately depend on the information required for decision making. Recovering accurate source proportions, identifying the largest sediment contributor and establishing reliable uncertainty estimates are complementary objectives that are not necessarily best addressed by the same model.</p>
+</section>
+</section>
+<section id="environmental-management-implications" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="environmental-management-implications"><span class="header-section-number">7.8</span> Environmental Management Implications</h2>
+<p>Sediment source apportionment can support environmental management by identifying the landscape units that contribute most substantially to sediment transport. Rather than applying uniform erosion control measures across an entire catchment, source information can help direct limited resources towards more targeted interventions.</p>
+<p>The experimental results suggest that deterministic deconvolution methods can provide useful estimates of sediment source contributions under controlled conditions. In particular, the Sandoval-style model combines relatively low estimation errors with a strong ability to identify dominant sediment sources.</p>
+<p>The management implications of source identification depend on the origin of the transported material, as illustrated in <a href="#tbl-sediment-management-implications" class="quarto-xref">Table&nbsp;<span>7.17</span></a>.</p>
+<div id="tbl-sediment-management-implications" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sediment-management-implications-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.17: Potential management applications of sediment source apportionment. These interventions are illustrative and require supporting field evidence.
+</figcaption>
+<div aria-describedby="tbl-sediment-management-implications-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Sediment source</th>
+<th style="text-align: center;">Management consideration</th>
+<th style="text-align: center;">Potential intervention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Cropland</td>
+<td style="text-align: center;">Agricultural soil erosion</td>
+<td style="text-align: center;">Improve soil conservation and runoff control practices</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Forest</td>
+<td style="text-align: center;">Sediment mobilisation from forested areas</td>
+<td style="text-align: center;">Investigate vegetation cover and land management practices</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Subsurface</td>
+<td style="text-align: center;">Channel-bank and subsurface erosion</td>
+<td style="text-align: center;">Assess riverbank stabilisation and channel management measures</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Decontaminated</td>
+<td style="text-align: center;">Sediment mobilisation from remediated land</td>
+<td style="text-align: center;">Monitor erosion and evaluate post-remediation soil stability</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In agricultural catchments, identifying the origin of transported sediment can contribute to soil conservation, water quality protection and the management of sediment accumulation in irrigation infrastructure and reservoirs.</p>
+<p>For the Fukushima case study, distinguishing between decontaminated and non-decontaminated agricultural soils is particularly relevant. Reliable estimates of their relative contributions could support investigations into post-remediation erosion processes and help identify areas requiring further monitoring.</p>
+<p>However, management decisions depend not only on the estimated source proportions but also on their reliability. The probabilistic results demonstrate two contrasting limitations: uncertainty intervals that are too wide to support a clear distinction between competing sources, and narrower intervals that do not adequately encompass known source contributions.</p>
+<p>These findings suggest that deterministic estimates and probabilistic uncertainty assessments can provide complementary information. Deterministic models may serve as an initial screening tool, while probabilistic approaches can help identify situations in which source contributions remain poorly constrained.</p>
+<p>The value of sediment fingerprinting therefore lies not simply in recovering numerical proportions, but in providing evidence that can inform the prioritisation of environmental monitoring, erosion control and catchment management resources.</p>
+<p>The present analysis establishes model performance against mixtures with known compositions. Applying these methods to actual catchment sediments would require additional field validation, an assessment of tracer conservativeness and consideration of the processes governing sediment mobilisation and transport.</p>
+</section>
+<section id="conclusion-and-limitations" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="conclusion-and-limitations"><span class="header-section-number">7.9</span> Conclusion and Limitations</h2>
+<p>This project examined the applicability of deterministic and probabilistic geochemical mixing models to sediment source apportionment using experimental mixtures with known compositions.</p>
+<p>The results demonstrate the potential of transferring quantitative methods originally developed for petroleum production allocation to environmental management problems. In particular, the Sandoval-style ratio-based formulation achieved the highest point-estimate accuracy, reducing the mean absolute estimation error by approximately 22% relative to the constrained least-squares approach.</p>
+<p>Although the probabilistic models produced less accurate point estimates, they provided additional insight into the uncertainty associated with sediment source contributions. The BMM exhibited high empirical coverage at the expense of precision, while the Bayesian model produced narrower intervals but substantially underestimated uncertainty. The treatment of exact zero contributions was identified as an important structural limitation of the continuous Dirichlet prior.</p>
+<p>The findings highlight that model suitability depends on the information required for decision making. Accurate source proportion estimates, reliable identification of dominant sources and meaningful uncertainty quantification represent complementary objectives rather than interchangeable measures of model performance.</p>
+<p>Several limitations should be considered when interpreting the results:</p>
+<ul>
+<li>The evaluation is based on laboratory and virtual mixtures rather than naturally transported sediment. Performance under controlled conditions does not guarantee equivalent accuracy in open environmental systems.</li>
+<li>The selected tracer suite was adopted from the original study. Alternative tracer selection procedures and their influence on deconvolution accuracy were not investigated.</li>
+<li>The McCaffrey-style and probabilistic formulations assume approximate linear mixing in log-transformed fingerprint space, which does not necessarily preserve physical mass balance.</li>
+<li>The probabilistic models rely on estimated source distributions and simplifying statistical assumptions, including conditional independence between tracers in the Bayesian likelihood.</li>
+<li>The continuous Dirichlet prior cannot explicitly represent absent sediment sources, limiting the coverage of central posterior intervals for boundary compositions.</li>
+<li>The comparison reflects the performance of complete modelling workflows, including preprocessing and statistical assumptions, rather than the isolated effects of individual estimation algorithms.</li>
+</ul>
+<p>Further evaluation using independent field observations, alternative fingerprint representations and improved uncertainty models would help establish the reliability of these approaches under natural sediment transport conditions.</p>
+<p>Overall, the analysis illustrates how constrained optimisation, compositional data analysis, Monte Carlo simulation and Bayesian inference can be applied to a common inverse problem. Their practical value lies in the ability to recover source information from indirect measurements and assess whether that information is sufficiently reliable to support environmental management decisions.</p>
+</section>
+<section id="implementation-resources" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">7.10</span> Implementation Resources</h2>
+<p>The complete analysis, including data preprocessing, tracer discrimination, constrained optimisation, Monte Carlo simulation, Bayesian inference and model evaluation, is available in the accompanying Python notebooks.</p>
+<p><a href="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/mccaffrey.html"><i class="bi bi-journal-code" aria-hidden="true"></i> McCaffrey-style constrained least-squares implementation</a></p>
+<p><a href="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/sandoval.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Sandoval-style ratio-based deconvolution implementation</a></p>
+<p><a href="../notebooks-and-scripts/1-applied-data-science/sediment-source-modeling/batista.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Batista-style probabilistic mixing models implementation</a></p>
+</section>
+<section id="further-reading" class="level2" data-number="7.11">
+<h2 data-number="7.11" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">7.11</span> Further Reading</h2>
+<p>A more detailed treatment of the mathematical and statistical foundations of geochemical deconvolution, including constrained optimisation, probabilistic mixing models, maximum likelihood estimation and compositional data analysis, is available in the accompanying technical notes.</p>
+<p><a href="../technical-notes/geochemical-deconvolution/geochemical-deconvolution.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Geochemical Mixing Models and Deconvolution</a></p>
+
+
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-batista2022evaluate" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">P. V. Batista, J. Laceby, and O. Evrard, <span>“How to evaluate sediment fingerprinting source apportionments,”</span> <em>Journal of Soils and Sediments</em>, vol. 22, no. 4, pp. 1315–1328, 2022.</div>
+</div>
+<div id="ref-mccaffrey2011geochemical" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">M. A. McCaffrey, D. H. Ohms, M. Werner, C. Stone, D. K. Baskin, and B. A. Patterson, <span>“Geochemical allocation of commingled oil production or commingled gas production,”</span> in <em>SPE western regional meeting</em>, SPE, 2011, pp. SPE–144618.</div>
+</div>
+<div id="ref-sandoval2022original" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">L. Sandoval, M. Riva, P. Franco, I. Colombo, R. Galimberti, and A. Guadagnini, <span>“An original deconvolution approach for oil production allocation based on geochemical fingerprinting,”</span> <em>Fuel</em>, vol. 327, p. 124715, 2022.</div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../1-applied-data-science/8-skin-lesion-triage.html" class="pagination-link" aria-label="Skin Lesion Triage">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../1-applied-data-science/microstructure-detection.html" class="pagination-link" aria-label="Assisted Microstructure Detection in SEM Images">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

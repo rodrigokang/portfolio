@@ -1,0 +1,2 @@
+model,mae,rmse,nse,dominant_source_accuracy,mean_aitchison_distance
+Sandoval ratio-based deconvolution,0.06197159953402737,0.08639681815432623,0.9166223535117504,0.8481012658227848,14.336320139337548
