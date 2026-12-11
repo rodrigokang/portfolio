@@ -31,7 +31,7 @@ book:
         # - 1-applied-data-science/urban-mobility-demand-forecasting.qmd
         - 1-applied-data-science/6-customer-feedback-nlp.qmd
         # - 1-applied-data-science/llm-project.qmd
-        - 1-applied-data-science/2-unsupervised-learning-for-asset-allocation.qmd
+        - 1-applied-data-science/portfolio-construction.qmd
         - 1-applied-data-science/equity-risk-assessment.qmd
         - 1-applied-data-science/skin-lesion-triage.qmd
         - 1-applied-data-science/sediment-source-modeling.qmd
