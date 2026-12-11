@@ -1,147 +1,66 @@
 # Skin Lesion Triage
 
-This repository contains the implementation accompanying the portfolio project **Skin Lesion Triage**, part of the book *Data Science Across Domains: From Methods and Models to Business Applications*.
+This directory contains the implementation of **Skin Lesion Triage**, part of the portfolio [Data Science Across Domains](https://rodrigokang.github.io/portfolio).
 
-The project investigates deep learning methods for computer-assisted skin lesion triage using dermoscopic images. Rather than attempting automated diagnosis, the objective is to identify lesions requiring **priority clinical review** within a transparent and reproducible machine learning workflow.
+The project investigates the use of deep learning for computer-assisted skin lesion triage using dermoscopic images. A convolutional neural network (CNN) trained from scratch is compared with a pretrained ResNet-18 adapted through transfer learning. The objective is to assess image-based lesion prioritisation rather than automated diagnosis.
 
-The implementation emphasises sound experimental design alongside predictive performance. The workflow covers data preparation, leakage-aware dataset partitioning, model development, validation-based model selection, independent testing, robustness assessment, subgroup analysis, and post-hoc interpretability.
+The experimental workflow includes lesion-aware dataset partitioning, training-only estimation of normalisation statistics, data augmentation, class-weighted optimisation, model selection based on validation average precision (AP), and operating-threshold selection by maximising the F2 score on the validation set. The selected model is evaluated on a held-out test set, with lesion-aware bootstrap confidence intervals, subgroup analysis, and Grad-CAM visualisations.
 
-Two complementary modelling strategies are implemented and compared:
-
-- **BaselineConvNet** — a compact convolutional neural network developed from scratch as a lightweight baseline.
-- **ResNet-18 Transfer Learning** — a pretrained ResNet-18 progressively fine-tuned for the binary triage task.
-
-Model selection is performed **exclusively on the validation partition** using **Average Precision (AP)**. After selecting the best-performing model, the operating threshold is determined on the validation set by maximising the **F₂ score**, followed by a single frozen evaluation on the held-out test set.
-
----
-
-# Repository Structure
+## Repository Structure
 
 ```text
-.
+skin-lesion-triage/
 ├── README.md
 ├── requirements.txt
-│
+├── skin-lesion-triage.ipynb
+├── skin-lesion-triage.html
 ├── data/
-│   ├── ISIC-images/
-│   └── metadata.csv
-│
-└── python/
-    ├── 1-skin-lesion-triage.ipynb
-    └── output/
-        ├── figures/
-        ├── models/
-        ├── predictions/
-        ├── reports/
-        └── tables/
+│   ├── ISIC-images.zip
+│   └── challenge-2018-task-3-training_metadata_2026-12-10.csv
+└── output/
+    ├── figures/
+    ├── tables/
+    ├── baseline-cnn.pt
+    ├── resnet18-head.pt
+    └── resnet18-fine-tuned.pt
 ```
 
-- **README.md** — project overview and execution instructions.
-- **requirements.txt** — Python package dependencies.
-- **data/** — dermoscopic images and metadata required to reproduce the analyses.
-- **python/** — notebook implementation.
-- **python/output/** — automatically generated artefacts created during notebook execution.
+The notebook contains the complete experimental workflow. The HTML version is intended for viewing the executed notebook without running the code. The `output/` directory is generated during execution and contains figures (PNG), tables and predictions (CSV), and model checkpoints (PT).
 
----
+## Dataset
 
-# Dataset
+The implementation uses 10,015 dermoscopic images from the HAM10000 dataset, distributed through the [ISIC 2018 Challenge – Task 3 Training Collection](https://api.isic-archive.com/collections/66/).
 
-The implementation uses the **HAM10000** dermoscopic image dataset distributed through the **ISIC 2018 Task 3** training collection.
+Download the images and metadata from the collection and place them in the `data/` directory using the filenames shown above. The notebook reads the images directly from the ZIP archive, so extraction is not required. The dataset is not included in this repository.
 
-The dataset is **not** included in this repository.
+The seven original diagnostic categories are grouped into two classes: priority review (`mel`, `bcc`, and `akiec`) and lower-priority review (`nv`, `bkl`, `df`, and `vasc`). This binary target is defined for experimental purposes and does not represent a clinically validated referral protocol.
 
-Before running the notebook, place:
+## Environment and Execution
 
-- all dermoscopic images inside:
-
-```text
-data/ISIC-images/
-```
-
-- the metadata file as:
-
-```text
-data/metadata.csv
-```
-
-The notebook located in `python/` reads the dataset directly from the repository-level `data/` directory.
-
-The binary triage target used throughout this project is derived exclusively for analytical purposes and should not be interpreted as an original dataset label or as a clinically validated referral protocol.
-
----
-
-# Implementation
-
-The notebook implements a fully reproducible deep learning workflow including:
-
-- lesion-aware train, validation, and test partitioning to prevent information leakage;
-- exploratory analysis of lesion and class distributions;
-- train-only image normalisation;
-- data augmentation applied exclusively to the training partition;
-- implementation of a compact CNN baseline;
-- implementation of a transfer-learning ResNet-18 model;
-- weighted binary cross-entropy to mitigate class imbalance;
-- learning-rate scheduling, gradient clipping, and early stopping;
-- validation-based checkpoint selection;
-- validation-based operating-threshold selection;
-- independent frozen test evaluation;
-- lesion-aware bootstrap confidence intervals;
-- subgroup performance analysis;
-- Grad-CAM visualisations for qualitative model interpretation;
-- automatic export of figures, tables, trained models, prediction files, and reproducibility artefacts.
-
----
-
-# Reproducibility
-
-Running `python/1-skin-lesion-triage.ipynb` automatically generates the artefacts required to reproduce the complete experimental workflow inside `python/output/`.
-
-The exported artefacts include:
-
-### Baseline experiment
-
-- training summary;
-- final test metrics;
-- reproducibility manifest;
-- project summary.
-
-### Final selected model
-
-- trained ResNet-18 checkpoint;
-- prediction files;
-- evaluation summary;
-- final test metrics;
-- reproducibility manifest;
-- project summary;
-- bootstrap confidence intervals;
-- subgroup analyses;
-- comparison tables;
-- figures generated throughout the evaluation pipeline.
-
-By preserving both the baseline experiment and the final selected model, the repository maintains a complete and traceable record of model development, selection, and evaluation.
-
----
-
-# Companion Chapter
-
-The theoretical background, modelling decisions, implementation details, experimental results, and discussion are presented in the corresponding chapter of *Data Science Across Domains: From Methods and Models to Business Applications*.
-
-This repository provides the complete computational workflow supporting the analyses presented in the chapter.
-
----
-
-# Requirements
-
-Install the required Python packages before running the notebook:
+The implementation was developed using Python 3.13. From the `skin-lesion-triage/` directory, create and configure a dedicated Conda environment:
 
 ```bash
-pip install -r requirements.txt
+conda create -n skin-lesion-triage python=3.13
+conda activate skin-lesion-triage
+python -m pip install -r requirements.txt
+python -m ipykernel install --user --name skin-lesion-triage --display-name "Python (Skin Lesion Triage)"
 ```
 
----
+Launch JupyterLab:
 
-# Copyright
+```bash
+jupyter lab
+```
+
+Open `skin-lesion-triage.ipynb`, select the `Python (Skin Lesion Triage)` kernel, and run the cells sequentially. The notebook creates the output directories automatically. Model training is performed during execution, and existing output files may be overwritten.
+
+The initial loading of ResNet-18 may require an internet connection to download the pretrained ImageNet weights. The notebook uses CUDA when available in the installed PyTorch build and otherwise runs on the CPU.
+
+Random seeds are set to support reproducibility, although numerical results may vary across software versions and hardware configurations. The reported experiments used Python 3.13.5 and PyTorch 2.13.0+cpu.
+
+## Copyright
 
 Copyright © Rodrigo Kang.
 
-All rights reserved.
+All rights reserved. The dataset remains subject to its original terms of use.
+

@@ -1,0 +1,8 @@
+group,class_name,image_count,lesion_count,correct_classification_rate
+bkl,Lower-priority review,163,113,0.25766871165644173
+df,Lower-priority review,22,13,
+nv,Lower-priority review,1010,806,0.7554455445544555
+vasc,Lower-priority review,17,13,
+akiec,Priority review,46,36,0.9782608695652174
+bcc,Priority review,81,53,0.9753086419753086
+mel,Priority review,156,87,0.8782051282051282

@@ -1,0 +1,3 @@
+model,trainable_parameters,completed_epochs,selected_epoch,validation_loss,validation_ap,validation_roc_auc,training_seconds,selected
+Baseline CNN,389153,13,9,0.7128386893278732,0.5557464244232772,0.8670824870529492,4248.933583800681,False
+ResNet-18,8394241,13,12,0.7012996667251485,0.6557811688629306,0.8788172671678309,3162.4342934992164,True

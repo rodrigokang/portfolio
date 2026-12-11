@@ -33,7 +33,7 @@ book:
         # - 1-applied-data-science/llm-project.qmd
         - 1-applied-data-science/2-unsupervised-learning-for-asset-allocation.qmd
         - 1-applied-data-science/equity-risk-assessment.qmd
-        - 1-applied-data-science/8-skin-lesion-triage.qmd
+        - 1-applied-data-science/skin-lesion-triage.qmd
         - 1-applied-data-science/sediment-source-modeling.qmd
         - 1-applied-data-science/microstructure-detection.qmd
 

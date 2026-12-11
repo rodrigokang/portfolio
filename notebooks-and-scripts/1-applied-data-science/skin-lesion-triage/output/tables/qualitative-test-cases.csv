@@ -1,0 +1,9 @@
+isic_id,lesion_id,source_diagnosis,binary_target,score,predicted_target,outcome
+ISIC_0024673,IL_9216457,bcc,1,0.9956554,1,True positive
+ISIC_0032536,IL_1403088,bcc,1,0.9946878,1,True positive
+ISIC_0024610,IL_9392932,nv,0,9.817521e-05,0,True negative
+ISIC_0029069,IL_5451998,nv,0,0.00011832594,0,True negative
+ISIC_0031633,IL_4708083,bkl,0,0.98823816,1,False positive
+ISIC_0030188,IL_2261354,bkl,0,0.9848926,1,False positive
+ISIC_0027793,IL_2971333,mel,1,0.045941725,0,False negative
+ISIC_0029013,IL_6896803,mel,1,0.0840998,0,False negative
