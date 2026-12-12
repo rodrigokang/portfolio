@@ -1,0 +1,17 @@
+# Data processing
+numpy
+pandas
+scipy
+
+# Visualisation
+matplotlib
+seaborn
+
+# Machine learning
+scikit-learn>=1.9,<1.10
+imbalanced-learn==0.14.2
+xgboost
+
+# Jupyter
+ipykernel
+nbconvert

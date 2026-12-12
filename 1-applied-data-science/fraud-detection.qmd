@@ -1,0 +1,187 @@
+# Credit Card Fraud Detection
+
+Credit card fraud detection involves identifying a small number of fraudulent transactions within a much larger volume of legitimate payments. Detecting more fraud can reduce potential financial losses, but incorrectly flagging legitimate transactions can increase investigation costs and disrupt the customer experience.
+
+Using a publicly available dataset of European credit card transactions, this project compares supervised learning algorithms and different approaches to class imbalance. The analysis focuses on predictive performance and the operational implications of the resulting fraud alerts.
+
+## Problem Definition
+
+Fraud detection is a classification problem in which the consequences of prediction errors are not equivalent. A false negative represents a fraudulent transaction that goes undetected, while a false positive represents a legitimate transaction incorrectly flagged for review. Both outcomes matter when designing a fraud screening process @baesens2015fraud @dal2017credit.
+
+The problem is further complicated by the low frequency of fraud. In the dataset used in this project, only 0.173% of transactions are labelled as fraudulent. A classifier that predicts every transaction as legitimate would therefore achieve approximately 99.83% accuracy without detecting a single fraud case. Accuracy alone provides little useful information in this setting @dal2015calibrating.
+
+The central question addressed in this project is: **How can fraudulent credit card transactions be identified under severe class imbalance while maintaining a manageable volume of false alarms?**
+
+The analysis focuses on three related objectives:
+
+- Compare classification algorithms under a consistent validation framework.
+- Assess whether modifying the class distribution during training improves fraud detection performance.
+- Examine the trade-off between detected fraud, missed fraud and the potential workload associated with investigating alerts.
+
+The objective is to assess modelling strategies that could support fraud screening decisions, rather than to develop a production-ready system or determine an economically optimal decision threshold.
+
+## Modelling Approach
+
+The problem is formulated as supervised binary classification, with historical transaction labels used to distinguish legitimate from fraudulent payments. Nine classifiers are considered, ranging from Logistic Regression and discriminant analysis to tree-based ensemble methods.
+
+The comparison also examines whether changing the representation of fraudulent transactions during training improves classification performance. Three training strategies are considered:
+
+| Strategy | Description |
+|:--------:|:-----------:|
+| Original distribution | Retains the observed class frequencies. |
+| Random undersampling | Removes randomly selected majority-class observations until both classes are equally represented. |
+| SMOTE | Generates synthetic minority-class observations through interpolation between neighbouring minority-class observations. |
+
+: Training strategies considered in the supervised benchmark. {#tbl-sampling-strategies}
+
+Undersampling reduces the number of legitimate transactions available for learning and may discard useful information. The Synthetic Minority Oversampling Technique (SMOTE), by contrast, increases the representation of fraud without removing legitimate observations. Neither method is assumed to improve performance in advance; the original distribution provides a reference against which both can be evaluated.
+
+### Evaluation Criteria
+
+The evaluation focuses on the detection of fraudulent transactions and the reliability of the alerts generated. Precision measures the proportion of flagged transactions that are fraudulent, while recall measures the proportion of all fraudulent transactions correctly identified. The F1-score combines both measures.
+
+ROC-AUC assesses the ability of a model to rank fraudulent transactions above legitimate ones across decision thresholds. However, when legitimate transactions greatly outnumber fraudulent ones, a small false positive rate may still correspond to a substantial number of false alarms.
+
+Average Precision (AP) is therefore used as the primary model selection criterion. It summarises the precision-recall relationship by weighting precision according to successive increases in recall. Unlike a comparison based on a single decision threshold, it assesses how reliably a model ranks fraudulent transactions across possible operating points.
+
+Precision, recall and the F1-score are retained to characterise the behaviour of each model under its default decision rule.
+
+## Methodology and Implementation
+
+### Data and Preprocessing
+
+The analysis uses the Credit Card Fraud Detection dataset provided by the Machine Learning Group at Université Libre de Bruxelles (ULB), comprising 284,807 European credit card transactions, including 492 labelled as fraudulent.
+
+The available predictors consist of 28 anonymised features obtained through Principal Component Analysis (PCA), together with transaction amount and elapsed time since the first recorded transaction. The original variables underlying the principal components are not available.
+
+The class distribution is illustrated in @fig-class-distribution.
+
+![Class distribution in the original credit card transaction dataset.](../notebooks-and-scripts/1-applied-data-science/fraud-detection/output/figures/class-distribution.png){#fig-class-distribution}
+
+No missing values were identified. A total of 1,081 exact duplicate records were removed before partitioning the data to reduce the risk of identical observations appearing in different data subsets. The resulting modelling dataset contains 283,726 observations, including 473 fraudulent transactions. All 30 predictors are retained.
+
+### Validation Strategy
+
+The modelling dataset is divided into training (80%) and test (20%) sets using stratified random sampling to preserve approximately the same fraud rate in both subsets.
+
+| Dataset | Legitimate | Fraudulent | Total |
+|:-------:|:----------:|:----------:|:-----:|
+| Training | 226,602 | 378 | 226,980 |
+| Test | 56,651 | 95 | 56,746 |
+| Total | 283,253 | 473 | 283,726 |
+
+: Class distribution of the training and test sets after duplicate removal. {#tbl-train-test-distribution}
+
+Model development and selection are conducted using stratified five-fold cross-validation on the training set. Feature standardisation, resampling and model fitting are integrated into a single pipeline so that preprocessing parameters and synthetic observations are derived exclusively from the training portion of each fold.
+
+Both resampling methods target an equal representation of the two classes within the training folds. Validation folds retain their observed class distribution, ensuring that all models are compared under the same evaluation conditions. The test set is kept separate throughout model development.
+
+### Model Comparison and Selection
+
+Each of the nine classifiers is evaluated under the three training strategies, resulting in 27 configurations and 135 model fits during cross-validation. The comparison uses fixed model configurations rather than an extensive hyperparameter search. A small regularisation parameter of 0.01 is applied to Quadratic Discriminant Analysis (QDA) to improve the numerical stability of its class-specific covariance estimates.
+
+The classifier with the highest mean Average Precision under each training strategy is selected and refitted on the full training set using the same preprocessing pipeline. The selected configurations are then evaluated on the independent test set.
+
+## Benchmark Results
+
+The mean Average Precision obtained during cross-validation is reported in @tbl-benchmark-ap.
+
+| Classifier | Original | Undersampling | SMOTE |
+|:----------:|:--------:|:-------------:|:-----:|
+| Logistic Regression | 0.7527 | 0.5797 | 0.7518 |
+| Naive Bayes | 0.0857 | 0.0616 | 0.0903 |
+| LDA | 0.7456 | 0.1923 | 0.3530 |
+| QDA | 0.6215 | 0.4173 | 0.6558 |
+| KNN | 0.7957 | 0.2742 | 0.6349 |
+| Linear SVM | 0.7631 | 0.5707 | 0.7363 |
+| Decision Tree | 0.5639 | 0.0158 | 0.2998 |
+| Random Forest | **0.8341** | **0.7579** | **0.8425** |
+| XGBoost | 0.8033 | 0.7365 | 0.8395 |
+
+: Mean Average Precision across five validation folds. The highest value within each training strategy is highlighted. {#tbl-benchmark-ap}
+
+Random Forest achieves the highest mean Average Precision under all three training strategies, with XGBoost also performing strongly. Tree-based ensembles can capture nonlinear relationships and interactions between predictors without requiring these relationships to be specified explicitly. This makes them suitable candidates for modelling the available anonymised features.
+
+The best-performing configuration is Random Forest with SMOTE, with a mean AP of 0.8425, compared with 0.8341 under the original distribution and 0.7579 under random undersampling. The corresponding standard deviations across folds are 0.0321, 0.0350 and 0.0595, respectively.
+
+The improvement obtained with SMOTE over the original distribution is small relative to the observed variability across folds. These results support its selection according to the defined criterion but do not establish a statistically significant improvement.
+
+Since Random Forest is selected under all three strategies, their performance can be compared on the test set while holding the classifier and its hyperparameters constant.
+
+## Fraud Detection Performance
+
+### Independent Test Evaluation
+
+The test-set results for the three selected Random Forest configurations are reported in @tbl-test-results.
+
+| Metric | Original | Undersampling | SMOTE |
+|:------:|:--------:|:-------------:|:-----:|
+| Precision | 0.9718 | 0.0848 | 0.9125 |
+| Recall | 0.7263 | 0.8737 | 0.7684 |
+| F1-score | 0.8313 | 0.1546 | 0.8343 |
+| ROC-AUC | 0.9239 | 0.9767 | 0.9694 |
+| Average Precision | 0.7876 | 0.6983 | 0.8120 |
+
+: Test-set performance of Random Forest under the three training strategies. Precision, recall and F1-score are calculated using the default classification rule. {#tbl-test-results}
+
+The ranking according to Average Precision is consistent with the cross-validation results. SMOTE achieves the highest observed AP (0.8120), while the original distribution remains competitive (0.7876).
+
+Random undersampling presents a particularly informative result. It achieves the highest ROC-AUC (0.9767) but the lowest Average Precision (0.6983). At the default classification rule, fewer than 9% of its alerts correspond to actual fraud.
+
+The ROC curves in @fig-roc-curves show that both resampled configurations exhibit strong discrimination across classification thresholds. However, the low proportion of fraudulent transactions means that a relatively small false positive rate can generate a substantial volume of alerts.
+
+![ROC curves for the three selected Random Forest configurations.](../notebooks-and-scripts/1-applied-data-science/fraud-detection/output/figures/roc-curves.png){#fig-roc-curves}
+
+The precision-recall curves in @fig-precision-recall-curves provide a complementary view by showing how the proportion of genuine fraud alerts changes as more fraudulent transactions are identified.
+
+![Precision-recall curves for the three selected Random Forest configurations. The horizontal reference line represents the fraud prevalence in the test set.](../notebooks-and-scripts/1-applied-data-science/fraud-detection/output/figures/precision-recall-curves.png){#fig-precision-recall-curves}
+
+The difference between the two sets of curves highlights why ROC-AUC alone is insufficient when evaluating fraud screening models. The choice of metric should reflect the type of prediction error and operating conditions that matter to the application.
+
+### Operational Implications
+
+The test set contains 95 fraudulent and 56,651 legitimate transactions. Translating the classification results into transaction counts provides a more direct assessment of the implications for a fraud screening process.
+
+| Operational outcome | Original | Undersampling | SMOTE |
+|:-------------------:|:--------:|:-------------:|:-----:|
+| Detected frauds | 69 | 83 | 73 |
+| Missed frauds | 26 | 12 | 22 |
+| False alarms | 2 | 896 | 7 |
+| Total alerts | 71 | 979 | 80 |
+
+: Operational outcomes on the test set under each model's default classification rule. {#tbl-operational-results}
+
+Training on the original distribution results in 69 detected fraudulent transactions and only two false alarms. SMOTE increases the number of detected frauds to 73, with seven false alarms. Relative to the original distribution, this represents a net increase of four detected frauds and five false alarms, with the total number of alerts rising from 71 to 80.
+
+Random undersampling detects 83 fraudulent transactions, ten more than SMOTE, but increases the number of false alarms from seven to 896. If each flagged transaction required review, the number of alerts would increase from 80 to 979, more than twelve times the number of alerts generated by SMOTE.
+
+The preferred configuration therefore depends on the consequences of missed fraud, the cost of reviewing alerts and the available investigation capacity. A higher recall may be desirable when undetected fraud is particularly costly, but its value must be assessed against the additional workload and potential disruption to legitimate transactions.
+
+The comparison describes the observed error profiles at the default decision rule. Changing the classification threshold could alter these trade-offs. Without actual financial and operational cost information, the results do not establish which configuration or threshold is economically optimal.
+
+## Conclusion and Limitations
+
+This project examined the performance of supervised learning algorithms for credit card fraud detection under severe class imbalance.
+
+Random Forest achieved the highest mean Average Precision under each of the three training strategies. SMOTE provided the strongest observed performance according to the selected criterion on both the validation folds and the independent test set. Nevertheless, the model trained on the original distribution remained competitive and produced the fewest false alarms at its default decision rule.
+
+The results show that balancing the training data is not necessarily beneficial and that stronger discrimination or higher recall does not automatically translate into more useful fraud alerts. Evaluating the resulting error profiles alongside ranking metrics provides a more informative basis for comparing modelling strategies.
+
+Several limitations should be considered when interpreting these results:
+
+- The data cover a limited historical period. Random stratified partitioning does not establish how well the models generalise to future transactions or changes in fraud behaviour.
+- The anonymised features restrict interpretation of the original transaction characteristics associated with fraud.
+- The test set contains only 95 fraudulent transactions, limiting the precision of comparative performance estimates.
+- Exact duplicate records were removed as a precaution, although it is not possible to establish whether they represent repeated records or distinct transactions with identical recorded characteristics.
+- Actual fraud losses, investigation costs and review capacity are not available. The default classification rules have not been optimised for a specific operational context.
+
+Within these limitations, the benchmark provides a practical framework for comparing fraud detection strategies. Its value lies in identifying how modelling and resampling decisions affect both fraud detection performance and the volume of potentially unnecessary alerts.
+
+## Implementation Resources
+
+The complete analysis, including data preparation, cross-validation, model selection, test-set evaluation and the generation of figures and tables, is available in the accompanying Python notebook.
+
+[<i class="bi bi-journal-code" aria-hidden="true"></i> Credit Card Fraud Detection implementation](../notebooks-and-scripts/1-applied-data-science/fraud-detection/fraud-detection.html)
+
+[Credit Card Fraud Detection dataset (Kaggle)](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+

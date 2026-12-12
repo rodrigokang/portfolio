@@ -1,0 +1,3 @@
+dataset,observations,legitimate,fraudulent,fraud_rate_pct
+Training,226980,226602,378,0.16653449643140364
+Test,56746,56651,95,0.16741268107003138

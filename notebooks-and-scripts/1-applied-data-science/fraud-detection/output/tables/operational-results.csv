@@ -1,0 +1,4 @@
+strategy,model,correctly_identified_legitimate,detected_frauds,missed_frauds,false_alarms,total_alerts
+SMOTE,Random Forest,56644,73,22,7,80
+Original,Random Forest,56649,69,26,2,71
+Undersampling,Random Forest,55755,83,12,896,979
