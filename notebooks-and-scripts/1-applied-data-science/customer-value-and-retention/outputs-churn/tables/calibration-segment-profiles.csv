@@ -1,0 +1,10 @@
+cluster,customers,recency,frequency,monetary,average_latency,segment
+3,273,113.24,5.89,175385.89,93.02,Champions
+7,53,10.94,1.0,43572.7,10.94,Recent High-Spend Buyers
+1,454,45.08,2.59,4886.17,324.94,Active Repeat Buyers
+0,1767,563.38,1.0,3543.65,563.38,Long-Inactive Buyers
+4,928,80.88,1.0,2203.71,80.88,Recent Mid-Spend Buyers
+6,1395,277.42,1.0,2193.24,277.42,Less-Recent Mid-Spend Buyers
+8,609,87.12,1.0,853.94,87.12,Recent Low-Spend Buyers
+2,686,389.53,1.0,795.05,389.53,Inactive Low-Spend Buyers
+5,41,40.27,1.02,50.52,39.56,Recent Minimal-Spend Buyers

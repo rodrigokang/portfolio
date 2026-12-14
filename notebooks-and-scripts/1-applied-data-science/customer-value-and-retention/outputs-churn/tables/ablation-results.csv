@@ -1,0 +1,6 @@
+feature_set,n_features,roc_auc,average_precision,accuracy,balanced_accuracy,precision,recall,f1
+RFM,3,0.8427,0.6496,0.884,0.6999,0.7979,0.4218,0.5515
+Full Model,8,0.8466,0.6476,0.881,0.6954,0.7793,0.415,0.5414
+No Recency Family,5,0.7955,0.5628,0.8748,0.6857,0.7421,0.4,0.5196
+Frequency + Monetary,2,0.7959,0.5373,0.8736,0.6764,0.7523,0.3782,0.5022
+Recency Only,1,0.7626,0.4853,0.8619,0.652,0.6936,0.3347,0.4477

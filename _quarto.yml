@@ -26,7 +26,7 @@ book:
 
     - part: "Applied Data Science"
       chapters:
-        - 1-applied-data-science/5-customer-value-and-retention.qmd
+        - 1-applied-data-science/customer-value-and-retention.qmd
         - 1-applied-data-science/fraud-detection.qmd
         # - 1-applied-data-science/urban-mobility-demand-forecasting.qmd
         - 1-applied-data-science/6-customer-feedback-nlp.qmd

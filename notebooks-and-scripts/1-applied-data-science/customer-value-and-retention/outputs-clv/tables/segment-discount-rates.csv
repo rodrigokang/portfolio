@@ -1,0 +1,10 @@
+cluster,segment,beta,segment_discount_rate,observed_months
+5,Recent Minimal-Spend Buyers,3.2752,0.2638,23
+3,Champions,0.853,0.1427,23
+0,Long-Inactive Buyers,0.2747,0.1137,23
+2,Inactive Low-Spend Buyers,0.1206,0.106,23
+4,Recent Mid-Spend Buyers,0.1173,0.1059,23
+6,Less-Recent Mid-Spend Buyers,0.0724,0.1036,23
+8,Recent Low-Spend Buyers,0.041,0.102,23
+7,Recent High-Spend Buyers,0.0,0.1,23
+1,Active Repeat Buyers,-0.209,0.0895,23

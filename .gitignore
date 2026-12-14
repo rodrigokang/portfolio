@@ -13,7 +13,7 @@ __pycache__/
 Thumbs.db
 
 /notebooks-and-scripts/1-applied-data-science/fraud-detection/data
-/notebooks-and-scripts/1-applied-data-science/5-customer-value-and-retention/python/local_config.py
+/notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/local_config.py
 /notebooks-and-scripts/1-applied-data-science/6-customer-feedback-nlp/data
 /notebooks-and-scripts/1-applied-data-science/skin-lesion-triage/data
 /notebooks-and-scripts/1-applied-data-science/microstructure-detection/data/

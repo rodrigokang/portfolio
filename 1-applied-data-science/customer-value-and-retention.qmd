@@ -1,0 +1,360 @@
+# Customer Value and Retention
+
+Understanding customer value requires more than identifying who spends the most or who is most likely to stop purchasing. Effective customer management also requires an assessment of how purchasing behaviour, retention risk and profitability relate to one another.
+
+Using transactional data from AdventureWorks, this project combines customer segmentation, supervised learning and economic valuation to support retention planning and customer prioritisation. The analytical results are stored in PostgreSQL and made available through an interactive Streamlit dashboard.
+
+## Problem Definition
+
+In a non-contractual retail business, customers can stop purchasing without formally ending their relationship with the company. Some return after extended periods of inactivity, while others purchase frequently but contribute relatively little to profitability. This makes it difficult to determine which customers warrant commercial attention using transaction history alone.
+
+Database marketing provides a framework for combining behavioural and economic information to inform customer management decisions @robert2008database. From a business perspective, three questions are particularly relevant:
+
+- How can customers with different purchasing behaviours be identified and managed more effectively?
+- Which existing customers are most likely to become inactive, and how accurately can they be prioritised for retention review?
+- Which customer relationships contribute the greatest economic value once profitability and retention risk are considered?
+
+The objective is to provide a quantitative basis for these decisions, rather than to establish which retention interventions will be effective or to forecast realised future customer profits.
+
+## Data and Analytical Workflow
+
+### Data Collection
+
+The analysis uses the AdventureWorks sample database, restored in PostgreSQL. SQL queries combine customer records, sales orders, order details, products, product categories and sales territories. Product standard costs are incorporated for the economic valuation.
+
+The transaction history covers 30 May 2022 to 29 June 2025 and includes the observations summarised in @tbl-transaction-overview. Although the database contains registered store customers, the extracted sales history used in this project contains purchasing individual customers only.
+
+| Indicator | Value |
+|:---:|:---:|
+| Order lines | 121,317 |
+| Customers | 19,119 |
+| Orders | 31,465 |
+| Products | 266 |
+| Sales territories | 10 |
+| Total revenue | 109,846,381.40 |
+
+: Overview of the extracted transaction history. Monetary amounts throughout the analysis are expressed in the monetary units of the source database. {#tbl-transaction-overview}
+
+### Analytical Framework
+
+The project addresses the three business questions through complementary analytical stages: Recency, Frequency and Monetary (RFM) segmentation, customer churn prediction and Customer Lifetime Value (CLV) estimation. The segmentation provides a descriptive understanding of purchasing behaviour, the classifier estimates future inactivity risk, and the valuation combines these risk estimates with historical profitability.
+
+The stages use two distinct historical reference dates, as summarised in @tbl-analysis-snapshots.
+
+| Analysis | Reference date | Customers |
+|:---:|:---:|:---:|
+| Descriptive RFM segmentation | 30 June 2025 | 19,119 |
+| Churn prediction | 30 June 2024 | 6,206 |
+| CLV estimation | 30 June 2024 | 6,206 |
+
+: Customer populations and historical reference dates. {#tbl-analysis-snapshots}
+
+The descriptive segmentation uses the complete available history. For churn and CLV, customer features and profitability are instead constructed from transactions preceding 30 June 2024. Purchasing behaviour over the following year is used to establish the churn outcome.
+
+This distinction allows the customer base to be examined using the full historical record while preserving the chronology required for retrospective prediction. The two snapshots are not combined into a single customer ranking.
+
+## Customer Segmentation
+
+### Identification of Customer Segments
+
+Customers are represented by the time elapsed since their most recent purchase (Recency), the number of distinct orders (Frequency) and cumulative expenditure (Monetary). These variables describe different dimensions of purchasing behaviour, allowing customers with similar spending levels but different degrees of engagement to be distinguished.
+
+The RFM variables are transformed using Box–Cox transformations and standardised before K-Means clustering. This reduces the influence of skewed distributions and prevents differences in measurement scale from dominating the distance-based model. Segment profiles are subsequently interpreted using the original RFM variables.
+
+The number of clusters is selected using inertia, the Silhouette Score, the Calinski–Harabasz Index and the Davies–Bouldin Index, together with an examination of the resulting purchasing profiles. As shown in @fig-cluster-selection, the nine-cluster solution provides the highest Silhouette Score and the lowest Davies–Bouldin Index among the evaluated candidates, with values of 0.4655 and 0.7046, respectively. The Calinski–Harabasz Index continues to increase at ten clusters, indicating that the diagnostics do not all favour the same solution.
+
+![Clustering diagnostics for candidate segmentations with two to ten clusters.](../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-rfm/figures/cluster-selection-metrics.png){#fig-cluster-selection}
+
+The eight- and nine-cluster solutions are examined in greater detail. The additional cluster separates customers with relatively low expenditure into groups with different levels of recent purchasing activity and frequency. This distinction is useful for identifying customers who may warrant different engagement strategies, supporting the selection of nine clusters.
+
+### Customer Profiles
+
+@tbl-rfm-segment-profiles summarises the resulting segments using mean recency, frequency and expenditure.
+
+| Segment | Customers | Recency (days) | Frequency | Monetary |
+|:---:|:---:|:---:|:---:|:---:|
+| Champions | 2,767 | 87.12 | 3.05 | 28,042.23 |
+| High Value but Cooling | 2,832 | 263.95 | 2.27 | 8,903.23 |
+| Frequent Low-Spend Customers | 791 | 35.70 | 3.20 | 169.96 |
+| Recent Low-Value Customers | 1,724 | 87.29 | 1.00 | 1,397.58 |
+| Active Minimal Buyers | 2,463 | 63.88 | 1.00 | 48.78 |
+| Declining Frequent Buyers | 1,075 | 169.31 | 2.23 | 115.39 |
+| Inactive Low-Value Customers | 2,046 | 274.70 | 1.00 | 1,352.75 |
+| Inactive Minimal Buyers | 4,987 | 244.87 | 1.00 | 49.33 |
+| Lost Customers | 434 | 845.57 | 1.01 | 2,852.05 |
+
+: Purchasing profiles of the nine segments as at 30 June 2025. Segment names describe historical behaviour rather than verified profitability or permanent customer loss. {#tbl-rfm-segment-profiles}
+
+The Champions segment combines comparatively recent purchasing activity with repeated orders and high expenditure. High Value but Cooling customers have also spent substantial amounts historically, but their purchasing activity is less recent. The latter group therefore represents a potential opportunity for retention review, although the segmentation alone cannot establish individual churn probabilities.
+
+A different distinction emerges between Frequent Low-Spend Customers and Declining Frequent Buyers. Their expenditure is relatively modest, but their purchase frequency differentiates them from single-order customers. These groups may warrant different engagement strategies despite their comparatively low historical revenue.
+
+### Customer Prioritisation within Segments
+
+Cluster membership provides useful commercial context but does not distinguish customers within the same group. To address this, the analysis constructs a variance-weighted RFM score, allowing the contribution of each behavioural variable to reflect the dispersion observed within the corresponding cluster.
+
+For cluster $k$, the weight associated with RFM component $j$ is defined as
+
+$$
+\omega_{k,j}=\frac{\mathrm{Var}_k(z_j)}{\displaystyle\sum_{\ell\in\{R,F,M\}}\mathrm{Var}_k(z_\ell)},
+$$ {#eq-rfm-weights}
+
+where $z_j$ denotes the transformed and standardised RFM variable. The score for customer $i$ belonging to cluster $k$ is then
+
+$$
+s_i=-\omega_{k,R}z_{i,R}+\omega_{k,F}z_{i,F}+\omega_{k,M}z_{i,M}.
+$$ {#eq-rfm-weighted-score}
+
+Recency contributes negatively because more recent purchases correspond to smaller recency values. The scores are subsequently rescaled to the interval $[0,1]$ using min–max normalisation over the customer population.
+
+![Relative contributions of recency, frequency and monetary expenditure to the RFM score within each segment.](../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-rfm/figures/segment-rfm-component-weights.png){#fig-rfm-component-weights}
+
+As illustrated in @fig-rfm-component-weights, recency receives the largest weight in most segments, whereas monetary expenditure receives the largest weight among Champions. Frequency receives zero weight in groups where customers have all placed the same number of orders.
+
+The weights measure relative behavioural dispersion rather than economic importance. Since different segments use different weights, the score is intended primarily for ranking customers within their respective segments, not for comparing profitability across the entire customer base.
+
+## Customer Churn Prediction
+
+### Definition of Churn and Model Development
+
+Customer churn is not directly observed in AdventureWorks. The analysis therefore defines it operationally as the absence of purchases during a one-year validation window among customers with at least one purchase in the preceding calibration period.
+
+| Period | Start date | End date | Purchasing customers |
+|:---:|:---:|:---:|:---:|
+| Calibration | 30 May 2022 | 29 June 2024 | 6,206 |
+| Validation | 30 June 2024 | 29 June 2025 | 18,069 |
+
+: Temporal boundaries for feature construction and subsequent observation of purchasing behaviour. The validation customer count includes new customers who are not part of the modelling cohort. {#tbl-churn-windows}
+
+Of the 6,206 calibration customers, 1,050 (16.92%) make no purchases during validation. Customers first appearing during validation are excluded from the modelling population because their historical purchasing behaviour was unavailable at the reference date.
+
+In addition to RFM, the classifier considers purchase latency, the difference between recency and latency, purchasing quantity, product diversity and category diversity. For single-order customers, recency is used as a proxy for the unobservable purchase interval. RFM segmentation is also refitted on calibration-period data for descriptive analysis and customer review; neither cluster assignments nor the weighted RFM score are included as classification predictors.
+
+A separate behavioural screening rule identifies repeat customers whose recency exceeds their historical purchase latency and whose RFM score falls below their segment average. This rule provides additional context for customer review but does not determine the churn target.
+
+The modelling cohort is divided into stratified training and test sets of 4,344 and 1,862 customers, respectively. Logistic Regression, Random Forest and XGBoost are compared using five-fold stratified cross-validation on the training set. Each model is evaluated with the original class distribution, random undersampling and SMOTE, with resampling performed within the training folds.
+
+Average Precision is used as the primary selection criterion because the objective is to identify and prioritise a relatively small population of customers at risk. @tbl-churn-model-comparison reports the mean cross-validation performance of the candidate configurations.
+
+| Model | Sampling | ROC AUC | Average Precision |
+|:---:|:---:|:---:|:---:|
+| XGBoost | Original | 0.8466 | 0.6476 |
+| Random Forest | Original | 0.8427 | 0.6393 |
+| XGBoost | SMOTE | 0.8454 | 0.6296 |
+| Random Forest | SMOTE | 0.8421 | 0.6287 |
+| Random Forest | Undersampling | 0.8355 | 0.6214 |
+| XGBoost | Undersampling | 0.8377 | 0.6155 |
+| Logistic Regression | SMOTE | 0.6911 | 0.3984 |
+| Logistic Regression | Original | 0.6471 | 0.3966 |
+| Logistic Regression | Undersampling | 0.6973 | 0.3941 |
+
+: Classification benchmark using training-set cross-validation. {#tbl-churn-model-comparison}
+
+XGBoost with the original class distribution achieves the highest Average Precision. Neither resampling strategy improves the ranking performance of the selected configuration. The model is subsequently calibrated using sigmoid calibration based on training-set cross-validation so that its probability estimates can be used in the economic valuation.
+
+### Predictive Performance
+
+The calibrated classifier is evaluated on the reserved test set, which contains 315 customers who become inactive during validation.
+
+| Metric | Value |
+|:---:|:---:|
+| ROC AUC | 0.8641 |
+| Average Precision | 0.6966 |
+| Precision | 0.8397 |
+| Recall | 0.4159 |
+| Brier Score | 0.0884 |
+
+: Performance of the calibrated XGBoost classifier on the held-out test set. Precision and Recall use a reference probability threshold of 0.5. {#tbl-churn-test-metrics}
+
+![ROC and Precision–Recall curves for the calibrated XGBoost classifier on the held-out test set.](../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-churn/figures/roc-and-precision-recall-curves.png){#fig-churn-discrimination}
+
+The ROC AUC of 0.8641 and Average Precision of 0.6966 indicate that the model can distinguish customers who subsequently become inactive within the historical cohort. At the reference threshold of 0.5, approximately 84% of customers classified as churners become inactive, although the model identifies only about 42% of all observed churners. This trade-off makes the choice of threshold dependent on the commercial objectives and resources available.
+
+Probability quality is also relevant because the estimates enter the CLV calculation directly. The Brier Score of 0.0884 is lower than the constant-probability baseline of 0.1406, representing a reduction of approximately 37% in mean squared probability error. This comparison supports the usefulness of the probability estimates, although it does not establish perfect calibration or generalisation to new periods.
+
+![Observed churn frequencies and estimated probabilities for the held-out test set.](../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-churn/figures/probability-calibration.png){#fig-churn-calibration}
+
+### Contribution of Customer Behavioural Features
+
+An ablation study assesses whether additional behavioural information provides predictive value beyond the three basic RFM variables. The same classifier, sampling strategy and training cross-validation procedure are retained across the feature subsets.
+
+| Feature set | Features | ROC AUC | Average Precision |
+|:---:|:---:|:---:|:---:|
+| RFM | 3 | 0.8427 | 0.6496 |
+| Full model | 8 | 0.8466 | 0.6476 |
+| No recency-related features | 5 | 0.7955 | 0.5628 |
+| Frequency and monetary | 2 | 0.7959 | 0.5373 |
+| Recency only | 1 | 0.7626 | 0.4853 |
+
+: Training-set cross-validation results for alternative behavioural feature sets. {#tbl-churn-ablation}
+
+The three RFM variables alone achieve marginally higher Average Precision than the full model, while the latter obtains slightly higher ROC AUC. Removing recency and its related variables reduces performance, indicating that the timing of purchases provides relevant information for identifying future inactivity.
+
+The small difference between the RFM and full-model configurations does not establish a meaningful advantage for either feature set. Although the full model is retained for the remainder of this implementation, a simpler RFM-based specification would be a credible candidate for further temporal validation and operational deployment.
+
+### Retention Campaign Prioritisation
+
+In practice, a business may have sufficient resources to review only a fraction of its customer base. Ranking customers by estimated churn probability can therefore be more useful than applying a fixed classification threshold.
+
+@fig-churn-gains shows how observed churners are concentrated among customers ranked by their estimated probabilities on the test set.
+
+![Cumulative proportion of observed churners captured as customers are progressively selected in descending order of estimated churn probability.](../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-churn/figures/cumulative-gains-curve.png){#fig-churn-gains}
+
+| Customers reviewed | Customers | Churners identified | Churn captured | Cumulative lift |
+|:---:|:---:|:---:|:---:|:---:|
+| Top 10% | 187 | 148 | 46.98% | 4.68 |
+| Top 20% | 373 | 204 | 64.76% | 3.23 |
+| Top 30% | 559 | 237 | 75.24% | 2.51 |
+
+: Retention screening scenarios based on the held-out test set. Population shares are approximate because customers are allocated to discrete groups. {#tbl-churn-campaign}
+
+Reviewing approximately 10% of customers would identify nearly 47% of all observed churners in this test population, with a concentration of churners approximately 4.68 times that expected under random selection. Expanding the review to 30% would capture approximately 75% of observed churners.
+
+These results demonstrate the potential usefulness of the classifier for allocating limited review resources. They do not establish that the identified customers can be retained through an intervention, or that contacting them would generate an economic benefit.
+
+## Customer Lifetime Value Estimation
+
+### Historical Profitability
+
+Churn probability alone is insufficient for deciding which customers warrant retention expenditure. A customer at high risk of becoming inactive may contribute little to profitability, while a less exposed customer may represent a substantial economic relationship.
+
+Historical customer profit is approximated by subtracting product standard costs from revenue after line-level discounts. The resulting amount is annualised over the common calibration period of 762 days (approximately 2.086 years). This is a gross product profitability proxy rather than net profit, since acquisition, fulfilment, service and other operating costs are not explicitly included. The common observation period also means that recently acquired customers have less time to accumulate profit than longer-standing customers.
+
+Among the 6,206 customers, 5,870 (94.59%) generate positive estimated historical profit, while 336 generate losses. Total historical profit amounts to 3.14 million monetary units, corresponding to approximately 1.50 million per year under the annualisation convention.
+
+![Annualised historical profit aggregated by calibration-period customer segment.](../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-clv/figures/segment-annual-profit.png){#fig-segment-annual-profit}
+
+A particularly relevant finding emerges from @fig-segment-annual-profit. The calibration-period Champions segment generates approximately 47.88 million in historical revenue, yet its estimated annualised profit is negative. Recent High-Spend Buyers also exhibit negative aggregate profitability. Conversely, Long-Inactive Buyers provide the largest positive annualised contribution.
+
+This illustrates why high expenditure should not be treated as equivalent to economic value. The result warrants further investigation of product margins and the representativeness of standard costs before any commercial action is taken. The segment labels in this section refer to the segmentation independently estimated at the 2024 reference date, not the full-history profiles in @tbl-rfm-segment-profiles.
+
+### Risk-Adjusted Valuation
+
+The valuation combines annualised historical profit, individual churn probabilities and segment-specific discount rates. Let $\bar{P}_i$ denote the annualised profit of customer $i$, $\hat{p}_i$ the calibrated probability of one-year purchasing inactivity and $d_k$ the annual discount rate assigned to segment $k$.
+
+Assuming constant annual profitability and retention probabilities, with churn treated as an absorbing state, the expected discounted value of future customer profits is expressed as
+
+$$
+\mathrm{CLV}_i=\sum_{t=1}^{\infty}\frac{\bar{P}_i(1-\hat{p}_i)^t}{(1+d_k)^t}=\frac{\bar{P}_i(1-\hat{p}_i)}{d_k+\hat{p}_i}.
+$$ {#eq-risk-adjusted-clv}
+
+Individual probabilities are obtained from out-of-fold predictions for training customers and held-out predictions for test customers. This avoids using directly fitted classification predictions for the valuation of the same observations, although model selection was performed on the training population.
+
+The formulation allows customers within the same segment to have different retention risk estimates. For profitable customers, higher churn risk reduces the expected value of future profits; for unprofitable customers, it reduces the expected magnitude of future losses. Negative valuations are retained rather than truncated.
+
+### Segment-Specific Discount Rates
+
+To explore how differences in profitability fluctuations may affect valuation, a heuristic discount rate inspired by the market beta concept is constructed for each segment. Monthly changes in segment profit are normalised by mean absolute monthly profit, and the same transformation is applied to aggregate customer profit. This avoids dividing by previous monthly profits that may be close to zero or negative. Incomplete boundary months are excluded, and normalised changes are winsorised at the 5th and 95th percentiles.
+
+Denoting the resulting monthly changes by $g_k$ for segment $k$ and $g_A$ for the aggregate customer base, the sensitivity and associated discount rate are defined as
+
+$$
+\beta_k=\frac{\mathrm{Cov}(g_k,g_A)}{\mathrm{Var}(g_A)},\qquad d_k=\max(d_{\min},d_0+\pi\beta_k).
+$$ {#eq-clv-discount-rate}
+
+The baseline annual rate $d_0$ is set to 10%, the risk premium multiplier $\pi$ to 5%, and the minimum rate $d_{\min}$ to 1%. These are modelling assumptions, not parameters estimated from financing costs or financial market returns.
+
+The resulting rates range from 8.95% for Active Repeat Buyers to 26.38% for Recent Minimal-Spend Buyers. Their interpretation requires particular care for segments with sparse historical activity. Recent High-Spend Buyers, for example, has non-zero profit in only one complete calendar month, and winsorisation produces a zero beta for that group. Its 10% discount rate should therefore be understood as the baseline scenario, not evidence of an absence of systematic risk.
+
+Moreover, segments established at the calibration reference date are applied retrospectively to earlier transactions. The estimated sensitivities can reflect customer acquisition and purchasing patterns as well as profitability fluctuations. The rates are consequently exploratory valuation inputs rather than independently validated estimates of the cost of capital.
+
+### Customer and Segment Valuation
+
+Under these assumptions, total constructed CLV amounts to 6.43 million monetary units, with a mean of 1,035.81 and a median of 1,620.73 per customer. The distribution is negatively skewed, reflecting the considerable economic impact of a relatively small number of historically unprofitable customers.
+
+| Segment | Customers | Mean churn probability | Annualised profit | Constructed CLV |
+|:---:|:---:|:---:|:---:|:---:|
+| Long-Inactive Buyers | 1,767 | 12.24% | 1,203,139 | 4,866,029 |
+| Less-Recent Mid-Spend Buyers | 1,395 | 8.62% | 508,635 | 2,470,369 |
+| Recent Mid-Spend Buyers | 928 | 19.21% | 333,834 | 1,247,585 |
+| Active Repeat Buyers | 454 | 49.92% | 273,977 | 527,099 |
+| Inactive Low-Spend Buyers | 686 | 7.31% | 85,260 | 457,839 |
+| Recent Low-Spend Buyers | 609 | 21.50% | 82,178 | 376,393 |
+| Recent Minimal-Spend Buyers | 41 | 48.32% | 468 | 357 |
+| Recent High-Spend Buyers | 53 | 6.09% | -236,445 | -1,364,481 |
+| Champions | 273 | 32.04% | -747,614 | -2,152,928 |
+| **Total** | **6,206** | **16.64%** | **1,503,432** | **6,428,260** |
+
+: Segment-level profitability, mean individual churn probability and constructed CLV as at 30 June 2024. Monetary amounts are rounded independently. {#tbl-clv-segment-summary}
+
+![Distribution of constructed customer lifetime value within each calibration-period segment.](../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-clv/figures/clv-distribution-by-segment.png){#fig-clv-segment-distribution}
+
+The Active Repeat Buyers segment provides a useful example of the interaction between economic value and retention risk. Its positive aggregate valuation is accompanied by an average churn probability of approximately 50%, making individual customers within this group potential candidates for retention review. In contrast, the negative aggregate valuation of the Champions segment suggests that retention decisions should also account for underlying product margins rather than simply targeting high-spending customers.
+
+These valuations are conditional on the assumptions in @eq-risk-adjusted-clv and @eq-clv-discount-rate. They are not observed future profits, and the segment totals should not be interpreted as amounts that a retention programme can recover.
+
+### Regression-Based Approximation
+
+As a complementary experiment, eight supervised regression models are evaluated to determine whether historical customer characteristics can approximate the constructed valuation. The comparison uses five-fold cross-validation on the training population, followed by hyperparameter optimisation of Random Forest and XGBoost, the two best-performing initial candidates.
+
+The optimised Random Forest is selected, obtaining the held-out results in @tbl-clv-regression-performance.
+
+| Metric | Value |
+|:---:|:---:|
+| RMSE | 4,526.30 |
+| MAE | 618.58 |
+| $R^2$ | 0.3984 |
+| Median residual | 4.22 |
+
+: Regression performance against constructed CLV for the 1,862 test customers. {#tbl-clv-regression-performance}
+
+The central 50% of residuals range from -32.24 to 31.22, but extreme approximation errors produce a much larger RMSE than MAE. In particular, the model struggles to reproduce extreme positive and negative valuations, precisely where substantial economic contributions may be concentrated.
+
+Since the analytical valuation is directly available, these results do not justify replacing it with a regression model. The constructed CLV is therefore retained as the primary economic indicator. The regression experiment documents the limitations of a supervised approximation; it does not validate the economic framework against realised future profit.
+
+## Commercial Implications and Implementation
+
+### Customer Review and Retention Planning
+
+The analyses provide complementary information for commercial decision-making. Segmentation describes the purchasing profile of each customer, churn probabilities provide a ranking of estimated inactivity risk, and CLV introduces an explicit economic perspective.
+
+| Commercial objective | Analytical information |
+|:---:|:---:|
+| Understand purchasing behaviour | RFM segment profiles |
+| Prioritise customers within segments | Variance-weighted RFM score |
+| Allocate limited retention review resources | Calibrated churn probabilities and cumulative gains |
+| Assess economic contribution | Historical profitability and constructed CLV |
+
+: Potential commercial applications of the analytical results. {#tbl-commercial-applications}
+
+For example, customers with positive economic valuations and high estimated churn risk may warrant further retention review, while customers with negative historical profitability may require an assessment of product margins and service costs. Neither high churn probability nor high CLV alone establishes the expected return of an intervention. Such a decision would also require estimates of intervention costs and the incremental effect of the intervention on future purchasing behaviour.
+
+Since the CLV formulation already incorporates retention probability, the valuation is not adjusted by this probability a second time.
+
+### Analytical Persistence and Interactive Dashboard
+
+The three Python notebooks persist customer-level results in the `analytics` schema of PostgreSQL. Segmentation, churn and CLV results are stored in separate tables with customer identifiers and historical reference dates. CLV consumes the stored churn probabilities, and consistency between the two scoring datasets is verified before distribution.
+
+A separate export script retrieves and validates the analytical snapshots and writes three CSV files. The Streamlit application reads these files and uses Plotly to provide interactive exploration of customer profiles, churn probabilities and economic valuations. This separation preserves PostgreSQL as the authoritative analytical store while allowing the application to run without a database connection or model training.
+
+The dashboard presents the full-history segmentation separately from the earlier churn and CLV cohort. It provides filters, segment summaries and customer-level review tables, allowing the results to be examined without requiring the user to work directly with the underlying notebooks.
+
+## Conclusion and Limitations
+
+This project examined how purchasing behaviour, retention risk and profitability can be combined to support customer management decisions in a non-contractual retail setting.
+
+The RFM analysis identified nine behavioural segments and introduced a variance-weighted score for prioritisation within each group. The calibrated XGBoost classifier achieved a test Average Precision of 0.6966 and identified approximately 47% of observed churners when reviewing the highest-ranked 10% of customers. The economic analysis revealed that some of the highest-spending customer groups generated negative estimated gross product profitability, illustrating the importance of distinguishing commercial activity from economic contribution.
+
+Several limitations should be considered when interpreting the results:
+
+- AdventureWorks is a sample database. Its purchasing and cost patterns may not be representative of a particular business or market.
+- Churn is defined as one year without a purchase. This captures observed inactivity, not permanent customer loss. Single-order purchase latency is also approximated rather than observed.
+- The held-out classification results assess generalisation to other customers in the same historical cohort. Independent out-of-time validation would be required to assess performance across different market and customer acquisition conditions.
+- CLV relies on standard-cost profitability, constant annual profit and retention probabilities, an absorbing churn state and heuristic discount rates. The resulting valuations have not been validated against realised future profits.
+- The regression assessment is conditional on the constructed valuation and upstream parameters; it is not an independent evaluation of the full economic workflow.
+- No retention interventions were conducted. Incremental retention, campaign profitability and realised commercial impact remain unmeasured.
+
+Within these limitations, the project provides a reproducible analytical workflow for identifying customer groups, prioritising inactivity risk and examining economic contribution. Its practical value lies in bringing these distinct dimensions together and making them available for informed customer review, rather than in claiming that any particular intervention will improve retention or profitability.
+
+## Implementation Resources
+
+The accompanying Python notebooks contain the full data extraction, preprocessing, model development, evaluation and persistence procedures. The dashboard documentation provides instructions for exploring the results without installing PostgreSQL or executing the notebooks.
+
+[<i class="bi bi-journal-code" aria-hidden="true"></i> RFM analysis and customer segmentation](../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/rfm.html)
+
+[<i class="bi bi-journal-code" aria-hidden="true"></i> Customer churn prediction](../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/churn.html)
+
+[<i class="bi bi-journal-code" aria-hidden="true"></i> Customer lifetime value estimation](../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/clv.html)
+
+[<i class="bi bi-bar-chart" aria-hidden="true"></i> Interactive dashboard — source code and execution instructions](https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/dashboard)
+

@@ -1,0 +1,26 @@
+# Data processing and scientific computing
+numpy
+pandas>=2.2.3,<3
+scipy
+
+# Machine learning
+scikit-learn>=1.7,<1.8
+imbalanced-learn>=0.14,<0.15
+xgboost
+
+# Visualisation
+matplotlib
+seaborn
+plotly
+
+# PostgreSQL
+sqlalchemy
+psycopg2-binary
+
+# Interactive dashboard
+streamlit
+
+# Jupyter notebooks and HTML export
+ipykernel
+jupyterlab
+nbconvert

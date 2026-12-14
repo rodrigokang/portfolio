@@ -1,0 +1,19 @@
+feature,importance,importance_type,importance_share
+calibration_cost,0.471647,Model Feature Importance,0.471647
+monetary,0.164486,Model Feature Importance,0.164486
+calibration_products,0.093346,Model Feature Importance,0.093346
+segment_Recent High-Spend Buyers,0.091091,Model Feature Importance,0.091091
+recency,0.056522,Model Feature Importance,0.056522
+calibration_quantity,0.040901,Model Feature Importance,0.040901
+customer_tenure_days,0.035124,Model Feature Importance,0.035124
+average_latency,0.018202,Model Feature Importance,0.018202
+calibration_categories,0.011921,Model Feature Importance,0.011921
+segment_Long-Inactive Buyers,0.00675,Model Feature Importance,0.00675
+frequency,0.005569,Model Feature Importance,0.005569
+segment_Champions,0.003992,Model Feature Importance,0.003992
+segment_Less-Recent Mid-Spend Buyers,0.000276,Model Feature Importance,0.000276
+segment_Recent Mid-Spend Buyers,0.000102,Model Feature Importance,0.000102
+segment_Inactive Low-Spend Buyers,4e-05,Model Feature Importance,4e-05
+segment_Active Repeat Buyers,3.1e-05,Model Feature Importance,3.1e-05
+segment_Recent Low-Spend Buyers,0.0,Model Feature Importance,0.0
+segment_Recent Minimal-Spend Buyers,0.0,Model Feature Importance,0.0

@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local credentials and temporary exports
+.env
+.streamlit/secrets.toml
+local_config.py
+*.csv.tmp

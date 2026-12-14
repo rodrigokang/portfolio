@@ -1,0 +1,11 @@
+feature,type,source
+recency,Numerical,Upstream Churn Analysis
+frequency,Numerical,Upstream Churn Analysis
+monetary,Numerical,Upstream Churn Analysis
+average_latency,Numerical,Upstream Churn Analysis
+calibration_cost,Numerical,Calibration Transactions
+calibration_quantity,Numerical,Calibration Transactions
+calibration_products,Numerical,Calibration Transactions
+calibration_categories,Numerical,Calibration Transactions
+customer_tenure_days,Numerical,Calibration Transactions
+segment,Categorical,Upstream Churn Analysis

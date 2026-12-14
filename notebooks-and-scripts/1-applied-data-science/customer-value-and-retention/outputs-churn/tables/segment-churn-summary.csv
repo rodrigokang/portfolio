@@ -1,0 +1,10 @@
+segment,customers,churned_customers,churn_rate,avg_recency,avg_frequency,avg_monetary
+Champions,273,86,0.315,113.2381,5.8938,175385.8867
+Recent High-Spend Buyers,53,0,0.0,10.9434,1.0,43572.6981
+Active Repeat Buyers,454,223,0.4912,45.0815,2.5859,4886.1746
+Long-Inactive Buyers,1767,255,0.1443,563.3786,1.0,3543.6513
+Recent Mid-Spend Buyers,928,185,0.1994,80.8761,1.0,2203.7077
+Less-Recent Mid-Spend Buyers,1395,118,0.0846,277.4229,1.0,2193.2446
+Recent Low-Spend Buyers,609,125,0.2053,87.1215,1.0,853.9364
+Inactive Low-Spend Buyers,686,37,0.0539,389.5277,1.0,795.0514
+Recent Minimal-Spend Buyers,41,21,0.5122,40.2683,1.0244,50.5193

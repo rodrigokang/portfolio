@@ -1,0 +1,10 @@
+cluster,segment,customers,observed_churn_rate,avg_churn_probability,avg_retention_probability
+1,Active Repeat Buyers,454,0.4912,0.4992,0.5008
+5,Recent Minimal-Spend Buyers,41,0.5122,0.4832,0.5168
+3,Champions,273,0.315,0.3204,0.6796
+8,Recent Low-Spend Buyers,609,0.2053,0.215,0.785
+4,Recent Mid-Spend Buyers,928,0.1994,0.1921,0.8079
+0,Long-Inactive Buyers,1767,0.1443,0.1224,0.8776
+6,Less-Recent Mid-Spend Buyers,1395,0.0846,0.0862,0.9138
+2,Inactive Low-Spend Buyers,686,0.0539,0.0731,0.9269
+7,Recent High-Spend Buyers,53,0.0,0.0609,0.9391

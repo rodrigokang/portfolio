@@ -1,0 +1,3 @@
+sample,customers,retained_customers,churned_customers,churn_rate
+Train,4344,3609,735,0.1692
+Test,1862,1547,315,0.1692

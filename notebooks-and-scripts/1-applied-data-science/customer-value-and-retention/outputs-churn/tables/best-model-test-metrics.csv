@@ -1,0 +1,9 @@
+Metric,Value
+ROC AUC,0.8641
+Average Precision,0.6966
+Accuracy,0.8878
+Balanced Accuracy,0.6999
+Precision,0.8397
+Recall,0.4159
+F1 Score,0.5563
+Brier Score,0.0884

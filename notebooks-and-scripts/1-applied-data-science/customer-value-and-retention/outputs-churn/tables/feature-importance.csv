@@ -1,0 +1,9 @@
+feature,importance,importance_share
+product_diversity,0.29046,0.29046
+total_quantity,0.25988,0.25988
+recency,0.099608,0.099608
+frequency,0.089418,0.089418
+delta_recency_latency,0.089166,0.089166
+monetary,0.08777,0.08777
+average_latency,0.05896,0.05896
+category_diversity,0.024738,0.024738

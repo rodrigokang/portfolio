@@ -1,0 +1,3 @@
+prediction_source,customers,observed_churn_rate,avg_churn_probability,predicted_churn_rate
+Held-Out Test,1862,0.1692,0.1629,0.0838
+Out-of-Fold,4344,0.1692,0.168,0.0889

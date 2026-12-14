@@ -1,0 +1,5 @@
+assumption,value
+Baseline Discount Rate,0.1
+Risk Premium Multiplier,0.05
+Minimum Discount Rate,0.01
+Winsorisation,5th to 95th percentile

@@ -1,0 +1,11 @@
+model,cv_rmse,configuration,best_params
+Random Forest,4710.287401776659,Optimised,"{'model__n_estimators': 200, 'model__min_samples_leaf': 2, 'model__max_features': 0.8, 'model__max_depth': None}"
+Random Forest,4751.880743153486,Baseline,{}
+XGBoost,5064.507863664954,Optimised,"{'model__subsample': 1.0, 'model__n_estimators': 200, 'model__max_depth': 5, 'model__learning_rate': 0.02, 'model__colsample_bytree': 0.85}"
+XGBoost,5688.94442756126,Baseline,{}
+Regression Tree,5940.215673651913,Baseline,{}
+K-Nearest Neighbors Regression,6047.916736250802,Baseline,{}
+Ridge Regression,7002.406587857711,Baseline,{}
+LASSO Regression,7005.46218102648,Baseline,{}
+Linear Regression,7242.931339907542,Baseline,{}
+Support Vector Regression,7923.289239970002,Baseline,{}

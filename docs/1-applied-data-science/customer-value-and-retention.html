@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Customer Value and Retention – Data Science Across Domains</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../1-applied-data-science/fraud-detection.html" rel="next">
+<link href="../portfolio-structure.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Customer Value and Retention</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Data Science Across Domains</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/rodrigokang/portfolio" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+    <a href="https://www.linkedin.com/in/rodrigojuankang/" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-linkedin"></i></a>
+    <a href="mailto:rodrigokang88@gmail.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../portfolio-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Portfolio Structure</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Applied Data Science</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/customer-value-and-retention.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Customer Value and Retention</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/fraud-detection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Credit Card Fraud Detection</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/6-customer-feedback-nlp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Understanding Customer Feedback through NLP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/portfolio-construction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/equity-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/skin-lesion-triage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/sediment-source-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/microstructure-detection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Writings &amp; Essays</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../2-writings-and-essays/data-science-age-of-hype.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype: Why the scientific method still matters</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../2-writings-and-essays/option-pricing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../2-writings-and-essays/conformal-geometry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#problem-definition" id="toc-problem-definition" class="nav-link active" data-scroll-target="#problem-definition"><span class="header-section-number">1.1</span> Problem Definition</a></li>
+  <li><a href="#data-and-analytical-workflow" id="toc-data-and-analytical-workflow" class="nav-link" data-scroll-target="#data-and-analytical-workflow"><span class="header-section-number">1.2</span> Data and Analytical Workflow</a>
+  <ul class="collapse">
+  <li><a href="#data-collection" id="toc-data-collection" class="nav-link" data-scroll-target="#data-collection"><span class="header-section-number">1.2.1</span> Data Collection</a></li>
+  <li><a href="#analytical-framework" id="toc-analytical-framework" class="nav-link" data-scroll-target="#analytical-framework"><span class="header-section-number">1.2.2</span> Analytical Framework</a></li>
+  </ul></li>
+  <li><a href="#customer-segmentation" id="toc-customer-segmentation" class="nav-link" data-scroll-target="#customer-segmentation"><span class="header-section-number">1.3</span> Customer Segmentation</a>
+  <ul class="collapse">
+  <li><a href="#identification-of-customer-segments" id="toc-identification-of-customer-segments" class="nav-link" data-scroll-target="#identification-of-customer-segments"><span class="header-section-number">1.3.1</span> Identification of Customer Segments</a></li>
+  <li><a href="#customer-profiles" id="toc-customer-profiles" class="nav-link" data-scroll-target="#customer-profiles"><span class="header-section-number">1.3.2</span> Customer Profiles</a></li>
+  <li><a href="#customer-prioritisation-within-segments" id="toc-customer-prioritisation-within-segments" class="nav-link" data-scroll-target="#customer-prioritisation-within-segments"><span class="header-section-number">1.3.3</span> Customer Prioritisation within Segments</a></li>
+  </ul></li>
+  <li><a href="#customer-churn-prediction" id="toc-customer-churn-prediction" class="nav-link" data-scroll-target="#customer-churn-prediction"><span class="header-section-number">1.4</span> Customer Churn Prediction</a>
+  <ul class="collapse">
+  <li><a href="#definition-of-churn-and-model-development" id="toc-definition-of-churn-and-model-development" class="nav-link" data-scroll-target="#definition-of-churn-and-model-development"><span class="header-section-number">1.4.1</span> Definition of Churn and Model Development</a></li>
+  <li><a href="#predictive-performance" id="toc-predictive-performance" class="nav-link" data-scroll-target="#predictive-performance"><span class="header-section-number">1.4.2</span> Predictive Performance</a></li>
+  <li><a href="#contribution-of-customer-behavioural-features" id="toc-contribution-of-customer-behavioural-features" class="nav-link" data-scroll-target="#contribution-of-customer-behavioural-features"><span class="header-section-number">1.4.3</span> Contribution of Customer Behavioural Features</a></li>
+  <li><a href="#retention-campaign-prioritisation" id="toc-retention-campaign-prioritisation" class="nav-link" data-scroll-target="#retention-campaign-prioritisation"><span class="header-section-number">1.4.4</span> Retention Campaign Prioritisation</a></li>
+  </ul></li>
+  <li><a href="#customer-lifetime-value-estimation" id="toc-customer-lifetime-value-estimation" class="nav-link" data-scroll-target="#customer-lifetime-value-estimation"><span class="header-section-number">1.5</span> Customer Lifetime Value Estimation</a>
+  <ul class="collapse">
+  <li><a href="#historical-profitability" id="toc-historical-profitability" class="nav-link" data-scroll-target="#historical-profitability"><span class="header-section-number">1.5.1</span> Historical Profitability</a></li>
+  <li><a href="#risk-adjusted-valuation" id="toc-risk-adjusted-valuation" class="nav-link" data-scroll-target="#risk-adjusted-valuation"><span class="header-section-number">1.5.2</span> Risk-Adjusted Valuation</a></li>
+  <li><a href="#segment-specific-discount-rates" id="toc-segment-specific-discount-rates" class="nav-link" data-scroll-target="#segment-specific-discount-rates"><span class="header-section-number">1.5.3</span> Segment-Specific Discount Rates</a></li>
+  <li><a href="#customer-and-segment-valuation" id="toc-customer-and-segment-valuation" class="nav-link" data-scroll-target="#customer-and-segment-valuation"><span class="header-section-number">1.5.4</span> Customer and Segment Valuation</a></li>
+  <li><a href="#regression-based-approximation" id="toc-regression-based-approximation" class="nav-link" data-scroll-target="#regression-based-approximation"><span class="header-section-number">1.5.5</span> Regression-Based Approximation</a></li>
+  </ul></li>
+  <li><a href="#commercial-implications-and-implementation" id="toc-commercial-implications-and-implementation" class="nav-link" data-scroll-target="#commercial-implications-and-implementation"><span class="header-section-number">1.6</span> Commercial Implications and Implementation</a>
+  <ul class="collapse">
+  <li><a href="#customer-review-and-retention-planning" id="toc-customer-review-and-retention-planning" class="nav-link" data-scroll-target="#customer-review-and-retention-planning"><span class="header-section-number">1.6.1</span> Customer Review and Retention Planning</a></li>
+  <li><a href="#analytical-persistence-and-interactive-dashboard" id="toc-analytical-persistence-and-interactive-dashboard" class="nav-link" data-scroll-target="#analytical-persistence-and-interactive-dashboard"><span class="header-section-number">1.6.2</span> Analytical Persistence and Interactive Dashboard</a></li>
+  </ul></li>
+  <li><a href="#conclusion-and-limitations" id="toc-conclusion-and-limitations" class="nav-link" data-scroll-target="#conclusion-and-limitations"><span class="header-section-number">1.7</span> Conclusion and Limitations</a></li>
+  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">1.8</span> Implementation Resources</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Customer Value and Retention</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Customer Value and Retention</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Understanding customer value requires more than identifying who spends the most or who is most likely to stop purchasing. Effective customer management also requires an assessment of how purchasing behaviour, retention risk and profitability relate to one another.</p>
+<p>Using transactional data from AdventureWorks, this project combines customer segmentation, supervised learning and economic valuation to support retention planning and customer prioritisation. The analytical results are stored in PostgreSQL and made available through an interactive Streamlit dashboard.</p>
+<section id="problem-definition" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="problem-definition"><span class="header-section-number">1.1</span> Problem Definition</h2>
+<p>In a non-contractual retail business, customers can stop purchasing without formally ending their relationship with the company. Some return after extended periods of inactivity, while others purchase frequently but contribute relatively little to profitability. This makes it difficult to determine which customers warrant commercial attention using transaction history alone.</p>
+<p>Database marketing provides a framework for combining behavioural and economic information to inform customer management decisions <span class="citation" data-cites="robert2008database"><a href="../references.html#ref-robert2008database" role="doc-biblioref">[1]</a></span>. From a business perspective, three questions are particularly relevant:</p>
+<ul>
+<li>How can customers with different purchasing behaviours be identified and managed more effectively?</li>
+<li>Which existing customers are most likely to become inactive, and how accurately can they be prioritised for retention review?</li>
+<li>Which customer relationships contribute the greatest economic value once profitability and retention risk are considered?</li>
+</ul>
+<p>The objective is to provide a quantitative basis for these decisions, rather than to establish which retention interventions will be effective or to forecast realised future customer profits.</p>
+</section>
+<section id="data-and-analytical-workflow" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="data-and-analytical-workflow"><span class="header-section-number">1.2</span> Data and Analytical Workflow</h2>
+<section id="data-collection" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="data-collection"><span class="header-section-number">1.2.1</span> Data Collection</h3>
+<p>The analysis uses the AdventureWorks sample database, restored in PostgreSQL. SQL queries combine customer records, sales orders, order details, products, product categories and sales territories. Product standard costs are incorporated for the economic valuation.</p>
+<p>The transaction history covers 30 May 2022 to 29 June 2025 and includes the observations summarised in <a href="#tbl-transaction-overview" class="quarto-xref">Table&nbsp;<span>1.1</span></a>. Although the database contains registered store customers, the extracted sales history used in this project contains purchasing individual customers only.</p>
+<div id="tbl-transaction-overview" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-transaction-overview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.1: Overview of the extracted transaction history. Monetary amounts throughout the analysis are expressed in the monetary units of the source database.
+</figcaption>
+<div aria-describedby="tbl-transaction-overview-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Indicator</th>
+<th style="text-align: center;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Order lines</td>
+<td style="text-align: center;">121,317</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Customers</td>
+<td style="text-align: center;">19,119</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Orders</td>
+<td style="text-align: center;">31,465</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Products</td>
+<td style="text-align: center;">266</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Sales territories</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Total revenue</td>
+<td style="text-align: center;">109,846,381.40</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="analytical-framework" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="analytical-framework"><span class="header-section-number">1.2.2</span> Analytical Framework</h3>
+<p>The project addresses the three business questions through complementary analytical stages: Recency, Frequency and Monetary (RFM) segmentation, customer churn prediction and Customer Lifetime Value (CLV) estimation. The segmentation provides a descriptive understanding of purchasing behaviour, the classifier estimates future inactivity risk, and the valuation combines these risk estimates with historical profitability.</p>
+<p>The stages use two distinct historical reference dates, as summarised in <a href="#tbl-analysis-snapshots" class="quarto-xref">Table&nbsp;<span>1.2</span></a>.</p>
+<div id="tbl-analysis-snapshots" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-analysis-snapshots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.2: Customer populations and historical reference dates.
+</figcaption>
+<div aria-describedby="tbl-analysis-snapshots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Analysis</th>
+<th style="text-align: center;">Reference date</th>
+<th style="text-align: center;">Customers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Descriptive RFM segmentation</td>
+<td style="text-align: center;">30 June 2025</td>
+<td style="text-align: center;">19,119</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Churn prediction</td>
+<td style="text-align: center;">30 June 2024</td>
+<td style="text-align: center;">6,206</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">CLV estimation</td>
+<td style="text-align: center;">30 June 2024</td>
+<td style="text-align: center;">6,206</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The descriptive segmentation uses the complete available history. For churn and CLV, customer features and profitability are instead constructed from transactions preceding 30 June 2024. Purchasing behaviour over the following year is used to establish the churn outcome.</p>
+<p>This distinction allows the customer base to be examined using the full historical record while preserving the chronology required for retrospective prediction. The two snapshots are not combined into a single customer ranking.</p>
+</section>
+</section>
+<section id="customer-segmentation" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="customer-segmentation"><span class="header-section-number">1.3</span> Customer Segmentation</h2>
+<section id="identification-of-customer-segments" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="identification-of-customer-segments"><span class="header-section-number">1.3.1</span> Identification of Customer Segments</h3>
+<p>Customers are represented by the time elapsed since their most recent purchase (Recency), the number of distinct orders (Frequency) and cumulative expenditure (Monetary). These variables describe different dimensions of purchasing behaviour, allowing customers with similar spending levels but different degrees of engagement to be distinguished.</p>
+<p>The RFM variables are transformed using Box–Cox transformations and standardised before K-Means clustering. This reduces the influence of skewed distributions and prevents differences in measurement scale from dominating the distance-based model. Segment profiles are subsequently interpreted using the original RFM variables.</p>
+<p>The number of clusters is selected using inertia, the Silhouette Score, the Calinski–Harabasz Index and the Davies–Bouldin Index, together with an examination of the resulting purchasing profiles. As shown in <a href="#fig-cluster-selection" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>, the nine-cluster solution provides the highest Silhouette Score and the lowest Davies–Bouldin Index among the evaluated candidates, with values of 0.4655 and 0.7046, respectively. The Calinski–Harabasz Index continues to increase at ten clusters, indicating that the diagnostics do not all favour the same solution.</p>
+<div id="fig-cluster-selection" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cluster-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-rfm/figures/cluster-selection-metrics.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cluster-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: Clustering diagnostics for candidate segmentations with two to ten clusters.
+</figcaption>
+</figure>
+</div>
+<p>The eight- and nine-cluster solutions are examined in greater detail. The additional cluster separates customers with relatively low expenditure into groups with different levels of recent purchasing activity and frequency. This distinction is useful for identifying customers who may warrant different engagement strategies, supporting the selection of nine clusters.</p>
+</section>
+<section id="customer-profiles" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="customer-profiles"><span class="header-section-number">1.3.2</span> Customer Profiles</h3>
+<p><a href="#tbl-rfm-segment-profiles" class="quarto-xref">Table&nbsp;<span>1.3</span></a> summarises the resulting segments using mean recency, frequency and expenditure.</p>
+<div id="tbl-rfm-segment-profiles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rfm-segment-profiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.3: Purchasing profiles of the nine segments as at 30 June 2025. Segment names describe historical behaviour rather than verified profitability or permanent customer loss.
+</figcaption>
+<div aria-describedby="tbl-rfm-segment-profiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Segment</th>
+<th style="text-align: center;">Customers</th>
+<th style="text-align: center;">Recency (days)</th>
+<th style="text-align: center;">Frequency</th>
+<th style="text-align: center;">Monetary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Champions</td>
+<td style="text-align: center;">2,767</td>
+<td style="text-align: center;">87.12</td>
+<td style="text-align: center;">3.05</td>
+<td style="text-align: center;">28,042.23</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">High Value but Cooling</td>
+<td style="text-align: center;">2,832</td>
+<td style="text-align: center;">263.95</td>
+<td style="text-align: center;">2.27</td>
+<td style="text-align: center;">8,903.23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Frequent Low-Spend Customers</td>
+<td style="text-align: center;">791</td>
+<td style="text-align: center;">35.70</td>
+<td style="text-align: center;">3.20</td>
+<td style="text-align: center;">169.96</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Recent Low-Value Customers</td>
+<td style="text-align: center;">1,724</td>
+<td style="text-align: center;">87.29</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1,397.58</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Active Minimal Buyers</td>
+<td style="text-align: center;">2,463</td>
+<td style="text-align: center;">63.88</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">48.78</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Declining Frequent Buyers</td>
+<td style="text-align: center;">1,075</td>
+<td style="text-align: center;">169.31</td>
+<td style="text-align: center;">2.23</td>
+<td style="text-align: center;">115.39</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Inactive Low-Value Customers</td>
+<td style="text-align: center;">2,046</td>
+<td style="text-align: center;">274.70</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1,352.75</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Inactive Minimal Buyers</td>
+<td style="text-align: center;">4,987</td>
+<td style="text-align: center;">244.87</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">49.33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Lost Customers</td>
+<td style="text-align: center;">434</td>
+<td style="text-align: center;">845.57</td>
+<td style="text-align: center;">1.01</td>
+<td style="text-align: center;">2,852.05</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The Champions segment combines comparatively recent purchasing activity with repeated orders and high expenditure. High Value but Cooling customers have also spent substantial amounts historically, but their purchasing activity is less recent. The latter group therefore represents a potential opportunity for retention review, although the segmentation alone cannot establish individual churn probabilities.</p>
+<p>A different distinction emerges between Frequent Low-Spend Customers and Declining Frequent Buyers. Their expenditure is relatively modest, but their purchase frequency differentiates them from single-order customers. These groups may warrant different engagement strategies despite their comparatively low historical revenue.</p>
+</section>
+<section id="customer-prioritisation-within-segments" class="level3" data-number="1.3.3">
+<h3 data-number="1.3.3" class="anchored" data-anchor-id="customer-prioritisation-within-segments"><span class="header-section-number">1.3.3</span> Customer Prioritisation within Segments</h3>
+<p>Cluster membership provides useful commercial context but does not distinguish customers within the same group. To address this, the analysis constructs a variance-weighted RFM score, allowing the contribution of each behavioural variable to reflect the dispersion observed within the corresponding cluster.</p>
+<p>For cluster <span class="math inline">\(k\)</span>, the weight associated with RFM component <span class="math inline">\(j\)</span> is defined as</p>
+<p><span id="eq-rfm-weights"><span class="math display">\[
+\omega_{k,j}=\frac{\mathrm{Var}_k(z_j)}{\displaystyle\sum_{\ell\in\{R,F,M\}}\mathrm{Var}_k(z_\ell)},
+\tag{1.1}\]</span></span></p>
+<p>where <span class="math inline">\(z_j\)</span> denotes the transformed and standardised RFM variable. The score for customer <span class="math inline">\(i\)</span> belonging to cluster <span class="math inline">\(k\)</span> is then</p>
+<p><span id="eq-rfm-weighted-score"><span class="math display">\[
+s_i=-\omega_{k,R}z_{i,R}+\omega_{k,F}z_{i,F}+\omega_{k,M}z_{i,M}.
+\tag{1.2}\]</span></span></p>
+<p>Recency contributes negatively because more recent purchases correspond to smaller recency values. The scores are subsequently rescaled to the interval <span class="math inline">\([0,1]\)</span> using min–max normalisation over the customer population.</p>
+<div id="fig-rfm-component-weights" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rfm-component-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-rfm/figures/segment-rfm-component-weights.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rfm-component-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: Relative contributions of recency, frequency and monetary expenditure to the RFM score within each segment.
+</figcaption>
+</figure>
+</div>
+<p>As illustrated in <a href="#fig-rfm-component-weights" class="quarto-xref">Figure&nbsp;<span>1.2</span></a>, recency receives the largest weight in most segments, whereas monetary expenditure receives the largest weight among Champions. Frequency receives zero weight in groups where customers have all placed the same number of orders.</p>
+<p>The weights measure relative behavioural dispersion rather than economic importance. Since different segments use different weights, the score is intended primarily for ranking customers within their respective segments, not for comparing profitability across the entire customer base.</p>
+</section>
+</section>
+<section id="customer-churn-prediction" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="customer-churn-prediction"><span class="header-section-number">1.4</span> Customer Churn Prediction</h2>
+<section id="definition-of-churn-and-model-development" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="definition-of-churn-and-model-development"><span class="header-section-number">1.4.1</span> Definition of Churn and Model Development</h3>
+<p>Customer churn is not directly observed in AdventureWorks. The analysis therefore defines it operationally as the absence of purchases during a one-year validation window among customers with at least one purchase in the preceding calibration period.</p>
+<div id="tbl-churn-windows" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-churn-windows-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.4: Temporal boundaries for feature construction and subsequent observation of purchasing behaviour. The validation customer count includes new customers who are not part of the modelling cohort.
+</figcaption>
+<div aria-describedby="tbl-churn-windows-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Period</th>
+<th style="text-align: center;">Start date</th>
+<th style="text-align: center;">End date</th>
+<th style="text-align: center;">Purchasing customers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Calibration</td>
+<td style="text-align: center;">30 May 2022</td>
+<td style="text-align: center;">29 June 2024</td>
+<td style="text-align: center;">6,206</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Validation</td>
+<td style="text-align: center;">30 June 2024</td>
+<td style="text-align: center;">29 June 2025</td>
+<td style="text-align: center;">18,069</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Of the 6,206 calibration customers, 1,050 (16.92%) make no purchases during validation. Customers first appearing during validation are excluded from the modelling population because their historical purchasing behaviour was unavailable at the reference date.</p>
+<p>In addition to RFM, the classifier considers purchase latency, the difference between recency and latency, purchasing quantity, product diversity and category diversity. For single-order customers, recency is used as a proxy for the unobservable purchase interval. RFM segmentation is also refitted on calibration-period data for descriptive analysis and customer review; neither cluster assignments nor the weighted RFM score are included as classification predictors.</p>
+<p>A separate behavioural screening rule identifies repeat customers whose recency exceeds their historical purchase latency and whose RFM score falls below their segment average. This rule provides additional context for customer review but does not determine the churn target.</p>
+<p>The modelling cohort is divided into stratified training and test sets of 4,344 and 1,862 customers, respectively. Logistic Regression, Random Forest and XGBoost are compared using five-fold stratified cross-validation on the training set. Each model is evaluated with the original class distribution, random undersampling and SMOTE, with resampling performed within the training folds.</p>
+<p>Average Precision is used as the primary selection criterion because the objective is to identify and prioritise a relatively small population of customers at risk. <a href="#tbl-churn-model-comparison" class="quarto-xref">Table&nbsp;<span>1.5</span></a> reports the mean cross-validation performance of the candidate configurations.</p>
+<div id="tbl-churn-model-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-churn-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.5: Classification benchmark using training-set cross-validation.
+</figcaption>
+<div aria-describedby="tbl-churn-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Model</th>
+<th style="text-align: center;">Sampling</th>
+<th style="text-align: center;">ROC AUC</th>
+<th style="text-align: center;">Average Precision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">XGBoost</td>
+<td style="text-align: center;">Original</td>
+<td style="text-align: center;">0.8466</td>
+<td style="text-align: center;">0.6476</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Random Forest</td>
+<td style="text-align: center;">Original</td>
+<td style="text-align: center;">0.8427</td>
+<td style="text-align: center;">0.6393</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">XGBoost</td>
+<td style="text-align: center;">SMOTE</td>
+<td style="text-align: center;">0.8454</td>
+<td style="text-align: center;">0.6296</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Random Forest</td>
+<td style="text-align: center;">SMOTE</td>
+<td style="text-align: center;">0.8421</td>
+<td style="text-align: center;">0.6287</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Random Forest</td>
+<td style="text-align: center;">Undersampling</td>
+<td style="text-align: center;">0.8355</td>
+<td style="text-align: center;">0.6214</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">XGBoost</td>
+<td style="text-align: center;">Undersampling</td>
+<td style="text-align: center;">0.8377</td>
+<td style="text-align: center;">0.6155</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Logistic Regression</td>
+<td style="text-align: center;">SMOTE</td>
+<td style="text-align: center;">0.6911</td>
+<td style="text-align: center;">0.3984</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Logistic Regression</td>
+<td style="text-align: center;">Original</td>
+<td style="text-align: center;">0.6471</td>
+<td style="text-align: center;">0.3966</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Logistic Regression</td>
+<td style="text-align: center;">Undersampling</td>
+<td style="text-align: center;">0.6973</td>
+<td style="text-align: center;">0.3941</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>XGBoost with the original class distribution achieves the highest Average Precision. Neither resampling strategy improves the ranking performance of the selected configuration. The model is subsequently calibrated using sigmoid calibration based on training-set cross-validation so that its probability estimates can be used in the economic valuation.</p>
+</section>
+<section id="predictive-performance" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="predictive-performance"><span class="header-section-number">1.4.2</span> Predictive Performance</h3>
+<p>The calibrated classifier is evaluated on the reserved test set, which contains 315 customers who become inactive during validation.</p>
+<div id="tbl-churn-test-metrics" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-churn-test-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.6: Performance of the calibrated XGBoost classifier on the held-out test set. Precision and Recall use a reference probability threshold of 0.5.
+</figcaption>
+<div aria-describedby="tbl-churn-test-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Metric</th>
+<th style="text-align: center;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">ROC AUC</td>
+<td style="text-align: center;">0.8641</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Average Precision</td>
+<td style="text-align: center;">0.6966</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Precision</td>
+<td style="text-align: center;">0.8397</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Recall</td>
+<td style="text-align: center;">0.4159</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Brier Score</td>
+<td style="text-align: center;">0.0884</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-churn-discrimination" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-churn-discrimination-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-churn/figures/roc-and-precision-recall-curves.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-churn-discrimination-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: ROC and Precision–Recall curves for the calibrated XGBoost classifier on the held-out test set.
+</figcaption>
+</figure>
+</div>
+<p>The ROC AUC of 0.8641 and Average Precision of 0.6966 indicate that the model can distinguish customers who subsequently become inactive within the historical cohort. At the reference threshold of 0.5, approximately 84% of customers classified as churners become inactive, although the model identifies only about 42% of all observed churners. This trade-off makes the choice of threshold dependent on the commercial objectives and resources available.</p>
+<p>Probability quality is also relevant because the estimates enter the CLV calculation directly. The Brier Score of 0.0884 is lower than the constant-probability baseline of 0.1406, representing a reduction of approximately 37% in mean squared probability error. This comparison supports the usefulness of the probability estimates, although it does not establish perfect calibration or generalisation to new periods.</p>
+<div id="fig-churn-calibration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-churn-calibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-churn/figures/probability-calibration.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-churn-calibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.4: Observed churn frequencies and estimated probabilities for the held-out test set.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="contribution-of-customer-behavioural-features" class="level3" data-number="1.4.3">
+<h3 data-number="1.4.3" class="anchored" data-anchor-id="contribution-of-customer-behavioural-features"><span class="header-section-number">1.4.3</span> Contribution of Customer Behavioural Features</h3>
+<p>An ablation study assesses whether additional behavioural information provides predictive value beyond the three basic RFM variables. The same classifier, sampling strategy and training cross-validation procedure are retained across the feature subsets.</p>
+<div id="tbl-churn-ablation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-churn-ablation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.7: Training-set cross-validation results for alternative behavioural feature sets.
+</figcaption>
+<div aria-describedby="tbl-churn-ablation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Feature set</th>
+<th style="text-align: center;">Features</th>
+<th style="text-align: center;">ROC AUC</th>
+<th style="text-align: center;">Average Precision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">RFM</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0.8427</td>
+<td style="text-align: center;">0.6496</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Full model</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">0.8466</td>
+<td style="text-align: center;">0.6476</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">No recency-related features</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0.7955</td>
+<td style="text-align: center;">0.5628</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Frequency and monetary</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0.7959</td>
+<td style="text-align: center;">0.5373</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Recency only</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.7626</td>
+<td style="text-align: center;">0.4853</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The three RFM variables alone achieve marginally higher Average Precision than the full model, while the latter obtains slightly higher ROC AUC. Removing recency and its related variables reduces performance, indicating that the timing of purchases provides relevant information for identifying future inactivity.</p>
+<p>The small difference between the RFM and full-model configurations does not establish a meaningful advantage for either feature set. Although the full model is retained for the remainder of this implementation, a simpler RFM-based specification would be a credible candidate for further temporal validation and operational deployment.</p>
+</section>
+<section id="retention-campaign-prioritisation" class="level3" data-number="1.4.4">
+<h3 data-number="1.4.4" class="anchored" data-anchor-id="retention-campaign-prioritisation"><span class="header-section-number">1.4.4</span> Retention Campaign Prioritisation</h3>
+<p>In practice, a business may have sufficient resources to review only a fraction of its customer base. Ranking customers by estimated churn probability can therefore be more useful than applying a fixed classification threshold.</p>
+<p><a href="#fig-churn-gains" class="quarto-xref">Figure&nbsp;<span>1.5</span></a> shows how observed churners are concentrated among customers ranked by their estimated probabilities on the test set.</p>
+<div id="fig-churn-gains" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-churn-gains-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-churn/figures/cumulative-gains-curve.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-churn-gains-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.5: Cumulative proportion of observed churners captured as customers are progressively selected in descending order of estimated churn probability.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-churn-campaign" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-churn-campaign-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.8: Retention screening scenarios based on the held-out test set. Population shares are approximate because customers are allocated to discrete groups.
+</figcaption>
+<div aria-describedby="tbl-churn-campaign-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Customers reviewed</th>
+<th style="text-align: center;">Customers</th>
+<th style="text-align: center;">Churners identified</th>
+<th style="text-align: center;">Churn captured</th>
+<th style="text-align: center;">Cumulative lift</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Top 10%</td>
+<td style="text-align: center;">187</td>
+<td style="text-align: center;">148</td>
+<td style="text-align: center;">46.98%</td>
+<td style="text-align: center;">4.68</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Top 20%</td>
+<td style="text-align: center;">373</td>
+<td style="text-align: center;">204</td>
+<td style="text-align: center;">64.76%</td>
+<td style="text-align: center;">3.23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Top 30%</td>
+<td style="text-align: center;">559</td>
+<td style="text-align: center;">237</td>
+<td style="text-align: center;">75.24%</td>
+<td style="text-align: center;">2.51</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Reviewing approximately 10% of customers would identify nearly 47% of all observed churners in this test population, with a concentration of churners approximately 4.68 times that expected under random selection. Expanding the review to 30% would capture approximately 75% of observed churners.</p>
+<p>These results demonstrate the potential usefulness of the classifier for allocating limited review resources. They do not establish that the identified customers can be retained through an intervention, or that contacting them would generate an economic benefit.</p>
+</section>
+</section>
+<section id="customer-lifetime-value-estimation" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="customer-lifetime-value-estimation"><span class="header-section-number">1.5</span> Customer Lifetime Value Estimation</h2>
+<section id="historical-profitability" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="historical-profitability"><span class="header-section-number">1.5.1</span> Historical Profitability</h3>
+<p>Churn probability alone is insufficient for deciding which customers warrant retention expenditure. A customer at high risk of becoming inactive may contribute little to profitability, while a less exposed customer may represent a substantial economic relationship.</p>
+<p>Historical customer profit is approximated by subtracting product standard costs from revenue after line-level discounts. The resulting amount is annualised over the common calibration period of 762 days (approximately 2.086 years). This is a gross product profitability proxy rather than net profit, since acquisition, fulfilment, service and other operating costs are not explicitly included. The common observation period also means that recently acquired customers have less time to accumulate profit than longer-standing customers.</p>
+<p>Among the 6,206 customers, 5,870 (94.59%) generate positive estimated historical profit, while 336 generate losses. Total historical profit amounts to 3.14 million monetary units, corresponding to approximately 1.50 million per year under the annualisation convention.</p>
+<div id="fig-segment-annual-profit" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-segment-annual-profit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-clv/figures/segment-annual-profit.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-segment-annual-profit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.6: Annualised historical profit aggregated by calibration-period customer segment.
+</figcaption>
+</figure>
+</div>
+<p>A particularly relevant finding emerges from <a href="#fig-segment-annual-profit" class="quarto-xref">Figure&nbsp;<span>1.6</span></a>. The calibration-period Champions segment generates approximately 47.88 million in historical revenue, yet its estimated annualised profit is negative. Recent High-Spend Buyers also exhibit negative aggregate profitability. Conversely, Long-Inactive Buyers provide the largest positive annualised contribution.</p>
+<p>This illustrates why high expenditure should not be treated as equivalent to economic value. The result warrants further investigation of product margins and the representativeness of standard costs before any commercial action is taken. The segment labels in this section refer to the segmentation independently estimated at the 2024 reference date, not the full-history profiles in <a href="#tbl-rfm-segment-profiles" class="quarto-xref">Table&nbsp;<span>1.3</span></a>.</p>
+</section>
+<section id="risk-adjusted-valuation" class="level3" data-number="1.5.2">
+<h3 data-number="1.5.2" class="anchored" data-anchor-id="risk-adjusted-valuation"><span class="header-section-number">1.5.2</span> Risk-Adjusted Valuation</h3>
+<p>The valuation combines annualised historical profit, individual churn probabilities and segment-specific discount rates. Let <span class="math inline">\(\bar{P}_i\)</span> denote the annualised profit of customer <span class="math inline">\(i\)</span>, <span class="math inline">\(\hat{p}_i\)</span> the calibrated probability of one-year purchasing inactivity and <span class="math inline">\(d_k\)</span> the annual discount rate assigned to segment <span class="math inline">\(k\)</span>.</p>
+<p>Assuming constant annual profitability and retention probabilities, with churn treated as an absorbing state, the expected discounted value of future customer profits is expressed as</p>
+<p><span id="eq-risk-adjusted-clv"><span class="math display">\[
+\mathrm{CLV}_i=\sum_{t=1}^{\infty}\frac{\bar{P}_i(1-\hat{p}_i)^t}{(1+d_k)^t}=\frac{\bar{P}_i(1-\hat{p}_i)}{d_k+\hat{p}_i}.
+\tag{1.3}\]</span></span></p>
+<p>Individual probabilities are obtained from out-of-fold predictions for training customers and held-out predictions for test customers. This avoids using directly fitted classification predictions for the valuation of the same observations, although model selection was performed on the training population.</p>
+<p>The formulation allows customers within the same segment to have different retention risk estimates. For profitable customers, higher churn risk reduces the expected value of future profits; for unprofitable customers, it reduces the expected magnitude of future losses. Negative valuations are retained rather than truncated.</p>
+</section>
+<section id="segment-specific-discount-rates" class="level3" data-number="1.5.3">
+<h3 data-number="1.5.3" class="anchored" data-anchor-id="segment-specific-discount-rates"><span class="header-section-number">1.5.3</span> Segment-Specific Discount Rates</h3>
+<p>To explore how differences in profitability fluctuations may affect valuation, a heuristic discount rate inspired by the market beta concept is constructed for each segment. Monthly changes in segment profit are normalised by mean absolute monthly profit, and the same transformation is applied to aggregate customer profit. This avoids dividing by previous monthly profits that may be close to zero or negative. Incomplete boundary months are excluded, and normalised changes are winsorised at the 5th and 95th percentiles.</p>
+<p>Denoting the resulting monthly changes by <span class="math inline">\(g_k\)</span> for segment <span class="math inline">\(k\)</span> and <span class="math inline">\(g_A\)</span> for the aggregate customer base, the sensitivity and associated discount rate are defined as</p>
+<p><span id="eq-clv-discount-rate"><span class="math display">\[
+\beta_k=\frac{\mathrm{Cov}(g_k,g_A)}{\mathrm{Var}(g_A)},\qquad d_k=\max(d_{\min},d_0+\pi\beta_k).
+\tag{1.4}\]</span></span></p>
+<p>The baseline annual rate <span class="math inline">\(d_0\)</span> is set to 10%, the risk premium multiplier <span class="math inline">\(\pi\)</span> to 5%, and the minimum rate <span class="math inline">\(d_{\min}\)</span> to 1%. These are modelling assumptions, not parameters estimated from financing costs or financial market returns.</p>
+<p>The resulting rates range from 8.95% for Active Repeat Buyers to 26.38% for Recent Minimal-Spend Buyers. Their interpretation requires particular care for segments with sparse historical activity. Recent High-Spend Buyers, for example, has non-zero profit in only one complete calendar month, and winsorisation produces a zero beta for that group. Its 10% discount rate should therefore be understood as the baseline scenario, not evidence of an absence of systematic risk.</p>
+<p>Moreover, segments established at the calibration reference date are applied retrospectively to earlier transactions. The estimated sensitivities can reflect customer acquisition and purchasing patterns as well as profitability fluctuations. The rates are consequently exploratory valuation inputs rather than independently validated estimates of the cost of capital.</p>
+</section>
+<section id="customer-and-segment-valuation" class="level3" data-number="1.5.4">
+<h3 data-number="1.5.4" class="anchored" data-anchor-id="customer-and-segment-valuation"><span class="header-section-number">1.5.4</span> Customer and Segment Valuation</h3>
+<p>Under these assumptions, total constructed CLV amounts to 6.43 million monetary units, with a mean of 1,035.81 and a median of 1,620.73 per customer. The distribution is negatively skewed, reflecting the considerable economic impact of a relatively small number of historically unprofitable customers.</p>
+<div id="tbl-clv-segment-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clv-segment-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.9: Segment-level profitability, mean individual churn probability and constructed CLV as at 30 June 2024. Monetary amounts are rounded independently.
+</figcaption>
+<div aria-describedby="tbl-clv-segment-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Segment</th>
+<th style="text-align: center;">Customers</th>
+<th style="text-align: center;">Mean churn probability</th>
+<th style="text-align: center;">Annualised profit</th>
+<th style="text-align: center;">Constructed CLV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Long-Inactive Buyers</td>
+<td style="text-align: center;">1,767</td>
+<td style="text-align: center;">12.24%</td>
+<td style="text-align: center;">1,203,139</td>
+<td style="text-align: center;">4,866,029</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Less-Recent Mid-Spend Buyers</td>
+<td style="text-align: center;">1,395</td>
+<td style="text-align: center;">8.62%</td>
+<td style="text-align: center;">508,635</td>
+<td style="text-align: center;">2,470,369</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Recent Mid-Spend Buyers</td>
+<td style="text-align: center;">928</td>
+<td style="text-align: center;">19.21%</td>
+<td style="text-align: center;">333,834</td>
+<td style="text-align: center;">1,247,585</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Active Repeat Buyers</td>
+<td style="text-align: center;">454</td>
+<td style="text-align: center;">49.92%</td>
+<td style="text-align: center;">273,977</td>
+<td style="text-align: center;">527,099</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Inactive Low-Spend Buyers</td>
+<td style="text-align: center;">686</td>
+<td style="text-align: center;">7.31%</td>
+<td style="text-align: center;">85,260</td>
+<td style="text-align: center;">457,839</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Recent Low-Spend Buyers</td>
+<td style="text-align: center;">609</td>
+<td style="text-align: center;">21.50%</td>
+<td style="text-align: center;">82,178</td>
+<td style="text-align: center;">376,393</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Recent Minimal-Spend Buyers</td>
+<td style="text-align: center;">41</td>
+<td style="text-align: center;">48.32%</td>
+<td style="text-align: center;">468</td>
+<td style="text-align: center;">357</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Recent High-Spend Buyers</td>
+<td style="text-align: center;">53</td>
+<td style="text-align: center;">6.09%</td>
+<td style="text-align: center;">-236,445</td>
+<td style="text-align: center;">-1,364,481</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Champions</td>
+<td style="text-align: center;">273</td>
+<td style="text-align: center;">32.04%</td>
+<td style="text-align: center;">-747,614</td>
+<td style="text-align: center;">-2,152,928</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>Total</strong></td>
+<td style="text-align: center;"><strong>6,206</strong></td>
+<td style="text-align: center;"><strong>16.64%</strong></td>
+<td style="text-align: center;"><strong>1,503,432</strong></td>
+<td style="text-align: center;"><strong>6,428,260</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-clv-segment-distribution" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-clv-segment-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/outputs-clv/figures/clv-distribution-by-segment.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clv-segment-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.7: Distribution of constructed customer lifetime value within each calibration-period segment.
+</figcaption>
+</figure>
+</div>
+<p>The Active Repeat Buyers segment provides a useful example of the interaction between economic value and retention risk. Its positive aggregate valuation is accompanied by an average churn probability of approximately 50%, making individual customers within this group potential candidates for retention review. In contrast, the negative aggregate valuation of the Champions segment suggests that retention decisions should also account for underlying product margins rather than simply targeting high-spending customers.</p>
+<p>These valuations are conditional on the assumptions in <a href="#eq-risk-adjusted-clv" class="quarto-xref">Equation&nbsp;<span>1.3</span></a> and <a href="#eq-clv-discount-rate" class="quarto-xref">Equation&nbsp;<span>1.4</span></a>. They are not observed future profits, and the segment totals should not be interpreted as amounts that a retention programme can recover.</p>
+</section>
+<section id="regression-based-approximation" class="level3" data-number="1.5.5">
+<h3 data-number="1.5.5" class="anchored" data-anchor-id="regression-based-approximation"><span class="header-section-number">1.5.5</span> Regression-Based Approximation</h3>
+<p>As a complementary experiment, eight supervised regression models are evaluated to determine whether historical customer characteristics can approximate the constructed valuation. The comparison uses five-fold cross-validation on the training population, followed by hyperparameter optimisation of Random Forest and XGBoost, the two best-performing initial candidates.</p>
+<p>The optimised Random Forest is selected, obtaining the held-out results in <a href="#tbl-clv-regression-performance" class="quarto-xref">Table&nbsp;<span>1.10</span></a>.</p>
+<div id="tbl-clv-regression-performance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clv-regression-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.10: Regression performance against constructed CLV for the 1,862 test customers.
+</figcaption>
+<div aria-describedby="tbl-clv-regression-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Metric</th>
+<th style="text-align: center;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">RMSE</td>
+<td style="text-align: center;">4,526.30</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">MAE</td>
+<td style="text-align: center;">618.58</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(R^2\)</span></td>
+<td style="text-align: center;">0.3984</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Median residual</td>
+<td style="text-align: center;">4.22</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The central 50% of residuals range from -32.24 to 31.22, but extreme approximation errors produce a much larger RMSE than MAE. In particular, the model struggles to reproduce extreme positive and negative valuations, precisely where substantial economic contributions may be concentrated.</p>
+<p>Since the analytical valuation is directly available, these results do not justify replacing it with a regression model. The constructed CLV is therefore retained as the primary economic indicator. The regression experiment documents the limitations of a supervised approximation; it does not validate the economic framework against realised future profit.</p>
+</section>
+</section>
+<section id="commercial-implications-and-implementation" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="commercial-implications-and-implementation"><span class="header-section-number">1.6</span> Commercial Implications and Implementation</h2>
+<section id="customer-review-and-retention-planning" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="customer-review-and-retention-planning"><span class="header-section-number">1.6.1</span> Customer Review and Retention Planning</h3>
+<p>The analyses provide complementary information for commercial decision-making. Segmentation describes the purchasing profile of each customer, churn probabilities provide a ranking of estimated inactivity risk, and CLV introduces an explicit economic perspective.</p>
+<div id="tbl-commercial-applications" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-commercial-applications-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.11: Potential commercial applications of the analytical results.
+</figcaption>
+<div aria-describedby="tbl-commercial-applications-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Commercial objective</th>
+<th style="text-align: center;">Analytical information</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Understand purchasing behaviour</td>
+<td style="text-align: center;">RFM segment profiles</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Prioritise customers within segments</td>
+<td style="text-align: center;">Variance-weighted RFM score</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Allocate limited retention review resources</td>
+<td style="text-align: center;">Calibrated churn probabilities and cumulative gains</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Assess economic contribution</td>
+<td style="text-align: center;">Historical profitability and constructed CLV</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>For example, customers with positive economic valuations and high estimated churn risk may warrant further retention review, while customers with negative historical profitability may require an assessment of product margins and service costs. Neither high churn probability nor high CLV alone establishes the expected return of an intervention. Such a decision would also require estimates of intervention costs and the incremental effect of the intervention on future purchasing behaviour.</p>
+<p>Since the CLV formulation already incorporates retention probability, the valuation is not adjusted by this probability a second time.</p>
+</section>
+<section id="analytical-persistence-and-interactive-dashboard" class="level3" data-number="1.6.2">
+<h3 data-number="1.6.2" class="anchored" data-anchor-id="analytical-persistence-and-interactive-dashboard"><span class="header-section-number">1.6.2</span> Analytical Persistence and Interactive Dashboard</h3>
+<p>The three Python notebooks persist customer-level results in the <code>analytics</code> schema of PostgreSQL. Segmentation, churn and CLV results are stored in separate tables with customer identifiers and historical reference dates. CLV consumes the stored churn probabilities, and consistency between the two scoring datasets is verified before distribution.</p>
+<p>A separate export script retrieves and validates the analytical snapshots and writes three CSV files. The Streamlit application reads these files and uses Plotly to provide interactive exploration of customer profiles, churn probabilities and economic valuations. This separation preserves PostgreSQL as the authoritative analytical store while allowing the application to run without a database connection or model training.</p>
+<p>The dashboard presents the full-history segmentation separately from the earlier churn and CLV cohort. It provides filters, segment summaries and customer-level review tables, allowing the results to be examined without requiring the user to work directly with the underlying notebooks.</p>
+</section>
+</section>
+<section id="conclusion-and-limitations" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="conclusion-and-limitations"><span class="header-section-number">1.7</span> Conclusion and Limitations</h2>
+<p>This project examined how purchasing behaviour, retention risk and profitability can be combined to support customer management decisions in a non-contractual retail setting.</p>
+<p>The RFM analysis identified nine behavioural segments and introduced a variance-weighted score for prioritisation within each group. The calibrated XGBoost classifier achieved a test Average Precision of 0.6966 and identified approximately 47% of observed churners when reviewing the highest-ranked 10% of customers. The economic analysis revealed that some of the highest-spending customer groups generated negative estimated gross product profitability, illustrating the importance of distinguishing commercial activity from economic contribution.</p>
+<p>Several limitations should be considered when interpreting the results:</p>
+<ul>
+<li>AdventureWorks is a sample database. Its purchasing and cost patterns may not be representative of a particular business or market.</li>
+<li>Churn is defined as one year without a purchase. This captures observed inactivity, not permanent customer loss. Single-order purchase latency is also approximated rather than observed.</li>
+<li>The held-out classification results assess generalisation to other customers in the same historical cohort. Independent out-of-time validation would be required to assess performance across different market and customer acquisition conditions.</li>
+<li>CLV relies on standard-cost profitability, constant annual profit and retention probabilities, an absorbing churn state and heuristic discount rates. The resulting valuations have not been validated against realised future profits.</li>
+<li>The regression assessment is conditional on the constructed valuation and upstream parameters; it is not an independent evaluation of the full economic workflow.</li>
+<li>No retention interventions were conducted. Incremental retention, campaign profitability and realised commercial impact remain unmeasured.</li>
+</ul>
+<p>Within these limitations, the project provides a reproducible analytical workflow for identifying customer groups, prioritising inactivity risk and examining economic contribution. Its practical value lies in bringing these distinct dimensions together and making them available for informed customer review, rather than in claiming that any particular intervention will improve retention or profitability.</p>
+</section>
+<section id="implementation-resources" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">1.8</span> Implementation Resources</h2>
+<p>The accompanying Python notebooks contain the full data extraction, preprocessing, model development, evaluation and persistence procedures. The dashboard documentation provides instructions for exploring the results without installing PostgreSQL or executing the notebooks.</p>
+<p><a href="../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/rfm.html"><i class="bi bi-journal-code" aria-hidden="true"></i> RFM analysis and customer segmentation</a></p>
+<p><a href="../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/churn.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Customer churn prediction</a></p>
+<p><a href="../notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/clv.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Customer lifetime value estimation</a></p>
+<p><a href="https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/dashboard"><i class="bi bi-bar-chart" aria-hidden="true"></i> Interactive dashboard — source code and execution instructions</a></p>
+
+
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-robert2008database" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">C. B. Robert, D. K. Byung, and A. N. Scott, <em>Database marketing: Analyzing and managing customers</em>. Spinger, 2008.</div>
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../portfolio-structure.html" class="pagination-link" aria-label="Portfolio Structure">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Portfolio Structure</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../1-applied-data-science/fraud-detection.html" class="pagination-link" aria-label="Credit Card Fraud Detection">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Credit Card Fraud Detection</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

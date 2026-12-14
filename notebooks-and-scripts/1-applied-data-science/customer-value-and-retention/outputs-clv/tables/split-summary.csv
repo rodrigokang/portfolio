@@ -1,0 +1,3 @@
+sample,customers,target_mean,target_median,target_std
+Train,4344,903.5173,1634.7393,8030.6046
+Test,1862,1344.4582,1582.5996,5837.256

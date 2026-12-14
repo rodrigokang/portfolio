@@ -1,0 +1,10 @@
+model,sampling_strategy,roc_auc,average_precision,accuracy,balanced_accuracy,precision,recall,f1,average_precision_std
+XGBoost,Original,0.8466,0.6476,0.881,0.6954,0.7793,0.415,0.5414,0.0398
+Random Forest,Original,0.8427,0.6393,0.8803,0.6918,0.7824,0.4068,0.5351,0.0526
+XGBoost,SMOTE,0.8454,0.6296,0.8234,0.7496,0.4859,0.6381,0.5512,0.0473
+Random Forest,SMOTE,0.8421,0.6287,0.8207,0.7361,0.48,0.6082,0.5357,0.0465
+Random Forest,Undersampling,0.8355,0.6214,0.7753,0.7467,0.4075,0.7034,0.5154,0.0659
+XGBoost,Undersampling,0.8377,0.6155,0.7585,0.7485,0.3904,0.7333,0.5086,0.0561
+Logistic Regression,SMOTE,0.6911,0.3984,0.8398,0.6744,0.5365,0.4245,0.4732,0.0355
+Logistic Regression,Original,0.6471,0.3966,0.832,0.544,0.5308,0.1088,0.18,0.0378
+Logistic Regression,Undersampling,0.6973,0.3941,0.8396,0.6754,0.5355,0.4272,0.4745,0.0453
