@@ -1,192 +1,109 @@
 # Customer Value and Retention Dashboard
 
-Interactive dashboard for the **Customer Value and Retention** project, part of *Data Science Across Domains*.
+Part of *Data Science Across Domains*.
 
-The application uses Streamlit and Plotly to explore customer segmentation, churn risk and economic value. It presents precomputed analytical results through interactive filters, segment profiles and customer-level review tables, supporting commercial prioritisation without retraining models or requiring a database connection.
+The Streamlit dashboard provides an interactive view of customer behaviour, estimated churn risk and economic value. It uses precomputed analytical results and allows users to explore segment profiles, review customer rankings and identify candidates for commercial review.
 
-## Architecture
+For installation, demonstration credentials, execution instructions, the analytical workflow and snapshot regeneration, see the [main project README](../README.md#explore-the-results).
 
-The analytical notebooks extract transactional data from AdventureWorks and persist their results in PostgreSQL. The export script validates the analytical tables and writes three CSV snapshots, which are the only data inputs required by the dashboard.
+## Dashboard overview
 
-```mermaid
-flowchart TD
-    A[AdventureWorks - Transactional data]
-    A --> R[rfm.ipynb]
-    A --> C[churn.ipynb]
-    A --> L[clv.ipynb]
+The **Executive Snapshot** summarises the customer base, scoring cohort, mean estimated churn probability and total constructed customer lifetime value (CLV). These indicators refer to the full published snapshots and are independent of the filters in the individual tabs.
 
-    subgraph PG[PostgreSQL - analytics schema]
-        RS[customer_segmentation]
-        CS[customer_churn_prediction]
-        LS[customer_clv_prediction]
-    end
+| View | Filters | Commercial purpose |
+|:---:|:---:|:---:|
+| Customer Segmentation | Segment and normalised RFM score | Explore purchasing behaviour and segment composition. |
+| Churn Prediction | Segment and churn risk band | Identify customers for retention review. |
+| Customer Lifetime Value | Segment and sign of constructed CLV | Assess economic contribution and prioritise customer review. |
 
-    R --> RS
-    C --> CS
-    CS --> L
-    L --> LS
+The sidebar identifies the historical reference dates. **Refresh data** clears the five-minute application cache, allowing updated CSV snapshots to be loaded. **Sign Out** ends the demonstration session. The login is intended for demonstration purposes, not production authentication.
 
-    RS --> E[export_snapshots.py]
-    CS --> E
-    LS --> E
-    E --> D[Validated CSV snapshots]
-    D --> S[Streamlit dashboard]
-    S --> T1[Customer Segmentation]
-    S --> T2[Churn Prediction]
-    S --> T3[Customer Lifetime Value]
-```
+## Customer Segmentation
 
-PostgreSQL remains the authoritative store of analytical results, while the CSV files provide a portable representation of the same snapshots. This separation allows the dashboard to run independently of the database and the analytical notebooks.
+This view combines segment profiles, a segment playbook, a strategy matrix, revenue concentration charts and a filtered customer table. The strategy matrix positions segments by average recency and historical expenditure, with bubble size representing customer count. Its reference lines are medians of the displayed segment averages, not validated decision thresholds.
 
-## Analytical scope
+| Indicator | Interpretation |
+|:---:|:---:|
+| Recency | Days since the last recorded purchase. |
+| Frequency | Number of recorded orders. |
+| Monetary | Historical customer expenditure. |
+| Normalised RFM score | Relative behavioural ranking on a scale from 0 to 1. |
+| Revenue share | Segment expenditure as a proportion of the selected population's expenditure. |
 
-The dashboard presents two distinct historical reference dates:
+RFM scores support behavioural prioritisation within segments. Neither expenditure nor the RFM score measures customer profitability. The playbook suggests possible commercial actions rather than validated intervention policies.
 
-| Analysis | Reference date | Customers |
-|---|---|---:|
-| RFM segmentation | 2025-06-30 | 19,119 |
-| Churn prediction | 2024-06-30 | 6,206 |
-| Customer lifetime value | 2024-06-30 | 6,206 |
+## Churn Prediction
 
-RFM describes the full historical customer base as at 30 June 2025. Churn and CLV refer to customers observed during the calibration period from 30 May 2022 to 29 June 2024, with churn outcomes observed over the following year (30 June 2024 to 29 June 2025).
+This view compares estimated churn probabilities with observed purchasing inactivity, examines risk concentration and provides a segment retention plan and a customer-level retention priority queue.
 
-The two snapshots are not combined into a single customer ranking. The churn estimates and economic valuations are retrospective analytical results, not current operational forecasts.
+### Risk and spend exposure
 
-### Executive Snapshot
+| Risk band | Estimated one-year churn probability |
+|:---:|:---:|
+| Low | Below 40% |
+| Medium | At least 40% and below 70% |
+| High | At least 70% |
 
-Provides an overview of the full customer base, the scoring cohort, mean estimated churn probability and total constructed CLV, with the corresponding reference dates explicitly identified.
-
-### Customer Segmentation
-
-Explores customer groups based on recency, frequency and monetary expenditure (RFM), including segment composition, purchasing profiles and normalised RFM scores. Customers can be filtered by segment and score range.
-
-The segment playbook describes potential commercial actions based on purchasing behaviour. High expenditure or a high RFM score does not necessarily imply high profitability.
-
-### Churn Prediction
-
-Explores calibrated individual churn probabilities, observed purchasing inactivity, risk groups and customer-level retention review priorities. Customers can be filtered by segment and risk level.
-
-Spend exposure is calculated as:
+Spend exposure combines annualised historical expenditure with estimated churn risk:
 
 ```text
 spend_exposure = (monetary / calibration_years) * churn_probability
 ```
 
-The calibration duration is 762/365.25 years. Spend exposure is a historical expenditure-based screening proxy, not a forecast of lost revenue or incremental campaign benefit.
+It is an expenditure-based screening proxy, not a forecast of lost revenue or incremental campaign benefit.
 
-Risk bands use probability thresholds of 40% and 70%. Individual exposure-based review rules use the 75th percentile of spend exposure in the full scoring cohort. Rank groups are recalculated within the filtered population, with D1 representing the highest estimated risk. Comparisons of estimated and observed churn across these groups are descriptive and combine out-of-fold and held-out scores.
+Individual review tiers use the 75th percentile of spend exposure in the full scoring cohort as a fixed threshold.
 
-### Customer Lifetime Value
+| Review tier | Screening rule |
+|:---:|:---:|
+| High-risk review | High risk and exposure at or above the threshold. |
+| Low-cost retention review | High risk and exposure below the threshold. |
+| Value watchlist | Medium risk and exposure at or above the threshold. |
+| Monitor | All remaining customers. |
 
-Constructed CLV is the primary economic valuation. It combines annualised historical profit, individual churn probability and a heuristic segment-specific annual discount rate:
+The segment retention plan uses a separate exposure threshold calculated from the displayed segment totals. The priority queue ranks the selected customers by spend exposure and displays the first 25. Risk rank groups are recalculated within the selected population, with D1 representing the highest estimated risk. Comparisons with observed churn combine out-of-fold and held-out scores and are descriptive, not an independent model assessment.
+
+## Customer Lifetime Value
+
+This view examines constructed CLV through the value investment matrix, review tiers, value concentration charts, segment profiles and customer rankings. Constructed CLV is the primary economic indicator:
 
 ```text
 constructed_clv = annual_profit * (1 - churn_probability)
                   / (segment_discount_rate + churn_probability)
 ```
 
-Negative valuations are retained, and no additional churn adjustment is applied. Customers can be filtered by segment and the sign of their economic valuation.
+Negative valuations are retained. No additional churn adjustment is applied because retention risk is already incorporated in the valuation.
 
-Customer review tiers use the 75th percentile among positive CLV customers in the full scoring cohort and a churn probability threshold of 40%. These thresholds are illustrative screening rules, not optimised campaign policies.
+Customer review tiers use the 75th percentile of positive constructed CLV in the full scoring cohort as the value threshold.
 
-The regression experiment is presented separately, using the full held-out test population to assess approximation accuracy. Regression predictions are not used for commercial prioritisation.
+| Review tier | Screening rule |
+|:---:|:---:|
+| Review profitability | CLV is zero or negative. |
+| Retention candidates | CLV meets the value threshold and churn probability is at least 40%. |
+| Maintain high value | CLV meets the value threshold and churn probability is below 40%. |
+| Low-cost retention review | Positive CLV below the value threshold and churn probability of at least 40%. |
+| Standard lifecycle | All remaining customers. |
 
-The constructed CLV is conditional on standard product costs, constant annual profitability and retention, and heuristic discount rates. It has not been independently validated against realised future profit. Retention decisions would also require estimates of intervention costs and incremental campaign effectiveness.
+Value rank groups are recalculated within the selected population, with D1 representing the highest CLV. The customer ranking displays the first 50 customers by constructed CLV.
 
-## Project structure
+The separate **Regression experiment — model assessment** panel reports approximation performance on the full held-out test population, independently of the display filters. Regression predictions are not used for customer prioritisation.
 
-```text
-dashboard/
-├── app.py
-├── auth_helpers.py
-├── export_snapshots.py
-├── README.md
-├── .gitignore
-├── assets/
-│   └── styles.css
-├── data/
-│   ├── customer-segmentation.csv
-│   ├── customer-churn-prediction.csv
-│   └── customer-clv-prediction.csv
-├── ui/
-│   ├── __init__.py
-│   └── assets_loader.py
-└── utils/
-    ├── __init__.py
-    ├── charts.py
-    ├── data_loader.py
-    └── formatters.py
-```
+## Interpretation and limitations
+
+The dashboard presents historical analytical snapshots, not live operational forecasts. The RFM and scoring populations have different reference dates and are not combined into a single ranking.
+
+Constructed CLV depends on standard product costs, constant annual profitability and retention, and heuristic discount rates. It has not been independently validated against realised future profit. The screening thresholds in the churn and CLV views are illustrative; campaign decisions would additionally require intervention costs and estimates of incremental retention effectiveness.
+
+## Application structure
 
 | Component | Responsibility |
-|---|---|
-| `app.py` | Application layout, filters, indicators, visualisations and caching. |
+|:---:|:---:|
+| `app.py` | Streamlit layout, filters, indicators, review rules, visualisations and caching. |
 | `auth_helpers.py` | Demonstration login and session management. |
-| `export_snapshots.py` | Export validated analytical results from PostgreSQL to CSV. |
-| `utils/data_loader.py` | Data access, schema validation and cross-table consistency checks. |
+| `export_snapshots.py` | Export validated analytical snapshots from PostgreSQL. |
+| `utils/data_loader.py` | Load and validate snapshots and check consistency between churn and CLV. |
 | `utils/charts.py` | Reusable Plotly visualisations. |
 | `utils/formatters.py` | Numerical formatting and churn risk classification. |
-| `ui/` and `assets/` | Stylesheet loading and visual presentation. |
-| `data/` | Published analytical snapshots required by the dashboard. |
-
-## Run locally
-
-From the parent `customer-value-and-retention` directory, install the shared project dependencies and launch the application:
-
-```bash
-python -m pip install -r requirements.txt
-streamlit run dashboard/app.py
-```
-
-If the project environment is already configured, skip the installation step. Alternatively, from the `dashboard` directory, run `streamlit run app.py`.
-
-Open [http://localhost:8501](http://localhost:8501) in a browser and use the demonstration credentials:
-
-| Field | Value |
-|---|---|
-| Username | `demo` |
-| Password | `portfolio` |
-
-The login is for demonstration purposes only and is not production authentication.
-
-The three CSV files included in `dashboard/data/` are sufficient to run the application. **No PostgreSQL installation, database credentials, AdventureWorks restoration, notebook execution or snapshot export is required for the demonstration.**
-
-Use the sidebar's **Refresh data** button after replacing the CSV files to clear the five-minute Streamlit cache. The **Sign Out** button ends the demonstration session.
-
-## Refresh analytical snapshots (development only)
-
-This procedure is required only when regenerating the analytical results, not when viewing the dashboard.
-
-| PostgreSQL table | Published CSV file |
-|---|---|
-| `analytics.customer_segmentation` | `customer-segmentation.csv` |
-| `analytics.customer_churn_prediction` | `customer-churn-prediction.csv` |
-| `analytics.customer_clv_prediction` | `customer-clv-prediction.csv` |
-
-The export script reads database credentials (`DB_USER` and `DB_PASSWORD`) from `local_config.py` in the parent project directory, unless the corresponding environment variables are set. The default connection uses `localhost`, port `5432` and database `adventureworks`. These settings can be overridden through `DB_HOST`, `DB_PORT` and `DB_NAME`. A database role with read-only access to the analytical tables is recommended.
-
-After updating the relevant analytical notebooks and their PostgreSQL tables, run the following command from the parent project directory:
-
-```bash
-python dashboard/export_snapshots.py
-```
-
-Alternatively, from the `dashboard` directory:
-
-```bash
-python export_snapshots.py
-```
-
-The script queries the fixed reference dates in a read-only transaction, validates the results and replaces the three canonical CSV snapshots in `dashboard/data/`. If the churn results change, regenerate the dependent CLV results before exporting. The script does not train models or modify the database.
-
-Validation includes required fields, unique customer identifiers, numerical domains, the CLV valuation formula, annualised profit, residuals and agreement between the churn and CLV populations, segment assignments and probabilities.
-
-For the current snapshots, the expected output is:
-
-```text
-customer-segmentation.csv: 19,119 customers
-customer-churn-prediction.csv: 6,206 customers
-customer-clv-prediction.csv: 6,206 customers
-```
-
-Commit all three updated CSV files to the repository so that the dashboard remains independently reproducible. Do not commit database credentials or private data. Earlier exports from the original analytical implementation should not be used.
+| `ui/assets_loader.py` | Stylesheet loading. |
+| `assets/styles.css` | Visual presentation. |
+| `data/` | Published CSV snapshots consumed by the application. |
