@@ -96,7 +96,7 @@ python -m pip install -r requirements.txt
 streamlit run dashboard/app.py
 ```
 
-Open [http://localhost:8501](http://localhost:8501) and use the demonstration credentials:
+Open the dashboard on localhost and sign in using the demonstration credentials:
 
 | Field | Value |
 |:---:|:---:|
