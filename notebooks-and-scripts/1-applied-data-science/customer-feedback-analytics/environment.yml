@@ -1,0 +1,17 @@
+name: customer-feedback
+
+channels:
+  - conda-forge
+  - nodefaults
+
+dependencies:
+  - python=3.11.18
+  - openjdk=17
+  - pip
+  - pip:
+      - pyspark==4.0.1
+      - delta-spark==4.0.1
+      - ipykernel==7.4.0
+
+variables:
+  SPARK_LOCAL_IP: "127.0.0.1"
