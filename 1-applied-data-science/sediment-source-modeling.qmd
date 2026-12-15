@@ -1,5 +1,9 @@
 # Sediment Source Modeling
 
+::: {.subtitle}
+Deterministic and Probabilistic Mixing Models for Source Apportionment
+:::
+
 Effective sediment management requires an understanding of not only how much material is transported through a river system, but also where it originates. Identifying the sources of sediment can help guide erosion control, protect water quality and prioritise interventions across agricultural land and river catchments.
 
 This project evaluates four sediment source apportionment models using experimental data from two river catchments in Fukushima, Japan. The analysis combines deterministic deconvolution methods originally developed for petroleum production allocation with probabilistic sediment fingerprinting approaches, examining their ability to estimate source contributions, identify dominant sources and quantify uncertainty.

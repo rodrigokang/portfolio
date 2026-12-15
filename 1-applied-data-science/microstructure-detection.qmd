@@ -1,5 +1,9 @@
 # Assisted Microstructure Detection in SEM Images
 
+::: {.subtitle}
+Image Processing and Unsupervised Learning for Pattern Characterisation and Anomaly Detection
+:::
+
 Scanning Electron Microscopy (SEM) reveals the morphology and spatial organisation of materials at scales that are difficult to examine systematically across large image mosaics. In geological applications, this information supports the characterisation of rock formations and the interpretation of their physical properties.
 
 This project investigates how image processing and unsupervised machine learning can assist specialist inspection of SEM images. The challenge is not simply to fit a model, but to construct a meaningful numerical representation of complex image patterns and translate the results back into their original spatial context.

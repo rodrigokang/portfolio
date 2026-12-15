@@ -1,5 +1,9 @@
 # Customer Value and Retention
 
+::: {.subtitle}
+Customer Segmentation, Churn Prediction, and Risk-Adjusted Lifetime Value
+:::
+
 Understanding customer value requires more than identifying who spends the most or who is most likely to stop purchasing. Effective customer management also requires an assessment of how purchasing behaviour, retention risk and profitability relate to one another.
 
 Using transactional data from AdventureWorks, this project combines customer segmentation, supervised learning and economic valuation to support retention planning and customer prioritisation. The analytical results are stored in PostgreSQL and made available through an interactive Streamlit dashboard.

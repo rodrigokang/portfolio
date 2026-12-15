@@ -1,4 +1,8 @@
-# Understanding Customer Feedback through NLP
+# Customer Feedback Analytics
+
+::: {.subtitle}
+From Large-Scale Data Processing to Semantic Retrieval and Generative AI
+:::
 
 Customer reviews capture an aspect of product performance that is difficult to obtain from structured transactional data alone. Beyond the numerical rating, written feedback provides context about what customers value, the problems they encounter after purchase, and the language they use to describe their experience. Analysing this information at scale allows organisations to move beyond aggregate satisfaction metrics and identify recurring themes that can support product improvement, quality assurance, and customer service.
 

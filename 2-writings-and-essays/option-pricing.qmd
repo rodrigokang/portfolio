@@ -1,5 +1,9 @@
 # Option Pricing with Path Integrals
 
+::: {.subtitle}
+From Quantum Mechanics to the Black–Scholes Model
+:::
+
 ::: {.callout-note appearance="simple" icon=false collapse="false"}
 
 ## Abstract

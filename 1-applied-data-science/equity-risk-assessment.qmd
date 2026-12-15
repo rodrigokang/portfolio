@@ -1,5 +1,9 @@
 # Equity Risk Assessment
 
+::: {.subtitle}
+Statistical Factor Models for Systematic Risk Exposure
+:::
+
 Investment decisions require an understanding of both potential returns and the risks associated with them. This project uses statistical factor models to identify and quantify the systematic risk exposures of an individual stock, providing information to support asset selection, portfolio construction and risk management.
 
 Using Apple Inc. as a case study, the analysis compares a single-factor market model with the Fama–French three-factor specification to assess how additional risk factors contribute to a more comprehensive understanding of the asset's risk profile.

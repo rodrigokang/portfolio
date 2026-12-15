@@ -1,4 +1,18 @@
-# Data Science in the Age of Hype: Why the scientific method still matters
+# Data Science in the Age of Hype
+
+::: {.subtitle}
+Why the Scientific Method Still Matters
+:::
+
+::: {.callout-note appearance="simple" icon=false collapse="false"}
+
+## Abstract
+
+Much of the recent discussion around Data Science has focused on algorithms, computational tools and automation, leaving less room for the scientific principles on which the discipline is built. This essay examines the historical and epistemological foundations of Data Science, with particular attention to the hypothetico-deductive method and the distinction between inference, prediction and causal explanation. It discusses the role of probability, statistics and computation, and how these elements relate to scientific reasoning. The discussion then turns to the business context, where the value of Data Science depends on its ability to address relevant problems and support decisions based on evidence. The main argument is that, regardless of how computational tools evolve, the scientific method remains fundamental to the practice of Data Science.  
+
+**Keywords:** data science; scientific method; hypothetico-deductive method; probabilistic reasoning; statistical inference; causal reasoning; evidence-based decision-making.
+
+:::
 
 ## The Rise of Data Science
 

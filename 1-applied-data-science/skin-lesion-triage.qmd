@@ -1,5 +1,9 @@
 # Skin Lesion Triage
 
+::: {.subtitle}
+Deep Learning for Dermoscopic Image Analysis and Review Prioritisation
+:::
+
 Timely assessment of potentially serious skin lesions is important for patient care, particularly when specialist dermatology resources are limited. This project investigates whether dermoscopic image analysis can support the prioritisation of lesions for specialist review, helping to identify cases that may require earlier attention while limiting unnecessary referrals.
 
 Using the HAM10000 dataset, the analysis compares a convolutional neural network trained from scratch with a pretrained ResNet-18 adapted through transfer learning. Model performance is assessed with particular emphasis on the trade-off between identifying priority lesions and managing the additional workload associated with false-positive predictions.

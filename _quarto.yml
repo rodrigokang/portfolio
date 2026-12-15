@@ -28,9 +28,7 @@ book:
       chapters:
         - 1-applied-data-science/customer-value-and-retention.qmd
         - 1-applied-data-science/fraud-detection.qmd
-        # - 1-applied-data-science/urban-mobility-demand-forecasting.qmd
-        - 1-applied-data-science/6-customer-feedback-nlp.qmd
-        # - 1-applied-data-science/llm-project.qmd
+        - 1-applied-data-science/customer-feedback-analytics.qmd
         - 1-applied-data-science/portfolio-construction.qmd
         - 1-applied-data-science/equity-risk-assessment.qmd
         - 1-applied-data-science/skin-lesion-triage.qmd
@@ -56,6 +54,7 @@ crossref:
 format:
   html:
     theme: cosmo
+    css: styles.css
     code-copy: true
     code-line-numbers: true
     mermaid:

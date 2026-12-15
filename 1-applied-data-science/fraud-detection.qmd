@@ -1,5 +1,9 @@
 # Credit Card Fraud Detection
 
+::: {.subtitle}
+Imbalanced Classification and Operational Trade-Offs in Fraud Screening
+:::
+
 Credit card fraud detection involves identifying a small number of fraudulent transactions within a much larger volume of legitimate payments. Detecting more fraud can reduce potential financial losses, but incorrectly flagging legitimate transactions can increase investigation costs and disrupt the customer experience.
 
 Using a publicly available dataset of European credit card transactions, this project compares supervised learning algorithms and different approaches to class imbalance. The analysis focuses on predictive performance and the operational implications of the resulting fraud alerts.

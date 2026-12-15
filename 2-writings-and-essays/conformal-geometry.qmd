@@ -1,5 +1,9 @@
 # Conformal Geometry and Electrostatics in Three Dimensions
 
+::: {.subtitle}
+Simplifying Boundary-Value Problems Through Geometric Transformations
+:::
+
 ::: {.callout-note appearance="simple" icon=false collapse="false"}
 
 ## Abstract

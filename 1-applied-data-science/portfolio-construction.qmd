@@ -1,5 +1,9 @@
 # Portfolio Construction and Risk Diversification
 
+::: {.subtitle}
+Unsupervised Learning and Risk-Based Capital Allocation
+:::
+
 A portfolio may hold assets from several market sectors and still be exposed to a small number of common sources of risk. Understanding how assets behave together is therefore important when allocating capital and assessing whether a portfolio is consistent with an investor's risk objectives.
 
 Using a selection of 15 US equities, this project examines how unsupervised learning can reveal dependencies between assets and how this information can be incorporated into portfolio construction. A risk-based allocation is compared with an equally weighted benchmark to assess its effect on returns, overall portfolio risk and the distribution of risk across individual holdings.
