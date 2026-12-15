@@ -14,7 +14,7 @@ When considering an asset for inclusion in a portfolio, an investment manager ne
 
 A fundamental distinction in finance is that between systematic risk, associated with common market factors, and idiosyncratic risk, associated with individual assets. While diversification can reduce idiosyncratic risk, systematic exposures may persist across an entire portfolio. Understanding these exposures is therefore important when assessing whether an investment is consistent with the portfolio's strategy and risk objectives.
 
-The central question addressed in this project is: **What sources of systematic risk is an equity investment exposed to, and how can these exposures be quantified to support investment decisions?**
+The central question addressed in this project is: What sources of systematic risk is an equity investment exposed to, and how can these exposures be quantified to support investment decisions?
 
 The analysis focuses on three related objectives:
 
