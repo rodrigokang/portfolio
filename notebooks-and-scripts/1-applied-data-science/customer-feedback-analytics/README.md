@@ -42,6 +42,12 @@ conda activate customer-feedback
 
 The data directory is kept separate from the version-controlled source code. This avoids committing large datasets and ensures compatibility with Linux file permissions required by Hadoop and Delta Lake.
 
+Install the local Python package in editable mode from the project root:
+
+```bash
+python -m pip install -e .
+```
+
 ### Environment Validation
 
 Run the following scripts from the project root:
