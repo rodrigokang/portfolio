@@ -244,6 +244,7 @@ def test_answer_question(semantic_data, monkeypatch):
         llm_name="test-model",
         options={"temperature": 0.0},
         top_k=2,
+        product_title="Hair extension tape",
     )
 
     assert len(result["evidence"]) == 2
@@ -259,4 +260,48 @@ def test_answer_question(semantic_data, monkeypatch):
     assert request.kwargs["json"]["model"] == "test-model"
     assert request.kwargs["json"]["stream"] is False
 
+    assert (
+        "Product title: Hair extension tape"
+        in request.kwargs["json"]["messages"][1]["content"]
+    )
+
     response.raise_for_status.assert_called_once()
+
+
+def test_insufficient_relevance(semantic_data, monkeypatch):
+
+    embeddings, chunks_df, model = semantic_data
+
+    model.encode = lambda *args, **kwargs: np.array(
+        [0.0, -1.0],
+        dtype=np.float32,
+    )
+
+    post = Mock()
+
+    monkeypatch.setattr(
+        "customer_feedback.rag.requests.post",
+        post,
+    )
+
+    result = answer_question(
+        query="How long does the battery last?",
+        parent_asin="A",
+        model=model,
+        embeddings=embeddings,
+        chunks_df=chunks_df,
+        ollama_url="http://localhost:11434",
+        llm_name="test-model",
+        options={"temperature": 0.0},
+        top_k=2,
+        product_title="Hair extension tape",
+        min_similarity=0.40,
+    )
+
+    assert result["completion_reason"] == "insufficient_relevance"
+    assert result["generation_time"] == 0.0
+    assert result["cited_sources"] == []
+    assert result["invalid_citations"] == []
+
+    post.assert_not_called()
+

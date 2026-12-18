@@ -11,6 +11,7 @@ bronze_dir = data_dir / "interim" / "bronze"
 silver_dir = data_dir / "interim" / "silver"
 gold_dir = data_dir / "processed" / "gold"
 semantic_dir = data_dir / "processed" / "semantic"
+serving_dir = data_dir / "processed" / "serving"
 
 reviews_path = raw_dir / "Beauty_and_Personal_Care.jsonl"
 metadata_path = raw_dir / "meta_Beauty_and_Personal_Care.jsonl"
