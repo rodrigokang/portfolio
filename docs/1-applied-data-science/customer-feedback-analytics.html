@@ -372,26 +372,26 @@ Table&nbsp;3.1: Processing stages and checks for the Beauty and Personal Care ca
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Layer</th>
-<th style="text-align: left;">Processing decision</th>
-<th style="text-align: left;">Result</th>
+<th style="text-align: center;">Layer</th>
+<th style="text-align: center;">Processing decision</th>
+<th style="text-align: center;">Result</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Bronze</td>
-<td style="text-align: left;">Retain the original JSON alongside the parsed fields and check the record counts.</td>
-<td style="text-align: left;">23,911,390 reviews and 1,028,914 metadata records, with no reported parsing errors.</td>
+<td style="text-align: center;">Bronze</td>
+<td style="text-align: center;">Retain the original JSON alongside the parsed fields and check the record counts.</td>
+<td style="text-align: center;">23,911,390 reviews and 1,028,914 metadata records, with no reported parsing errors.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Silver</td>
-<td style="text-align: left;">Resolve repeated review keys, standardise timestamps and match reviews to products.</td>
-<td style="text-align: left;">23,668,864 retained reviews, all linked to product metadata.</td>
+<td style="text-align: center;">Silver</td>
+<td style="text-align: center;">Resolve repeated review keys, standardise timestamps and match reviews to products.</td>
+<td style="text-align: center;">23,668,864 retained reviews, all linked to product metadata.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Gold</td>
-<td style="text-align: left;">Aggregate the retained reviews by parent product and calendar month, then by product.</td>
-<td style="text-align: left;">7,524,072 product-month observations covering 1,028,731 reviewed products.</td>
+<td style="text-align: center;">Gold</td>
+<td style="text-align: center;">Aggregate the retained reviews by parent product and calendar month, then by product.</td>
+<td style="text-align: center;">7,524,072 product-month observations covering 1,028,731 reviewed products.</td>
 </tr>
 </tbody>
 </table>
@@ -493,30 +493,30 @@ Table&nbsp;3.2: Five development cases used to inspect the assistant’s decisio
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Question or test case</th>
-<th style="text-align: left;">Observed behaviour</th>
+<th style="text-align: center;">Question or test case</th>
+<th style="text-align: center;">Observed behaviour</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Does the tape hold hair extensions in place?</td>
-<td style="text-align: left;">Returned accounts of failure after washing. One selected sentence described the reviewer’s professional experience and omitted the reported failure.</td>
+<td style="text-align: center;">Does the tape hold hair extensions in place?</td>
+<td style="text-align: center;">Returned accounts of failure after washing. One selected sentence described the reviewer’s professional experience and omitted the reported failure.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">What are the main complaints about the tape?</td>
-<td style="text-align: left;">Selected comments about removing the backing and extensions falling out. It also included a favourable recommendation.</td>
+<td style="text-align: center;">What are the main complaints about the tape?</td>
+<td style="text-align: center;">Selected comments about removing the backing and extensions falling out. It also included a favourable recommendation.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Ask the tape question with hair rollers selected.</td>
-<td style="text-align: left;">Flagged a likely product mismatch.</td>
+<td style="text-align: center;">Ask the tape question with hair rollers selected.</td>
+<td style="text-align: center;">Flagged a likely product mismatch.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Which manufacturing batches were associated with the failures?</td>
-<td style="text-align: left;">Declined to supply batch numbers. A reviewer had speculated about a bad batch without identifying one.</td>
+<td style="text-align: center;">Which manufacturing batches were associated with the failures?</td>
+<td style="text-align: center;">Declined to supply batch numbers. A reviewer had speculated about a bad batch without identifying one.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">How long does the battery in the heat-free rollers last?</td>
-<td style="text-align: left;">Declined to answer because the retrieved material had insufficient relevance.</td>
+<td style="text-align: center;">How long does the battery in the heat-free rollers last?</td>
+<td style="text-align: center;">Declined to answer because the retrieved material had insufficient relevance.</td>
 </tr>
 </tbody>
 </table>

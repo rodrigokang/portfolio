@@ -33,7 +33,7 @@ The two files serve different purposes. The review records describe individual e
 PySpark processes the source files locally. Three sets of Delta Lake tables preserve the intermediate results so that a product metric can be traced back to the records used to calculate it.
 
 | Layer | Processing decision | Result |
-|:---|:---|:---|
+|:---:|:---:|:---:|
 | Bronze | Retain the original JSON alongside the parsed fields and check the record counts. | 23,911,390 reviews and 1,028,914 metadata records, with no reported parsing errors. |
 | Silver | Resolve repeated review keys, standardise timestamps and match reviews to products. | 23,668,864 retained reviews, all linked to product metadata. |
 | Gold | Aggregate the retained reviews by parent product and calendar month, then by product. | 7,524,072 product-month observations covering 1,028,731 reviewed products. |
@@ -129,7 +129,7 @@ A question may concern a different product, ask for a detail absent from the rev
 @tbl-feedback-diagnostic summarises a separate diagnostic run with Qwen2.5-1.5B. It examines the decision to return evidence or decline a question, together with the relevance of the selected text.
 
 | Question or test case | Observed behaviour |
-|:---|:---|
+|:---:|:---:|
 | Does the tape hold hair extensions in place? | Returned accounts of failure after washing. One selected sentence described the reviewer’s professional experience and omitted the reported failure. |
 | What are the main complaints about the tape? | Selected comments about removing the backing and extensions falling out. It also included a favourable recommendation. |
 | Ask the tape question with hair rollers selected. | Flagged a likely product mismatch. |
