@@ -9,9 +9,13 @@ dependencies:
   - openjdk=17
   - pip
   - pip:
-      - pyspark==4.0.1
-      - delta-spark==4.0.1
       - ipykernel==7.4.0
 
 variables:
   SPARK_LOCAL_IP: "127.0.0.1"
+
+# After activation, run from the project root on Linux (CPU):
+# python -m pip install "torch==2.16.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+# python -m pip install -e ".[processing,semantic,app,test]"
+# Set CUSTOMER_FEEDBACK_DATA_DIR and Spark resources for this machine.
+

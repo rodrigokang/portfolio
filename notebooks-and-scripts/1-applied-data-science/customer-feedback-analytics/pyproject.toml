@@ -6,6 +6,31 @@ build-backend = "setuptools.build_meta"
 name = "customer-feedback"
 version = "0.1.0"
 requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.4.6",
+    "pandas==3.1.2",
+]
+
+[project.optional-dependencies]
+processing = [
+    "pyspark==4.0.1",
+    "delta-spark==4.0.1",
+    "pyarrow==26.0.1",
+]
+semantic = [
+    "torch==2.16.0",
+    "sentence-transformers==6.3.0",
+    "transformers==5.27.1",
+    "requests==2.34.2",
+]
+app = [
+    "streamlit==1.68.0",
+    "altair==6.4.0",
+]
+test = [
+    "pytest==9.2.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+

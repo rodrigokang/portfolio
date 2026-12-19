@@ -27,9 +27,19 @@ gold_product_monthly_metrics_path = gold_dir / "product_monthly_metrics"
 
 
 # Spark configuration
-spark_master = "local[8]"
-driver_memory = "12g"
-shuffle_partitions = 64
+spark_master = os.environ.get(
+    "SPARK_MASTER",
+    "local[8]",
+)
+
+driver_memory = os.environ.get(
+    "SPARK_DRIVER_MEMORY",
+    "12g",
+)
+
+shuffle_partitions = int(
+    os.environ.get("SPARK_SHUFFLE_PARTITIONS", "64")
+)
 
 # Semantic indexing configuration
 min_reviews = 1000

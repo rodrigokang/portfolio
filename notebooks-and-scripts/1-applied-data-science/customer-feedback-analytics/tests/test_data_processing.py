@@ -1,8 +1,10 @@
 import json
 
+from datetime import date
+
 import pytest
 
-from pyspark.sql import SparkSession
+from pyspark.sql import SparkSession, functions as F
 
 from customer_feedback.schemas import (
     reviews_schema,
@@ -197,7 +199,14 @@ def test_ingestion(spark, tmp_path):
 
 def test_transform_reviews(bronze_reviews):
 
-    reviews = transform_reviews(bronze_reviews)
+    reviews = transform_reviews(bronze_reviews).select(
+        "user_id",
+        "review_id",
+        "helpful_vote",
+        "title",
+        "text",
+        F.to_date("review_timestamp").alias("review_date"),
+    )
 
     records = {
         row.user_id: row
@@ -217,10 +226,7 @@ def test_transform_reviews(bronze_reviews):
     assert records["U2"].title is None
     assert records["U2"].text is None
 
-    assert (
-        records["U3"].review_timestamp.strftime("%Y-%m-%d")
-        == "2024-02-01"
-    )
+    assert records["U3"].review_date == date(2024, 2, 1)
 
 
 def test_transform_products(bronze_products):
@@ -349,3 +355,4 @@ def test_build_corpus(spark, bronze_reviews):
             priority_products,
             max_documents=1,
         )
+
