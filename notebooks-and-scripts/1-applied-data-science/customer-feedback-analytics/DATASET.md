@@ -1,50 +1,46 @@
-# Dataset
+# Amazon Reviews 2023 · Beauty and Personal Care
 
-This project uses the **Amazon Reviews 2023** dataset, focusing on the **Beauty and Personal Care** product category. Both customer reviews and product metadata are used to support customer feedback analysis, semantic retrieval, and generative AI applications.
+The project uses the raw **Beauty_and_Personal_Care** category from [Amazon Reviews 2023](https://amazon-reviews-2023.github.io/), collected by McAuley Lab at UC San Diego. The release includes historical reviews. The year in its name does not restrict the analysis to reviews written in 2023.
 
-## Data Source
+The [project overview](README.md) describes the analysis. The [deployment guide](DEPLOYMENT.md) covers environment setup, processing and serving.
 
-The dataset was collected by McAuley Lab at the University of California, San Diego, and contains approximately 571.54 million reviews across 33 product categories.
+## Download the source files
 
-- [Official dataset website](https://amazon-reviews-2023.github.io/)
-- [Hugging Face repository](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023)
-- [Research paper](https://arxiv.org/abs/2403.03952)
+Use Bash with `wget` and `gzip`. Set `CUSTOMER_FEEDBACK_DATA_DIR` to an absolute path outside the repository. The default below matches the tested WSL setup. Run this block in a subshell so the working directory stays unchanged.
 
-### Reference
+```bash
+export CUSTOMER_FEEDBACK_DATA_DIR="${CUSTOMER_FEEDBACK_DATA_DIR:-$HOME/customer-feedback-data}"
+(
+    set -e
+    mkdir -p "$CUSTOMER_FEEDBACK_DATA_DIR/raw"
+    cd "$CUSTOMER_FEEDBACK_DATA_DIR/raw"
+    base="https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw"
+    for file in review_categories/Beauty_and_Personal_Care.jsonl \
+                meta_categories/meta_Beauty_and_Personal_Care.jsonl
+    do
+        name="${file##*/}"
+        if [ ! -e "$name" ]; then
+            wget -c "$base/$file.gz"
+            gzip -t "$name.gz"
+            gunzip "$name.gz"
+        fi
+        stat -c '%n %s bytes' "$name"
+    done
+)
+```
 
-Hou, Y., Li, J., He, Z., Yan, A., Chen, X., & McAuley, J. (2024). *Bridging Language and Items for Retrieval and Recommendation*. arXiv:2403.03952.
+The block resumes partial downloads and skips existing uncompressed files. Compare the printed sizes with the observed values before processing. A size match alone cannot establish file identity.
 
-## Selected Category
+| Uncompressed file | Bytes in the tested copy | Records read |
+|---|---:|---:|
+| `Beauty_and_Personal_Care.jsonl` | 11,021,458,876 | 23,911,390 |
+| `meta_Beauty_and_Personal_Care.jsonl` | 2,835,194,976 | 1,028,914 |
 
-The project uses the `Beauty_and_Personal_Care` category, which provides sufficient data volume for investigating distributed data processing alongside machine learning and information retrieval methods.
+Use the raw category files. Filtered subsets and train/test splits have different populations. The [Hugging Face catalogue](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) provides an alternative source.
 
-The following statistics are reported by the dataset authors.
+## Data dictionary
 
-| Metric | Approximate value |
-|---|---:|
-| Reviews | 23.9 million |
-| Users | 11.3 million |
-| Products represented in reviews | 1.0 million |
-| Review tokens | 1.1 billion |
-| Metadata tokens | 913.7 million |
-
-## Raw Data Files
-
-| File | Description |
-|---|---|
-| `Beauty_and_Personal_Care.jsonl` | Customer reviews, ratings, timestamps, and review attributes. |
-| `meta_Beauty_and_Personal_Care.jsonl` | Product identifiers, descriptions, categories, and additional product attributes. |
-
-Both files are available in the official Hugging Face repository:
-
-- [Customer reviews](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/review_categories/Beauty_and_Personal_Care.jsonl)
-- [Product metadata](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023/resolve/main/raw/meta_categories/meta_Beauty_and_Personal_Care.jsonl)
-
-The files must be placed in the `data/raw/` directory before running the data processing pipeline.
-
-## Data Dictionary
-
-### Customer Reviews
+### Customer reviews
 
 | Field | Description |
 |---|---|
@@ -55,11 +51,11 @@ The files must be placed in the `data/raw/` directory before running the data pr
 | `asin` | Product variant identifier. |
 | `parent_asin` | Parent product identifier. |
 | `user_id` | Reviewer identifier. |
-| `timestamp` | Review submission timestamp. |
+| `timestamp` | Review submission time. Monthly aggregates use UTC. |
 | `helpful_vote` | Number of helpful votes. |
 | `verified_purchase` | Purchase verification indicator. |
 
-### Product Metadata
+### Product metadata
 
 | Field | Description |
 |---|---|
@@ -78,47 +74,38 @@ The files must be placed in the `data/raw/` directory before running the data pr
 | `parent_asin` | Parent product identifier. |
 | `bought_together` | Associated products, where available. |
 
-## Data Integration
+## From raw records to analytical measures
 
-Customer reviews and product metadata are linked through the `parent_asin` field.
+Reviews link to product metadata through `parent_asin`. Multiple variants can belong to one parent, so an issue reported for one variant may not apply to every variant. The dashboard calculates ratings from the retained reviews. The metadata fields `average_rating` and `rating_number` describe the catalogue and can differ from those calculations.
 
-The expected relationship is many-to-one, with multiple reviews associated with a single parent product. Key uniqueness, missing identifiers, and metadata coverage will be assessed before integrating the datasets.
+| Check | Observed result |
+|---|---:|
+| Parsing errors across both files | 0 |
+| Unique reviews after Silver processing | 23,668,864 |
+| Difference between raw and retained review counts | 242,526 |
+| Unique parent products in Silver | 1,028,914 |
+| Retained reviews without matching metadata | 0 |
+| Parent products with reviews in Gold | 1,028,731 |
+| Product-month rows in Gold | 7,524,072 |
+| Product-month rows exported for the ten priority products | 625 |
 
-## Data Organisation
+The 183-product difference reflects the distinction between the metadata catalogue and products represented in the review aggregates. The category average weights each retained review equally. Low ratings are 1–2 stars, middle ratings 3 stars and high ratings 4–5 stars. For example, 4,069,725 low ratings divided by 23,668,864 retained reviews gives 17.19%.
 
-- `data/raw/`: Original source files.
-- `data/interim/`: Intermediate datasets generated during processing.
-- `data/processed/`: Validated datasets prepared for downstream analysis and modelling.
+## Storage and scope
 
-Raw data files remain unchanged throughout the project.
+Paths are relative to `CUSTOMER_FEEDBACK_DATA_DIR`.
 
-## Processing Strategy
+| Path | Contents |
+|---|---|
+| `raw/` | Two uncompressed JSONL inputs |
+| `interim/bronze/` | Parsed fields, source JSON and ingestion metadata |
+| `interim/silver/` | Cleaned reviews and products |
+| `processed/gold/` | Product and monthly Delta tables |
+| `processed/serving/` | Dashboard summary and priority product CSV files |
+| `processed/semantic/` | 18,538 segments, 384-dimensional embeddings and the index manifest |
 
-The project adopts an incremental processing strategy. Smaller subsets are used during development and testing, while larger datasets are used to evaluate distributed processing and scalability.
+Reviewers are self-selected. Ratings measure reported satisfaction and have no independent sentiment annotation. The priority list favours products with a high share of low ratings among those with at least 1,000 reviews. The assistant searches only those ten products. Its retrieved excerpts cannot establish prevalence, causality or current product quality.
 
-The volume of data used for machine learning, embedding generation, and semantic retrieval is determined independently according to the analytical objectives and computational requirements of each stage.
+## Reference
 
-Data processing is implemented using PySpark, with distributed execution and persistent analytical tables managed through Databricks and Delta Lake.
-
-## Data Quality and Limitations
-
-The initial data validation stage will examine:
-
-- Schema consistency.
-- Missing values.
-- Duplicate records.
-- Product identifier integrity.
-- Metadata coverage.
-- Rating distributions.
-- Review language.
-- Temporal coverage.
-
-Customer ratings are treated as indicators of reported satisfaction rather than independently annotated sentiment labels.
-
-The dataset is historical and does not necessarily represent current product information or the broader customer population.
-
-## Reproducibility
-
-The raw datasets are not included in the project repository due to their size. Users should obtain the files directly from the original data provider.
-
-Processing parameters, sampling procedures, and generated datasets will be documented throughout the implementation.
+Y. Hou, J. Li, Z. He, A. Yan, X. Chen and J. McAuley, “[Bridging Language and Items for Retrieval and Recommendation](https://arxiv.org/abs/2403.03952),” 2024.

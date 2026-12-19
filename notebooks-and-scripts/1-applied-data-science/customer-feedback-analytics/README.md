@@ -1,62 +1,40 @@
 # Customer Feedback Analytics
 
-## Local Development Environment
+Which products warrant investigation, and what do customers say went wrong? This project uses ratings to prioritise products and review excerpts to investigate specific issues in Amazon’s Beauty and Personal Care category.
 
-The project uses Python, PySpark, and Delta Lake for large-scale customer feedback processing.
+## An example from the dashboard
 
-Local development is carried out in a Linux environment. On Windows, WSL2 with Ubuntu provides the execution environment, while Visual Studio Code provides the development interface.
+Across 23,668,864 reviews of 1,028,731 products, **17.19%** of ratings were one or two stars. Among products with at least 1,000 reviews, hair extension tape (`B0967V2TSG`) had the highest share of low ratings. **813 of its 1,074 reviews (75.70%)** gave it one or two stars.
 
-### Requirements
+A search for problems with adhesion returned accounts of extensions coming loose after washing. A different reviewer said the tape held. For a product team, this suggests a specific question to investigate further. How often do customers report loss of adhesion after washing, and under what conditions?
 
-- Linux or Windows with WSL2 and Ubuntu
-- Conda (Miniforge recommended)
-- Visual Studio Code with Python and Jupyter extensions
+The 75.70% figure covers **all low ratings** for this product. Estimating the frequency of an adhesion complaint would require classifying reviews against a consistent definition and checking the classification.
 
-### Environment Setup
+## Explore the results
 
-Create and activate the Conda environment:
+| View | What you can investigate |
+|---|---|
+| **Overview** | Compare the category’s rating distribution with the ten products ranked highest by share of low ratings. |
+| **Product Analysis** | Check monthly review volume alongside the low-rating share. A month with one negative review can reach 100%. |
+| **Feedback Assistant** | Ask a question about an indexed product, then inspect each excerpt alongside the retrieved passage, rating and review date. |
 
-```bash
-conda env create -f environment.yml
-conda activate customer-feedback
-```
+## How the application works
 
-### Data Storage
+**Batch processing.** PySpark reads the two JSONL files and writes Delta Lake tables locally. Bronze retains the source records and parsing results. Silver deduplicates reviews and links them to products. Gold aggregates ratings by product and month. A separate export supplies the dashboard with category totals and the ten priority products.
 
-Store the datasets in the native Linux file system:
+**Retrieval and inference.** The semantic index covers 18,349 reviews from those ten products. MiniLM embeds the question and retrieves passages from up to five distinct reviews for the selected product. The application ranks candidate sentences and asks Qwen, served locally by Ollama, to select identifiers. Python validates the selection and displays the corresponding text. Readers can inspect the original context under **Retrieved evidence**.
 
-```bash
-mkdir -p ~/customer-feedback-data/{raw,interim,processed}
-```
+**Deployment.** Docker Compose runs Streamlit and Ollama. The app reads the analytical export and semantic index from two read-only mounts. Spark runs during data preparation, so dashboard queries do not start Spark or scan the raw files.
 
-Place the original datasets in the `raw/` directory. Dataset sources and descriptions are provided in [DATASET.md](DATASET.md).
+## What the checks established
 
-Configure the data directory:
+The local run passed 37 automated tests. A separate five-question diagnostic covered a specific issue, general complaints, a different product, missing batch numbers and an unrelated question. All five returned the expected decision. Two answers also included a weak or irrelevant excerpt, including a recommendation in response to a question about complaints.
 
-```bash
-conda env config vars set CUSTOMER_FEEDBACK_DATA_DIR="$HOME/customer-feedback-data"
+These examples were used during development. They illustrate the difference between reproducing source text accurately and selecting relevant evidence. Performance on new questions and products remains unmeasured.
 
-conda deactivate
-conda activate customer-feedback
-```
+## Run the project
 
-The data directory is kept separate from the version-controlled source code. This avoids committing large datasets and ensures compatibility with Linux file permissions required by Hadoop and Delta Lake.
+- **Starting from the original reviews?** Follow the [deployment guide](DEPLOYMENT.md#1-configure-the-shell) and use the [dataset guide](DATASET.md) for downloads, field definitions and processing checks.
+- **Already have the six prepared files?** Set the [shell variables](DEPLOYMENT.md#1-configure-the-shell) and go directly to [Docker Compose](DEPLOYMENT.md#3-start-the-application).
 
-Install the local Python package in editable mode from the project root:
-
-```bash
-python -m pip install -e .
-```
-
-### Environment Validation
-
-Run the following scripts from the project root:
-
-```bash
-python scripts/check_spark.py
-python scripts/check_delta.py
-```
-
-These scripts validate Spark execution and Delta Lake read/write operations.
-
-For notebook-based development, select the `customer-feedback` Python environment as the Jupyter kernel.
+The repository contains the [notebooks](notebooks/), [Python package](src/customer_feedback/), [pipeline and diagnostic scripts](scripts/), [Streamlit app](app/) and [tests](tests/). Data and model weights are stored separately.
