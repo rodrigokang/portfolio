@@ -27,6 +27,9 @@ app = [
     "streamlit==1.68.0",
     "altair==6.4.0",
 ]
+figures = [
+    "matplotlib==3.11.2",
+]
 test = [
     "pytest==9.2.0",
 ]

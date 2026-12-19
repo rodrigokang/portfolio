@@ -38,3 +38,14 @@ These examples were used during development. They illustrate the difference betw
 - **Already have the six prepared files?** Set the [shell variables](DEPLOYMENT.md#1-configure-the-shell) and go directly to [Docker Compose](DEPLOYMENT.md#3-start-the-application).
 
 The repository contains the [notebooks](notebooks/), [Python package](src/customer_feedback/), [pipeline and diagnostic scripts](scripts/), [Streamlit app](app/) and [tests](tests/). Data and model weights are stored separately.
+
+## Reproduce the portfolio figures
+
+From the project directory, activate the Python environment and set `CUSTOMER_FEEDBACK_DATA_DIR` to the directory containing `processed/serving/`. The script reads `priority_products.csv` and `priority_product_monthly_metrics.csv` from the same serving export. See the [deployment guide](DEPLOYMENT.md) to prepare these files from scratch.
+
+```bash
+python -m pip install -e ".[figures]"
+python scripts/generate_figures.py
+```
+
+The script uses the exported counts to rank products and plot the last twelve observed months for hair extension tape (`B0967V2TSG`). It writes `product-prioritisation.png` and `monthly-customer-feedback.png` to `output/figures/`. Once the CSV files are available, the figures can be regenerated without Spark or Docker.
