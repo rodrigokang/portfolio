@@ -33,7 +33,7 @@ The two files serve different purposes. The review records describe individual e
 PySpark processes the source files locally. Three sets of Delta Lake tables preserve the intermediate results so that a product metric can be traced back to the records used to calculate it.
 
 | Layer | Processing decision | Result |
-|:---:|:---:|:---:|
+|:---|:---|:---|
 | Bronze | Retain the original JSON alongside the parsed fields and check the record counts. | 23,911,390 reviews and 1,028,914 metadata records, with no reported parsing errors. |
 | Silver | Resolve repeated review keys, standardise timestamps and match reviews to products. | 23,668,864 retained reviews, all linked to product metadata. |
 | Gold | Aggregate the retained reviews by parent product and calendar month, then by product. | 7,524,072 product-month observations covering 1,028,731 reviewed products. |
@@ -66,7 +66,7 @@ The analysis ranks products with at least 1,000 reviews by their share of low ra
 
 @fig-feedback-priority illustrates how the choice of criterion affects the investigation. Among these ten products, hair elastics attracted the largest number of low ratings, with 1,900 out of 2,842 reviews. Hair extension tape recorded 813 low ratings in 1,074 reviews. Its share of 75.70% was the highest among all products meeting the minimum review count.
 
-![Products ranked by share of one- and two-star ratings. The second panel retains the same order so that the two criteria can be compared. The largest value in each panel is highlighted.](figures/product-prioritisation.png){#fig-feedback-priority}
+![Products ranked by share of one- and two-star ratings. The second panel retains the same order so that the two criteria can be compared. The largest value in each panel is highlighted.](../notebooks-and-scripts/1-applied-data-science/customer-feedback-analytics/output/figures/product-prioritisation.png){#fig-feedback-priority}
 
 The two measures suggest different priorities even within this short list. A team concerned with the volume of negative feedback across the whole category would need to rank the full catalogue by count. Here, the unusually high proportion of low ratings makes the tape a useful case for closer examination.
 
@@ -74,7 +74,7 @@ The two measures suggest different priorities even within this short list. A tea
 
 The tape (`B0967V2TSG`) received an average rating of 1.93 out of five. Its monthly history helps establish whether the overall result reflects an isolated period of poor feedback.
 
-![Monthly review volume and share of low ratings for the hair extension tape over the last twelve observed months. The dashed line marks the change of calendar year.](figures/monthly-customer-feedback.png){#fig-feedback-monthly}
+![Monthly review volume and share of low ratings for the hair extension tape over the last twelve observed months. The dashed line marks the change of calendar year.](../notebooks-and-scripts/1-applied-data-science/customer-feedback-analytics/output/figures/monthly-customer-feedback.png){#fig-feedback-monthly}
 
 From September 2022 to February 2023, 434 of 467 reviews received one or two stars (92.93%). The proportion exceeded 87% in each of those six months, with monthly volumes ranging from 43 to 96 reviews.
 
@@ -129,7 +129,7 @@ A question may concern a different product, ask for a detail absent from the rev
 @tbl-feedback-diagnostic summarises a separate diagnostic run with Qwen2.5-1.5B. It examines the decision to return evidence or decline a question, together with the relevance of the selected text.
 
 | Question or test case | Observed behaviour |
-|:---:|:---:|
+|:---|:---|
 | Does the tape hold hair extensions in place? | Returned accounts of failure after washing. One selected sentence described the reviewer’s professional experience and omitted the reported failure. |
 | What are the main complaints about the tape? | Selected comments about removing the backing and extensions falling out. It also included a favourable recommendation. |
 | Ask the tape question with hair rollers selected. | Flagged a likely product mismatch. |
