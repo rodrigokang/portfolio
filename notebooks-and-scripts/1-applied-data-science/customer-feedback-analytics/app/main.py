@@ -334,7 +334,7 @@ def render_product_analysis(product, monthly):
 # Feedback assistant
 
 
-def render_feedback_assistant(product):
+def render_feedback_assistant(product, products):
     """
     Generate evidence-based answers to product-specific questions.
     """
@@ -347,13 +347,14 @@ def render_feedback_assistant(product):
 
     st.caption(f"Product ID: {parent_asin}")
 
-    with st.form("feedback_query"):
+    with st.form(f"feedback_query_{parent_asin}"):
 
         query = st.text_area(
             "Question",
             placeholder=(
                 "What problems do customers report about this product?"
             ),
+            key=f"question_{parent_asin}",
             max_chars=500,
         )
 
@@ -406,6 +407,7 @@ def render_feedback_assistant(product):
                         options=config.generation_options,
                         top_k=config.top_k,
                         product_title=product["product_title"],
+                        product_titles=products["product_title"].tolist(),
                     )
 
                 st.session_state["rag_result"] = {
@@ -434,30 +436,16 @@ def render_feedback_assistant(product):
 
     st.caption(f"Question: {saved['query']}")
 
-    st.markdown(result["answer"])
-
-    if result["invalid_citations"]:
-
-        invalid = ", ".join(result["invalid_citations"])
-
-        st.warning(f"Unverified source identifiers: {invalid}")
-
-    if result["completion_reason"] == "length":
-        st.warning("The generated response may be incomplete.")
-
-    if result["completion_reason"] == "insufficient_relevance":
-
+    if result["status"] == "supported":
+        st.text(result["answer"])
         st.caption(
-            "Generation was skipped because the retrieved "
-            "evidence did not meet the minimum relevance criterion."
+            "These excerpts come from the retrieved reviews. "
+            "They cannot establish how common an issue is."
         )
-
+    elif result["status"] == "invalid_response":
+        st.warning(result["answer"])
     else:
-
-        st.caption(
-            "Generated findings reflect the retrieved reviews, "
-            "not a representative sample of all customer feedback."
-        )
+        st.info(result["answer"])
 
     st.subheader("Retrieved evidence")
 
@@ -511,6 +499,10 @@ def render_feedback_assistant(product):
         )
 
         st.caption(f"Language model: {config.llm_name}")
+        st.caption(f"Status: {result['status']}")
+        st.caption(f"Completion reason: {result['completion_reason']}")
+        if result["validation_error"]:
+            st.caption(result["validation_error"])
 
 
 # Application
@@ -572,7 +564,7 @@ def main():
 
         else:
 
-            render_feedback_assistant(product)
+            render_feedback_assistant(product, products)
 
 
 if __name__ == "__main__":

@@ -1,3 +1,4 @@
+import json
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -5,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from customer_feedback.embeddings import save_semantic_artifacts
+
 
 from customer_feedback.retrieval import (
     load_semantic_artifacts,
@@ -65,6 +66,8 @@ def artifact_dir(tmp_path, semantic_data):
     """
 
     embeddings, chunks_df, model = semantic_data
+
+    from customer_feedback.embeddings import save_semantic_artifacts
 
     save_semantic_artifacts(
         semantic_dir=tmp_path,
@@ -217,10 +220,9 @@ def test_answer_question(semantic_data, monkeypatch):
 
     response.json.return_value = {
         "message": {
-            "content": (
-                "Customers reported adhesive failures [R1], "
-                "although a favourable experience was also reported [R2]."
-            ),
+            "content": json.dumps({
+                "selection": ["R1.1", "R2.1"],
+            }),
         },
         "prompt_eval_count": 100,
         "eval_count": 20,
@@ -252,6 +254,10 @@ def test_answer_question(semantic_data, monkeypatch):
     assert result["invalid_citations"] == []
     assert result["completion_reason"] == "stop"
 
+    assert result["status"] == "supported"
+    assert "[R1]" in result["answer"]
+    assert "[R2]" in result["answer"]
+    assert post.call_args.kwargs["json"]["format"]["type"] == "object"
     post.assert_called_once()
 
     request = post.call_args
@@ -304,4 +310,148 @@ def test_insufficient_relevance(semantic_data, monkeypatch):
     assert result["invalid_citations"] == []
 
     post.assert_not_called()
+
+
+@pytest.fixture
+def rag_call(semantic_data, monkeypatch):
+    """Run retrieval on synthetic reviews and simulate only the HTTP response."""
+    embeddings, chunks, model = semantic_data
+    post = Mock()
+    monkeypatch.setattr("customer_feedback.rag.requests.post", post)
+
+    def run(data, reason="stop", **kwargs):
+        post.return_value.json.return_value = {
+            "message": {"content": data if isinstance(data, str) else json.dumps(data)},
+            "done_reason": reason,
+        }
+        return answer_question(
+            model=model, embeddings=embeddings, chunks_df=chunks,
+            parent_asin="A", ollama_url="http://localhost:11434",
+            llm_name="test", options={}, **kwargs,
+        )
+
+    return run, post
+
+
+@pytest.mark.parametrize("data", [
+    "not JSON",
+    "[]",
+    {"status": "supported", "findings": []},
+    {"selection": None},
+    {"selection": "R1.1"},
+    {"selection": [None]},
+    {"selection": ["R1.1", "R1.1"]},
+    {"selection": ["R1.1", "R2.1", "R1.2", "R2.2"]},
+    {"selection": ["R1.1"], "quote": "Invented."},
+    {"selection": ["R1.1", "product_mismatch"]},
+    {"selection": ["R1.1", "R2.9"]},
+])
+def test_reject_unverified_response(rag_call, data):
+    run, _ = rag_call
+    result = run(data, query="Does it hold?")
+    assert result["status"] == "invalid_response"
+    assert result["validation_error"]
+    assert result["cited_sources"] == []
+    assert "Invented" not in result["answer"]
+
+
+@pytest.mark.parametrize("status", ["product_mismatch", "insufficient_evidence"])
+def test_abstention(rag_call, status):
+    run, _ = rag_call
+    ids = [] if status == "insufficient_evidence" else [status]
+    result = run({"selection": ids}, query="Which batch?")
+    assert result["status"] == status
+    assert result["cited_sources"] == []
+
+
+def test_truncated_output(rag_call):
+    run, _ = rag_call
+    result = run('{"status":', reason="length", query="Does it hold?")
+    assert result["status"] == "invalid_response"
+    assert result["completion_reason"] == "length"
+
+
+def test_catalogue_mismatch(rag_call):
+    run, post = rag_call
+    titles = ["Mini hair rollers", "Hair Extension Tape Tabs"]
+    result = run(
+        "", query="Do customers report problems with the tape failing "
+        "to hold hair extensions in place?",
+        product_title=titles[0], product_titles=titles,
+    )
+    assert result["status"] == "product_mismatch"
+    assert result["generation_time"] == 0
+    post.assert_not_called()
+
+
+def test_correct_product(rag_call):
+    run, post = rag_call
+    titles = ["Mini hair rollers", "Hair Extension Tape Tabs"]
+    result = run(
+        {"selection": ["R1.1"]},
+        query="Does the tape hold hair extensions?",
+        product_title=titles[1], product_titles=titles,
+    )
+    assert result["status"] == "supported"
+    schema = post.call_args.kwargs["json"]["format"]
+    assert schema["properties"]["selection"]["items"]["enum"] == [
+        "R1.1", "R2.1", "product_mismatch",
+    ]
+
+
+def test_unknown_source_is_reported(rag_call):
+    run, _ = rag_call
+    result = run(
+        {"selection": ["R9.1"]},
+        query="Does the tape work?",
+    )
+    assert result["invalid_citations"] == ["R9.1"]
+    assert result["cited_sources"] == []
+
+def test_select_sentences_from_same_review(semantic_data, rag_call):
+    _, chunks, _ = semantic_data
+    chunks.loc[1, "chunk_text"] = "Title<br />It did not hold. I returned it."
+    run, _ = rag_call
+    result = run({"selection": ["R1.2", "R1.3"]}, query="What happened?")
+    assert result["answer"] == "[R1] “It did not hold.”\n\n[R1] “I returned it.”"
+    assert result["cited_sources"] == ["R1"]
+
+
+def test_batch_mention_without_code(semantic_data, rag_call):
+    _, chunks, _ = semantic_data
+    chunks.loc[1, "chunk_text"] = "This batch is useless. I lost 12 pieces."
+    run, post = rag_call
+    result = run({}, query="Which batch numbers were mentioned?")
+    assert result["status"] == "insufficient_evidence"
+    post.assert_not_called()
+
+
+def test_explicit_lot_code(semantic_data, rag_call):
+    _, chunks, _ = semantic_data
+    chunks.loc[1, "chunk_text"] = "Lot #AB-123 had faulty seals."
+    run, post = rag_call
+    result = run({"selection": ["R1.1"]}, query="Which lot number had faulty seals?")
+    assert result["status"] == "supported"
+    assert "AB-123" in result["answer"]
+    post.assert_called_once()
+
+
+def test_sentence_ranking_and_diversity():
+    from customer_feedback.rag import select_candidates
+
+    sentences = {
+        "R1.1": ("R1", "I write many reviews."),
+        "R1.2": ("R1", "I buy many products."),
+        "R2.1": ("R2", "An unrelated introductory sentence."),
+        "R2.2": ("R2", "The pump stopped working."),
+        "R2.3": ("R2", "It broke almost immediately."),
+        "R3.1": ("R3", "The cap was leaking."),
+    }
+    model = Mock()
+    model.encode.return_value = np.array([
+        [1, 0], [0, 1], [0.1, 0.99], [0, 1],
+        [1, 0], [0.9, 0.44], [0.8, 0.6],
+    ])
+    chosen = select_candidates("Any complaints?", sentences, model, "Soap")
+    assert list(chosen) == ["R2.2", "R3.1", "R1.2"]
 
