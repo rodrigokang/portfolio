@@ -1,0 +1,9 @@
+**
+!pyproject.toml
+!src/
+!src/customer_feedback/
+!src/customer_feedback/*.py
+!app/
+!app/main.py
+!scripts/
+!scripts/check_rag.py

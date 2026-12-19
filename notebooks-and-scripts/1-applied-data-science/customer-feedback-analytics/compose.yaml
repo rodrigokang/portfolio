@@ -1,0 +1,49 @@
+name: customer-feedback
+
+services:
+  ollama:
+    image: ollama/ollama@sha256:f9a92abdf334d4b28a0f4549ba42b155382ed8cfb154e9a88411daa61fad8c60
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build: .
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      CUSTOMER_FEEDBACK_DATA_DIR: /data
+      CUSTOMER_FEEDBACK_LLM: "${CUSTOMER_FEEDBACK_LLM:-qwen2.5:1.5b}"
+      OLLAMA_URL: http://ollama:11434
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - type: bind
+        source: "${CUSTOMER_FEEDBACK_DATA_DIR:?Set the data directory}/processed/serving"
+        target: /data/processed/serving
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CUSTOMER_FEEDBACK_DATA_DIR:?Set the data directory}/processed/semantic"
+        target: /data/processed/semantic
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4)"]
+      interval: 15s
+      timeout: 6s
+      retries: 8
+
+volumes:
+  ollama_data:
+    external: true
+    name: customer-feedback-ollama-data
