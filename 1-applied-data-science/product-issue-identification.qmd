@@ -137,7 +137,7 @@ I then refitted the five-topic model on all 12,985 eligible reviews. I checked t
 
 The largest group illustrates the limits of the analysis. Some 8,176 reviews (63.0%) fell into a broad residual category. General dissatisfaction gives the team little guidance about what to investigate.
 
-The smaller groups suggest more focused questions. Of the 705 reviews grouped under poor value for money, 94.75% carried one or two stars. A team could inspect those comments to distinguish concerns about price from disappointment with the quantity supplied or the results achieved. For the 1,122 reviews grouped under durability, the first question would be how long the product lasted and under what conditions.
+The smaller groups suggest more focused questions. Of the 705 reviews grouped under poor value for money, 94.75% carried one or two stars. A team could inspect those comments to distinguish concerns about price from disappointment with the quantity supplied or the results achieved. The model grouped 1,122 reviews under durability. Both examples shown in the dashboard described products that did not work, but neither mentioned how long the product had lasted. Before counting a report as a premature failure, I would check whether the customer described a product that stopped working or one that never worked at all.
 
 These counts describe the selected reviews. The analysis excludes four- and five-star comments, including both examples in the introduction. To investigate durability across a product range, I would sample comments from every rating group and check them against an agreed definition of premature failure.
 
@@ -149,7 +149,7 @@ I added an *Investigation Assistant* to the dashboard so an analyst can compare 
 
 During testing, the language model identified the right topic but supplied a quotation it had never retrieved. It repeated the same error in six runs of that question. I changed the workflow so that once the ranking identifies a single topic, Python retrieves the requested example directly from the exported reviews. The analyst can open *View evidence* to check the original text and rating.
 
-The assistant also compares recognised pairs of topics directly and sends new reviews to the existing sentiment classifier. Other answers can include generated summaries. I checked these workflows on a small set of examples. Their performance on unfamiliar questions remains unmeasured.
+When an analyst asks to compare two topics the assistant recognises, Python retrieves the figures directly from the exported tables. If the analyst asks for examples, it also retrieves one review per topic. The analyst can check both quotations against the source text, and the comparison requires no language model calls. The assistant sends new reviews to the existing sentiment classifier. Other questions may involve model-generated summaries. I tested these workflows on a small set of examples. Their performance on unfamiliar questions remains unmeasured.
 
 ## Local Deployment
 

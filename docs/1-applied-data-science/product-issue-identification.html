@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.8.25">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -54,14 +54,15 @@ div.csl-indent {
 <link href="../1-applied-data-science/customer-feedback-analytics.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f2c6d6e2b784ddc5de38779acc06f37d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -104,7 +105,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -145,7 +146,9 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Data Science Across Domains</a> 
         <div class="sidebar-tools-main tools-wide">
@@ -716,7 +719,7 @@ Table&nbsp;4.6: Reviews grouped by their highest NMF weight. Negative share is t
 </figure>
 </div>
 <p>The largest group illustrates the limits of the analysis. Some 8,176 reviews (63.0%) fell into a broad residual category. General dissatisfaction gives the team little guidance about what to investigate.</p>
-<p>The smaller groups suggest more focused questions. Of the 705 reviews grouped under poor value for money, 94.75% carried one or two stars. A team could inspect those comments to distinguish concerns about price from disappointment with the quantity supplied or the results achieved. For the 1,122 reviews grouped under durability, the first question would be how long the product lasted and under what conditions.</p>
+<p>The smaller groups suggest more focused questions. Of the 705 reviews grouped under poor value for money, 94.75% carried one or two stars. A team could inspect those comments to distinguish concerns about price from disappointment with the quantity supplied or the results achieved. The model grouped 1,122 reviews under durability. Both examples shown in the dashboard described products that did not work, but neither mentioned how long the product had lasted. Before counting a report as a premature failure, I would check whether the customer described a product that stopped working or one that never worked at all.</p>
 <p>These counts describe the selected reviews. The analysis excludes four- and five-star comments, including both examples in the introduction. To investigate durability across a product range, I would sample comments from every rating group and check them against an agreed definition of premature failure.</p>
 </section>
 </section>
@@ -725,7 +728,7 @@ Table&nbsp;4.6: Reviews grouped by their highest NMF weight. Negative share is t
 <p>Which topic should a quality analyst read first? Durability accounted for 417 more reviews than value for money, but the share of one- and two-star ratings was 21.67 percentage points higher for value. I would start with durability to examine a larger set of reports, or with value to focus on a higher concentration of low ratings. In either case I would check the wording before deciding what to investigate.</p>
 <p>I added an <em>Investigation Assistant</em> to the dashboard so an analyst can compare topics in English and inspect the figures and comments behind the answer. For example, asking for the topic with the highest negative share and a customer quote returns <em>Poor value for money</em>. One of the exported comments compares the face mask with alternatives the customer preferred. I would check whether other buyers also mentioned better results from competing products.</p>
 <p>During testing, the language model identified the right topic but supplied a quotation it had never retrieved. It repeated the same error in six runs of that question. I changed the workflow so that once the ranking identifies a single topic, Python retrieves the requested example directly from the exported reviews. The analyst can open <em>View evidence</em> to check the original text and rating.</p>
-<p>The assistant also compares recognised pairs of topics directly and sends new reviews to the existing sentiment classifier. Other answers can include generated summaries. I checked these workflows on a small set of examples. Their performance on unfamiliar questions remains unmeasured.</p>
+<p>When an analyst asks to compare two topics the assistant recognises, Python retrieves the figures directly from the exported tables. If the analyst asks for examples, it also retrieves one review per topic. The analyst can check both quotations against the source text, and the comparison requires no language model calls. The assistant sends new reviews to the existing sentiment classifier. Other questions may involve model-generated summaries. I tested these workflows on a small set of examples. Their performance on unfamiliar questions remains unmeasured.</p>
 </section>
 <section id="local-deployment" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="local-deployment"><span class="header-section-number">4.5</span> Local Deployment</h2>
@@ -805,13 +808,14 @@ Table&nbsp;4.6: Reviews grouped by their highest NMF weight. Negative share is t
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy

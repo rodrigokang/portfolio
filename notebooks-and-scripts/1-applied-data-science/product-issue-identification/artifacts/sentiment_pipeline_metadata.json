@@ -4,7 +4,7 @@
   "project": "Identifying Product Issues in Customer Reviews",
   "dataset": "Amazon Reviews 2023",
   "review_category": "All_Beauty",
-  "exported_at_utc": "2026-12-21T14:26:16.980972+00:00",
+  "exported_at_utc": "2026-12-21T22:10:08.797725+00:00",
   "scikit_learn_version": "1.6.1",
   "random_seed": 42,
   "training_reviews": 43030,
