@@ -43,5 +43,35 @@ services:
     ports:
       - "127.0.0.1:7071:80"
 
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:80/api/health', timeout=8).close()"]
+      interval: 15s
+      timeout: 10s
+      start_period: 25s
+      retries: 6
+
+  app:
+    build:
+      context: ../app
+    depends_on:
+      function:
+        condition: service_healthy
+    environment:
+      SENTIMENT_API_URL: "http://function:80/api"
+    ports:
+      - "127.0.0.1:8502:8502"
+    volumes:
+      - type: bind
+        source: ../notebooks/output/tables
+        target: /project/notebooks/output/tables
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8502/_stcore/health', timeout=3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
 volumes:
   azurite_data:

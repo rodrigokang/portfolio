@@ -24,4 +24,4 @@ The [loader](azure/src/model_loader.py) caches the model and metadata within the
 
 ## Local execution
 
-Docker Compose runs the Python function host and Azurite, which emulates Azure Storage. The image includes the model files at build time. Rebuild it after replacing either file. The [Docker guide](azure/DOCKER.md) covers local HTTP checks. Validation covered local containers only.
+Docker Compose runs Streamlit, the Python function host and Azurite, which emulates Azure Storage. Streamlit reads the exported tables from a read-only mount. For each submitted review it sends an HTTP request to the function host at `http://function:80/api/predict`. Only the function host loads the model. The function image includes the model files at build time. Rebuild it after replacing either file. The [Docker guide](azure/DOCKER.md) covers local HTTP checks. Validation covered local containers only.

@@ -6,6 +6,10 @@ Which reviews warrant a closer look, and what problems do customers describe? Th
 
 The sentiment classifier achieved a macro F1 score of **0.674** on reviews of products excluded from training. The labels come from star ratings, so the score measures agreement with rating categories. A separate analysis groups one- to three-star reviews into topics. The [topic summary](notebooks/output/tables/topic-summary.csv) and [representative reviews](notebooks/output/tables/representative-topic-reviews.csv) help assess what each group means.
 
+## Explore the results
+
+Start Docker Desktop and double-click [app/start.cmd](app/start.cmd) on Windows. The [dashboard](http://127.0.0.1:8502) opens when the services are ready. Browse topics, read customer comments or submit a review to the sentiment API. Use [app/stop.cmd](app/stop.cmd) to shut down the services. See the [dashboard guide](app/README.md) for a short walkthrough.
+
 ## Try the sentiment API
 
 The repository includes the fitted classifier and its metadata. With Docker Desktop running, follow the [local Docker guide](azure/DOCKER.md) to score a review without downloading the dataset or training a model. The API returns a sentiment label and class probabilities. Topic modelling runs in the notebook.
