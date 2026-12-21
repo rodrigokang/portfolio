@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>11&nbsp; Conformal Geometry and Electrostatics in Three Dimensions – Data Science Across Domains</title>
+<title>12&nbsp; Conformal Geometry and Electrostatics in Three Dimensions – Data Science Across Domains</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -34,15 +34,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../2-writings-and-essays/option-pricing.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f2c6d6e2b784ddc5de38779acc06f37d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -85,7 +84,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -113,7 +112,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../2-writings-and-essays/data-science-age-of-hype.html">Writings &amp; Essays</a></li><li class="breadcrumb-item"><a href="../2-writings-and-essays/conformal-geometry.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../2-writings-and-essays/data-science-age-of-hype.html">Writings &amp; Essays</a></li><li class="breadcrumb-item"><a href="../2-writings-and-essays/conformal-geometry.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -126,9 +125,7 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="../index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Data Science Across Domains</a> 
         <div class="sidebar-tools-main tools-wide">
@@ -192,32 +189,38 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/product-issue-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Identifying Product Issues in Customer Reviews</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/portfolio-construction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/equity-risk-assessment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/skin-lesion-triage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/sediment-source-modeling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/microstructure-detection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span></a>
   </div>
 </li>
       </ul>
@@ -234,19 +237,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-writings-and-essays/data-science-age-of-hype.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-writings-and-essays/option-pricing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-writings-and-essays/conformal-geometry.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span></a>
   </div>
 </li>
       </ul>
@@ -267,41 +270,41 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">11.1</span> Introduction</a></li>
-  <li><a href="#electrostatics-and-coordinate-transformations" id="toc-electrostatics-and-coordinate-transformations" class="nav-link" data-scroll-target="#electrostatics-and-coordinate-transformations"><span class="header-section-number">11.2</span> Electrostatics and Coordinate Transformations</a></li>
-  <li><a href="#conformal-transformations-in-three-dimensions" id="toc-conformal-transformations-in-three-dimensions" class="nav-link" data-scroll-target="#conformal-transformations-in-three-dimensions"><span class="header-section-number">11.3</span> Conformal Transformations in Three Dimensions</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">12.1</span> Introduction</a></li>
+  <li><a href="#electrostatics-and-coordinate-transformations" id="toc-electrostatics-and-coordinate-transformations" class="nav-link" data-scroll-target="#electrostatics-and-coordinate-transformations"><span class="header-section-number">12.2</span> Electrostatics and Coordinate Transformations</a></li>
+  <li><a href="#conformal-transformations-in-three-dimensions" id="toc-conformal-transformations-in-three-dimensions" class="nav-link" data-scroll-target="#conformal-transformations-in-three-dimensions"><span class="header-section-number">12.3</span> Conformal Transformations in Three Dimensions</a>
   <ul class="collapse">
-  <li><a href="#elementary-conformal-transformations" id="toc-elementary-conformal-transformations" class="nav-link" data-scroll-target="#elementary-conformal-transformations"><span class="header-section-number">11.3.1</span> Elementary Conformal Transformations</a></li>
-  <li><a href="#the-kelvin-transformation" id="toc-the-kelvin-transformation" class="nav-link" data-scroll-target="#the-kelvin-transformation"><span class="header-section-number">11.3.2</span> The Kelvin Transformation</a></li>
+  <li><a href="#elementary-conformal-transformations" id="toc-elementary-conformal-transformations" class="nav-link" data-scroll-target="#elementary-conformal-transformations"><span class="header-section-number">12.3.1</span> Elementary Conformal Transformations</a></li>
+  <li><a href="#the-kelvin-transformation" id="toc-the-kelvin-transformation" class="nav-link" data-scroll-target="#the-kelvin-transformation"><span class="header-section-number">12.3.2</span> The Kelvin Transformation</a></li>
   </ul></li>
-  <li><a href="#example-1-sphere-tangent-to-a-conducting-plane" id="toc-example-1-sphere-tangent-to-a-conducting-plane" class="nav-link" data-scroll-target="#example-1-sphere-tangent-to-a-conducting-plane"><span class="header-section-number">11.4</span> Example 1: Sphere Tangent to a Conducting Plane</a>
+  <li><a href="#example-1-sphere-tangent-to-a-conducting-plane" id="toc-example-1-sphere-tangent-to-a-conducting-plane" class="nav-link" data-scroll-target="#example-1-sphere-tangent-to-a-conducting-plane"><span class="header-section-number">12.4</span> Example 1: Sphere Tangent to a Conducting Plane</a>
   <ul class="collapse">
-  <li><a href="#axisymmetric-formulation" id="toc-axisymmetric-formulation" class="nav-link" data-scroll-target="#axisymmetric-formulation"><span class="header-section-number">11.4.1</span> Axisymmetric Formulation</a></li>
-  <li><a href="#analytical-treatment-of-the-singularity" id="toc-analytical-treatment-of-the-singularity" class="nav-link" data-scroll-target="#analytical-treatment-of-the-singularity"><span class="header-section-number">11.4.2</span> Analytical Treatment of the Singularity</a></li>
-  <li><a href="#numerical-implementation" id="toc-numerical-implementation" class="nav-link" data-scroll-target="#numerical-implementation"><span class="header-section-number">11.4.3</span> Numerical Implementation</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">11.4.4</span> Results</a></li>
-  <li><a href="#numerical-validation" id="toc-numerical-validation" class="nav-link" data-scroll-target="#numerical-validation"><span class="header-section-number">11.4.5</span> Numerical Validation</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">11.4.6</span> Summary</a></li>
+  <li><a href="#axisymmetric-formulation" id="toc-axisymmetric-formulation" class="nav-link" data-scroll-target="#axisymmetric-formulation"><span class="header-section-number">12.4.1</span> Axisymmetric Formulation</a></li>
+  <li><a href="#analytical-treatment-of-the-singularity" id="toc-analytical-treatment-of-the-singularity" class="nav-link" data-scroll-target="#analytical-treatment-of-the-singularity"><span class="header-section-number">12.4.2</span> Analytical Treatment of the Singularity</a></li>
+  <li><a href="#numerical-implementation" id="toc-numerical-implementation" class="nav-link" data-scroll-target="#numerical-implementation"><span class="header-section-number">12.4.3</span> Numerical Implementation</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">12.4.4</span> Results</a></li>
+  <li><a href="#numerical-validation" id="toc-numerical-validation" class="nav-link" data-scroll-target="#numerical-validation"><span class="header-section-number">12.4.5</span> Numerical Validation</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">12.4.6</span> Summary</a></li>
   </ul></li>
-  <li><a href="#example-2-intersecting-spheres" id="toc-example-2-intersecting-spheres" class="nav-link" data-scroll-target="#example-2-intersecting-spheres"><span class="header-section-number">11.5</span> Example 2: Intersecting Spheres</a>
+  <li><a href="#example-2-intersecting-spheres" id="toc-example-2-intersecting-spheres" class="nav-link" data-scroll-target="#example-2-intersecting-spheres"><span class="header-section-number">12.5</span> Example 2: Intersecting Spheres</a>
   <ul class="collapse">
-  <li><a href="#numerical-implementation-1" id="toc-numerical-implementation-1" class="nav-link" data-scroll-target="#numerical-implementation-1"><span class="header-section-number">11.5.1</span> Numerical Implementation</a></li>
-  <li><a href="#results-1" id="toc-results-1" class="nav-link" data-scroll-target="#results-1"><span class="header-section-number">11.5.2</span> Results</a></li>
-  <li><a href="#numerical-validation-1" id="toc-numerical-validation-1" class="nav-link" data-scroll-target="#numerical-validation-1"><span class="header-section-number">11.5.3</span> Numerical Validation</a></li>
-  <li><a href="#summary-1" id="toc-summary-1" class="nav-link" data-scroll-target="#summary-1"><span class="header-section-number">11.5.4</span> Summary</a></li>
+  <li><a href="#numerical-implementation-1" id="toc-numerical-implementation-1" class="nav-link" data-scroll-target="#numerical-implementation-1"><span class="header-section-number">12.5.1</span> Numerical Implementation</a></li>
+  <li><a href="#results-1" id="toc-results-1" class="nav-link" data-scroll-target="#results-1"><span class="header-section-number">12.5.2</span> Results</a></li>
+  <li><a href="#numerical-validation-1" id="toc-numerical-validation-1" class="nav-link" data-scroll-target="#numerical-validation-1"><span class="header-section-number">12.5.3</span> Numerical Validation</a></li>
+  <li><a href="#summary-1" id="toc-summary-1" class="nav-link" data-scroll-target="#summary-1"><span class="header-section-number">12.5.4</span> Summary</a></li>
   </ul></li>
-  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">11.6</span> Discussion</a></li>
-  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">11.7</span> Implementation Resources</a></li>
-  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">11.8</span> Further Reading</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">12.6</span> Discussion</a></li>
+  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">12.7</span> Implementation Resources</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">12.8</span> Further Reading</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../2-writings-and-essays/data-science-age-of-hype.html">Writings &amp; Essays</a></li><li class="breadcrumb-item"><a href="../2-writings-and-essays/conformal-geometry.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../2-writings-and-essays/data-science-age-of-hype.html">Writings &amp; Essays</a></li><li class="breadcrumb-item"><a href="../2-writings-and-essays/conformal-geometry.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></h1>
+<h1 class="title"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></h1>
 </div>
 
 
@@ -327,7 +330,7 @@ window.Quarto = {
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Abstract
+Abstract
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -338,12 +341,12 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<section id="introduction" class="level2" data-number="11.1">
-<h2 data-number="11.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">11.1</span> Introduction</h2>
+<section id="introduction" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">12.1</span> Introduction</h2>
 <p>Many problems in mathematical physics are difficult not because of the governing equations themselves, but because of the geometry of the domain. Electrostatics provides a classical example. Although Laplace’s equation,</p>
 <p><span id="eq-laplace"><span class="math display">\[
 \nabla^2 \phi = 0,
-\tag{11.1}\]</span></span></p>
+\tag{12.1}\]</span></span></p>
 <p>has a relatively simple mathematical form, obtaining its solution can become challenging when the conducting boundaries possess complex geometries.</p>
 <p>One approach to overcoming this difficulty is to transform the original domain into one with simpler boundaries. Under suitable transformations, the resulting problem can still be formulated in terms of Laplace’s equation, and its solution can subsequently be reconstructed in the original geometry.</p>
 <p>In two dimensions, this approach is well established through complex analysis, where conformal mappings preserve angles and harmonicity under composition.</p>
@@ -352,63 +355,63 @@ window.Quarto = {
 <p>Particular attention is given to the exploitation of symmetry, the analytical treatment of singularities and the reconstruction of physical quantities from solutions obtained in transformed domains.</p>
 <p>Although the examples presented here belong to classical electrostatics, the underlying approach illustrates a broader principle in scientific computing: understanding the mathematical structure of a problem can simplify its numerical treatment.</p>
 </section>
-<section id="electrostatics-and-coordinate-transformations" class="level2" data-number="11.2">
-<h2 data-number="11.2" class="anchored" data-anchor-id="electrostatics-and-coordinate-transformations"><span class="header-section-number">11.2</span> Electrostatics and Coordinate Transformations</h2>
-<p>The central equation of electrostatics in regions free of electric charge is Laplace’s equation (<a href="#eq-laplace" class="quarto-xref">Equation&nbsp;<span>11.1</span></a>). Any function satisfying this equation is called a <em>harmonic function</em>, and many electrostatic boundary-value problems reduce to finding a harmonic potential that satisfies prescribed conditions on the conducting surfaces.</p>
+<section id="electrostatics-and-coordinate-transformations" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="electrostatics-and-coordinate-transformations"><span class="header-section-number">12.2</span> Electrostatics and Coordinate Transformations</h2>
+<p>The central equation of electrostatics in regions free of electric charge is Laplace’s equation (<a href="#eq-laplace" class="quarto-xref">Equation&nbsp;<span>12.1</span></a>). Any function satisfying this equation is called a <em>harmonic function</em>, and many electrostatic boundary-value problems reduce to finding a harmonic potential that satisfies prescribed conditions on the conducting surfaces.</p>
 <p>Even simple boundary conditions can become difficult to handle when imposed on curved surfaces or irregular conductors. Rather than solving the problem directly in its original geometry, one may seek a transformation that maps the physical domain onto one with simpler boundaries.</p>
 <p>Suppose that the original Cartesian coordinates,</p>
 <p><span id="eq-original-coordinates"><span class="math display">\[
 \mathbf{r}=(x,y,z),
-\tag{11.2}\]</span></span></p>
+\tag{12.2}\]</span></span></p>
 <p>are mapped onto new Cartesian coordinates,</p>
 <p><span id="eq-transformed-coordinates"><span class="math display">\[
 \mathbf{r}'=(x',y',z'),
-\tag{11.3}\]</span></span></p>
+\tag{12.3}\]</span></span></p>
 <p>through a sufficiently smooth and invertible mapping,</p>
 <p><span id="eq-coordinate-transformation"><span class="math display">\[
 \mathbf{r}'=\mathbf{F}(\mathbf{r}).
-\tag{11.4}\]</span></span></p>
+\tag{12.4}\]</span></span></p>
 <p>Under a direct composition with the inverse mapping, the electrostatic potential can be expressed as</p>
 <p><span id="eq-transformed-potential"><span class="math display">\[
 \phi(\mathbf{r})=\tilde{\phi}(\mathbf{r}').
-\tag{11.5}\]</span></span></p>
+\tag{12.5}\]</span></span></p>
 <p>Applying the chain rule expresses the derivatives of the potential in terms of the Jacobian matrix of the mapping. In general, this process introduces position-dependent coefficients and additional derivative terms. Consequently, an arbitrary transformation does not preserve the standard Cartesian form of Laplace’s equation.</p>
 <p>The transformations of interest are those for which harmonicity can be preserved either directly or through an appropriate scaling of the potential. In such cases, the original boundary-value problem can be reformulated as a harmonic problem in the transformed domain, with correspondingly modified boundary conditions.</p>
-<p>The basic idea is illustrated in <a href="#fig-conformal-transformation" class="quarto-xref">Figure&nbsp;<span>11.1</span></a>. A region <span class="math inline">\(R\)</span>, together with its boundary <span class="math inline">\(\partial R\)</span>, is mapped onto a transformed region <span class="math inline">\(R'\)</span> and boundary <span class="math inline">\(\partial R'\)</span>. The transformed problem is then formulated in a geometry that may be more suitable for analytical or numerical treatment.</p>
+<p>The basic idea is illustrated in <a href="#fig-conformal-transformation" class="quarto-xref">Figure&nbsp;<span>12.1</span></a>. A region <span class="math inline">\(R\)</span>, together with its boundary <span class="math inline">\(\partial R\)</span>, is mapped onto a transformed region <span class="math inline">\(R'\)</span> and boundary <span class="math inline">\(\partial R'\)</span>. The transformed problem is then formulated in a geometry that may be more suitable for analytical or numerical treatment.</p>
 <div id="fig-conformal-transformation" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-conformal-transformation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/conformal-transformation.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-conformal-transformation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.1: Schematic representation of a coordinate transformation mapping an original region <span class="math inline">\(R\)</span> and its boundary <span class="math inline">\(\partial R\)</span> onto a transformed region <span class="math inline">\(R'\)</span> and boundary <span class="math inline">\(\partial R'\)</span>.
+Figure&nbsp;12.1: Schematic representation of a coordinate transformation mapping an original region <span class="math inline">\(R\)</span> and its boundary <span class="math inline">\(\partial R\)</span> onto a transformed region <span class="math inline">\(R'\)</span> and boundary <span class="math inline">\(\partial R'\)</span>.
 </figcaption>
 </figure>
 </div>
 <p>Conformal transformations provide a particularly useful framework for this approach because they preserve angles locally. In three dimensions, however, conformality alone does not guarantee the preservation of harmonicity under direct composition. For inversion, an additional scaling factor is required, leading to the Kelvin transformation discussed in the following sections.</p>
 </section>
-<section id="conformal-transformations-in-three-dimensions" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="conformal-transformations-in-three-dimensions"><span class="header-section-number">11.3</span> Conformal Transformations in Three Dimensions</h2>
+<section id="conformal-transformations-in-three-dimensions" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="conformal-transformations-in-three-dimensions"><span class="header-section-number">12.3</span> Conformal Transformations in Three Dimensions</h2>
 <p>A coordinate transformation is said to be <em>conformal</em> if it preserves angles locally. Although lengths may change from one point to another, the angle between two intersecting curves remains unchanged under the transformation.</p>
 <p>Mathematically, consider a smooth and locally invertible transformation</p>
 <p><span id="eq-conformal-mapping"><span class="math display">\[
 \mathbf{r}'=\mathbf{F}(\mathbf{r}),
-\tag{11.6}\]</span></span></p>
+\tag{12.6}\]</span></span></p>
 <p>with Jacobian matrix</p>
 <p><span id="eq-jacobian"><span class="math display">\[
 J_{ij}=\frac{\partial x_i'}{\partial x_j}.
-\tag{11.7}\]</span></span></p>
+\tag{12.7}\]</span></span></p>
 <p>A necessary and sufficient condition for the transformation to be conformal is that the Jacobian satisfy</p>
 <p><span id="eq-conformal-condition"><span class="math display">\[
 JJ^{\mathrm T}=\Omega^2 I,
-\tag{11.8}\]</span></span></p>
+\tag{12.8}\]</span></span></p>
 <p>where <span class="math inline">\(I\)</span> denotes the identity matrix and <span class="math inline">\(\Omega(\mathbf{r})\)</span> is a positive scalar function known as the <em>conformal factor</em>.</p>
 <p>Equivalently, the Jacobian can be expressed as</p>
 <p><span id="eq-conformal-decomposition"><span class="math display">\[
 J=\Omega Q,
 \qquad
 QQ^{\mathrm T}=I,
-\tag{11.9}\]</span></span></p>
+\tag{12.9}\]</span></span></p>
 <p>where <span class="math inline">\(Q\)</span> is an orthogonal matrix. Locally, the transformation therefore acts as an isotropic scaling combined with an orthogonal transformation, which may preserve or reverse orientation.</p>
 <p>Unlike the two-dimensional case, conformal transformations in three-dimensional Euclidean space belong to a more restrictive family. Liouville’s theorem establishes that every sufficiently smooth conformal mapping between connected domains in three dimensions is locally represented by a Möbius transformation, constructed from compositions of elementary operations:</p>
 <ul>
@@ -418,103 +421,103 @@ QQ^{\mathrm T}=I,
 <li>inversions.</li>
 </ul>
 <p>Translations, orthogonal transformations and dilations preserve harmonicity under direct composition. Inversion, however, requires an additional scaling of the potential, as will be discussed in the context of the Kelvin transformation.</p>
-<section id="elementary-conformal-transformations" class="level3" data-number="11.3.1">
-<h3 data-number="11.3.1" class="anchored" data-anchor-id="elementary-conformal-transformations"><span class="header-section-number">11.3.1</span> Elementary Conformal Transformations</h3>
-<p>The elementary transformations are introduced below to illustrate their geometric properties and their relationship with the conformality condition (<a href="#eq-conformal-condition" class="quarto-xref">Equation&nbsp;<span>11.8</span></a>).</p>
-<section id="translation" class="level4" data-number="11.3.1.1">
-<h4 data-number="11.3.1.1" class="anchored" data-anchor-id="translation"><span class="header-section-number">11.3.1.1</span> Translation</h4>
+<section id="elementary-conformal-transformations" class="level3" data-number="12.3.1">
+<h3 data-number="12.3.1" class="anchored" data-anchor-id="elementary-conformal-transformations"><span class="header-section-number">12.3.1</span> Elementary Conformal Transformations</h3>
+<p>The elementary transformations are introduced below to illustrate their geometric properties and their relationship with the conformality condition (<a href="#eq-conformal-condition" class="quarto-xref">Equation&nbsp;<span>12.8</span></a>).</p>
+<section id="translation" class="level4" data-number="12.3.1.1">
+<h4 data-number="12.3.1.1" class="anchored" data-anchor-id="translation"><span class="header-section-number">12.3.1.1</span> Translation</h4>
 <p>A translation shifts every point in space by the same constant vector. If <span class="math inline">\(\mathbf{a}\)</span> is a constant vector, the transformed coordinates are</p>
 <p><span id="eq-translation"><span class="math display">\[
 \mathbf{r}'=\mathbf{r}+\mathbf{a}.
-\tag{11.10}\]</span></span></p>
+\tag{12.10}\]</span></span></p>
 <p>The Jacobian matrix is</p>
 <p><span id="eq-translation-jacobian"><span class="math display">\[
 J=I,
-\tag{11.11}\]</span></span></p>
+\tag{12.11}\]</span></span></p>
 <p>and therefore</p>
 <p><span id="eq-translation-condition"><span class="math display">\[
 JJ^{\mathrm T}=I.
-\tag{11.12}\]</span></span></p>
+\tag{12.12}\]</span></span></p>
 <p>The conformal factor is equal to unity everywhere,</p>
 <p><span id="eq-translation-scale"><span class="math display">\[
 \Omega=1,
-\tag{11.13}\]</span></span></p>
+\tag{12.13}\]</span></span></p>
 <p>so translations preserve distances, angles and the harmonicity of the potential.</p>
 </section>
-<section id="rotation" class="level4" data-number="11.3.1.2">
-<h4 data-number="11.3.1.2" class="anchored" data-anchor-id="rotation"><span class="header-section-number">11.3.1.2</span> Rotation</h4>
+<section id="rotation" class="level4" data-number="12.3.1.2">
+<h4 data-number="12.3.1.2" class="anchored" data-anchor-id="rotation"><span class="header-section-number">12.3.1.2</span> Rotation</h4>
 <p>A rotation changes the orientation of geometric objects while preserving distances and angles. Denoting the rotation matrix by <span class="math inline">\(R\)</span>, the transformed coordinates are</p>
 <p><span id="eq-rotation"><span class="math display">\[
 \mathbf{r}'=R\mathbf{r},
-\tag{11.14}\]</span></span></p>
+\tag{12.14}\]</span></span></p>
 <p>where</p>
 <p><span id="eq-rotation-orthogonal"><span class="math display">\[
 RR^{\mathrm T}=I.
-\tag{11.15}\]</span></span></p>
+\tag{12.15}\]</span></span></p>
 <p>For a proper rotation, <span class="math inline">\(\det R=1\)</span>. Orthogonal transformations with determinant <span class="math inline">\(-1\)</span> reverse orientation but also preserve distances and angles.</p>
 <p>The Jacobian of the rotation is</p>
 <p><span id="eq-rotation-jacobian"><span class="math display">\[
 J=R,
-\tag{11.16}\]</span></span></p>
+\tag{12.16}\]</span></span></p>
 <p>so that</p>
 <p><span id="eq-rotation-condition"><span class="math display">\[
 JJ^{\mathrm T}=I,
-\tag{11.17}\]</span></span></p>
+\tag{12.17}\]</span></span></p>
 <p>and the conformal factor is</p>
 <p><span id="eq-rotation-scale"><span class="math display">\[
 \Omega=1.
-\tag{11.18}\]</span></span></p>
+\tag{12.18}\]</span></span></p>
 <p>More generally, all orthogonal transformations preserve the harmonicity of scalar potentials under direct composition.</p>
 </section>
-<section id="dilation" class="level4" data-number="11.3.1.3">
-<h4 data-number="11.3.1.3" class="anchored" data-anchor-id="dilation"><span class="header-section-number">11.3.1.3</span> Dilation</h4>
+<section id="dilation" class="level4" data-number="12.3.1.3">
+<h4 data-number="12.3.1.3" class="anchored" data-anchor-id="dilation"><span class="header-section-number">12.3.1.3</span> Dilation</h4>
 <p>A dilation uniformly scales all distances by a positive constant <span class="math inline">\(\lambda\)</span>. The transformed coordinates are</p>
 <p><span id="eq-dilation"><span class="math display">\[
 \mathbf{r}'=\lambda\mathbf{r},
-\tag{11.19}\]</span></span></p>
+\tag{12.19}\]</span></span></p>
 <p>with Jacobian</p>
 <p><span id="eq-dilation-jacobian"><span class="math display">\[
 J=\lambda I.
-\tag{11.20}\]</span></span></p>
+\tag{12.20}\]</span></span></p>
 <p>Consequently,</p>
 <p><span id="eq-dilation-condition"><span class="math display">\[
 JJ^{\mathrm T}=\lambda^2 I,
-\tag{11.21}\]</span></span></p>
+\tag{12.21}\]</span></span></p>
 <p>and the conformal factor becomes</p>
 <p><span id="eq-dilation-scale"><span class="math display">\[
 \Omega=\lambda.
-\tag{11.22}\]</span></span></p>
+\tag{12.22}\]</span></span></p>
 <p>A dilation changes the size of geometric objects while preserving their shape and angles. Although the Laplacian acquires a constant scaling factor, harmonic functions remain harmonic.</p>
 </section>
-<section id="inversion" class="level4" data-number="11.3.1.4">
-<h4 data-number="11.3.1.4" class="anchored" data-anchor-id="inversion"><span class="header-section-number">11.3.1.4</span> Inversion</h4>
+<section id="inversion" class="level4" data-number="12.3.1.4">
+<h4 data-number="12.3.1.4" class="anchored" data-anchor-id="inversion"><span class="header-section-number">12.3.1.4</span> Inversion</h4>
 <p>Unlike translations, rotations and dilations, inversion introduces a position-dependent scaling that can substantially alter the geometry of a domain.</p>
 <p>Inversion with respect to the unit sphere centred at the origin is defined by</p>
 <p><span id="eq-inversion"><span class="math display">\[
 \mathbf{r}'=\frac{\mathbf{r}}{r^2},
-\tag{11.23}\]</span></span></p>
+\tag{12.23}\]</span></span></p>
 <p>where</p>
 <p><span id="eq-radius"><span class="math display">\[
 r=\|\mathbf{r}\|.
-\tag{11.24}\]</span></span></p>
-<p>From <a href="#eq-inversion" class="quarto-xref">Equation&nbsp;<span>11.23</span></a>, it follows that</p>
+\tag{12.24}\]</span></span></p>
+<p>From <a href="#eq-inversion" class="quarto-xref">Equation&nbsp;<span>12.23</span></a>, it follows that</p>
 <p><span id="eq-inversion-radius"><span class="math display">\[
 r'=\frac{1}{r}.
-\tag{11.25}\]</span></span></p>
+\tag{12.25}\]</span></span></p>
 <p>Points close to the origin are therefore mapped to distant points, while distant points are brought towards the origin. The transformation is undefined at the origin and is involutive, meaning that applying it twice recovers the original coordinates.</p>
 <p>Introducing the unit vector <span class="math inline">\(\mathbf{n}=\mathbf{r}/r\)</span>, the Jacobian of inversion can be written as</p>
 <p><span id="eq-inversion-jacobian"><span class="math display">\[
 J=\frac{1}{r^2}
 \left(I-2\mathbf{n}\mathbf{n}^{\mathrm T}\right).
-\tag{11.26}\]</span></span></p>
+\tag{12.26}\]</span></span></p>
 <p>Since the matrix <span class="math inline">\(I-2\mathbf{n}\mathbf{n}^{\mathrm T}\)</span> is orthogonal,</p>
 <p><span id="eq-inversion-condition"><span class="math display">\[
 JJ^{\mathrm T}=\frac{1}{r^4}I,
-\tag{11.27}\]</span></span></p>
+\tag{12.27}\]</span></span></p>
 <p>and the corresponding conformal factor is</p>
 <p><span id="eq-inversion-scale"><span class="math display">\[
 \Omega=\frac{1}{r^2}.
-\tag{11.28}\]</span></span></p>
+\tag{12.28}\]</span></span></p>
 <p>Inversion therefore preserves angles locally while reversing orientation and introducing a spatially varying scale factor.</p>
 <p>A particularly useful geometric property of inversion is its action on spheres and planes:</p>
 <ul>
@@ -524,73 +527,73 @@ JJ^{\mathrm T}=\frac{1}{r^4}I,
 <li>A plane passing through the centre of inversion is mapped onto itself, excluding the centre.</li>
 </ul>
 <p>These properties make inversion particularly useful in electrostatic boundary-value problems, where curved conducting surfaces may be transformed into planar boundaries.</p>
-<p>The first configuration considered in this essay is shown in <a href="#fig-sphere-plane-transformation" class="quarto-xref">Figure&nbsp;<span>11.2</span></a>. When the point of tangency is chosen as the centre of inversion, the sphere becomes the plane <span class="math inline">\(y'=1\)</span>, while the original conducting plane is mapped onto the plane <span class="math inline">\(y'=0\)</span>. The exterior region above the original plane is therefore mapped onto the slab <span class="math inline">\(0&lt;y'&lt;1\)</span>.</p>
+<p>The first configuration considered in this essay is shown in <a href="#fig-sphere-plane-transformation" class="quarto-xref">Figure&nbsp;<span>12.2</span></a>. When the point of tangency is chosen as the centre of inversion, the sphere becomes the plane <span class="math inline">\(y'=1\)</span>, while the original conducting plane is mapped onto the plane <span class="math inline">\(y'=0\)</span>. The exterior region above the original plane is therefore mapped onto the slab <span class="math inline">\(0&lt;y'&lt;1\)</span>.</p>
 <div id="fig-sphere-plane-transformation" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sphere-plane-transformation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/sphere-tangent-to-conducting-plane.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sphere-plane-transformation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.2: Inversion of a grounded sphere tangent to a conducting plane maintained at potential <span class="math inline">\(V\)</span>. The original exterior domain is mapped onto the region between the parallel planes <span class="math inline">\(y'=0\)</span> and <span class="math inline">\(y'=1\)</span>.
+Figure&nbsp;12.2: Inversion of a grounded sphere tangent to a conducting plane maintained at potential <span class="math inline">\(V\)</span>. The original exterior domain is mapped onto the region between the parallel planes <span class="math inline">\(y'=0\)</span> and <span class="math inline">\(y'=1\)</span>.
 </figcaption>
 </figure>
 </div>
-<p>The second configuration is illustrated in <a href="#fig-intersecting-spheres-transformation" class="quarto-xref">Figure&nbsp;<span>11.3</span></a>. Both spherical surfaces pass through the centre of inversion and intersect orthogonally. They are consequently mapped onto two perpendicular planes, with their common interior mapped onto a quarter-space.</p>
+<p>The second configuration is illustrated in <a href="#fig-intersecting-spheres-transformation" class="quarto-xref">Figure&nbsp;<span>12.3</span></a>. Both spherical surfaces pass through the centre of inversion and intersect orthogonally. They are consequently mapped onto two perpendicular planes, with their common interior mapped onto a quarter-space.</p>
 <div id="fig-intersecting-spheres-transformation" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-intersecting-spheres-transformation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/intersecting-spheres.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-intersecting-spheres-transformation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.3: Inversion of two orthogonally intersecting spheres into two perpendicular planes. The angle between the spherical surfaces is preserved under inversion.
+Figure&nbsp;12.3: Inversion of two orthogonally intersecting spheres into two perpendicular planes. The angle between the spherical surfaces is preserved under inversion.
 </figcaption>
 </figure>
 </div>
 <p>Although inversion simplifies the geometry of these problems, it does not preserve harmonicity under direct composition. The electrostatic potential must therefore be transformed through an additional scaling, which leads to the Kelvin transformation.</p>
 </section>
 </section>
-<section id="the-kelvin-transformation" class="level3" data-number="11.3.2">
-<h3 data-number="11.3.2" class="anchored" data-anchor-id="the-kelvin-transformation"><span class="header-section-number">11.3.2</span> The Kelvin Transformation</h3>
+<section id="the-kelvin-transformation" class="level3" data-number="12.3.2">
+<h3 data-number="12.3.2" class="anchored" data-anchor-id="the-kelvin-transformation"><span class="header-section-number">12.3.2</span> The Kelvin Transformation</h3>
 <p>Although inversion preserves angles locally, it does not preserve harmonicity under direct composition. If a harmonic potential is simply evaluated at the inverted coordinates, the resulting function generally no longer satisfies Laplace’s equation.</p>
 <p>In three dimensions, harmonicity can be preserved by introducing an appropriate scaling of the potential. Given the inversion</p>
 <p><span id="eq-kelvin-inversion"><span class="math display">\[
 \mathbf{r}'=\frac{\mathbf{r}}{r^2},
-\tag{11.29}\]</span></span></p>
+\tag{12.29}\]</span></span></p>
 <p>the relationship between the original and transformed potentials is</p>
 <p><span id="eq-kelvin-transformation"><span class="math display">\[
 \phi(\mathbf{r})=\frac{1}{r}\tilde{\phi}(\mathbf{r}').
-\tag{11.30}\]</span></span></p>
-<p>This relationship is known as the <em>Kelvin transformation</em>. Applying the Laplacian to <a href="#eq-kelvin-transformation" class="quarto-xref">Equation&nbsp;<span>11.30</span></a> yields</p>
+\tag{12.30}\]</span></span></p>
+<p>This relationship is known as the <em>Kelvin transformation</em>. Applying the Laplacian to <a href="#eq-kelvin-transformation" class="quarto-xref">Equation&nbsp;<span>12.30</span></a> yields</p>
 <p><span id="eq-kelvin-laplacian"><span class="math display">\[
 \nabla^2\phi(\mathbf{r})
 =
 \frac{1}{r^5}\nabla'^2\tilde{\phi}(\mathbf{r}'),
-\tag{11.31}\]</span></span></p>
+\tag{12.31}\]</span></span></p>
 <p>for <span class="math inline">\(r\neq0\)</span>. Consequently, if</p>
 <p><span id="eq-laplace-transformed"><span class="math display">\[
 \nabla'^2\tilde{\phi}=0,
-\tag{11.32}\]</span></span></p>
+\tag{12.32}\]</span></span></p>
 <p>then</p>
 <p><span id="eq-laplace-kelvin"><span class="math display">\[
 \nabla^2\phi=0.
-\tag{11.33}\]</span></span></p>
+\tag{12.33}\]</span></span></p>
 <p>The Kelvin transformation therefore establishes a correspondence between harmonic functions defined on the original and inverted domains.</p>
-<p>The boundary conditions must also be transformed consistently. Since inversion is involutive, <a href="#eq-kelvin-transformation" class="quarto-xref">Equation&nbsp;<span>11.30</span></a> can equivalently be written as</p>
+<p>The boundary conditions must also be transformed consistently. Since inversion is involutive, <a href="#eq-kelvin-transformation" class="quarto-xref">Equation&nbsp;<span>12.30</span></a> can equivalently be written as</p>
 <p><span id="eq-kelvin-boundary-transformation"><span class="math display">\[
 \tilde{\phi}(\mathbf{r}')
 =
 \frac{1}{r'}\phi(\mathbf{r}),
-\tag{11.34}\]</span></span></p>
+\tag{12.34}\]</span></span></p>
 <p>where <span class="math inline">\(r'=1/r\)</span>. A constant potential on a conducting surface in the original geometry may therefore become a spatially varying boundary condition in the transformed domain.</p>
-<section id="reconstruction-of-the-electric-field" class="level4" data-number="11.3.2.1">
-<h4 data-number="11.3.2.1" class="anchored" data-anchor-id="reconstruction-of-the-electric-field"><span class="header-section-number">11.3.2.1</span> Reconstruction of the Electric Field</h4>
+<section id="reconstruction-of-the-electric-field" class="level4" data-number="12.3.2.1">
+<h4 data-number="12.3.2.1" class="anchored" data-anchor-id="reconstruction-of-the-electric-field"><span class="header-section-number">12.3.2.1</span> Reconstruction of the Electric Field</h4>
 <p>The electric fields associated with the original and transformed potentials are defined as</p>
 <p><span id="eq-electric-field-definition"><span class="math display">\[
 \mathbf{E}=-\nabla\phi,
 \qquad
 \tilde{\mathbf{E}}=-\nabla'\tilde{\phi}.
-\tag{11.35}\]</span></span></p>
-<p>Applying the product rule and the chain rule to <a href="#eq-kelvin-transformation" class="quarto-xref">Equation&nbsp;<span>11.30</span></a> gives</p>
+\tag{12.35}\]</span></span></p>
+<p>Applying the product rule and the chain rule to <a href="#eq-kelvin-transformation" class="quarto-xref">Equation&nbsp;<span>12.30</span></a> gives</p>
 <p><span id="eq-kelvin-field-chain-rule"><span class="math display">\[
 \mathbf{E}(\mathbf{r})
 =
@@ -598,9 +601,9 @@ Figure&nbsp;11.3: Inversion of two orthogonally intersecting spheres into two pe
 +
 \frac{1}{r}J^{\mathrm T}
 \tilde{\mathbf{E}}(\mathbf{r}'),
-\tag{11.36}\]</span></span></p>
+\tag{12.36}\]</span></span></p>
 <p>where <span class="math inline">\(\mathbf{n}=\mathbf{r}/r\)</span> and <span class="math inline">\(J\)</span> is the Jacobian of inversion.</p>
-<p>Substituting <a href="#eq-inversion-jacobian" class="quarto-xref">Equation&nbsp;<span>11.26</span></a> yields</p>
+<p>Substituting <a href="#eq-inversion-jacobian" class="quarto-xref">Equation&nbsp;<span>12.26</span></a> yields</p>
 <p><span id="eq-kelvin-electric-field"><span class="math display">\[
 \boxed{
 \begin{aligned}
@@ -618,42 +621,42 @@ Figure&nbsp;11.3: Inversion of two orthogonally intersecting spheres into two pe
 \right].
 \end{aligned}
 }
-\tag{11.37}\]</span></span></p>
+\tag{12.37}\]</span></span></p>
 <p>Unlike the transformation of geometric directions, the reconstruction of the electric field involves both the Jacobian of inversion and the derivative of the Kelvin scaling factor.</p>
 <p>The Kelvin transformation thus provides a framework for solving electrostatic boundary-value problems in alternative geometries while retaining the information required to reconstruct the original physical quantities.</p>
 <p>The following examples illustrate this approach through two configurations in which inversion maps curved conducting surfaces onto planar boundaries. The transformed problems are solved using finite difference methods, and their solutions are subsequently reconstructed in the original geometries.</p>
 </section>
 </section>
 </section>
-<section id="example-1-sphere-tangent-to-a-conducting-plane" class="level2" data-number="11.4">
-<h2 data-number="11.4" class="anchored" data-anchor-id="example-1-sphere-tangent-to-a-conducting-plane"><span class="header-section-number">11.4</span> Example 1: Sphere Tangent to a Conducting Plane</h2>
+<section id="example-1-sphere-tangent-to-a-conducting-plane" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="example-1-sphere-tangent-to-a-conducting-plane"><span class="header-section-number">12.4</span> Example 1: Sphere Tangent to a Conducting Plane</h2>
 <p>The first example considers a grounded conducting sphere tangent to an infinite conducting plane maintained at a constant potential <span class="math inline">\(V\)</span>. The sphere has radius <span class="math inline">\(R=1/2\)</span> and centre <span class="math inline">\((0,1/2,0)\)</span>, so that it touches the plane <span class="math inline">\(y=0\)</span> at the origin. The physical domain is the region exterior to the sphere and above the plane.</p>
 <p>This configuration represents an idealised boundary-value problem in which different potentials are prescribed on two surfaces that meet at a single point. The boundary conditions are therefore understood to apply away from the point of tangency.</p>
-<p>As shown in <a href="#fig-sphere-plane-transformation" class="quarto-xref">Figure&nbsp;<span>11.2</span></a>, inversion about the origin maps the sphere onto the plane <span class="math inline">\(y'=1\)</span>, while the original conducting plane is mapped onto <span class="math inline">\(y'=0\)</span>. The physical domain is consequently transformed into the slab</p>
+<p>As shown in <a href="#fig-sphere-plane-transformation" class="quarto-xref">Figure&nbsp;<span>12.2</span></a>, inversion about the origin maps the sphere onto the plane <span class="math inline">\(y'=1\)</span>, while the original conducting plane is mapped onto <span class="math inline">\(y'=0\)</span>. The physical domain is consequently transformed into the slab</p>
 <p><span id="eq-example1-transformed-domain"><span class="math display">\[
 0&lt;y'&lt;1.
-\tag{11.38}\]</span></span></p>
+\tag{12.38}\]</span></span></p>
 <p>The transformed potential satisfies</p>
 <p><span id="eq-example1-laplace"><span class="math display">\[
 \nabla'^2\tilde{\phi}=0
-\tag{11.39}\]</span></span></p>
+\tag{12.39}\]</span></span></p>
 <p>throughout this slab. Since the sphere is grounded, its transformed boundary condition remains</p>
 <p><span id="eq-example1-bc-upper"><span class="math display">\[
 \tilde{\phi}(x',1,z')=0.
-\tag{11.40}\]</span></span></p>
+\tag{12.40}\]</span></span></p>
 <p>Using the Kelvin transformation, the constant potential prescribed on the original conducting plane becomes</p>
 <p><span id="eq-example1-bc-lower"><span class="math display">\[
 \tilde{\phi}(x',0,z')
 =
 \frac{V}{\sqrt{x'^2+z'^2}}.
-\tag{11.41}\]</span></span></p>
+\tag{12.41}\]</span></span></p>
 <p>Although inversion simplifies the geometry, the Kelvin scaling introduces a spatially varying boundary condition that is singular at the transformed origin.</p>
-<section id="axisymmetric-formulation" class="level3" data-number="11.4.1">
-<h3 data-number="11.4.1" class="anchored" data-anchor-id="axisymmetric-formulation"><span class="header-section-number">11.4.1</span> Axisymmetric Formulation</h3>
+<section id="axisymmetric-formulation" class="level3" data-number="12.4.1">
+<h3 data-number="12.4.1" class="anchored" data-anchor-id="axisymmetric-formulation"><span class="header-section-number">12.4.1</span> Axisymmetric Formulation</h3>
 <p>Both the geometry and the boundary conditions are invariant under rotations about the <span class="math inline">\(y'\)</span>-axis. Introducing the cylindrical radial coordinate</p>
 <p><span id="eq-example1-radial-coordinate"><span class="math display">\[
 \rho'=\sqrt{x'^2+z'^2},
-\tag{11.42}\]</span></span></p>
+\tag{12.42}\]</span></span></p>
 <p>the transformed potential can be expressed as a function of <span class="math inline">\(\rho'\)</span> and <span class="math inline">\(y'\)</span> alone.</p>
 <p>Laplace’s equation consequently reduces to</p>
 <p><span id="eq-example1-axisymmetric-laplace"><span class="math display">\[
@@ -664,19 +667,19 @@ Figure&nbsp;11.3: Inversion of two orthogonally intersecting spheres into two pe
 +
 \frac{\partial^2\tilde{\phi}}{\partial y'^2}
 =0.
-\tag{11.43}\]</span></span></p>
+\tag{12.43}\]</span></span></p>
 <p>The physical problem remains three-dimensional, but its numerical formulation requires only two spatial coordinates.</p>
 </section>
-<section id="analytical-treatment-of-the-singularity" class="level3" data-number="11.4.2">
-<h3 data-number="11.4.2" class="anchored" data-anchor-id="analytical-treatment-of-the-singularity"><span class="header-section-number">11.4.2</span> Analytical Treatment of the Singularity</h3>
-<p>The singularity in <a href="#eq-example1-bc-lower" class="quarto-xref">Equation&nbsp;<span>11.41</span></a> corresponds to infinity in the original geometry. Rather than approximating this singularity numerically, the transformed potential is decomposed as</p>
+<section id="analytical-treatment-of-the-singularity" class="level3" data-number="12.4.2">
+<h3 data-number="12.4.2" class="anchored" data-anchor-id="analytical-treatment-of-the-singularity"><span class="header-section-number">12.4.2</span> Analytical Treatment of the Singularity</h3>
+<p>The singularity in <a href="#eq-example1-bc-lower" class="quarto-xref">Equation&nbsp;<span>12.41</span></a> corresponds to infinity in the original geometry. Rather than approximating this singularity numerically, the transformed potential is decomposed as</p>
 <p><span id="eq-example1-singular-decomposition"><span class="math display">\[
 \tilde{\phi}(\rho',y')
 =
 \frac{V}{\sqrt{\rho'^2+y'^2}}
 -
 u(\rho',y'),
-\tag{11.44}\]</span></span></p>
+\tag{12.44}\]</span></span></p>
 <p>where <span class="math inline">\(u\)</span> is a regular correction.</p>
 <p>Since the singular contribution is harmonic away from the origin, the correction satisfies</p>
 <p><span id="eq-example1-correction-laplace"><span class="math display">\[
@@ -687,53 +690,53 @@ u(\rho',y'),
 +
 \frac{\partial^2u}{\partial y'^2}
 =0,
-\tag{11.45}\]</span></span></p>
+\tag{12.45}\]</span></span></p>
 <p>subject to the regular boundary conditions</p>
 <p><span id="eq-example1-correction-lower"><span class="math display">\[
 u(\rho',0)=0
-\tag{11.46}\]</span></span></p>
+\tag{12.46}\]</span></span></p>
 <p>and</p>
 <p><span id="eq-example1-correction-upper"><span class="math display">\[
 u(\rho',1)
 =
 \frac{V}{\sqrt{\rho'^2+1}}.
-\tag{11.47}\]</span></span></p>
+\tag{12.47}\]</span></span></p>
 <p>Axial symmetry additionally requires</p>
 <p><span id="eq-example1-axis-condition"><span class="math display">\[
 \frac{\partial u}{\partial\rho'}(0,y')=0.
-\tag{11.48}\]</span></span></p>
+\tag{12.48}\]</span></span></p>
 <p>This decomposition allows the finite difference method to be applied exclusively to a regular function, without introducing an artificial finite value at the singular point.</p>
 </section>
-<section id="numerical-implementation" class="level3" data-number="11.4.3">
-<h3 data-number="11.4.3" class="anchored" data-anchor-id="numerical-implementation"><span class="header-section-number">11.4.3</span> Numerical Implementation</h3>
+<section id="numerical-implementation" class="level3" data-number="12.4.3">
+<h3 data-number="12.4.3" class="anchored" data-anchor-id="numerical-implementation"><span class="header-section-number">12.4.3</span> Numerical Implementation</h3>
 <p>The transformed domain is truncated radially to</p>
 <p><span id="eq-example1-computational-domain"><span class="math display">\[
 0\leq\rho'\leq\rho'_{\max},
 \qquad
 0\leq y'\leq1.
-\tag{11.49}\]</span></span></p>
+\tag{12.49}\]</span></span></p>
 <p>At the artificial outer boundary, the following approximate Dirichlet condition is imposed:</p>
 <p><span id="eq-example1-outer-boundary"><span class="math display">\[
 u(\rho'_{\max},y')
 =
 \frac{Vy'}{\sqrt{\rho_{\max}'^2+y'^2}}.
-\tag{11.50}\]</span></span></p>
+\tag{12.50}\]</span></span></p>
 <p>This approximation is consistent with the prescribed values at both conducting boundaries and the decay of the correction at large radial distances.</p>
 <p>The reference configuration uses <span class="math inline">\(\rho'_{\max}=8\)</span> and a uniform grid of <span class="math inline">\(241\times81\)</span> nodes in the radial and vertical directions, respectively.</p>
 <p>The axisymmetric Laplacian is discretised using centred finite differences, with a modified radial stencil along the symmetry axis. The resulting sparse matrix is assembled using Kronecker products and the linear system is solved using a sparse direct solver.</p>
-<p>Once the regular correction has been computed, the transformed potential is recovered through <a href="#eq-example1-singular-decomposition" class="quarto-xref">Equation&nbsp;<span>11.44</span></a>.</p>
+<p>Once the regular correction has been computed, the transformed potential is recovered through <a href="#eq-example1-singular-decomposition" class="quarto-xref">Equation&nbsp;<span>12.44</span></a>.</p>
 <p>Applying the Kelvin transformation and using <span class="math inline">\(r'=1/r\)</span>, the original potential becomes</p>
 <p><span id="eq-example1-potential-reconstruction"><span class="math display">\[
 \phi(\mathbf{r})
 =
 V-\frac{u(\mathbf{r}')}{r}.
-\tag{11.51}\]</span></span></p>
+\tag{12.51}\]</span></span></p>
 <p>Only the regular correction is interpolated numerically, using bilinear interpolation on the transformed grid. Points outside the truncated computational domain are excluded rather than extrapolated.</p>
 <p>The electric field is defined as</p>
 <p><span id="eq-electric-field"><span class="math display">\[
 \mathbf{E}=-\nabla\phi.
-\tag{11.52}\]</span></span></p>
-<p>Differentiating <a href="#eq-example1-potential-reconstruction" class="quarto-xref">Equation&nbsp;<span>11.51</span></a> gives</p>
+\tag{12.52}\]</span></span></p>
+<p>Differentiating <a href="#eq-example1-potential-reconstruction" class="quarto-xref">Equation&nbsp;<span>12.51</span></a> gives</p>
 <p><span id="eq-example1-field-reconstruction"><span class="math display">\[
 \begin{aligned}
 \mathbf{E}(\mathbf{r})
@@ -749,12 +752,12 @@ V-\frac{u(\mathbf{r}')}{r}.
 \right)\mathbf{n}
 \right],
 \end{aligned}
-\tag{11.53}\]</span></span></p>
+\tag{12.53}\]</span></span></p>
 <p>where <span class="math inline">\(\mathbf{n}=\mathbf{r}/r\)</span>.</p>
 <p>The field is therefore reconstructed using the regular correction and its gradient, avoiding numerical differentiation of the singular contribution.</p>
 </section>
-<section id="results" class="level3" data-number="11.4.4">
-<h3 data-number="11.4.4" class="anchored" data-anchor-id="results"><span class="header-section-number">11.4.4</span> Results</h3>
+<section id="results" class="level3" data-number="12.4.4">
+<h3 data-number="12.4.4" class="anchored" data-anchor-id="results"><span class="header-section-number">12.4.4</span> Results</h3>
 <p>The following results correspond to an applied potential of <span class="math inline">\(V=1\)</span>.</p>
 <div id="fig-example1-transformed-potential" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -762,42 +765,42 @@ V-\frac{u(\mathbf{r}')}{r}.
 <img src="../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-sphere-conducting-plane/figures/transformed-potential.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example1-transformed-potential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.4: Electrostatic potential in the transformed axisymmetric domain. The upper limit of the colour scale corresponds to the 98th percentile of the finite potential values.
+Figure&nbsp;12.4: Electrostatic potential in the transformed axisymmetric domain. The upper limit of the colour scale corresponds to the 98th percentile of the finite potential values.
 </figcaption>
 </figure>
 </div>
-<p><a href="#fig-example1-transformed-potential" class="quarto-xref">Figure&nbsp;<span>11.4</span></a> shows the reconstructed potential in the transformed domain. The potential vanishes on the upper boundary and follows the prescribed radial variation on the lower boundary. The singular contribution increases towards the transformed origin, while the potential decreases with radial distance.</p>
+<p><a href="#fig-example1-transformed-potential" class="quarto-xref">Figure&nbsp;<span>12.4</span></a> shows the reconstructed potential in the transformed domain. The potential vanishes on the upper boundary and follows the prescribed radial variation on the lower boundary. The singular contribution increases towards the transformed origin, while the potential decreases with radial distance.</p>
 <div id="fig-example1-original-potential" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-example1-original-potential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-sphere-conducting-plane/figures/original-potential.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example1-original-potential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.5: Reconstructed electrostatic potential and equipotential lines in the original axisymmetric domain.
+Figure&nbsp;12.5: Reconstructed electrostatic potential and equipotential lines in the original axisymmetric domain.
 </figcaption>
 </figure>
 </div>
-<p><a href="#fig-example1-original-potential" class="quarto-xref">Figure&nbsp;<span>11.5</span></a> presents the reconstructed potential surrounding the sphere and above the conducting plane. The equipotential lines become increasingly concentrated near the point of tangency, reflecting the rapid spatial variation of the potential in this region.</p>
+<p><a href="#fig-example1-original-potential" class="quarto-xref">Figure&nbsp;<span>12.5</span></a> presents the reconstructed potential surrounding the sphere and above the conducting plane. The equipotential lines become increasingly concentrated near the point of tangency, reflecting the rapid spatial variation of the potential in this region.</p>
 <div id="fig-example1-electric-field" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-example1-electric-field-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-sphere-conducting-plane/figures/electric-field.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example1-electric-field-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.6: Magnitude and direction of the reconstructed electric field. Arrows are normalised, and the upper limit of the colour scale corresponds to the 99th percentile of the field magnitude.
+Figure&nbsp;12.6: Magnitude and direction of the reconstructed electric field. Arrows are normalised, and the upper limit of the colour scale corresponds to the 99th percentile of the field magnitude.
 </figcaption>
 </figure>
 </div>
-<p>The electric field shown in <a href="#fig-example1-electric-field" class="quarto-xref">Figure&nbsp;<span>11.6</span></a> is directed from the positively biased plane towards the grounded sphere. Its magnitude increases in the narrowing region between the two conducting surfaces.</p>
-<section id="surface-charge-density" class="level4" data-number="11.4.4.1">
-<h4 data-number="11.4.4.1" class="anchored" data-anchor-id="surface-charge-density"><span class="header-section-number">11.4.4.1</span> Surface Charge Density</h4>
+<p>The electric field shown in <a href="#fig-example1-electric-field" class="quarto-xref">Figure&nbsp;<span>12.6</span></a> is directed from the positively biased plane towards the grounded sphere. Its magnitude increases in the narrowing region between the two conducting surfaces.</p>
+<section id="surface-charge-density" class="level4" data-number="12.4.4.1">
+<h4 data-number="12.4.4.1" class="anchored" data-anchor-id="surface-charge-density"><span class="header-section-number">12.4.4.1</span> Surface Charge Density</h4>
 <p>The surface charge density induced on the spherical conductor is related to the normal component of the electric field immediately outside its surface:</p>
 <p><span id="eq-example1-surface-charge-density"><span class="math display">\[
 \sigma
 =
 \varepsilon_0
 \mathbf{E}\cdot\hat{\mathbf{n}}_s,
-\tag{11.54}\]</span></span></p>
+\tag{12.54}\]</span></span></p>
 <p>where <span class="math inline">\(\hat{\mathbf{n}}_s\)</span> denotes the outward unit normal to the sphere.</p>
 <p>Since the transformed potential vanishes on the upper boundary, the surface charge density can be expressed directly in terms of its transformed normal derivative:</p>
 <p><span id="eq-example1-transformed-charge"><span class="math display">\[
@@ -806,8 +809,8 @@ Figure&nbsp;11.6: Magnitude and direction of the reconstructed electric field. A
 \frac{1}{r^3}
 \frac{\partial\tilde{\phi}}{\partial y'}
 \bigg|_{y'=1}.
-\tag{11.55}\]</span></span></p>
-<p>Using <a href="#eq-example1-singular-decomposition" class="quarto-xref">Equation&nbsp;<span>11.44</span></a>, this expression becomes</p>
+\tag{12.55}\]</span></span></p>
+<p>Using <a href="#eq-example1-singular-decomposition" class="quarto-xref">Equation&nbsp;<span>12.44</span></a>, this expression becomes</p>
 <p><span id="eq-example1-charge-reconstruction"><span class="math display">\[
 \frac{\sigma}{\varepsilon_0}
 =
@@ -815,11 +818,11 @@ Figure&nbsp;11.6: Magnitude and direction of the reconstructed electric field. A
 -
 (\rho'^2+1)^{3/2}
 \frac{\partial u}{\partial y'}(\rho',1).
-\tag{11.56}\]</span></span></p>
+\tag{12.56}\]</span></span></p>
 <p>For the spherical geometry considered here, the transformed radial coordinate is related to the polar angle <span class="math inline">\(\theta\)</span> by</p>
 <p><span id="eq-example1-surface-angle"><span class="math display">\[
 \rho'=\tan\left(\frac{\theta}{2}\right),
-\tag{11.57}\]</span></span></p>
+\tag{12.57}\]</span></span></p>
 <p>where <span class="math inline">\(\theta=0\)</span> corresponds to the uppermost point of the sphere and <span class="math inline">\(\theta=\pi\)</span> corresponds to the point of tangency.</p>
 <div id="fig-example1-surface-charge" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -827,30 +830,30 @@ Figure&nbsp;11.6: Magnitude and direction of the reconstructed electric field. A
 <img src="../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-sphere-conducting-plane/figures/sphere-charge.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example1-surface-charge-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.7: Surface charge density relative to the vacuum permittivity as a function of the polar angle on the grounded sphere.
+Figure&nbsp;12.7: Surface charge density relative to the vacuum permittivity as a function of the polar angle on the grounded sphere.
 </figcaption>
 </figure>
 </div>
-<p>As shown in <a href="#fig-example1-surface-charge" class="quarto-xref">Figure&nbsp;<span>11.7</span></a>, the induced surface charge density is negative and its magnitude increases towards the point of tangency.</p>
+<p>As shown in <a href="#fig-example1-surface-charge" class="quarto-xref">Figure&nbsp;<span>12.7</span></a>, the induced surface charge density is negative and its magnitude increases towards the point of tangency.</p>
 <p>The truncated computational domain restricts the accessible portion of the spherical surface to</p>
 <p><span id="eq-example1-angular-limit"><span class="math display">\[
 \theta_{\max}
 =
 2\arctan(\rho'_{\max})
 \approx165.75^\circ.
-\tag{11.58}\]</span></span></p>
+\tag{12.58}\]</span></span></p>
 <p>No extrapolation is performed beyond this limit. Moreover, the total induced charge is not evaluated because the idealised configuration produces a divergent charge integral near the point of tangency.</p>
 </section>
 </section>
-<section id="numerical-validation" class="level3" data-number="11.4.5">
-<h3 data-number="11.4.5" class="anchored" data-anchor-id="numerical-validation"><span class="header-section-number">11.4.5</span> Numerical Validation</h3>
+<section id="numerical-validation" class="level3" data-number="12.4.5">
+<h3 data-number="12.4.5" class="anchored" data-anchor-id="numerical-validation"><span class="header-section-number">12.4.5</span> Numerical Validation</h3>
 <p>The reference solution yields a relative algebraic residual of approximately <span class="math inline">\(1.72\times10^{-15}\)</span>. The prescribed Dirichlet conditions are satisfied, and the reconstructed potential remains within the expected physical bounds.</p>
 <p>Additional consistency checks confirm the vanishing radial component of the electric field along the symmetry axis, the vanishing tangential component on the conducting plane, and the negative sign of the sampled surface charge density.</p>
 <p>The influence of spatial discretisation and domain truncation is examined by comparing the reference solution with three alternative numerical configurations. The potential and electric field are evaluated at common interior points, while the surface charge density is compared over a common portion of the spherical surface.</p>
 <div id="tbl-example1-configurations" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-example1-configurations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;11.1: Numerical configurations used in the sensitivity analysis.
+Table&nbsp;12.1: Numerical configurations used in the sensitivity analysis.
 </figcaption>
 <div aria-describedby="tbl-example1-configurations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -890,7 +893,7 @@ Table&nbsp;11.1: Numerical configurations used in the sensitivity analysis.
 <div id="tbl-example1-sensitivity" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-example1-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;11.2: Root mean square differences with respect to the reference solution. Surface charge differences are expressed relative to the vacuum permittivity.
+Table&nbsp;12.2: Root mean square differences with respect to the reference solution. Surface charge differences are expressed relative to the vacuum permittivity.
 </figcaption>
 <div aria-describedby="tbl-example1-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -932,42 +935,42 @@ Table&nbsp;11.2: Root mean square differences with respect to the reference solu
 </div>
 </figure>
 </div>
-<p>The results in <a href="#tbl-example1-sensitivity" class="quarto-xref">Table&nbsp;<span>11.2</span></a> indicate that spatial discretisation has a greater influence than domain truncation on the reconstructed quantities within the sampling regions examined.</p>
+<p>The results in <a href="#tbl-example1-sensitivity" class="quarto-xref">Table&nbsp;<span>12.2</span></a> indicate that spatial discretisation has a greater influence than domain truncation on the reconstructed quantities within the sampling regions examined.</p>
 <p>These differences measure numerical sensitivity rather than absolute error. Similarly, the small algebraic residual establishes consistency with the discrete system but does not independently establish the accuracy of the continuous solution.</p>
 </section>
-<section id="summary" class="level3" data-number="11.4.6">
-<h3 data-number="11.4.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">11.4.6</span> Summary</h3>
+<section id="summary" class="level3" data-number="12.4.6">
+<h3 data-number="12.4.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">12.4.6</span> Summary</h3>
 <p>This example illustrates how geometric inversion, axial symmetry and the analytical treatment of singularities can be combined to simplify an electrostatic boundary-value problem.</p>
 <p>Inversion replaces the curved conducting boundary with a plane, symmetry reduces the computational dimensionality, and the analytical decomposition allows the numerical method to operate on a regular function.</p>
 <p>The resulting formulation provides a consistent reconstruction of the electrostatic potential, electric field and surface charge density, subject to the limitations associated with discretisation, interpolation, differentiation and domain truncation.</p>
 </section>
 </section>
-<section id="example-2-intersecting-spheres" class="level2" data-number="11.5">
-<h2 data-number="11.5" class="anchored" data-anchor-id="example-2-intersecting-spheres"><span class="header-section-number">11.5</span> Example 2: Intersecting Spheres</h2>
+<section id="example-2-intersecting-spheres" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="example-2-intersecting-spheres"><span class="header-section-number">12.5</span> Example 2: Intersecting Spheres</h2>
 <p>The second example considers two conducting spheres of radius <span class="math inline">\(1/2\)</span>, centred at <span class="math inline">\((0,1/2,0)\)</span> and <span class="math inline">\((1/2,0,0)\)</span>. Their surfaces intersect orthogonally along a circle, enclosing a lens-shaped region.</p>
 <p>The spherical boundary associated with the first sphere is maintained at unit potential, while the boundary associated with the second sphere is grounded.</p>
 <p>The electrostatic potential within their common interior satisfies</p>
 <p><span id="eq-example2-laplace-original"><span class="math display">\[
 \nabla^2\phi=0,
-\tag{11.59}\]</span></span></p>
+\tag{12.59}\]</span></span></p>
 <p>subject to</p>
 <p><span id="eq-example2-bc-upper-original"><span class="math display">\[
 \phi=1
-\tag{11.60}\]</span></span></p>
+\tag{12.60}\]</span></span></p>
 <p>on the first spherical boundary, and</p>
 <p><span id="eq-example2-bc-lower-original"><span class="math display">\[
 \phi=0
-\tag{11.61}\]</span></span></p>
+\tag{12.61}\]</span></span></p>
 <p>on the second spherical boundary.</p>
 <p>As in the previous example, this configuration represents an idealised boundary-value problem. The prescribed potentials are discontinuous along the intersection of the two conducting surfaces, and the boundary conditions are understood to apply away from this circular edge.</p>
-<p>As shown in <a href="#fig-intersecting-spheres-transformation" class="quarto-xref">Figure&nbsp;<span>11.3</span></a>, inversion about the origin maps the sphere centred at <span class="math inline">\((0,1/2,0)\)</span> onto the plane</p>
+<p>As shown in <a href="#fig-intersecting-spheres-transformation" class="quarto-xref">Figure&nbsp;<span>12.3</span></a>, inversion about the origin maps the sphere centred at <span class="math inline">\((0,1/2,0)\)</span> onto the plane</p>
 <p><span id="eq-example2-plane-y"><span class="math display">\[
 y'=1,
-\tag{11.62}\]</span></span></p>
+\tag{12.62}\]</span></span></p>
 <p>and the sphere centred at <span class="math inline">\((1/2,0,0)\)</span> onto the plane</p>
 <p><span id="eq-example2-plane-x"><span class="math display">\[
 x'=1.
-\tag{11.63}\]</span></span></p>
+\tag{12.63}\]</span></span></p>
 <p>Since inversion preserves angles, the orthogonal intersection of the spherical surfaces is preserved in the transformed geometry. The lens-shaped physical domain is consequently mapped onto the quarter-space</p>
 <p><span id="eq-example2-transformed-domain"><span class="math display">\[
 x'\geq1,
@@ -975,11 +978,11 @@ x'\geq1,
 y'\geq1,
 \qquad
 z'\in\mathbb{R}.
-\tag{11.64}\]</span></span></p>
+\tag{12.64}\]</span></span></p>
 <p>The transformed potential satisfies</p>
 <p><span id="eq-example2-laplace-transformed"><span class="math display">\[
 \nabla'^2\tilde{\phi}=0
-\tag{11.65}\]</span></span></p>
+\tag{12.65}\]</span></span></p>
 <p>in the interior of this domain.</p>
 <p>The Kelvin transformation relates the original and transformed potentials through</p>
 <p><span id="eq-example2-kelvin"><span class="math display">\[
@@ -987,28 +990,28 @@ z'\in\mathbb{R}.
 =
 \frac{1}{r}
 \tilde{\phi}\left(\frac{\mathbf{r}}{r^2}\right).
-\tag{11.66}\]</span></span></p>
+\tag{12.66}\]</span></span></p>
 <p>Equivalently,</p>
 <p><span id="eq-example2-kelvin-inverse"><span class="math display">\[
 \tilde{\phi}(\mathbf{r}')
 =
 \frac{1}{r'}
 \phi\left(\frac{\mathbf{r}'}{r'^2}\right).
-\tag{11.67}\]</span></span></p>
+\tag{12.67}\]</span></span></p>
 <p>On the plane corresponding to the grounded sphere, the transformed boundary condition remains</p>
 <p><span id="eq-example2-bc-grounded"><span class="math display">\[
 \tilde{\phi}(1,y',z')=0.
-\tag{11.68}\]</span></span></p>
+\tag{12.68}\]</span></span></p>
 <p>On the plane corresponding to the sphere maintained at unit potential, the boundary condition becomes</p>
 <p><span id="eq-example2-bc-unit"><span class="math display">\[
 \tilde{\phi}(x',1,z')
 =
 \frac{1}{\sqrt{x'^2+1+z'^2}}.
-\tag{11.69}\]</span></span></p>
+\tag{12.69}\]</span></span></p>
 <p>Inversion therefore replaces the two curved boundaries with perpendicular planes, while the Kelvin scaling introduces a spatially varying boundary condition.</p>
 <p>Unlike the previous example, the transformed boundary conditions do not possess axial symmetry. The numerical problem consequently retains all three spatial coordinates.</p>
-<section id="numerical-implementation-1" class="level3" data-number="11.5.1">
-<h3 data-number="11.5.1" class="anchored" data-anchor-id="numerical-implementation-1"><span class="header-section-number">11.5.1</span> Numerical Implementation</h3>
+<section id="numerical-implementation-1" class="level3" data-number="12.5.1">
+<h3 data-number="12.5.1" class="anchored" data-anchor-id="numerical-implementation-1"><span class="header-section-number">12.5.1</span> Numerical Implementation</h3>
 <p>For numerical computation, the transformed domain is truncated to</p>
 <p><span id="eq-example2-computational-domain"><span class="math display">\[
 1\leq x'\leq L_x,
@@ -1016,7 +1019,7 @@ z'\in\mathbb{R}.
 1\leq y'\leq L_y,
 \qquad
 -L_z\leq z'\leq L_z.
-\tag{11.70}\]</span></span></p>
+\tag{12.70}\]</span></span></p>
 <p>The reference configuration uses</p>
 <p><span class="math display">\[
 L_x=L_y=8,
@@ -1024,25 +1027,25 @@ L_x=L_y=8,
 L_z=6,
 \]</span></p>
 <p>with a uniform Cartesian grid containing <span class="math inline">\(57\times57\times97\)</span> nodes and grid spacing <span class="math inline">\(h=0.125\)</span> in all three coordinate directions.</p>
-<p>The Dirichlet conditions in <a href="#eq-example2-bc-grounded" class="quarto-xref">Equation&nbsp;<span>11.68</span></a> and <a href="#eq-example2-bc-unit" class="quarto-xref">Equation&nbsp;<span>11.69</span></a> are imposed on the two conducting planes.</p>
+<p>The Dirichlet conditions in <a href="#eq-example2-bc-grounded" class="quarto-xref">Equation&nbsp;<span>12.68</span></a> and <a href="#eq-example2-bc-unit" class="quarto-xref">Equation&nbsp;<span>12.69</span></a> are imposed on the two conducting planes.</p>
 <p>Along their common edge, where the prescribed potentials are discontinuous, the arithmetic mean of the two limiting boundary values is assigned:</p>
 <p><span id="eq-example2-edge-condition"><span class="math display">\[
 \tilde{\phi}(1,1,z')
 =
 \frac{1}{2\sqrt{2+z'^2}}.
-\tag{11.71}\]</span></span></p>
+\tag{12.71}\]</span></span></p>
 <p>This assignment is a numerical convention rather than an additional physical boundary condition.</p>
 <p>To approximate the potential on the artificial outer boundaries, an angular coordinate is introduced in the transformed quarter-space:</p>
 <p><span id="eq-example2-angular-coordinate"><span class="math display">\[
 \theta=
 \operatorname{atan2}(x'-1,y'-1).
-\tag{11.72}\]</span></span></p>
+\tag{12.72}\]</span></span></p>
 <p>The outer boundary condition is then prescribed as</p>
 <p><span id="eq-example2-outer-boundary"><span class="math display">\[
 \tilde{\phi}_{\mathrm{outer}}
 =
 \frac{2\theta}{\pi r'},
-\tag{11.73}\]</span></span></p>
+\tag{12.73}\]</span></span></p>
 <p>where</p>
 <p><span class="math display">\[
 r'=\sqrt{x'^2+y'^2+z'^2}.
@@ -1062,14 +1065,14 @@ r'=\sqrt{x'^2+y'^2+z'^2}.
 -&amp;6\tilde{\phi}_{i,j,k}
 \big).
 \end{aligned}
-\tag{11.74}\]</span></span></p>
+\tag{12.74}\]</span></span></p>
 <p>The sparse matrix representing the negative discrete Laplacian is assembled using Kronecker products. The resulting symmetric positive-definite linear system is solved using the conjugate gradient method.</p>
 <p>Once the transformed potential has been computed, trilinear interpolation is used to evaluate it at the inverted coordinates of points in the original domain.</p>
-<p>The original potential is reconstructed through <a href="#eq-example2-kelvin" class="quarto-xref">Equation&nbsp;<span>11.66</span></a>, while the electric field is recovered using the differentiated Kelvin transformation derived in <a href="#eq-kelvin-electric-field" class="quarto-xref">Equation&nbsp;<span>11.37</span></a>.</p>
+<p>The original potential is reconstructed through <a href="#eq-example2-kelvin" class="quarto-xref">Equation&nbsp;<span>12.66</span></a>, while the electric field is recovered using the differentiated Kelvin transformation derived in <a href="#eq-kelvin-electric-field" class="quarto-xref">Equation&nbsp;<span>12.37</span></a>.</p>
 <p>The gradient of the transformed potential is approximated using finite differences. Both the transformed potential and its gradient are interpolated without extrapolation beyond the truncated computational domain.</p>
 </section>
-<section id="results-1" class="level3" data-number="11.5.2">
-<h3 data-number="11.5.2" class="anchored" data-anchor-id="results-1"><span class="header-section-number">11.5.2</span> Results</h3>
+<section id="results-1" class="level3" data-number="12.5.2">
+<h3 data-number="12.5.2" class="anchored" data-anchor-id="results-1"><span class="header-section-number">12.5.2</span> Results</h3>
 <p>Although the numerical solution is three-dimensional, the results are visualised through cross-sections in the central plane <span class="math inline">\(z=0\)</span>, which is preserved by inversion.</p>
 <div id="fig-example2-transformed-potential" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1077,11 +1080,11 @@ r'=\sqrt{x'^2+y'^2+z'^2}.
 <img src="../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-intersecting-spheres/figures/transformed-potential.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example2-transformed-potential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.8: Electrostatic potential in the transformed quarter-space, evaluated on the central plane <span class="math inline">\(z'=0\)</span>.
+Figure&nbsp;12.8: Electrostatic potential in the transformed quarter-space, evaluated on the central plane <span class="math inline">\(z'=0\)</span>.
 </figcaption>
 </figure>
 </div>
-<p><a href="#fig-example2-transformed-potential" class="quarto-xref">Figure&nbsp;<span>11.8</span></a> shows the potential in the transformed domain. The potential vanishes on the grounded boundary <span class="math inline">\(x'=1\)</span>, while the boundary <span class="math inline">\(y'=1\)</span> follows the spatially varying condition induced by the Kelvin transformation.</p>
+<p><a href="#fig-example2-transformed-potential" class="quarto-xref">Figure&nbsp;<span>12.8</span></a> shows the potential in the transformed domain. The potential vanishes on the grounded boundary <span class="math inline">\(x'=1\)</span>, while the boundary <span class="math inline">\(y'=1\)</span> follows the spatially varying condition induced by the Kelvin transformation.</p>
 <p>The potential varies continuously throughout the interior, away from the discontinuity along the common edge of the conducting planes.</p>
 <div id="fig-example2-original-potential" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1089,11 +1092,11 @@ Figure&nbsp;11.8: Electrostatic potential in the transformed quarter-space, eval
 <img src="../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-intersecting-spheres/figures/original-potential.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example2-original-potential-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.9: Reconstructed electrostatic potential and equipotential lines in the central cross-section of the lens-shaped domain.
+Figure&nbsp;12.9: Reconstructed electrostatic potential and equipotential lines in the central cross-section of the lens-shaped domain.
 </figcaption>
 </figure>
 </div>
-<p><a href="#fig-example2-original-potential" class="quarto-xref">Figure&nbsp;<span>11.9</span></a> presents the reconstructed potential in the original geometry. The potential transitions between the two prescribed boundary values, with increasingly concentrated equipotential lines near the intersection of the conducting surfaces.</p>
+<p><a href="#fig-example2-original-potential" class="quarto-xref">Figure&nbsp;<span>12.9</span></a> presents the reconstructed potential in the original geometry. The potential transitions between the two prescribed boundary values, with increasingly concentrated equipotential lines near the intersection of the conducting surfaces.</p>
 <p>Regions whose inverted coordinates fall outside the truncated computational domain are excluded from the visualisation.</p>
 <div id="fig-example2-electric-field" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1101,28 +1104,28 @@ Figure&nbsp;11.9: Reconstructed electrostatic potential and equipotential lines 
 <img src="../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/outputs-intersecting-spheres/figures/original-electric-field.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-example2-electric-field-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11.10: Magnitude and direction of the reconstructed electric field in the central cross-section. Arrows are normalised, and the upper limit of the colour scale corresponds to the 99th percentile of the field magnitude.
+Figure&nbsp;12.10: Magnitude and direction of the reconstructed electric field in the central cross-section. Arrows are normalised, and the upper limit of the colour scale corresponds to the 99th percentile of the field magnitude.
 </figcaption>
 </figure>
 </div>
-<p>The reconstructed electric field shown in <a href="#fig-example2-electric-field" class="quarto-xref">Figure&nbsp;<span>11.10</span></a> reflects the potential difference between the two conducting surfaces. Its magnitude increases near their intersection, where the discontinuity in the prescribed potentials produces increasingly steep potential gradients.</p>
+<p>The reconstructed electric field shown in <a href="#fig-example2-electric-field" class="quarto-xref">Figure&nbsp;<span>12.10</span></a> reflects the potential difference between the two conducting surfaces. Its magnitude increases near their intersection, where the discontinuity in the prescribed potentials produces increasingly steep potential gradients.</p>
 <p>As in the previous example, the finite computational resolution limits the representation of the field near singular regions.</p>
 </section>
-<section id="numerical-validation-1" class="level3" data-number="11.5.3">
-<h3 data-number="11.5.3" class="anchored" data-anchor-id="numerical-validation-1"><span class="header-section-number">11.5.3</span> Numerical Validation</h3>
+<section id="numerical-validation-1" class="level3" data-number="12.5.3">
+<h3 data-number="12.5.3" class="anchored" data-anchor-id="numerical-validation-1"><span class="header-section-number">12.5.3</span> Numerical Validation</h3>
 <p>The reference solution yields a relative algebraic residual of approximately <span class="math inline">\(9.02\times10^{-11}\)</span>, satisfying the prescribed solver tolerance of <span class="math inline">\(10^{-10}\)</span>.</p>
 <p>The numerical solution also satisfies the imposed Dirichlet conditions and preserves reflection symmetry about the plane <span class="math inline">\(z'=0\)</span> to within floating-point precision.</p>
 <p>An additional consistency check follows from the geometric symmetry of the original domain. Exchanging the coordinates <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> interchanges the two conducting boundaries. For the bounded harmonic solution, this implies</p>
 <p><span id="eq-example2-complementary-symmetry"><span class="math display">\[
 \phi(x,y,z)+\phi(y,x,z)=1.
-\tag{11.75}\]</span></span></p>
+\tag{12.75}\]</span></span></p>
 <p>The maximum absolute deviation from this relationship over the sampled interior points is approximately <span class="math inline">\(2.33\times10^{-4}\)</span>.</p>
 <p>The reconstructed potential exhibits a small numerical overshoot, with a maximum value of approximately <span class="math inline">\(1.0006\)</span>. This deviation is retained rather than artificially clipped to the physical interval.</p>
 <p>The influence of spatial discretisation and domain truncation is examined using the numerical configurations listed below.</p>
 <div id="tbl-example2-configurations" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-example2-configurations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;11.3: Numerical configurations used in the sensitivity analysis.
+Table&nbsp;12.3: Numerical configurations used in the sensitivity analysis.
 </figcaption>
 <div aria-describedby="tbl-example2-configurations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1166,7 +1169,7 @@ Table&nbsp;11.3: Numerical configurations used in the sensitivity analysis.
 <div id="tbl-example2-sensitivity" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-example2-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;11.4: Differences in the reconstructed potential with respect to the reference solution.
+Table&nbsp;12.4: Differences in the reconstructed potential with respect to the reference solution.
 </figcaption>
 <div aria-describedby="tbl-example2-sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1193,19 +1196,19 @@ Table&nbsp;11.4: Differences in the reconstructed potential with respect to the 
 </div>
 </figure>
 </div>
-<p>The results in <a href="#tbl-example2-sensitivity" class="quarto-xref">Table&nbsp;<span>11.4</span></a> indicate that spatial discretisation has a greater influence on the reconstructed potential than domain truncation for the configurations and sampling points examined.</p>
+<p>The results in <a href="#tbl-example2-sensitivity" class="quarto-xref">Table&nbsp;<span>12.4</span></a> indicate that spatial discretisation has a greater influence on the reconstructed potential than domain truncation for the configurations and sampling points examined.</p>
 <p>These comparisons measure numerical sensitivity rather than absolute error. The sensitivity of the reconstructed electric field has not been quantified, and the results should not be extrapolated to regions arbitrarily close to the circular intersection.</p>
 </section>
-<section id="summary-1" class="level3" data-number="11.5.4">
-<h3 data-number="11.5.4" class="anchored" data-anchor-id="summary-1"><span class="header-section-number">11.5.4</span> Summary</h3>
+<section id="summary-1" class="level3" data-number="12.5.4">
+<h3 data-number="12.5.4" class="anchored" data-anchor-id="summary-1"><span class="header-section-number">12.5.4</span> Summary</h3>
 <p>This example extends the application of the Kelvin transformation to an electrostatic boundary-value problem involving two intersecting curved surfaces.</p>
 <p>Although the problem retains its three-dimensional computational structure, inversion replaces the lens-shaped domain with a quarter-space that can be discretised using a uniform Cartesian grid.</p>
 <p>The reconstructed potential and electric field exhibit the physical behaviour expected from the prescribed boundary conditions. Numerical consistency checks and sensitivity analyses provide additional information about the reliability and limitations of the reconstructed potential.</p>
 <p>Together with the previous example, this configuration illustrates how the same analytical transformation can be combined with different numerical formulations according to the geometric and symmetry properties of each problem.</p>
 </section>
 </section>
-<section id="discussion" class="level2" data-number="11.6">
-<h2 data-number="11.6" class="anchored" data-anchor-id="discussion"><span class="header-section-number">11.6</span> Discussion</h2>
+<section id="discussion" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="discussion"><span class="header-section-number">12.6</span> Discussion</h2>
 <p>The two examples presented in this essay illustrate how conformal inversion and the Kelvin transformation can simplify three-dimensional electrostatic boundary-value problems by replacing curved conducting surfaces with planar boundaries.</p>
 <p>However, geometric simplification does not eliminate all mathematical difficulties. The Kelvin scaling introduces spatially varying boundary conditions, while the singular behaviour associated with the contact or intersection of conducting surfaces remains relevant to the numerical formulation.</p>
 <p>The first example demonstrates how axial symmetry and the analytical treatment of singularities can complement geometric inversion. Although the physical problem is three-dimensional, its axisymmetric formulation requires only two spatial coordinates. Separating the singular contribution also allows the finite difference method to be applied to a regular correction rather than directly to a singular potential.</p>
@@ -1216,16 +1219,16 @@ Table&nbsp;11.4: Differences in the reconstructed potential with respect to the 
 <p>The applicability of this methodology depends on the geometric properties of the problem and the availability of suitable transformations. Inversion is particularly useful for configurations involving spheres and planes, but it does not provide a general solution to arbitrary geometries.</p>
 <p>More broadly, these examples illustrate the complementary roles of analytical reasoning and numerical computation in scientific computing. By exploiting geometric structure, symmetry and the analytical properties of the governing equations, a boundary-value problem can often be reformulated in a way that makes established numerical methods more suitable for its solution.</p>
 </section>
-<section id="implementation-resources" class="level2" data-number="11.7">
-<h2 data-number="11.7" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">11.7</span> Implementation Resources</h2>
+<section id="implementation-resources" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">12.7</span> Implementation Resources</h2>
 <p>The numerical implementations accompanying this essay include finite difference discretisation, sparse linear system assembly, numerical solution and reconstruction of electrostatic quantities through the Kelvin transformation.</p>
 <p>Both notebooks include numerical consistency checks and sensitivity analyses to examine the influence of spatial discretisation and domain truncation. The first implementation also includes the analytical treatment of the singular contribution and the reconstruction of surface charge density.</p>
 <p>The complete Python implementations, together with their numerical results and environment setup instructions, are available through the following resources.</p>
 <p><a href="../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/sphere-tangent-to-a-conducting-plane.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Sphere tangent to a conducting plane</a></p>
 <p><a href="../notebooks-and-scripts/2-writings-and-essays/conformal-geometry/intersecting-spheres.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Intersecting spheres</a></p>
 </section>
-<section id="further-reading" class="level2" data-number="11.8">
-<h2 data-number="11.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">11.8</span> Further Reading</h2>
+<section id="further-reading" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="further-reading"><span class="header-section-number">12.8</span> Further Reading</h2>
 <p>The accompanying mathematical notes document the original development of the ideas explored in this essay, including the derivations and initial numerical experiments. The current computational implementations incorporate subsequent refinements to the mathematical formulation and numerical methodology.</p>
 <p><a href="../technical-notes/conformal-geometry/conformal-geometry.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Conformal Geometry and Electrostatics in Three Dimensions — Technical Notes</a></p>
 <p>A complementary article published on Medium presents a condensed discussion of conformal inversion, the Kelvin transformation and their application to electrostatic boundary-value problems.</p>
@@ -1286,14 +1289,13 @@ Table&nbsp;11.4: Differences in the reconstructed potential with respect to the 
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -1638,7 +1640,7 @@ Table&nbsp;11.4: Differences in the reconstructed potential with respect to the 
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../2-writings-and-essays/option-pricing.html" class="pagination-link" aria-label="Option Pricing with Path Integrals">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

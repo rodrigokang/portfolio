@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Assisted Microstructure Detection in SEM Images – Data Science Across Domains</title>
+<title>9&nbsp; Assisted Microstructure Detection in SEM Images – Data Science Across Domains</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -54,15 +54,14 @@ div.csl-indent {
 <link href="../1-applied-data-science/sediment-source-modeling.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f2c6d6e2b784ddc5de38779acc06f37d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -105,7 +104,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -133,7 +132,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/microstructure-detection.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/microstructure-detection.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -146,9 +145,7 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="../index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Data Science Across Domains</a> 
         <div class="sidebar-tools-main tools-wide">
@@ -212,32 +209,38 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/product-issue-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Identifying Product Issues in Customer Reviews</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/portfolio-construction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/equity-risk-assessment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/skin-lesion-triage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/sediment-source-modeling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/microstructure-detection.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span></a>
   </div>
 </li>
       </ul>
@@ -254,19 +257,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-writings-and-essays/data-science-age-of-hype.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-writings-and-essays/option-pricing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-writings-and-essays/conformal-geometry.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span></a>
   </div>
 </li>
       </ul>
@@ -287,37 +290,37 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#problem-definition" id="toc-problem-definition" class="nav-link active" data-scroll-target="#problem-definition"><span class="header-section-number">8.1</span> Problem Definition</a></li>
-  <li><a href="#dataset" id="toc-dataset" class="nav-link" data-scroll-target="#dataset"><span class="header-section-number">8.2</span> Dataset</a></li>
-  <li><a href="#methodology-and-implementation" id="toc-methodology-and-implementation" class="nav-link" data-scroll-target="#methodology-and-implementation"><span class="header-section-number">8.3</span> Methodology and Implementation</a>
+  <li><a href="#problem-definition" id="toc-problem-definition" class="nav-link active" data-scroll-target="#problem-definition"><span class="header-section-number">9.1</span> Problem Definition</a></li>
+  <li><a href="#dataset" id="toc-dataset" class="nav-link" data-scroll-target="#dataset"><span class="header-section-number">9.2</span> Dataset</a></li>
+  <li><a href="#methodology-and-implementation" id="toc-methodology-and-implementation" class="nav-link" data-scroll-target="#methodology-and-implementation"><span class="header-section-number">9.3</span> Methodology and Implementation</a>
   <ul class="collapse">
-  <li><a href="#spatial-resampling-and-patch-extraction" id="toc-spatial-resampling-and-patch-extraction" class="nav-link" data-scroll-target="#spatial-resampling-and-patch-extraction"><span class="header-section-number">8.3.1</span> Spatial Resampling and Patch Extraction</a></li>
-  <li><a href="#intensity-and-texture-representation" id="toc-intensity-and-texture-representation" class="nav-link" data-scroll-target="#intensity-and-texture-representation"><span class="header-section-number">8.3.2</span> Intensity and Texture Representation</a></li>
-  <li><a href="#feature-selection-and-dimensionality-reduction" id="toc-feature-selection-and-dimensionality-reduction" class="nav-link" data-scroll-target="#feature-selection-and-dimensionality-reduction"><span class="header-section-number">8.3.3</span> Feature Selection and Dimensionality Reduction</a></li>
-  <li><a href="#unsupervised-clustering-and-model-selection" id="toc-unsupervised-clustering-and-model-selection" class="nav-link" data-scroll-target="#unsupervised-clustering-and-model-selection"><span class="header-section-number">8.3.4</span> Unsupervised Clustering and Model Selection</a></li>
-  <li><a href="#pattern-characterisation-and-spatial-mapping" id="toc-pattern-characterisation-and-spatial-mapping" class="nav-link" data-scroll-target="#pattern-characterisation-and-spatial-mapping"><span class="header-section-number">8.3.5</span> Pattern Characterisation and Spatial Mapping</a></li>
-  <li><a href="#anomaly-detection-and-inspection-prioritisation" id="toc-anomaly-detection-and-inspection-prioritisation" class="nav-link" data-scroll-target="#anomaly-detection-and-inspection-prioritisation"><span class="header-section-number">8.3.6</span> Anomaly Detection and Inspection Prioritisation</a></li>
+  <li><a href="#spatial-resampling-and-patch-extraction" id="toc-spatial-resampling-and-patch-extraction" class="nav-link" data-scroll-target="#spatial-resampling-and-patch-extraction"><span class="header-section-number">9.3.1</span> Spatial Resampling and Patch Extraction</a></li>
+  <li><a href="#intensity-and-texture-representation" id="toc-intensity-and-texture-representation" class="nav-link" data-scroll-target="#intensity-and-texture-representation"><span class="header-section-number">9.3.2</span> Intensity and Texture Representation</a></li>
+  <li><a href="#feature-selection-and-dimensionality-reduction" id="toc-feature-selection-and-dimensionality-reduction" class="nav-link" data-scroll-target="#feature-selection-and-dimensionality-reduction"><span class="header-section-number">9.3.3</span> Feature Selection and Dimensionality Reduction</a></li>
+  <li><a href="#unsupervised-clustering-and-model-selection" id="toc-unsupervised-clustering-and-model-selection" class="nav-link" data-scroll-target="#unsupervised-clustering-and-model-selection"><span class="header-section-number">9.3.4</span> Unsupervised Clustering and Model Selection</a></li>
+  <li><a href="#pattern-characterisation-and-spatial-mapping" id="toc-pattern-characterisation-and-spatial-mapping" class="nav-link" data-scroll-target="#pattern-characterisation-and-spatial-mapping"><span class="header-section-number">9.3.5</span> Pattern Characterisation and Spatial Mapping</a></li>
+  <li><a href="#anomaly-detection-and-inspection-prioritisation" id="toc-anomaly-detection-and-inspection-prioritisation" class="nav-link" data-scroll-target="#anomaly-detection-and-inspection-prioritisation"><span class="header-section-number">9.3.6</span> Anomaly Detection and Inspection Prioritisation</a></li>
   </ul></li>
-  <li><a href="#results-and-discussion" id="toc-results-and-discussion" class="nav-link" data-scroll-target="#results-and-discussion"><span class="header-section-number">8.4</span> Results and Discussion</a>
+  <li><a href="#results-and-discussion" id="toc-results-and-discussion" class="nav-link" data-scroll-target="#results-and-discussion"><span class="header-section-number">9.4</span> Results and Discussion</a>
   <ul class="collapse">
-  <li><a href="#feature-space-representation" id="toc-feature-space-representation" class="nav-link" data-scroll-target="#feature-space-representation"><span class="header-section-number">8.4.1</span> Feature Space Representation</a></li>
-  <li><a href="#comparative-clustering-evaluation" id="toc-comparative-clustering-evaluation" class="nav-link" data-scroll-target="#comparative-clustering-evaluation"><span class="header-section-number">8.4.2</span> Comparative Clustering Evaluation</a></li>
-  <li><a href="#microstructural-pattern-characterisation" id="toc-microstructural-pattern-characterisation" class="nav-link" data-scroll-target="#microstructural-pattern-characterisation"><span class="header-section-number">8.4.3</span> Microstructural Pattern Characterisation</a></li>
-  <li><a href="#spatial-distribution-of-identified-patterns" id="toc-spatial-distribution-of-identified-patterns" class="nav-link" data-scroll-target="#spatial-distribution-of-identified-patterns"><span class="header-section-number">8.4.4</span> Spatial Distribution of Identified Patterns</a></li>
-  <li><a href="#identification-of-atypical-regions" id="toc-identification-of-atypical-regions" class="nav-link" data-scroll-target="#identification-of-atypical-regions"><span class="header-section-number">8.4.5</span> Identification of Atypical Regions</a></li>
+  <li><a href="#feature-space-representation" id="toc-feature-space-representation" class="nav-link" data-scroll-target="#feature-space-representation"><span class="header-section-number">9.4.1</span> Feature Space Representation</a></li>
+  <li><a href="#comparative-clustering-evaluation" id="toc-comparative-clustering-evaluation" class="nav-link" data-scroll-target="#comparative-clustering-evaluation"><span class="header-section-number">9.4.2</span> Comparative Clustering Evaluation</a></li>
+  <li><a href="#microstructural-pattern-characterisation" id="toc-microstructural-pattern-characterisation" class="nav-link" data-scroll-target="#microstructural-pattern-characterisation"><span class="header-section-number">9.4.3</span> Microstructural Pattern Characterisation</a></li>
+  <li><a href="#spatial-distribution-of-identified-patterns" id="toc-spatial-distribution-of-identified-patterns" class="nav-link" data-scroll-target="#spatial-distribution-of-identified-patterns"><span class="header-section-number">9.4.4</span> Spatial Distribution of Identified Patterns</a></li>
+  <li><a href="#identification-of-atypical-regions" id="toc-identification-of-atypical-regions" class="nav-link" data-scroll-target="#identification-of-atypical-regions"><span class="header-section-number">9.4.5</span> Identification of Atypical Regions</a></li>
   </ul></li>
-  <li><a href="#practical-implications" id="toc-practical-implications" class="nav-link" data-scroll-target="#practical-implications"><span class="header-section-number">8.5</span> Practical Implications</a></li>
-  <li><a href="#conclusion-and-limitations" id="toc-conclusion-and-limitations" class="nav-link" data-scroll-target="#conclusion-and-limitations"><span class="header-section-number">8.6</span> Conclusion and Limitations</a></li>
-  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">8.7</span> Implementation Resources</a></li>
+  <li><a href="#practical-implications" id="toc-practical-implications" class="nav-link" data-scroll-target="#practical-implications"><span class="header-section-number">9.5</span> Practical Implications</a></li>
+  <li><a href="#conclusion-and-limitations" id="toc-conclusion-and-limitations" class="nav-link" data-scroll-target="#conclusion-and-limitations"><span class="header-section-number">9.6</span> Conclusion and Limitations</a></li>
+  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">9.7</span> Implementation Resources</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/microstructure-detection.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/microstructure-detection.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></h1>
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></h1>
 </div>
 
 
@@ -340,8 +343,8 @@ window.Quarto = {
 <p>Scanning Electron Microscopy (SEM) reveals the morphology and spatial organisation of materials at scales that are difficult to examine systematically across large image mosaics. In geological applications, this information supports the characterisation of rock formations and the interpretation of their physical properties.</p>
 <p>This project investigates how image processing and unsupervised machine learning can assist specialist inspection of SEM images. The challenge is not simply to fit a model, but to construct a meaningful numerical representation of complex image patterns and translate the results back into their original spatial context.</p>
 <p>Using five publicly available SEM mosaics of overburden shales, the workflow identifies recurring intensity and texture patterns, maps their distribution and prioritises atypical regions for further examination. It produces four reference pattern groups and a traceable collection of 30 initial inspection candidates from 5,970 image patches. The aim is to support specialist judgement, not to replace it with automated geological classifications.</p>
-<section id="problem-definition" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="problem-definition"><span class="header-section-number">8.1</span> Problem Definition</h2>
+<section id="problem-definition" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="problem-definition"><span class="header-section-number">9.1</span> Problem Definition</h2>
 <p>Manual SEM image inspection allows specialists to interpret morphological features in their geological context. As image dimensions and the number of samples increase, however, systematically comparing recurring patterns and locating infrequent structures becomes more demanding.</p>
 <p>Two regions with similar grayscale intensities may exhibit substantially different textures, and apparent differences in texture may arise from variations in imaging scale rather than material properties. Useful computational assistance therefore requires a representation that accounts for both local intensity and spatial organisation, as well as a means of recovering the location of the resulting patterns within each image.</p>
 <p>The central question is: <em>How can image processing and unsupervised machine learning support the identification, characterisation and prioritisation of microstructural patterns in large SEM image mosaics?</em></p>
@@ -352,24 +355,24 @@ window.Quarto = {
 <li>Prioritise atypical image regions and produce a structured collection of candidates for specialist review.</li>
 </ul>
 </section>
-<section id="dataset" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="dataset"><span class="header-section-number">8.2</span> Dataset</h2>
+<section id="dataset" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="dataset"><span class="header-section-number">9.2</span> Dataset</h2>
 <p>The images were obtained from the Digital Porous Media Portal, specifically the dataset <em>High-Resolution SEM Image Mosaics of Overburden Shales: Wilcox Group, Midway, Navarro</em> (DRP-310), published by Landry et al.&nbsp;in 2020 <span class="citation" data-cites="landry2020shales"><a href="../references.html#ref-landry2020shales" role="doc-biblioref">[1]</a></span>. The samples correspond to broad ion-beam milled drill cuttings collected from an Eagle Ford Formation production well at depths ranging from 6,840 to 11,070 feet.</p>
-<p>The dataset comprises five high-resolution 8-bit grayscale TIFF mosaics (<a href="#fig-original-sem-images" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>). Their spatial characteristics are summarised in <a href="#tbl-sem-image-characteristics" class="quarto-xref">Table&nbsp;<span>8.1</span></a>.</p>
+<p>The dataset comprises five high-resolution 8-bit grayscale TIFF mosaics (<a href="#fig-original-sem-images" class="quarto-xref">Figure&nbsp;<span>9.1</span></a>). Their spatial characteristics are summarised in <a href="#tbl-sem-image-characteristics" class="quarto-xref">Table&nbsp;<span>9.1</span></a>.</p>
 <div id="fig-original-sem-images" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-original-sem-images-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/original-sem-images.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-original-sem-images-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.1: Original SEM image mosaics of the five shale samples.
+Figure&nbsp;9.1: Original SEM image mosaics of the five shale samples.
 </figcaption>
 </figure>
 </div>
 <div id="tbl-sem-image-characteristics" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sem-image-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.1: Spatial and experimental characteristics of the original SEM images. Dimensions are reported as width × height.
+Table&nbsp;9.1: Spatial and experimental characteristics of the original SEM images. Dimensions are reported as width × height.
 </figcaption>
 <div aria-describedby="tbl-sem-image-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -432,33 +435,33 @@ Table&nbsp;8.1: Spatial and experimental characteristics of the original SEM ima
 </div>
 <p>The pixel sizes range from 3.00 to 6.35 nm, and the images exhibit different intensity distributions. A fixed pixel neighbourhood consequently does not represent the same physical area in every image. The absence of labelled microstructures or confirmed anomalies also means that conventional supervised classification is not appropriate for the available dataset.</p>
 </section>
-<section id="methodology-and-implementation" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="methodology-and-implementation"><span class="header-section-number">8.3</span> Methodology and Implementation</h2>
+<section id="methodology-and-implementation" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="methodology-and-implementation"><span class="header-section-number">9.3</span> Methodology and Implementation</h2>
 <p>The analysis proceeds from image preprocessing and local feature extraction to unsupervised learning and spatial reconstruction. The first stage establishes a comparable representation of the images; the second identifies recurring and atypical numerical patterns; the final stage produces image maps and review candidates that can be examined in their morphological context.</p>
-<section id="spatial-resampling-and-patch-extraction" class="level3" data-number="8.3.1">
-<h3 data-number="8.3.1" class="anchored" data-anchor-id="spatial-resampling-and-patch-extraction"><span class="header-section-number">8.3.1</span> Spatial Resampling and Patch Extraction</h3>
+<section id="spatial-resampling-and-patch-extraction" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="spatial-resampling-and-patch-extraction"><span class="header-section-number">9.3.1</span> Spatial Resampling and Patch Extraction</h3>
 <p>All images are resampled to a nominal pixel size of 6.35 nm, corresponding to the coarsest original spatial resolution. Bilinear interpolation with anti-aliasing is used when downsampling. This avoids introducing artificial spatial detail through upsampling and allows local texture descriptors to be compared at approximately the same physical scale, although some fine-scale information is lost.</p>
 <p>Each resampled image is also normalised to the interval [0, 1] using its first and ninety-ninth intensity percentiles, clipping values outside this range. Two image representations are retained deliberately: intensity descriptors are calculated before normalisation, preserving potentially relevant grayscale differences, while texture descriptors are calculated after normalisation to reduce their sensitivity to differences in intensity scale.</p>
-<p>Rather than describing an entire mosaic through a single feature vector, local regions are extracted using a sliding window of 256 × 256 pixels with a stride of 128 pixels (<a href="#fig-sliding-window" class="quarto-xref">Figure&nbsp;<span>8.2</span></a>). At the reference resolution, each patch represents approximately 1.63 × 1.63 µm, with a displacement of approximately 0.81 µm between consecutive positions. The 50% overlap along each axis reduces sensitivity to window placement, particularly when a structure crosses patch boundaries.</p>
+<p>Rather than describing an entire mosaic through a single feature vector, local regions are extracted using a sliding window of 256 × 256 pixels with a stride of 128 pixels (<a href="#fig-sliding-window" class="quarto-xref">Figure&nbsp;<span>9.2</span></a>). At the reference resolution, each patch represents approximately 1.63 × 1.63 µm, with a displacement of approximately 0.81 µm between consecutive positions. The 50% overlap along each axis reduces sensitivity to window placement, particularly when a structure crosses patch boundaries.</p>
 <div id="fig-sliding-window" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sliding-window-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/sliding-window.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sliding-window-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.2: Sliding window procedure used to extract overlapping patches from the SEM images.
+Figure&nbsp;9.2: Sliding window procedure used to extract overlapping patches from the SEM images.
 </figcaption>
 </figure>
 </div>
 <p>Only complete patches are retained, avoiding artificial image content introduced by padding. Each observation is associated with a unique patch identifier, its source image and its coordinates in pixel and physical units. These coordinates are essential for spatial reconstruction and for locating selected observations during specialist review.</p>
 </section>
-<section id="intensity-and-texture-representation" class="level3" data-number="8.3.2">
-<h3 data-number="8.3.2" class="anchored" data-anchor-id="intensity-and-texture-representation"><span class="header-section-number">8.3.2</span> Intensity and Texture Representation</h3>
-<p>A direct pixel-by-pixel comparison would be sensitive to the position and orientation of structures within each patch. Instead, each region is described by 66 numerical features that characterise complementary image properties (<a href="#tbl-feature-families" class="quarto-xref">Table&nbsp;<span>8.2</span></a>).</p>
+<section id="intensity-and-texture-representation" class="level3" data-number="9.3.2">
+<h3 data-number="9.3.2" class="anchored" data-anchor-id="intensity-and-texture-representation"><span class="header-section-number">9.3.2</span> Intensity and Texture Representation</h3>
+<p>A direct pixel-by-pixel comparison would be sensitive to the position and orientation of structures within each patch. Instead, each region is described by 66 numerical features that characterise complementary image properties (<a href="#tbl-feature-families" class="quarto-xref">Table&nbsp;<span>9.2</span></a>).</p>
 <div id="tbl-feature-families" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-feature-families-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.2: Feature representation constructed for each extracted image patch.
+Table&nbsp;9.2: Feature representation constructed for each extracted image patch.
 </figcaption>
 <div aria-describedby="tbl-feature-families-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -512,33 +515,33 @@ Table&nbsp;8.2: Feature representation constructed for each extracted image patc
 </div>
 <p>The intensity descriptors include the mean, standard deviation, percentiles, robust measures of dispersion, skewness and excess kurtosis. They are complemented by Sobel gradient magnitude statistics and Canny edge density, which capture local intensity changes and discontinuities that cannot be described by the grayscale distribution alone.</p>
 <p>Local Shannon entropy is calculated within a circular neighbourhood of radius five pixels, then summarised within each patch. Rotation-invariant uniform LBP uses 24 sampling points at a radius of three pixels to describe local intensity configurations through a normalised histogram of 26 categories. GLCM features are calculated using 32 quantised grayscale levels, nominal distances of 1, 2, 4 and 8 pixels and four orientations. Contrast, dissimilarity, homogeneity, energy and correlation are averaged across orientations, providing a multiscale description of spatial intensity relationships without retaining directional information.</p>
-<p>The purpose of combining these descriptors is to distinguish regions with similar intensity distributions but different local organisation. <a href="#fig-patch-texture-comparison" class="quarto-xref">Figure&nbsp;<span>8.3</span></a> illustrates image patches selected according to different texture descriptor values, connecting the numerical representation with observable image characteristics.</p>
+<p>The purpose of combining these descriptors is to distinguish regions with similar intensity distributions but different local organisation. <a href="#fig-patch-texture-comparison" class="quarto-xref">Figure&nbsp;<span>9.3</span></a> illustrates image patches selected according to different texture descriptor values, connecting the numerical representation with observable image characteristics.</p>
 <div id="fig-patch-texture-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-patch-texture-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/patch-texture-comparison.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-patch-texture-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.3: Representative patches exhibiting different local entropy, LBP and GLCM characteristics.
+Figure&nbsp;9.3: Representative patches exhibiting different local entropy, LBP and GLCM characteristics.
 </figcaption>
 </figure>
 </div>
 <p>The resulting dataset contains one feature vector per patch together with the spatial metadata required for subsequent analysis. Detailed feature definitions, parameter configurations and intermediate image processing outputs are available in the preprocessing notebook.</p>
 </section>
-<section id="feature-selection-and-dimensionality-reduction" class="level3" data-number="8.3.3">
-<h3 data-number="8.3.3" class="anchored" data-anchor-id="feature-selection-and-dimensionality-reduction"><span class="header-section-number">8.3.3</span> Feature Selection and Dimensionality Reduction</h3>
+<section id="feature-selection-and-dimensionality-reduction" class="level3" data-number="9.3.3">
+<h3 data-number="9.3.3" class="anchored" data-anchor-id="feature-selection-and-dimensionality-reduction"><span class="header-section-number">9.3.3</span> Feature Selection and Dimensionality Reduction</h3>
 <p>Several descriptors measure related image properties, particularly when texture statistics are evaluated at different spatial separations. Retaining many strongly correlated features could give particular image characteristics disproportionate influence in the modelling representation.</p>
 <p>To reduce linear redundancy, descriptors are evaluated sequentially and retained only when their absolute Pearson correlations with all previously retained features are below 0.90. Constant features are also excluded if present. The retained descriptors are standardised jointly across all patches to remove differences in numerical scale, rather than independently within each image, since systematic image differences may themselves be relevant to the analysis.</p>
 <p>Principal Component Analysis (PCA) is then used to address remaining linear dependencies and construct a more compact feature space. The smallest number of components explaining at least 90% of the variance of the standardised retained descriptors is selected. The components are not whitened, preserving their relative variances for subsequent modelling.</p>
 <p>All observations are retained, including those exhibiting extreme feature values, because such observations may contain the atypical structures of interest. The complete original descriptor set is also preserved for interpretation, regardless of which features enter PCA.</p>
 </section>
-<section id="unsupervised-clustering-and-model-selection" class="level3" data-number="8.3.4">
-<h3 data-number="8.3.4" class="anchored" data-anchor-id="unsupervised-clustering-and-model-selection"><span class="header-section-number">8.3.4</span> Unsupervised Clustering and Model Selection</h3>
-<p>The absence of labelled physical categories motivates the comparison of three clustering approaches with different assumptions about the feature distribution (<a href="#tbl-clustering-configuration" class="quarto-xref">Table&nbsp;<span>8.3</span></a>).</p>
+<section id="unsupervised-clustering-and-model-selection" class="level3" data-number="9.3.4">
+<h3 data-number="9.3.4" class="anchored" data-anchor-id="unsupervised-clustering-and-model-selection"><span class="header-section-number">9.3.4</span> Unsupervised Clustering and Model Selection</h3>
+<p>The absence of labelled physical categories motivates the comparison of three clustering approaches with different assumptions about the feature distribution (<a href="#tbl-clustering-configuration" class="quarto-xref">Table&nbsp;<span>9.3</span></a>).</p>
 <div id="tbl-clustering-configuration" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-clustering-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.3: Clustering approaches and parameter search configurations.
+Table&nbsp;9.3: Clustering approaches and parameter search configurations.
 </figcaption>
 <div aria-describedby="tbl-clustering-configuration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -586,57 +589,57 @@ Table&nbsp;8.3: Clustering approaches and parameter search configurations.
 <p>The final reference model must achieve at least 80% clustering coverage and valid spatial ARI measurements in at least 80% of repetitions. Eligible models are ranked by mean spatial ARI, using lower standard deviation and higher Silhouette Score as successive tie-breakers. This prioritises reproducibility over geometric separation alone without introducing an arbitrary weighted combination of metrics.</p>
 <p>Normalised Mutual Information (NMI) between cluster membership and source image identity is additionally examined to assess whether the identified patterns are strongly associated with particular samples. This is an interpretative diagnostic rather than a selection criterion, since genuine geological differences may also explain such associations.</p>
 </section>
-<section id="pattern-characterisation-and-spatial-mapping" class="level3" data-number="8.3.5">
-<h3 data-number="8.3.5" class="anchored" data-anchor-id="pattern-characterisation-and-spatial-mapping"><span class="header-section-number">8.3.5</span> Pattern Characterisation and Spatial Mapping</h3>
+<section id="pattern-characterisation-and-spatial-mapping" class="level3" data-number="9.3.5">
+<h3 data-number="9.3.5" class="anchored" data-anchor-id="pattern-characterisation-and-spatial-mapping"><span class="header-section-number">9.3.5</span> Pattern Characterisation and Spatial Mapping</h3>
 <p>The selected clusters are characterised using all 66 original descriptors, including those excluded during feature selection. Cluster means are expressed relative to the overall feature means in standard deviation units. The eta-squared statistic (<span class="math inline">\(\eta^2\)</span>), defined as the proportion of a descriptor’s total variability accounted for by differences between cluster means, is used to examine which image properties most clearly distinguish the groups. These descriptive measures are supplemented by typical and peripheral patches selected according to their Euclidean distance from their empirical cluster centroid, with spatial exclusion to reduce redundant examples.</p>
 <p>A further step is required to convert patch assignments into image maps because each pixel may be covered by as many as four overlapping patches. Each patch contributes one equal-weight vote for its assigned cluster at every pixel it covers. If <span class="math inline">\(V_k(x,y)\)</span> denotes the number of votes for category <span class="math inline">\(k\)</span>, the unique category receiving the largest count is assigned to that location. Ties are retained as ambiguous, rather than resolved arbitrarily, and uncovered pixels are represented separately.</p>
 <p>The consistency of the covering assignments is quantified through the dominant vote fraction:</p>
 <p><span id="eq-spatial-agreement"><span class="math display">\[
 A(x,y)=\frac{\max_k V_k(x,y)}{\sum_k V_k(x,y)}.
-\tag{8.1}\]</span></span></p>
+\tag{9.1}\]</span></span></p>
 <p>The principal agreement statistics are calculated over pixels covered by at least two patches, avoiding the automatic complete agreement associated with single-patch coverage. Spatial category proportions are calculated without counting overlapping pixels multiple times. The resulting categorical maps, overlays and agreement maps preserve both the dominant local pattern and evidence of competing assignments, without applying spatial smoothing.</p>
 </section>
-<section id="anomaly-detection-and-inspection-prioritisation" class="level3" data-number="8.3.6">
-<h3 data-number="8.3.6" class="anchored" data-anchor-id="anomaly-detection-and-inspection-prioritisation"><span class="header-section-number">8.3.6</span> Anomaly Detection and Inspection Prioritisation</h3>
+<section id="anomaly-detection-and-inspection-prioritisation" class="level3" data-number="9.3.6">
+<h3 data-number="9.3.6" class="anchored" data-anchor-id="anomaly-detection-and-inspection-prioritisation"><span class="header-section-number">9.3.6</span> Anomaly Detection and Inspection Prioritisation</h3>
 <p>Clustering alone does not establish which individual observations are atypical. An observation may belong to a predominant group yet exhibit unusual feature combinations, or a minority cluster may contain both relatively typical and atypical members.</p>
 <p>Isolation Forest is therefore fitted to the same retained PCA representation using 200 trees, with up to 256 observations per tree and all retained components available for partitioning. Observations isolated through shorter recursive partitioning paths receive larger anomaly scores. The scores returned by the implementation are sign-reversed so that larger values indicate greater atypicality.</p>
 <p>Rather than assuming a known anomaly prevalence, the scores are ranked globally and used to define alternative inspection budgets of 1%, 2%, 5% and 10% of the available patches. The reference budget is 5%, with the number of selected observations rounded up. This separates the computational ranking from the operational decision concerning how many regions to prioritise. Ten additional fits with different random seeds are used to assess ranking consistency through Spearman correlation and selection agreement through Jaccard similarity.</p>
 <p>The scores are mapped back to each SEM image by averaging the scores of covering patches. The selected inspection subset is also represented spatially through the proportion of covering patches flagged for review:</p>
 <p><span id="eq-spatial-inspection-support"><span class="math display">\[
 F(x,y)=\frac{\text{Number of flagged patches covering }(x,y)}{\text{Number of patches covering }(x,y)}.
-\tag{8.2}\]</span></span></p>
+\tag{9.2}\]</span></span></p>
 <p>Both quantities are defined only for covered pixels. The inspection support can be visualised as an overlay whose opacity increases with the proportion of covering patches flagged. Any support (<span class="math inline">\(F&gt;0\)</span>), majority support (<span class="math inline">\(F&gt;0.5\)</span>) and complete support (<span class="math inline">\(F=1\)</span>) describe increasingly restrictive spatial inspection regions.</p>
 <p>Finally, up to 20 globally high-ranking non-overlapping patches and up to five flagged non-overlapping patches per source image are selected. Their union, after removing duplicate patch identifiers, forms the initial specialist inspection dataset. The two selections balance global atypicality with representation across the available samples. Highly ranked candidates are also compared with typical patches from the same cluster and, whenever possible, the same image.</p>
 </section>
 </section>
-<section id="results-and-discussion" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="results-and-discussion"><span class="header-section-number">8.4</span> Results and Discussion</h2>
-<section id="feature-space-representation" class="level3" data-number="8.4.1">
-<h3 data-number="8.4.1" class="anchored" data-anchor-id="feature-space-representation"><span class="header-section-number">8.4.1</span> Feature Space Representation</h3>
+<section id="results-and-discussion" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="results-and-discussion"><span class="header-section-number">9.4</span> Results and Discussion</h2>
+<section id="feature-space-representation" class="level3" data-number="9.4.1">
+<h3 data-number="9.4.1" class="anchored" data-anchor-id="feature-space-representation"><span class="header-section-number">9.4.1</span> Feature Space Representation</h3>
 <p>The five images yield 5,970 patches, each described by 66 intensity and texture features. The validation procedure identifies no constant features, and 277 feature pairs exhibit absolute Pearson correlations of at least 0.90. For example, GLCM energy at separations of one and two pixels has a correlation of approximately 0.999, illustrating the redundancy introduced by closely related multiscale descriptors.</p>
 <p>Correlation-based selection reduces the representation to 24 descriptors while retaining all five feature families: 11 intensity statistics, two gradient and edge descriptors, three local entropy descriptors, five LBP frequencies and three GLCM descriptors. Most removed features belong to the LBP and GLCM families. The number retained from each family reflects the correlation structure and evaluation order, rather than a ranking of their physical relevance.</p>
-<p>Following standardisation, six principal components are required to meet the 90% cumulative explained variance criterion (<a href="#fig-pca-explained-variance" class="quarto-xref">Figure&nbsp;<span>8.4</span></a>). They retain 90.83% of the variance of the 24 standardised descriptors, reducing the modelling representation from 66 to six dimensions without discarding any patches. The explained variance percentage refers to the inputs to PCA, not to the complete original descriptor set.</p>
+<p>Following standardisation, six principal components are required to meet the 90% cumulative explained variance criterion (<a href="#fig-pca-explained-variance" class="quarto-xref">Figure&nbsp;<span>9.4</span></a>). They retain 90.83% of the variance of the 24 standardised descriptors, reducing the modelling representation from 66 to six dimensions without discarding any patches. The explained variance percentage refers to the inputs to PCA, not to the complete original descriptor set.</p>
 <div id="fig-pca-explained-variance" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pca-explained-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/pca-explained-variance.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pca-explained-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.4: Individual and cumulative explained variance obtained through Principal Component Analysis.
+Figure&nbsp;9.4: Individual and cumulative explained variance obtained through Principal Component Analysis.
 </figcaption>
 </figure>
 </div>
 <p>The principal component loadings show that the leading directions combine gradient magnitude, intensity statistics, LBP frequencies and GLCM properties. This supports using a representation that captures multiple image characteristics rather than relying on a single intensity measure. All subsequent models use the complete six-dimensional space; the first two components, used for visualisation, explain only 62.88% of the variance entering PCA.</p>
 </section>
-<section id="comparative-clustering-evaluation" class="level3" data-number="8.4.2">
-<h3 data-number="8.4.2" class="anchored" data-anchor-id="comparative-clustering-evaluation"><span class="header-section-number">8.4.2</span> Comparative Clustering Evaluation</h3>
+<section id="comparative-clustering-evaluation" class="level3" data-number="9.4.2">
+<h3 data-number="9.4.2" class="anchored" data-anchor-id="comparative-clustering-evaluation"><span class="header-section-number">9.4.2</span> Comparative Clustering Evaluation</h3>
 <p>The algorithm-specific search identifies four clusters for K-Means, ten full covariance components for GMM, and two clusters for DBSCAN using a neighbourhood radius of approximately 2.949 and a minimum neighbourhood size of seven observations.</p>
 <p>The K-Means Silhouette Score reaches its maximum at four clusters (0.3610), although the two-cluster configuration gives a similar value (0.3579). GMM favours the ten-component full covariance model according to BIC, reflecting the benefit of flexible probability density modelling within the evaluated range. Since ten is also the upper limit of that range, the result does not establish an optimal number of mixture components.</p>
-<p>The reference partitions and their stability results are summarised in <a href="#tbl-reference-clustering-comparison" class="quarto-xref">Table&nbsp;<span>8.4</span></a>.</p>
+<p>The reference partitions and their stability results are summarised in <a href="#tbl-reference-clustering-comparison" class="quarto-xref">Table&nbsp;<span>9.4</span></a>.</p>
 <div id="tbl-reference-clustering-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-reference-clustering-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.4: Comparative evaluation of the three reference clustering configurations. Internal metrics exclude DBSCAN noise; stability statistics use valid comparisons.
+Table&nbsp;9.4: Comparative evaluation of the three reference clustering configurations. Internal metrics exclude DBSCAN noise; stability statistics use valid comparisons.
 </figcaption>
 <div aria-describedby="tbl-reference-clustering-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -720,22 +723,22 @@ Table&nbsp;8.4: Comparative evaluation of the three reference clustering configu
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/comparative-clustering-partitions.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comparative-clustering-partitions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.5: Comparison of the reference K-Means, Gaussian mixture and DBSCAN partitions projected onto the first two principal components.
+Figure&nbsp;9.5: Comparison of the reference K-Means, Gaussian mixture and DBSCAN partitions projected onto the first two principal components.
 </figcaption>
 </figure>
 </div>
-<p>The partitions in <a href="#fig-comparative-clustering-partitions" class="quarto-xref">Figure&nbsp;<span>8.5</span></a> reveal why a single evaluation metric would be insufficient. GMM produces a finer decomposition of the feature distribution but its hard assignments exhibit considerable overlap. DBSCAN achieves the highest Silhouette Score and the lowest Davies–Bouldin Index, yet assigns 5,940 patches to one cluster, eleven to another and nineteen to noise. This provides useful information about isolated observations but limited differentiation of predominant image patterns. Recalculating the internal metrics over the common 5,951 clustered observations does not change their relative ordering.</p>
+<p>The partitions in <a href="#fig-comparative-clustering-partitions" class="quarto-xref">Figure&nbsp;<span>9.5</span></a> reveal why a single evaluation metric would be insufficient. GMM produces a finer decomposition of the feature distribution but its hard assignments exhibit considerable overlap. DBSCAN achieves the highest Silhouette Score and the lowest Davies–Bouldin Index, yet assigns 5,940 patches to one cluster, eleven to another and nineteen to noise. This provides useful information about isolated observations but limited differentiation of predominant image patterns. Recalculating the internal metrics over the common 5,951 clustered observations does not change their relative ordering.</p>
 <p>K-Means produces nearly identical partitions under changes in initialisation, but its spatial subsampling agreement is more variable. Its median spatial ARI is 0.9363, while its minimum is 0.6548. The distinction matters: computational reproducibility on a fixed dataset does not imply equal robustness when different image regions are available. GMM is less reproducible under both forms of perturbation, despite its greater modelling flexibility.</p>
 <p>DBSCAN produces the highest mean spatial ARI among valid comparisons, but only seven of its ten experiments provide a valid overall agreement measurement. It therefore fails the minimum validity requirement. Its favourable agreement statistics must also be interpreted in light of the predominantly single-cluster reference partition.</p>
 <p>The four-cluster K-Means configuration is selected because it achieves the highest mean spatial agreement among eligible models, complete clustering coverage and strong initialisation stability. It provides a manageable basis for characterising and mapping recurring patterns. The choice reflects the requirements of the inspection problem rather than a general preference for centroid-based clustering.</p>
 </section>
-<section id="microstructural-pattern-characterisation" class="level3" data-number="8.4.3">
-<h3 data-number="8.4.3" class="anchored" data-anchor-id="microstructural-pattern-characterisation"><span class="header-section-number">8.4.3</span> Microstructural Pattern Characterisation</h3>
-<p>The four reference groups are examined through their original descriptor profiles and representative image regions. <a href="#tbl-microstructural-pattern-summary" class="quarto-xref">Table&nbsp;<span>8.5</span></a> combines the principal numerical characteristics with the relative size and source image representation of each group.</p>
+<section id="microstructural-pattern-characterisation" class="level3" data-number="9.4.3">
+<h3 data-number="9.4.3" class="anchored" data-anchor-id="microstructural-pattern-characterisation"><span class="header-section-number">9.4.3</span> Microstructural Pattern Characterisation</h3>
+<p>The four reference groups are examined through their original descriptor profiles and representative image regions. <a href="#tbl-microstructural-pattern-summary" class="quarto-xref">Table&nbsp;<span>9.5</span></a> combines the principal numerical characteristics with the relative size and source image representation of each group.</p>
 <div id="tbl-microstructural-pattern-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-microstructural-pattern-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.5: Principal characteristics of the reference clusters. An image is counted as represented when at least 1% of its patches belong to the cluster.
+Table&nbsp;9.5: Principal characteristics of the reference clusters. An image is counted as represented when at least 1% of its patches belong to the cluster.
 </figcaption>
 <div aria-describedby="tbl-microstructural-pattern-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -790,14 +793,14 @@ Table&nbsp;8.5: Principal characteristics of the reference clusters. An image is
 </figure>
 </div>
 <p>The feature discrimination analysis confirms the contribution of texture information to the resulting partition. LBP descriptors have a mean eta-squared of 0.8091 and GLCM descriptors a mean of 0.6373, compared with 0.3575 for intensity statistics. The largest individual value, 0.9357, is associated with LBP bin 3. Eight of the ten descriptors with the largest eta-squared values had been excluded during correlation-based feature selection. This illustrates why retaining the original descriptors for interpretation is useful even when a reduced subset is sufficient for modelling. These statistics describe the selected partition; they are not independent measures of predictive importance or physical validity.</p>
-<p>The typical patches in <a href="#fig-typical-cluster-patches" class="quarto-xref">Figure&nbsp;<span>8.6</span></a> provide a visual counterpart to the quantitative profiles. Cluster 0 examples include conspicuous contrasts between smoother regions and localised intensity transitions. Cluster 2 exhibits more pronounced fine-scale variations, while the examples in cluster 3 generally appear smoother. Cluster 1 contains intermediate and varied local configurations. Such comparisons provide a basis for specialist interpretation without assigning unverified material identities to the groups.</p>
+<p>The typical patches in <a href="#fig-typical-cluster-patches" class="quarto-xref">Figure&nbsp;<span>9.6</span></a> provide a visual counterpart to the quantitative profiles. Cluster 0 examples include conspicuous contrasts between smoother regions and localised intensity transitions. Cluster 2 exhibits more pronounced fine-scale variations, while the examples in cluster 3 generally appear smoother. Cluster 1 contains intermediate and varied local configurations. Such comparisons provide a basis for specialist interpretation without assigning unverified material identities to the groups.</p>
 <div id="fig-typical-cluster-patches" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-typical-cluster-patches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/typical-cluster-patches.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-typical-cluster-patches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.6: Typical spatially distinct SEM image patches associated with each reference cluster, selected according to their proximity to the corresponding empirical centroid.
+Figure&nbsp;9.6: Typical spatially distinct SEM image patches associated with each reference cluster, selected according to their proximity to the corresponding empirical centroid.
 </figcaption>
 </figure>
 </div>
@@ -808,14 +811,14 @@ Figure&nbsp;8.6: Typical spatially distinct SEM image patches associated with ea
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/cluster-distribution-by-image.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cluster-distribution-by-image-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.7: Relative proportions of reference cluster assignments within each source SEM image.
+Figure&nbsp;9.7: Relative proportions of reference cluster assignments within each source SEM image.
 </figcaption>
 </figure>
 </div>
-<p>The source image distributions (<a href="#fig-cluster-distribution-by-image" class="quarto-xref">Figure&nbsp;<span>8.7</span></a>) show that cluster 2 accounts for more than 95% of patches in the images from 6,840 and 7,560 feet. Cluster 1 predominates in the images from 10,560 and 11,070 feet, while the image from 8,940 feet contains substantial proportions of both clusters 1 and 3. This explains the considerable association between cluster membership and image identity (NMI = 0.5287). The association may reflect geological or experimental differences and should not be interpreted as a systematic trend with sampling depth on the basis of five samples.</p>
+<p>The source image distributions (<a href="#fig-cluster-distribution-by-image" class="quarto-xref">Figure&nbsp;<span>9.7</span></a>) show that cluster 2 accounts for more than 95% of patches in the images from 6,840 and 7,560 feet. Cluster 1 predominates in the images from 10,560 and 11,070 feet, while the image from 8,940 feet contains substantial proportions of both clusters 1 and 3. This explains the considerable association between cluster membership and image identity (NMI = 0.5287). The association may reflect geological or experimental differences and should not be interpreted as a systematic trend with sampling depth on the basis of five samples.</p>
 </section>
-<section id="spatial-distribution-of-identified-patterns" class="level3" data-number="8.4.4">
-<h3 data-number="8.4.4" class="anchored" data-anchor-id="spatial-distribution-of-identified-patterns"><span class="header-section-number">8.4.4</span> Spatial Distribution of Identified Patterns</h3>
+<section id="spatial-distribution-of-identified-patterns" class="level3" data-number="9.4.4">
+<h3 data-number="9.4.4" class="anchored" data-anchor-id="spatial-distribution-of-identified-patterns"><span class="header-section-number">9.4.4</span> Spatial Distribution of Identified Patterns</h3>
 <p>The spatial voting procedure reconstructs the reference assignments over more than 103 million covered pixels, corresponding to 96.38% of the combined resampled image domains. The accumulated vote counts match their expected values for every image, and spatial coverage agrees with the original patch extraction results.</p>
 <div id="fig-comparative-spatial-cluster-maps" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -823,15 +826,15 @@ Figure&nbsp;8.7: Relative proportions of reference cluster assignments within ea
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/comparative-spatial-cluster-maps.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-comparative-spatial-cluster-maps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.8: Comparative spatial representation of the four reference clusters across the five SEM image mosaics.
+Figure&nbsp;9.8: Comparative spatial representation of the four reference clusters across the five SEM image mosaics.
 </figcaption>
 </figure>
 </div>
-<p>The maps in <a href="#fig-comparative-spatial-cluster-maps" class="quarto-xref">Figure&nbsp;<span>8.8</span></a> recover the location and extent of the predominant intensity and texture patterns. They retain the major differences observed at the patch level while revealing regions where overlapping assignments compete. The spatial coverage and consistency measures are presented in <a href="#tbl-spatial-agreement-results" class="quarto-xref">Table&nbsp;<span>8.6</span></a>.</p>
+<p>The maps in <a href="#fig-comparative-spatial-cluster-maps" class="quarto-xref">Figure&nbsp;<span>9.8</span></a> recover the location and extent of the predominant intensity and texture patterns. They retain the major differences observed at the patch level while revealing regions where overlapping assignments compete. The spatial coverage and consistency measures are presented in <a href="#tbl-spatial-agreement-results" class="quarto-xref">Table&nbsp;<span>9.6</span></a>.</p>
 <div id="tbl-spatial-agreement-results" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-spatial-agreement-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.6: Spatial mapping results by source image. Mean and complete agreement are calculated over multiply covered pixels; ambiguity is expressed relative to all covered pixels.
+Table&nbsp;9.6: Spatial mapping results by source image. Mean and complete agreement are calculated over multiply covered pixels; ambiguity is expressed relative to all covered pixels.
 </figcaption>
 <div aria-describedby="tbl-spatial-agreement-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -899,44 +902,44 @@ Table&nbsp;8.6: Spatial mapping results by source image. Mean and complete agree
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/spatial-agreement-map-8940_1_HR4.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spatial-agreement-map-8940-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.9: Spatial agreement representation for SEM image 8940_1_HR4, describing the local consistency of overlapping patch assignments.
+Figure&nbsp;9.9: Spatial agreement representation for SEM image 8940_1_HR4, describing the local consistency of overlapping patch assignments.
 </figcaption>
 </figure>
 </div>
-<p>The agreement map in <a href="#fig-spatial-agreement-map-8940" class="quarto-xref">Figure&nbsp;<span>8.9</span></a> reveals a spatially distributed network of regions where neighbouring patches disagree. These regions are useful locations for examining possible morphological transitions or heterogeneous structures, although the rectangular window geometry also influences their appearance.</p>
+<p>The agreement map in <a href="#fig-spatial-agreement-map-8940" class="quarto-xref">Figure&nbsp;<span>9.9</span></a> reveals a spatially distributed network of regions where neighbouring patches disagree. These regions are useful locations for examining possible morphological transitions or heterogeneous structures, although the rectangular window geometry also influences their appearance.</p>
 <p>Spatial voting can suppress isolated assignments. For example, the image from 11,070 feet contains patches assigned to clusters 2 and 3, but neither category obtains a unique dominant assignment in its spatial map. The original patch-level assignments remain available. This is an additional reason to complement spatial clustering with a separate anomaly ranking rather than relying exclusively on dominant categories.</p>
 </section>
-<section id="identification-of-atypical-regions" class="level3" data-number="8.4.5">
-<h3 data-number="8.4.5" class="anchored" data-anchor-id="identification-of-atypical-regions"><span class="header-section-number">8.4.5</span> Identification of Atypical Regions</h3>
-<section id="ranking-and-reproducibility" class="level4" data-number="8.4.5.1">
-<h4 data-number="8.4.5.1" class="anchored" data-anchor-id="ranking-and-reproducibility"><span class="header-section-number">8.4.5.1</span> Ranking and Reproducibility</h4>
-<p>Isolation Forest produces a continuous ranking of all 5,970 patches. The score distribution has a pronounced upper tail, with a mean of 0.4428 and a maximum of 0.7387. <a href="#fig-anomaly-score-distribution" class="quarto-xref">Figure&nbsp;<span>8.10</span></a> shows the thresholds corresponding to the evaluated inspection budgets. A 1% budget selects 60 patches, while a 10% budget selects 597. The reference budget of 5% selects 299 patches at a minimum score of approximately 0.5594. It is the smallest of the four evaluated budgets that retains observations from all five source images.</p>
+<section id="identification-of-atypical-regions" class="level3" data-number="9.4.5">
+<h3 data-number="9.4.5" class="anchored" data-anchor-id="identification-of-atypical-regions"><span class="header-section-number">9.4.5</span> Identification of Atypical Regions</h3>
+<section id="ranking-and-reproducibility" class="level4" data-number="9.4.5.1">
+<h4 data-number="9.4.5.1" class="anchored" data-anchor-id="ranking-and-reproducibility"><span class="header-section-number">9.4.5.1</span> Ranking and Reproducibility</h4>
+<p>Isolation Forest produces a continuous ranking of all 5,970 patches. The score distribution has a pronounced upper tail, with a mean of 0.4428 and a maximum of 0.7387. <a href="#fig-anomaly-score-distribution" class="quarto-xref">Figure&nbsp;<span>9.10</span></a> shows the thresholds corresponding to the evaluated inspection budgets. A 1% budget selects 60 patches, while a 10% budget selects 597. The reference budget of 5% selects 299 patches at a minimum score of approximately 0.5594. It is the smallest of the four evaluated budgets that retains observations from all five source images.</p>
 <div id="fig-anomaly-score-distribution" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-anomaly-score-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/anomaly-score-distribution.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-anomaly-score-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.10: Distribution of Isolation Forest anomaly scores and thresholds associated with alternative inspection fractions.
+Figure&nbsp;9.10: Distribution of Isolation Forest anomaly scores and thresholds associated with alternative inspection fractions.
 </figcaption>
 </figure>
 </div>
 <p>Across ten repeated fits, the mean Spearman rank correlation is 0.9785 and the mean Jaccard similarity of the selected subsets is 0.8958. On average, 94.48% of the reference candidates are retained, equivalent to approximately 282 of the 299 patches. The two measures distinguish the consistency of the complete ranking from the consistency of the subset that would actually be presented for review.</p>
 </section>
-<section id="relationship-with-recurring-patterns" class="level4" data-number="8.4.5.2">
-<h4 data-number="8.4.5.2" class="anchored" data-anchor-id="relationship-with-recurring-patterns"><span class="header-section-number">8.4.5.2</span> Relationship With Recurring Patterns</h4>
+<section id="relationship-with-recurring-patterns" class="level4" data-number="9.4.5.2">
+<h4 data-number="9.4.5.2" class="anchored" data-anchor-id="relationship-with-recurring-patterns"><span class="header-section-number">9.4.5.2</span> Relationship With Recurring Patterns</h4>
 <p>Cluster 0 accounts for 168 flagged observations, or 56.19% of the complete flagged subset, despite containing only 5.13% of all patches. Approximately 54.90% of its members are flagged. Cluster 3 contributes another 99 candidates. Together, the two groups account for 89.30% of the prioritised patches, consistent with their comparatively large geometric dispersion.</p>
 <p>Nevertheless, every cluster contains flagged observations, and almost half of cluster 0 remains outside the inspection subset. A cluster cannot therefore be treated as an anomaly label. The positive within-cluster rank correlations between centroid distance and anomaly score (0.6872–0.8905) indicate related, but distinct, notions of atypicality.</p>
 <p>All nineteen observations classified as noise by the reference DBSCAN model are included in the 299 Isolation Forest candidates. The remaining 280 flagged observations belong to density-connected groups. This shows how a continuous anomaly ranking complements the more restrictive noise assignments obtained from DBSCAN; neither constitutes an independently validated physical anomaly label.</p>
 <p>Comparing the original descriptors of flagged and remaining patches reveals particularly large differences in LBP bin 24 and local entropy. The flagged subset exhibits lower mean local entropy but greater variation in local entropy, alongside increased GLCM energy. The prioritised observations are thus associated with distinctive combinations of locally uniform intensity configurations and spatial variability, rather than simply greater texture complexity.</p>
 </section>
-<section id="spatial-prioritisation-and-specialist-review" class="level4" data-number="8.4.5.3">
-<h4 data-number="8.4.5.3" class="anchored" data-anchor-id="spatial-prioritisation-and-specialist-review"><span class="header-section-number">8.4.5.3</span> Spatial Prioritisation and Specialist Review</h4>
-<p>The global ranking concentrates candidates unevenly across the source images. <a href="#tbl-spatial-inspection-extent" class="quarto-xref">Table&nbsp;<span>8.7</span></a> combines the patch-level inspection counts, spatial inspection support and final review collection.</p>
+<section id="spatial-prioritisation-and-specialist-review" class="level4" data-number="9.4.5.3">
+<h4 data-number="9.4.5.3" class="anchored" data-anchor-id="spatial-prioritisation-and-specialist-review"><span class="header-section-number">9.4.5.3</span> Spatial Prioritisation and Specialist Review</h4>
+<p>The global ranking concentrates candidates unevenly across the source images. <a href="#tbl-spatial-inspection-extent" class="quarto-xref">Table&nbsp;<span>9.7</span></a> combines the patch-level inspection counts, spatial inspection support and final review collection.</p>
 <div id="tbl-spatial-inspection-extent" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-spatial-inspection-extent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.7: Reference anomaly selection and spatial inspection extent. Spatial proportions are relative to covered image pixels; flagged patch percentages are calculated within each image. Review candidates are unique patch identifiers from the consolidated selection.
+Table&nbsp;9.7: Reference anomaly selection and spatial inspection extent. Spatial proportions are relative to covered image pixels; flagged patch percentages are calculated within each image. Review candidates are unique patch identifiers from the consolidated selection.
 </figcaption>
 <div aria-describedby="tbl-spatial-inspection-extent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1012,26 +1015,26 @@ Table&nbsp;8.7: Reference anomaly selection and spatial inspection extent. Spati
 </div>
 </figure>
 </div>
-<p>The image from 10,560 feet contributes nearly half of the flagged subset, although it represents approximately one fifth of the complete dataset. Its overlay (<a href="#fig-anomaly-overlay-10560" class="quarto-xref">Figure&nbsp;<span>8.11</span></a>) illustrates how the numerical ranking can guide inspection towards selected image regions while preserving the underlying grayscale morphology.</p>
+<p>The image from 10,560 feet contributes nearly half of the flagged subset, although it represents approximately one fifth of the complete dataset. Its overlay (<a href="#fig-anomaly-overlay-10560" class="quarto-xref">Figure&nbsp;<span>9.11</span></a>) illustrates how the numerical ranking can guide inspection towards selected image regions while preserving the underlying grayscale morphology.</p>
 <div id="fig-anomaly-overlay-10560" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-anomaly-overlay-10560-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/anomaly-overlay-10560_1_HR4.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-anomaly-overlay-10560-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.11: Spatial inspection support overlay for SEM image 10560_1_HR4 using the reference inspection fraction of 5%.
+Figure&nbsp;9.11: Spatial inspection support overlay for SEM image 10560_1_HR4 using the reference inspection fraction of 5%.
 </figcaption>
 </figure>
 </div>
 <p>In this example, any flagged patch support covers 23.62% of the image’s covered domain, whereas majority support covers 8.16% and complete support covers 5.67%. In contrast, the single flagged patch in the image from 11,070 feet produces no regions with majority support. Stricter spatial support criteria reduce the area presented for inspection but may also suppress isolated candidates. The continuous scores and individual flagged patches are therefore retained independently of these spatial representations.</p>
-<p>Visual comparison with typical observations provides additional context for specialist review. <a href="#fig-typical-anomalous-patch-comparison" class="quarto-xref">Figure&nbsp;<span>8.12</span></a> compares five highly ranked observations with a typical patch from the same cluster and source image. The flagged examples exhibit more conspicuous internal intensity transitions and local heterogeneity than the common reference patch. Using a shared image and cluster reduces the influence of broad differences between samples and numerical groups, although the comparison illustrates only one of the types of atypical pattern present in the dataset.</p>
+<p>Visual comparison with typical observations provides additional context for specialist review. <a href="#fig-typical-anomalous-patch-comparison" class="quarto-xref">Figure&nbsp;<span>9.12</span></a> compares five highly ranked observations with a typical patch from the same cluster and source image. The flagged examples exhibit more conspicuous internal intensity transitions and local heterogeneity than the common reference patch. Using a shared image and cluster reduces the influence of broad differences between samples and numerical groups, although the comparison illustrates only one of the types of atypical pattern present in the dataset.</p>
 <div id="fig-typical-anomalous-patch-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-typical-anomalous-patch-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/typical-anomalous-patch-comparison.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-typical-anomalous-patch-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.12: Comparison between highly ranked atypical patches and typical observations belonging to the same reference cluster and source SEM image.
+Figure&nbsp;9.12: Comparison between highly ranked atypical patches and typical observations belonging to the same reference cluster and source SEM image.
 </figcaption>
 </figure>
 </div>
@@ -1042,24 +1045,24 @@ Figure&nbsp;8.12: Comparison between highly ranked atypical patches and typical 
 <img src="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/figures/inspection-workload.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-inspection-workload-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.13: Progressive reduction in candidate observations through Isolation Forest ranking and specialist inspection selection.
+Figure&nbsp;9.13: Progressive reduction in candidate observations through Isolation Forest ranking and specialist inspection selection.
 </figcaption>
 </figure>
 </div>
-<p>As shown in <a href="#fig-inspection-workload" class="quarto-xref">Figure&nbsp;<span>8.13</span></a>, the workflow transforms the complete collection of 5,970 patches into a ranked subset of 299 observations and then a compact collection of 30 initial review candidates. The final collection represents 0.50% of the original patch dataset. It is an initial inspection product, not an exhaustive inventory of physically anomalous structures.</p>
+<p>As shown in <a href="#fig-inspection-workload" class="quarto-xref">Figure&nbsp;<span>9.13</span></a>, the workflow transforms the complete collection of 5,970 patches into a ranked subset of 299 observations and then a compact collection of 30 initial review candidates. The final collection represents 0.50% of the original patch dataset. It is an initial inspection product, not an exhaustive inventory of physically anomalous structures.</p>
 </section>
 </section>
 </section>
-<section id="practical-implications" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="practical-implications"><span class="header-section-number">8.5</span> Practical Implications</h2>
+<section id="practical-implications" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="practical-implications"><span class="header-section-number">9.5</span> Practical Implications</h2>
 <p>The practical contribution of the workflow is to connect numerical image analysis with the activities involved in specialist SEM inspection.</p>
 <p>The clustering results provide an organised collection of recurring patterns that can be examined through quantitative descriptor profiles and representative patches. The spatial maps allow these patterns to be located and compared across samples, while agreement maps identify regions where the local characterisation is less consistent. Anomaly rankings provide a complementary inspection perspective, making it possible to prioritise uncommon numerical characteristics even within otherwise predominant groups.</p>
 <p>These outputs can support a staged review procedure. A specialist could first examine the overall pattern composition and spatial maps, then inspect representative examples and ambiguous regions, and finally review the highest-priority atypical observations. The inspection budget can be adjusted without refitting the anomaly model, depending on the available resources and the consequences of overlooking potentially relevant structures.</p>
 <p>The consolidated dataset provides traceability between each candidate and its original image region, numerical characteristics and ranking. Specialist assessments can be recorded alongside the computational results, creating a basis for distinguishing relevant physical features from imaging artefacts or statistically unusual but unremarkable regions. These annotations could inform subsequent improvements to the representation and inspection criteria.</p>
 <p>The reduction of the initial candidate collection by 99.50% quantifies the ability to prioritise observations, not a measured saving in inspection time or cost. Conventional inspection may involve examining entire mosaics rather than reviewing every extracted patch individually. Establishing operational value would require comparing the assisted and conventional workflows on independent images, measuring inspection time, the relevance and completeness of identified structures, and the relationship between inspection budget and missed observations.</p>
 </section>
-<section id="conclusion-and-limitations" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="conclusion-and-limitations"><span class="header-section-number">8.6</span> Conclusion and Limitations</h2>
+<section id="conclusion-and-limitations" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="conclusion-and-limitations"><span class="header-section-number">9.6</span> Conclusion and Limitations</h2>
 <p>This project demonstrates how image processing and unsupervised machine learning can be integrated to support the inspection of complex SEM images. The analysis constructs a comparable local feature representation, selects a reference clustering model according to reproducibility as well as geometric criteria, and maps the identified patterns back onto the image domains. Isolation Forest complements the clustering results by producing a reproducible ranking of atypical observations and a structured subset for specialist examination.</p>
 <p>Several limitations define the scope of these results:</p>
 <ul>
@@ -1071,8 +1074,8 @@ Figure&nbsp;8.13: Progressive reduction in candidate observations through Isolat
 <p>The most relevant next step would be specialist review of both selected and non-selected regions across a broader collection of SEM images. This would allow the usefulness of the rankings to be assessed, the inspection budget to be refined and alternative spatial scales or feature representations to be evaluated where necessary.</p>
 <p>The resulting workflow provides a quantitative and spatially traceable basis for assisted microstructural inspection. Its value lies in organising image information and directing specialist attention towards regions of potential interest, rather than replacing geological interpretation.</p>
 </section>
-<section id="implementation-resources" class="level2" data-number="8.7">
-<h2 data-number="8.7" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">8.7</span> Implementation Resources</h2>
+<section id="implementation-resources" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">9.7</span> Implementation Resources</h2>
 <p>The complete analysis, including image preprocessing, feature extraction, dimensionality reduction, clustering, spatial mapping and anomaly detection, is available in the accompanying Python notebooks.</p>
 <p><a href="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/preprocessing.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Image preprocessing and feature extraction</a></p>
 <p><a href="../notebooks-and-scripts/1-applied-data-science/microstructure-detection/detection.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Microstructure detection and characterisation</a></p>
@@ -1137,14 +1140,13 @@ Figure&nbsp;8.13: Progressive reduction in candidate observations through Isolat
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -1489,12 +1491,12 @@ Figure&nbsp;8.13: Progressive reduction in candidate observations through Isolat
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../1-applied-data-science/sediment-source-modeling.html" class="pagination-link" aria-label="Sediment Source Modeling">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../2-writings-and-essays/data-science-age-of-hype.html" class="pagination-link" aria-label="Data Science in the Age of Hype">
-        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

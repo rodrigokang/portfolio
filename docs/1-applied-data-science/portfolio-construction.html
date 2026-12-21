@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>4&nbsp; Portfolio Construction and Risk Diversification – Data Science Across Domains</title>
+<title>5&nbsp; Portfolio Construction and Risk Diversification – Data Science Across Domains</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -51,18 +51,17 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../1-applied-data-science/equity-risk-assessment.html" rel="next">
-<link href="../1-applied-data-science/customer-feedback-analytics.html" rel="prev">
+<link href="../1-applied-data-science/product-issue-identification.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f2c6d6e2b784ddc5de38779acc06f37d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -105,7 +104,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -133,7 +132,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/portfolio-construction.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/portfolio-construction.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -146,9 +145,7 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="../index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Data Science Across Domains</a> 
         <div class="sidebar-tools-main tools-wide">
@@ -212,32 +209,38 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/product-issue-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Identifying Product Issues in Customer Reviews</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/portfolio-construction.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/equity-risk-assessment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/skin-lesion-triage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/sediment-source-modeling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/microstructure-detection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span></a>
   </div>
 </li>
       </ul>
@@ -254,19 +257,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-writings-and-essays/data-science-age-of-hype.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-writings-and-essays/option-pricing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-writings-and-essays/conformal-geometry.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span></a>
   </div>
 </li>
       </ul>
@@ -287,46 +290,46 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#problem-definition" id="toc-problem-definition" class="nav-link active" data-scroll-target="#problem-definition"><span class="header-section-number">4.1</span> Problem Definition</a></li>
-  <li><a href="#modelling-approach" id="toc-modelling-approach" class="nav-link" data-scroll-target="#modelling-approach"><span class="header-section-number">4.2</span> Modelling Approach</a>
+  <li><a href="#problem-definition" id="toc-problem-definition" class="nav-link active" data-scroll-target="#problem-definition"><span class="header-section-number">5.1</span> Problem Definition</a></li>
+  <li><a href="#modelling-approach" id="toc-modelling-approach" class="nav-link" data-scroll-target="#modelling-approach"><span class="header-section-number">5.2</span> Modelling Approach</a>
   <ul class="collapse">
-  <li><a href="#identifying-common-patterns-of-risk" id="toc-identifying-common-patterns-of-risk" class="nav-link" data-scroll-target="#identifying-common-patterns-of-risk"><span class="header-section-number">4.2.1</span> Identifying Common Patterns of Risk</a></li>
-  <li><a href="#risk-based-capital-allocation" id="toc-risk-based-capital-allocation" class="nav-link" data-scroll-target="#risk-based-capital-allocation"><span class="header-section-number">4.2.2</span> Risk-Based Capital Allocation</a></li>
+  <li><a href="#identifying-common-patterns-of-risk" id="toc-identifying-common-patterns-of-risk" class="nav-link" data-scroll-target="#identifying-common-patterns-of-risk"><span class="header-section-number">5.2.1</span> Identifying Common Patterns of Risk</a></li>
+  <li><a href="#risk-based-capital-allocation" id="toc-risk-based-capital-allocation" class="nav-link" data-scroll-target="#risk-based-capital-allocation"><span class="header-section-number">5.2.2</span> Risk-Based Capital Allocation</a></li>
   </ul></li>
-  <li><a href="#methodology-and-implementation" id="toc-methodology-and-implementation" class="nav-link" data-scroll-target="#methodology-and-implementation"><span class="header-section-number">4.3</span> Methodology and Implementation</a>
+  <li><a href="#methodology-and-implementation" id="toc-methodology-and-implementation" class="nav-link" data-scroll-target="#methodology-and-implementation"><span class="header-section-number">5.3</span> Methodology and Implementation</a>
   <ul class="collapse">
-  <li><a href="#data-collection-and-preprocessing" id="toc-data-collection-and-preprocessing" class="nav-link" data-scroll-target="#data-collection-and-preprocessing"><span class="header-section-number">4.3.1</span> Data Collection and Preprocessing</a></li>
-  <li><a href="#risk-structure-estimation" id="toc-risk-structure-estimation" class="nav-link" data-scroll-target="#risk-structure-estimation"><span class="header-section-number">4.3.2</span> Risk Structure Estimation</a></li>
-  <li><a href="#portfolio-evaluation" id="toc-portfolio-evaluation" class="nav-link" data-scroll-target="#portfolio-evaluation"><span class="header-section-number">4.3.3</span> Portfolio Evaluation</a></li>
+  <li><a href="#data-collection-and-preprocessing" id="toc-data-collection-and-preprocessing" class="nav-link" data-scroll-target="#data-collection-and-preprocessing"><span class="header-section-number">5.3.1</span> Data Collection and Preprocessing</a></li>
+  <li><a href="#risk-structure-estimation" id="toc-risk-structure-estimation" class="nav-link" data-scroll-target="#risk-structure-estimation"><span class="header-section-number">5.3.2</span> Risk Structure Estimation</a></li>
+  <li><a href="#portfolio-evaluation" id="toc-portfolio-evaluation" class="nav-link" data-scroll-target="#portfolio-evaluation"><span class="header-section-number">5.3.3</span> Portfolio Evaluation</a></li>
   </ul></li>
-  <li><a href="#asset-dependence-and-risk-structure" id="toc-asset-dependence-and-risk-structure" class="nav-link" data-scroll-target="#asset-dependence-and-risk-structure"><span class="header-section-number">4.4</span> Asset Dependence and Risk Structure</a>
+  <li><a href="#asset-dependence-and-risk-structure" id="toc-asset-dependence-and-risk-structure" class="nav-link" data-scroll-target="#asset-dependence-and-risk-structure"><span class="header-section-number">5.4</span> Asset Dependence and Risk Structure</a>
   <ul class="collapse">
-  <li><a href="#common-patterns-of-variation" id="toc-common-patterns-of-variation" class="nav-link" data-scroll-target="#common-patterns-of-variation"><span class="header-section-number">4.4.1</span> Common Patterns of Variation</a></li>
-  <li><a href="#groups-of-related-assets" id="toc-groups-of-related-assets" class="nav-link" data-scroll-target="#groups-of-related-assets"><span class="header-section-number">4.4.2</span> Groups of Related Assets</a></li>
+  <li><a href="#common-patterns-of-variation" id="toc-common-patterns-of-variation" class="nav-link" data-scroll-target="#common-patterns-of-variation"><span class="header-section-number">5.4.1</span> Common Patterns of Variation</a></li>
+  <li><a href="#groups-of-related-assets" id="toc-groups-of-related-assets" class="nav-link" data-scroll-target="#groups-of-related-assets"><span class="header-section-number">5.4.2</span> Groups of Related Assets</a></li>
   </ul></li>
-  <li><a href="#capital-allocation" id="toc-capital-allocation" class="nav-link" data-scroll-target="#capital-allocation"><span class="header-section-number">4.5</span> Capital Allocation</a></li>
-  <li><a href="#portfolio-performance" id="toc-portfolio-performance" class="nav-link" data-scroll-target="#portfolio-performance"><span class="header-section-number">4.6</span> Portfolio Performance</a>
+  <li><a href="#capital-allocation" id="toc-capital-allocation" class="nav-link" data-scroll-target="#capital-allocation"><span class="header-section-number">5.5</span> Capital Allocation</a></li>
+  <li><a href="#portfolio-performance" id="toc-portfolio-performance" class="nav-link" data-scroll-target="#portfolio-performance"><span class="header-section-number">5.6</span> Portfolio Performance</a>
   <ul class="collapse">
-  <li><a href="#return-and-risk-trade-off" id="toc-return-and-risk-trade-off" class="nav-link" data-scroll-target="#return-and-risk-trade-off"><span class="header-section-number">4.6.1</span> Return and Risk Trade-Off</a></li>
-  <li><a href="#exposure-to-portfolio-losses" id="toc-exposure-to-portfolio-losses" class="nav-link" data-scroll-target="#exposure-to-portfolio-losses"><span class="header-section-number">4.6.2</span> Exposure to Portfolio Losses</a></li>
+  <li><a href="#return-and-risk-trade-off" id="toc-return-and-risk-trade-off" class="nav-link" data-scroll-target="#return-and-risk-trade-off"><span class="header-section-number">5.6.1</span> Return and Risk Trade-Off</a></li>
+  <li><a href="#exposure-to-portfolio-losses" id="toc-exposure-to-portfolio-losses" class="nav-link" data-scroll-target="#exposure-to-portfolio-losses"><span class="header-section-number">5.6.2</span> Exposure to Portfolio Losses</a></li>
   </ul></li>
-  <li><a href="#risk-diversification" id="toc-risk-diversification" class="nav-link" data-scroll-target="#risk-diversification"><span class="header-section-number">4.7</span> Risk Diversification</a>
+  <li><a href="#risk-diversification" id="toc-risk-diversification" class="nav-link" data-scroll-target="#risk-diversification"><span class="header-section-number">5.7</span> Risk Diversification</a>
   <ul class="collapse">
-  <li><a href="#distribution-of-portfolio-risk" id="toc-distribution-of-portfolio-risk" class="nav-link" data-scroll-target="#distribution-of-portfolio-risk"><span class="header-section-number">4.7.1</span> Distribution of Portfolio Risk</a></li>
-  <li><a href="#concentration-of-risk" id="toc-concentration-of-risk" class="nav-link" data-scroll-target="#concentration-of-risk"><span class="header-section-number">4.7.2</span> Concentration of Risk</a></li>
+  <li><a href="#distribution-of-portfolio-risk" id="toc-distribution-of-portfolio-risk" class="nav-link" data-scroll-target="#distribution-of-portfolio-risk"><span class="header-section-number">5.7.1</span> Distribution of Portfolio Risk</a></li>
+  <li><a href="#concentration-of-risk" id="toc-concentration-of-risk" class="nav-link" data-scroll-target="#concentration-of-risk"><span class="header-section-number">5.7.2</span> Concentration of Risk</a></li>
   </ul></li>
-  <li><a href="#investment-implications" id="toc-investment-implications" class="nav-link" data-scroll-target="#investment-implications"><span class="header-section-number">4.8</span> Investment Implications</a></li>
-  <li><a href="#conclusion-and-limitations" id="toc-conclusion-and-limitations" class="nav-link" data-scroll-target="#conclusion-and-limitations"><span class="header-section-number">4.9</span> Conclusion and Limitations</a></li>
-  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">4.10</span> Implementation Resources</a></li>
+  <li><a href="#investment-implications" id="toc-investment-implications" class="nav-link" data-scroll-target="#investment-implications"><span class="header-section-number">5.8</span> Investment Implications</a></li>
+  <li><a href="#conclusion-and-limitations" id="toc-conclusion-and-limitations" class="nav-link" data-scroll-target="#conclusion-and-limitations"><span class="header-section-number">5.9</span> Conclusion and Limitations</a></li>
+  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">5.10</span> Implementation Resources</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/portfolio-construction.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/portfolio-construction.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></h1>
 </div>
 
 
@@ -348,8 +351,8 @@ window.Quarto = {
 </div>
 <p>A portfolio may hold assets from several market sectors and still be exposed to a small number of common sources of risk. Understanding how assets behave together is therefore important when allocating capital and assessing whether a portfolio is consistent with an investor’s risk objectives.</p>
 <p>Using a selection of 15 US equities, this project examines how unsupervised learning can reveal dependencies between assets and how this information can be incorporated into portfolio construction. A risk-based allocation is compared with an equally weighted benchmark to assess its effect on returns, overall portfolio risk and the distribution of risk across individual holdings.</p>
-<section id="problem-definition" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="problem-definition"><span class="header-section-number">4.1</span> Problem Definition</h2>
+<section id="problem-definition" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="problem-definition"><span class="header-section-number">5.1</span> Problem Definition</h2>
 <p>Investment managers must decide how to distribute capital across assets while balancing return objectives and exposure to risk. Allocating capital evenly across a range of securities is a straightforward approach, but equal capital weights do not necessarily imply equal contributions to portfolio risk.</p>
 <p>Assets with similar return behaviour may amplify one another’s exposure to common market movements, even when they belong to different sectors. Consequently, the number of holdings and their sector classifications provide only a partial picture of portfolio diversification.</p>
 <p>The central question addressed in this project is: <strong>Can information about the dependence structure of asset returns support capital allocation decisions and improve the management of portfolio risk?</strong></p>
@@ -361,35 +364,35 @@ window.Quarto = {
 </ul>
 <p>The objective is not to forecast asset returns or establish a universally optimal portfolio. Rather, it is to evaluate the practical implications of incorporating information about asset dependencies into investment decisions.</p>
 </section>
-<section id="modelling-approach" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="modelling-approach"><span class="header-section-number">4.2</span> Modelling Approach</h2>
+<section id="modelling-approach" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="modelling-approach"><span class="header-section-number">5.2</span> Modelling Approach</h2>
 <p>Portfolio risk depends on both the risk of individual assets and the relationships between their returns. Within the mean–variance framework <span class="citation" data-cites="markowitz1952portfolio"><a href="../references.html#ref-markowitz1952portfolio" role="doc-biblioref">[1]</a></span>, the variance of a portfolio is given by</p>
 <p><span id="eq-portfolio-variance"><span class="math display">\[
 \sigma_p^2 = \mathbf{w}^\top \Sigma \mathbf{w},
-\tag{4.1}\]</span></span></p>
+\tag{5.1}\]</span></span></p>
 <p>where <span class="math inline">\(\mathbf{w}\)</span> denotes the vector of portfolio weights and <span class="math inline">\(\Sigma\)</span> the covariance matrix of asset returns. This relationship explains why allocating the same amount of capital to each asset does not necessarily distribute risk evenly.</p>
-<section id="identifying-common-patterns-of-risk" class="level3" data-number="4.2.1">
-<h3 data-number="4.2.1" class="anchored" data-anchor-id="identifying-common-patterns-of-risk"><span class="header-section-number">4.2.1</span> Identifying Common Patterns of Risk</h3>
+<section id="identifying-common-patterns-of-risk" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="identifying-common-patterns-of-risk"><span class="header-section-number">5.2.1</span> Identifying Common Patterns of Risk</h3>
 <p>Principal Component Analysis (PCA) provides a way to examine the covariance structure of asset returns by identifying uncorrelated components that account for progressively smaller proportions of total return variance <span class="citation" data-cites="meucci2005risk"><a href="../references.html#ref-meucci2005risk" role="doc-biblioref">[2]</a></span> <span class="citation" data-cites="partovi2004principal"><a href="../references.html#ref-partovi2004principal" role="doc-biblioref">[3]</a></span>. If a small number of components explains a large proportion of variance, much of the variation across the investment universe can be represented by a limited number of common patterns.</p>
 <p>Hierarchical clustering complements PCA by identifying groups of assets with similar historical return behaviour. Unlike sector classifications, these groups are derived from observed relationships between returns and may reveal dependencies across different sectors.</p>
 <p>PCA is used as a diagnostic tool in this project. Its components do not enter the portfolio allocation algorithm directly.</p>
 </section>
-<section id="risk-based-capital-allocation" class="level3" data-number="4.2.2">
-<h3 data-number="4.2.2" class="anchored" data-anchor-id="risk-based-capital-allocation"><span class="header-section-number">4.2.2</span> Risk-Based Capital Allocation</h3>
+<section id="risk-based-capital-allocation" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="risk-based-capital-allocation"><span class="header-section-number">5.2.2</span> Risk-Based Capital Allocation</h3>
 <p>Hierarchical Risk Parity (HRP), introduced by López de Prado <span class="citation" data-cites="lopez2016building"><a href="../references.html#ref-lopez2016building" role="doc-biblioref">[4]</a></span>, incorporates the hierarchical relationships between assets into portfolio construction without requiring inversion of the full covariance matrix or estimates of expected returns.</p>
 <p>Assets are first ordered according to their correlation-based clustering structure. The ordered assets are then recursively divided into groups, with a greater proportion of capital allocated to the group with the lower estimated variance. Group variances are estimated using inverse-variance weights for the assets within each group. This procedure continues until a weight has been assigned to every asset.</p>
 <p>An equally weighted portfolio serves as the benchmark. This provides a direct comparison between a simple allocation rule that does not use estimates of asset risk and one that incorporates volatility and dependence information. HRP does not explicitly enforce equal individual contributions to portfolio risk, so this aspect is assessed separately.</p>
 </section>
 </section>
-<section id="methodology-and-implementation" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="methodology-and-implementation"><span class="header-section-number">4.3</span> Methodology and Implementation</h2>
-<section id="data-collection-and-preprocessing" class="level3" data-number="4.3.1">
-<h3 data-number="4.3.1" class="anchored" data-anchor-id="data-collection-and-preprocessing"><span class="header-section-number">4.3.1</span> Data Collection and Preprocessing</h3>
-<p>The analysis uses daily adjusted closing prices obtained from Yahoo Finance for 15 US equities across seven market sectors, as summarised in <a href="#tbl-asset-universe" class="quarto-xref">Table&nbsp;<span>4.1</span></a>. The selected universe is held fixed throughout the analysis.</p>
+<section id="methodology-and-implementation" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="methodology-and-implementation"><span class="header-section-number">5.3</span> Methodology and Implementation</h2>
+<section id="data-collection-and-preprocessing" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="data-collection-and-preprocessing"><span class="header-section-number">5.3.1</span> Data Collection and Preprocessing</h3>
+<p>The analysis uses daily adjusted closing prices obtained from Yahoo Finance for 15 US equities across seven market sectors, as summarised in <a href="#tbl-asset-universe" class="quarto-xref">Table&nbsp;<span>5.1</span></a>. The selected universe is held fixed throughout the analysis.</p>
 <div id="tbl-asset-universe" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-asset-universe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.1: Asset universe used for portfolio construction and risk analysis.
+Table&nbsp;5.1: Asset universe used for portfolio construction and risk analysis.
 </figcaption>
 <div aria-describedby="tbl-asset-universe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -435,58 +438,58 @@ Table&nbsp;4.1: Asset universe used for portfolio construction and risk analysis
 </div>
 <p>The historical sample spans January 2020 to December 2024. Adjusted prices account for corporate actions such as stock splits and dividends. Price series are aligned by trading date and converted to daily simple returns, producing 1,257 observations for each asset with no missing values in the resulting return matrix.</p>
 </section>
-<section id="risk-structure-estimation" class="level3" data-number="4.3.2">
-<h3 data-number="4.3.2" class="anchored" data-anchor-id="risk-structure-estimation"><span class="header-section-number">4.3.2</span> Risk Structure Estimation</h3>
+<section id="risk-structure-estimation" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="risk-structure-estimation"><span class="header-section-number">5.3.2</span> Risk Structure Estimation</h3>
 <p>PCA is performed on centred but unscaled daily returns to preserve differences in asset volatility. Hierarchical clustering uses the Pearson correlation matrix, with pairwise correlations transformed into distances so that assets with more similar return behaviour are closer together. Ward’s linkage is used to construct the hierarchy.</p>
 <p>The exploratory analysis uses the full historical sample to describe the dependence structure observed over the five-year period. Portfolio allocations are estimated separately using only the information available before each evaluation date.</p>
 </section>
-<section id="portfolio-evaluation" class="level3" data-number="4.3.3">
-<h3 data-number="4.3.3" class="anchored" data-anchor-id="portfolio-evaluation"><span class="header-section-number">4.3.3</span> Portfolio Evaluation</h3>
+<section id="portfolio-evaluation" class="level3" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="portfolio-evaluation"><span class="header-section-number">5.3.3</span> Portfolio Evaluation</h3>
 <p>Both portfolios are fully invested, long-only and rebalanced monthly. The initial weights are estimated using the first 252 daily return observations, and HRP weights are subsequently updated using a rolling window of the same length. The benchmark is reset to equal weights on the same dates.</p>
 <p>Between rebalancing dates, portfolio weights evolve according to individual asset returns. The evaluation covers 4 January 2021 to 31 December 2024, comprising 1,005 trading days and 48 allocation dates. This chronological design prevents future returns from entering the estimation of portfolio weights. Rebalancing is modelled at the preceding closing valuations, without transaction costs.</p>
 <p>Performance is compared using compounded annualised return, annualised volatility, the Sharpe ratio (assuming a zero risk-free rate) and maximum drawdown. The distribution of estimated portfolio risk is assessed separately at each allocation date.</p>
 </section>
 </section>
-<section id="asset-dependence-and-risk-structure" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="asset-dependence-and-risk-structure"><span class="header-section-number">4.4</span> Asset Dependence and Risk Structure</h2>
-<section id="common-patterns-of-variation" class="level3" data-number="4.4.1">
-<h3 data-number="4.4.1" class="anchored" data-anchor-id="common-patterns-of-variation"><span class="header-section-number">4.4.1</span> Common Patterns of Variation</h3>
-<p>The PCA results reveal substantial concentration in the variation of asset returns. As shown in <a href="#fig-pca-cumulative-variance" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>, the first principal component accounts for 46.37% of total asset return variance, the first two account for 64.31%, and the first five account for 81.48%.</p>
+<section id="asset-dependence-and-risk-structure" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="asset-dependence-and-risk-structure"><span class="header-section-number">5.4</span> Asset Dependence and Risk Structure</h2>
+<section id="common-patterns-of-variation" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="common-patterns-of-variation"><span class="header-section-number">5.4.1</span> Common Patterns of Variation</h3>
+<p>The PCA results reveal substantial concentration in the variation of asset returns. As shown in <a href="#fig-pca-cumulative-variance" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>, the first principal component accounts for 46.37% of total asset return variance, the first two account for 64.31%, and the first five account for 81.48%.</p>
 <div id="fig-pca-cumulative-variance" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pca-cumulative-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/portfolio-construction/output/figures/pca-cumulative-variance.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pca-cumulative-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.1: Cumulative proportion of asset return variance explained by the principal components.
+Figure&nbsp;5.1: Cumulative proportion of asset return variance explained by the principal components.
 </figcaption>
 </figure>
 </div>
 <p>These results indicate that, despite the range of assets and sectors represented, much of their historical return variation can be described by relatively few components. The percentages refer to total variance across the asset universe, rather than the variance of a particular portfolio.</p>
-<p>The coefficients of the first principal component, shown in <a href="#fig-pca-first-component-loadings" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>, provide further insight into the dominant pattern of variation.</p>
+<p>The coefficients of the first principal component, shown in <a href="#fig-pca-first-component-loadings" class="quarto-xref">Figure&nbsp;<span>5.2</span></a>, provide further insight into the dominant pattern of variation.</p>
 <div id="fig-pca-first-component-loadings" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pca-first-component-loadings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/portfolio-construction/output/figures/pca-first-component-loadings.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pca-first-component-loadings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.2: Asset coefficients associated with the first principal component of daily returns.
+Figure&nbsp;5.2: Asset coefficients associated with the first principal component of daily returns.
 </figcaption>
 </figure>
 </div>
 <p>All coefficients have the same sign, indicating a broad pattern of co-movement. META and BAC have the largest coefficient magnitudes, while WMT, JNJ and PG have comparatively small coefficients.</p>
 <p>This pattern is consistent with common exposure across the asset universe. However, it does not identify a specific economic risk factor, and the differences in coefficients also reflect the use of unscaled returns.</p>
 </section>
-<section id="groups-of-related-assets" class="level3" data-number="4.4.2">
-<h3 data-number="4.4.2" class="anchored" data-anchor-id="groups-of-related-assets"><span class="header-section-number">4.4.2</span> Groups of Related Assets</h3>
-<p>The correlation matrix in <a href="#fig-clustered-correlation-matrix" class="quarto-xref">Figure&nbsp;<span>4.3</span></a> is ordered according to the hierarchy obtained from clustering. This representation makes groups of related assets easier to identify.</p>
+<section id="groups-of-related-assets" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="groups-of-related-assets"><span class="header-section-number">5.4.2</span> Groups of Related Assets</h3>
+<p>The correlation matrix in <a href="#fig-clustered-correlation-matrix" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> is ordered according to the hierarchy obtained from clustering. This representation makes groups of related assets easier to identify.</p>
 <div id="fig-clustered-correlation-matrix" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-clustered-correlation-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/portfolio-construction/output/figures/clustered-correlation-matrix.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-clustered-correlation-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.3: Correlation matrix of asset returns reordered according to the hierarchical clustering structure.
+Figure&nbsp;5.3: Correlation matrix of asset returns reordered according to the hierarchical clustering structure.
 </figcaption>
 </figure>
 </div>
@@ -494,43 +497,43 @@ Figure&nbsp;4.3: Correlation matrix of asset returns reordered according to the 
 <p>These relationships illustrate why sector diversification alone may be insufficient. Assets assigned to different sectors can exhibit similar return behaviour and therefore may provide less diversification than their classifications suggest. The identified groupings describe historical relationships rather than permanent categories.</p>
 </section>
 </section>
-<section id="capital-allocation" class="level2" data-number="4.5">
-<h2 data-number="4.5" class="anchored" data-anchor-id="capital-allocation"><span class="header-section-number">4.5</span> Capital Allocation</h2>
+<section id="capital-allocation" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="capital-allocation"><span class="header-section-number">5.5</span> Capital Allocation</h2>
 <p>The initial allocation, estimated from the first 252 daily return observations, illustrates how incorporating the covariance and clustering structure changes the distribution of capital.</p>
-<p>As shown in <a href="#fig-initial-portfolio-allocation" class="quarto-xref">Figure&nbsp;<span>4.4</span></a>, the equally weighted portfolio assigns 6.67% of capital to each asset. HRP produces a different allocation, assigning 11.26% to WMT, 10.20% to JNJ and 9.99% to AMZN, while allocating only 2.81% to BAC and 3.45% to XOM.</p>
+<p>As shown in <a href="#fig-initial-portfolio-allocation" class="quarto-xref">Figure&nbsp;<span>5.4</span></a>, the equally weighted portfolio assigns 6.67% of capital to each asset. HRP produces a different allocation, assigning 11.26% to WMT, 10.20% to JNJ and 9.99% to AMZN, while allocating only 2.81% to BAC and 3.45% to XOM.</p>
 <div id="fig-initial-portfolio-allocation" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-initial-portfolio-allocation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/portfolio-construction/output/figures/initial-portfolio-allocation.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-initial-portfolio-allocation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.4: Initial portfolio weights under Equal Weight and Hierarchical Risk Parity.
+Figure&nbsp;5.4: Initial portfolio weights under Equal Weight and Hierarchical Risk Parity.
 </figcaption>
 </figure>
 </div>
 <p>The differences reflect the estimated risk characteristics of assets and their position within the hierarchy, rather than predictions about their future returns.</p>
 <p>This example shows how a risk-based approach can translate information about asset dependencies into a capital allocation decision. The weights are not fixed for the remainder of the evaluation; they are updated monthly as new information becomes available.</p>
 </section>
-<section id="portfolio-performance" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="portfolio-performance"><span class="header-section-number">4.6</span> Portfolio Performance</h2>
-<section id="return-and-risk-trade-off" class="level3" data-number="4.6.1">
-<h3 data-number="4.6.1" class="anchored" data-anchor-id="return-and-risk-trade-off"><span class="header-section-number">4.6.1</span> Return and Risk Trade-Off</h3>
-<p>The evolution of portfolio value during the out-of-sample evaluation is shown in <a href="#fig-cumulative-portfolio-value" class="quarto-xref">Figure&nbsp;<span>4.5</span></a>. Both strategies begin with the same initial capital and are evaluated over the same trading dates.</p>
+<section id="portfolio-performance" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="portfolio-performance"><span class="header-section-number">5.6</span> Portfolio Performance</h2>
+<section id="return-and-risk-trade-off" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="return-and-risk-trade-off"><span class="header-section-number">5.6.1</span> Return and Risk Trade-Off</h3>
+<p>The evolution of portfolio value during the out-of-sample evaluation is shown in <a href="#fig-cumulative-portfolio-value" class="quarto-xref">Figure&nbsp;<span>5.5</span></a>. Both strategies begin with the same initial capital and are evaluated over the same trading dates.</p>
 <div id="fig-cumulative-portfolio-value" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cumulative-portfolio-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/portfolio-construction/output/figures/cumulative-portfolio-value.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cumulative-portfolio-value-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.5: Cumulative portfolio value under both allocation strategies during the out-of-sample evaluation.
+Figure&nbsp;5.5: Cumulative portfolio value under both allocation strategies during the out-of-sample evaluation.
 </figcaption>
 </figure>
 </div>
-<p>The equally weighted portfolio achieves higher cumulative growth over the evaluation period. However, the performance comparison in <a href="#tbl-portfolio-performance" class="quarto-xref">Table&nbsp;<span>4.2</span></a> reveals a trade-off between return and risk.</p>
+<p>The equally weighted portfolio achieves higher cumulative growth over the evaluation period. However, the performance comparison in <a href="#tbl-portfolio-performance" class="quarto-xref">Table&nbsp;<span>5.2</span></a> reveals a trade-off between return and risk.</p>
 <div id="tbl-portfolio-performance" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-portfolio-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.2: Out-of-sample portfolio performance from January 2021 to December 2024.
+Table&nbsp;5.2: Out-of-sample portfolio performance from January 2021 to December 2024.
 </figcaption>
 <div aria-describedby="tbl-portfolio-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -570,8 +573,8 @@ Table&nbsp;4.2: Out-of-sample portfolio performance from January 2021 to Decembe
 <p>Compared with Equal Weight, HRP reduces annualised volatility by 17.37% in relative terms. This reduction is accompanied by a decrease in annualised return of 4.67 percentage points and a lower Sharpe ratio.</p>
 <p>The results suggest that the allocation provides a lower-volatility alternative to Equal Weight over the period evaluated, but that the reduction in risk is not sufficient to improve risk-adjusted performance as measured by the Sharpe ratio.</p>
 </section>
-<section id="exposure-to-portfolio-losses" class="level3" data-number="4.6.2">
-<h3 data-number="4.6.2" class="anchored" data-anchor-id="exposure-to-portfolio-losses"><span class="header-section-number">4.6.2</span> Exposure to Portfolio Losses</h3>
+<section id="exposure-to-portfolio-losses" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="exposure-to-portfolio-losses"><span class="header-section-number">5.6.2</span> Exposure to Portfolio Losses</h3>
 <p>Drawdowns provide a complementary perspective on the losses experienced by an investor during adverse market conditions. Unlike volatility, which measures variation in returns in both directions, drawdown measures the decline in portfolio value from a previous peak.</p>
 <div id="fig-portfolio-drawdowns" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -579,44 +582,44 @@ Table&nbsp;4.2: Out-of-sample portfolio performance from January 2021 to Decembe
 <img src="../notebooks-and-scripts/1-applied-data-science/portfolio-construction/output/figures/portfolio-drawdowns.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-portfolio-drawdowns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.6: Drawdowns experienced by both portfolios during the out-of-sample evaluation.
+Figure&nbsp;5.6: Drawdowns experienced by both portfolios during the out-of-sample evaluation.
 </figcaption>
 </figure>
 </div>
-<p>As illustrated in <a href="#fig-portfolio-drawdowns" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>, both portfolios experience substantial losses during 2022. The maximum drawdown under HRP is 16.17%, compared with 19.96% for Equal Weight, representing a relative reduction in maximum drawdown magnitude of 18.98%.</p>
+<p>As illustrated in <a href="#fig-portfolio-drawdowns" class="quarto-xref">Figure&nbsp;<span>5.6</span></a>, both portfolios experience substantial losses during 2022. The maximum drawdown under HRP is 16.17%, compared with 19.96% for Equal Weight, representing a relative reduction in maximum drawdown magnitude of 18.98%.</p>
 <p>For a manager concerned with limiting portfolio losses, the reductions in volatility and maximum drawdown are relevant even though HRP delivers a lower return. Whether this trade-off is acceptable depends on the investor’s risk objectives.</p>
 </section>
 </section>
-<section id="risk-diversification" class="level2" data-number="4.7">
-<h2 data-number="4.7" class="anchored" data-anchor-id="risk-diversification"><span class="header-section-number">4.7</span> Risk Diversification</h2>
-<section id="distribution-of-portfolio-risk" class="level3" data-number="4.7.1">
-<h3 data-number="4.7.1" class="anchored" data-anchor-id="distribution-of-portfolio-risk"><span class="header-section-number">4.7.1</span> Distribution of Portfolio Risk</h3>
+<section id="risk-diversification" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="risk-diversification"><span class="header-section-number">5.7</span> Risk Diversification</h2>
+<section id="distribution-of-portfolio-risk" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="distribution-of-portfolio-risk"><span class="header-section-number">5.7.1</span> Distribution of Portfolio Risk</h3>
 <p>Lower portfolio volatility does not necessarily imply a more balanced distribution of risk. To assess this distinction, the relative contribution of asset <span class="math inline">\(i\)</span> to estimated portfolio risk is calculated as</p>
 <p><span id="eq-risk-contribution"><span class="math display">\[
 RC_i = \frac{w_i(\Sigma\mathbf{w})_i}{\mathbf{w}^\top\Sigma\mathbf{w}},
-\tag{4.2}\]</span></span></p>
+\tag{5.2}\]</span></span></p>
 <p>where <span class="math inline">\(w_i\)</span> denotes the weight of the asset. The contributions sum to one and account for both individual asset volatility and covariances with other holdings.</p>
-<p>Risk contributions are estimated at each rebalancing date using the preceding 252 daily return observations. <a href="#fig-average-risk-contributions" class="quarto-xref">Figure&nbsp;<span>4.7</span></a> shows the average contributions of each asset under both strategies. The dashed line represents an equal contribution of 6.67% per asset.</p>
+<p>Risk contributions are estimated at each rebalancing date using the preceding 252 daily return observations. <a href="#fig-average-risk-contributions" class="quarto-xref">Figure&nbsp;<span>5.7</span></a> shows the average contributions of each asset under both strategies. The dashed line represents an equal contribution of 6.67% per asset.</p>
 <div id="fig-average-risk-contributions" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-average-risk-contributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/portfolio-construction/output/figures/average-risk-contributions.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-average-risk-contributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.7: Average estimated relative risk contributions across the 48 rebalancing dates.
+Figure&nbsp;5.7: Average estimated relative risk contributions across the 48 rebalancing dates.
 </figcaption>
 </figure>
 </div>
 <p>Under HRP, the average relative contribution of META falls from 12.02% to 3.28%, and that of AMZN falls from 9.79% to 4.02%. In contrast, the contributions of JNJ and KO increase from 3.22% to 11.83% and from 3.90% to 11.18%, respectively.</p>
 <p>The allocation therefore changes where risk is concentrated rather than distributing it uniformly. These are relative contributions to estimated portfolio risk: a larger percentage does not necessarily imply a larger absolute contribution to risk.</p>
 </section>
-<section id="concentration-of-risk" class="level3" data-number="4.7.2">
-<h3 data-number="4.7.2" class="anchored" data-anchor-id="concentration-of-risk"><span class="header-section-number">4.7.2</span> Concentration of Risk</h3>
-<p>To assess whether the redistribution results in lower individual-asset concentration, the largest relative risk contribution is recorded at each rebalancing date. <a href="#tbl-risk-concentration" class="quarto-xref">Table&nbsp;<span>4.3</span></a> summarises the average and maximum values of this measure over the evaluation period.</p>
+<section id="concentration-of-risk" class="level3" data-number="5.7.2">
+<h3 data-number="5.7.2" class="anchored" data-anchor-id="concentration-of-risk"><span class="header-section-number">5.7.2</span> Concentration of Risk</h3>
+<p>To assess whether the redistribution results in lower individual-asset concentration, the largest relative risk contribution is recorded at each rebalancing date. <a href="#tbl-risk-concentration" class="quarto-xref">Table&nbsp;<span>5.3</span></a> summarises the average and maximum values of this measure over the evaluation period.</p>
 <div id="tbl-risk-concentration" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-risk-concentration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.3: Concentration of estimated portfolio risk across rebalancing dates.
+Table&nbsp;5.3: Concentration of estimated portfolio risk across rebalancing dates.
 </figcaption>
 <div aria-describedby="tbl-risk-concentration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -647,15 +650,15 @@ Table&nbsp;4.3: Concentration of estimated portfolio risk across rebalancing dat
 <p>This distinction is important for portfolio management. An allocation can reduce the overall level of risk while leaving a substantial proportion of the remaining risk concentrated in a limited number of holdings. Portfolio volatility and risk concentration therefore need to be assessed separately.</p>
 </section>
 </section>
-<section id="investment-implications" class="level2" data-number="4.8">
-<h2 data-number="4.8" class="anchored" data-anchor-id="investment-implications"><span class="header-section-number">4.8</span> Investment Implications</h2>
+<section id="investment-implications" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="investment-implications"><span class="header-section-number">5.8</span> Investment Implications</h2>
 <p>The analysis provides evidence to support three aspects of portfolio management: identifying overlapping exposures, comparing alternative capital allocations and monitoring the distribution of risk.</p>
 <p>For a manager whose primary objective is to limit volatility and drawdown, HRP offers an alternative allocation that achieved lower values on both measures during the evaluation period. For an investor seeking higher growth or higher realised return per unit of volatility, Equal Weight performed better on the corresponding measures.</p>
 <p>If the investment mandate places particular emphasis on limiting the contribution of individual assets to portfolio risk, the HRP allocation does not demonstrate an improvement over Equal Weight according to the concentration measure used in this project. Explicit risk limits or alternative allocation rules could be considered in that setting, although they are not evaluated here.</p>
 <p>The practical value of the analysis lies in making these differences explicit. It allows an investment manager to assess whether the characteristics of an allocation are consistent with the intended risk objectives, rather than treating model complexity as evidence of a better investment strategy.</p>
 </section>
-<section id="conclusion-and-limitations" class="level2" data-number="4.9">
-<h2 data-number="4.9" class="anchored" data-anchor-id="conclusion-and-limitations"><span class="header-section-number">4.9</span> Conclusion and Limitations</h2>
+<section id="conclusion-and-limitations" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="conclusion-and-limitations"><span class="header-section-number">5.9</span> Conclusion and Limitations</h2>
 <p>This project examined how information about the dependence structure of asset returns can inform portfolio construction and risk management. PCA and hierarchical clustering identified substantial common variation and relationships across sector boundaries, illustrating the limitations of assessing diversification solely through the number or sector classification of holdings.</p>
 <p>During the out-of-sample evaluation, HRP reduced annualised volatility from 14.94% to 12.34% and maximum drawdown magnitude from 19.96% to 16.17%. These reductions came at the expense of lower annualised returns and a lower Sharpe ratio. The risk contribution analysis also showed that lower overall risk was not accompanied by lower individual-asset risk concentration on the selected measure.</p>
 <p>Several limitations should be considered when interpreting these results:</p>
@@ -668,8 +671,8 @@ Table&nbsp;4.3: Concentration of estimated portfolio risk across rebalancing dat
 </ul>
 <p>Within these limitations, the analysis demonstrates how unsupervised learning and portfolio risk measures can support more informed capital allocation decisions. Its value lies in identifying the trade-offs between return, overall risk and risk concentration, rather than establishing a universally superior allocation strategy.</p>
 </section>
-<section id="implementation-resources" class="level2" data-number="4.10">
-<h2 data-number="4.10" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">4.10</span> Implementation Resources</h2>
+<section id="implementation-resources" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">5.10</span> Implementation Resources</h2>
 <p>The complete Python implementation, including data preparation, PCA, hierarchical clustering, portfolio construction, the rolling-window backtest and risk contribution analysis, is available in the accompanying notebook.</p>
 <p><a href="../notebooks-and-scripts/1-applied-data-science/portfolio-construction/portfolio-construction.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Portfolio construction and risk diversification implementation</a></p>
 
@@ -742,14 +745,13 @@ Table&nbsp;4.3: Concentration of estimated portfolio risk across rebalancing dat
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -1093,13 +1095,13 @@ Table&nbsp;4.3: Concentration of estimated portfolio risk across rebalancing dat
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../1-applied-data-science/customer-feedback-analytics.html" class="pagination-link" aria-label="Customer Feedback Analytics">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Customer Feedback Analytics</span></span>
+      <a href="../1-applied-data-science/product-issue-identification.html" class="pagination-link" aria-label="Identifying Product Issues in Customer Reviews">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Identifying Product Issues in Customer Reviews</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../1-applied-data-science/equity-risk-assessment.html" class="pagination-link" aria-label="Equity Risk Assessment">
-        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.7.32">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>6&nbsp; Skin Lesion Triage – Data Science Across Domains</title>
+<title>7&nbsp; Skin Lesion Triage – Data Science Across Domains</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -54,15 +54,14 @@ div.csl-indent {
 <link href="../1-applied-data-science/equity-risk-assessment.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f2c6d6e2b784ddc5de38779acc06f37d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-806c95bdecf85540f7beab145150c922.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -105,7 +104,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -133,7 +132,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/skin-lesion-triage.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/skin-lesion-triage.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -146,9 +145,7 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="../index.html" class="sidebar-logo-link">
-      </a>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Data Science Across Domains</a> 
         <div class="sidebar-tools-main tools-wide">
@@ -212,32 +209,38 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../1-applied-data-science/product-issue-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Identifying Product Issues in Customer Reviews</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/portfolio-construction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Portfolio Construction and Risk Diversification</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/equity-risk-assessment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/skin-lesion-triage.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/sediment-source-modeling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../1-applied-data-science/microstructure-detection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Assisted Microstructure Detection in SEM Images</span></span></a>
   </div>
 </li>
       </ul>
@@ -254,19 +257,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-writings-and-essays/data-science-age-of-hype.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data Science in the Age of Hype</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-writings-and-essays/option-pricing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Option Pricing with Path Integrals</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../2-writings-and-essays/conformal-geometry.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Conformal Geometry and Electrostatics in Three Dimensions</span></span></a>
   </div>
 </li>
       </ul>
@@ -287,37 +290,37 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#problem-definition" id="toc-problem-definition" class="nav-link active" data-scroll-target="#problem-definition"><span class="header-section-number">6.1</span> Problem Definition</a></li>
-  <li><a href="#modelling-approach" id="toc-modelling-approach" class="nav-link" data-scroll-target="#modelling-approach"><span class="header-section-number">6.2</span> Modelling Approach</a></li>
-  <li><a href="#methodology-and-implementation" id="toc-methodology-and-implementation" class="nav-link" data-scroll-target="#methodology-and-implementation"><span class="header-section-number">6.3</span> Methodology and Implementation</a>
+  <li><a href="#problem-definition" id="toc-problem-definition" class="nav-link active" data-scroll-target="#problem-definition"><span class="header-section-number">7.1</span> Problem Definition</a></li>
+  <li><a href="#modelling-approach" id="toc-modelling-approach" class="nav-link" data-scroll-target="#modelling-approach"><span class="header-section-number">7.2</span> Modelling Approach</a></li>
+  <li><a href="#methodology-and-implementation" id="toc-methodology-and-implementation" class="nav-link" data-scroll-target="#methodology-and-implementation"><span class="header-section-number">7.3</span> Methodology and Implementation</a>
   <ul class="collapse">
-  <li><a href="#dataset-and-exploratory-analysis" id="toc-dataset-and-exploratory-analysis" class="nav-link" data-scroll-target="#dataset-and-exploratory-analysis"><span class="header-section-number">6.3.1</span> Dataset and Exploratory Analysis</a></li>
-  <li><a href="#lesion-aware-dataset-partitioning" id="toc-lesion-aware-dataset-partitioning" class="nav-link" data-scroll-target="#lesion-aware-dataset-partitioning"><span class="header-section-number">6.3.2</span> Lesion-Aware Dataset Partitioning</a></li>
-  <li><a href="#image-preprocessing-and-augmentation" id="toc-image-preprocessing-and-augmentation" class="nav-link" data-scroll-target="#image-preprocessing-and-augmentation"><span class="header-section-number">6.3.3</span> Image Preprocessing and Augmentation</a></li>
-  <li><a href="#model-training-and-evaluation-protocol" id="toc-model-training-and-evaluation-protocol" class="nav-link" data-scroll-target="#model-training-and-evaluation-protocol"><span class="header-section-number">6.3.4</span> Model Training and Evaluation Protocol</a></li>
+  <li><a href="#dataset-and-exploratory-analysis" id="toc-dataset-and-exploratory-analysis" class="nav-link" data-scroll-target="#dataset-and-exploratory-analysis"><span class="header-section-number">7.3.1</span> Dataset and Exploratory Analysis</a></li>
+  <li><a href="#lesion-aware-dataset-partitioning" id="toc-lesion-aware-dataset-partitioning" class="nav-link" data-scroll-target="#lesion-aware-dataset-partitioning"><span class="header-section-number">7.3.2</span> Lesion-Aware Dataset Partitioning</a></li>
+  <li><a href="#image-preprocessing-and-augmentation" id="toc-image-preprocessing-and-augmentation" class="nav-link" data-scroll-target="#image-preprocessing-and-augmentation"><span class="header-section-number">7.3.3</span> Image Preprocessing and Augmentation</a></li>
+  <li><a href="#model-training-and-evaluation-protocol" id="toc-model-training-and-evaluation-protocol" class="nav-link" data-scroll-target="#model-training-and-evaluation-protocol"><span class="header-section-number">7.3.4</span> Model Training and Evaluation Protocol</a></li>
   </ul></li>
-  <li><a href="#model-comparison" id="toc-model-comparison" class="nav-link" data-scroll-target="#model-comparison"><span class="header-section-number">6.4</span> Model Comparison</a></li>
-  <li><a href="#operating-threshold-selection" id="toc-operating-threshold-selection" class="nav-link" data-scroll-target="#operating-threshold-selection"><span class="header-section-number">6.5</span> Operating Threshold Selection</a></li>
-  <li><a href="#test-performance" id="toc-test-performance" class="nav-link" data-scroll-target="#test-performance"><span class="header-section-number">6.6</span> Test Performance</a>
+  <li><a href="#model-comparison" id="toc-model-comparison" class="nav-link" data-scroll-target="#model-comparison"><span class="header-section-number">7.4</span> Model Comparison</a></li>
+  <li><a href="#operating-threshold-selection" id="toc-operating-threshold-selection" class="nav-link" data-scroll-target="#operating-threshold-selection"><span class="header-section-number">7.5</span> Operating Threshold Selection</a></li>
+  <li><a href="#test-performance" id="toc-test-performance" class="nav-link" data-scroll-target="#test-performance"><span class="header-section-number">7.6</span> Test Performance</a>
   <ul class="collapse">
-  <li><a href="#classification-performance" id="toc-classification-performance" class="nav-link" data-scroll-target="#classification-performance"><span class="header-section-number">6.6.1</span> Classification Performance</a></li>
-  <li><a href="#ranking-performance" id="toc-ranking-performance" class="nav-link" data-scroll-target="#ranking-performance"><span class="header-section-number">6.6.2</span> Ranking Performance</a></li>
-  <li><a href="#statistical-uncertainty" id="toc-statistical-uncertainty" class="nav-link" data-scroll-target="#statistical-uncertainty"><span class="header-section-number">6.6.3</span> Statistical Uncertainty</a></li>
+  <li><a href="#classification-performance" id="toc-classification-performance" class="nav-link" data-scroll-target="#classification-performance"><span class="header-section-number">7.6.1</span> Classification Performance</a></li>
+  <li><a href="#ranking-performance" id="toc-ranking-performance" class="nav-link" data-scroll-target="#ranking-performance"><span class="header-section-number">7.6.2</span> Ranking Performance</a></li>
+  <li><a href="#statistical-uncertainty" id="toc-statistical-uncertainty" class="nav-link" data-scroll-target="#statistical-uncertainty"><span class="header-section-number">7.6.3</span> Statistical Uncertainty</a></li>
   </ul></li>
-  <li><a href="#subgroup-performance" id="toc-subgroup-performance" class="nav-link" data-scroll-target="#subgroup-performance"><span class="header-section-number">6.7</span> Subgroup Performance</a></li>
-  <li><a href="#model-interpretation" id="toc-model-interpretation" class="nav-link" data-scroll-target="#model-interpretation"><span class="header-section-number">6.8</span> Model Interpretation</a></li>
-  <li><a href="#implications-for-clinical-triage" id="toc-implications-for-clinical-triage" class="nav-link" data-scroll-target="#implications-for-clinical-triage"><span class="header-section-number">6.9</span> Implications for Clinical Triage</a></li>
-  <li><a href="#conclusion-and-limitations" id="toc-conclusion-and-limitations" class="nav-link" data-scroll-target="#conclusion-and-limitations"><span class="header-section-number">6.10</span> Conclusion and Limitations</a></li>
-  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">6.11</span> Implementation Resources</a></li>
+  <li><a href="#subgroup-performance" id="toc-subgroup-performance" class="nav-link" data-scroll-target="#subgroup-performance"><span class="header-section-number">7.7</span> Subgroup Performance</a></li>
+  <li><a href="#model-interpretation" id="toc-model-interpretation" class="nav-link" data-scroll-target="#model-interpretation"><span class="header-section-number">7.8</span> Model Interpretation</a></li>
+  <li><a href="#implications-for-clinical-triage" id="toc-implications-for-clinical-triage" class="nav-link" data-scroll-target="#implications-for-clinical-triage"><span class="header-section-number">7.9</span> Implications for Clinical Triage</a></li>
+  <li><a href="#conclusion-and-limitations" id="toc-conclusion-and-limitations" class="nav-link" data-scroll-target="#conclusion-and-limitations"><span class="header-section-number">7.10</span> Conclusion and Limitations</a></li>
+  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">7.11</span> Implementation Resources</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/skin-lesion-triage.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../1-applied-data-science/customer-value-and-retention.html">Applied Data Science</a></li><li class="breadcrumb-item"><a href="../1-applied-data-science/skin-lesion-triage.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></h1>
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Skin Lesion Triage</span></h1>
 </div>
 
 
@@ -339,8 +342,8 @@ window.Quarto = {
 </div>
 <p>Timely assessment of potentially serious skin lesions is important for patient care, particularly when specialist dermatology resources are limited. This project investigates whether dermoscopic image analysis can support the prioritisation of lesions for specialist review, helping to identify cases that may require earlier attention while limiting unnecessary referrals.</p>
 <p>Using the HAM10000 dataset, the analysis compares a convolutional neural network trained from scratch with a pretrained ResNet-18 adapted through transfer learning. Model performance is assessed with particular emphasis on the trade-off between identifying priority lesions and managing the additional workload associated with false-positive predictions.</p>
-<section id="problem-definition" class="level2" data-number="6.1">
-<h2 data-number="6.1" class="anchored" data-anchor-id="problem-definition"><span class="header-section-number">6.1</span> Problem Definition</h2>
+<section id="problem-definition" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="problem-definition"><span class="header-section-number">7.1</span> Problem Definition</h2>
 <p>In a dermatological triage workflow, the immediate objective is not necessarily to establish a diagnosis, but to determine which lesions should receive earlier specialist attention. Overlooking a potentially serious lesion may delay assessment, while unnecessarily prioritising a benign lesion may increase the workload of specialist services.</p>
 <p>The central question addressed in this project is: <strong>Can dermoscopic image analysis support the identification of priority lesions while limiting unnecessary specialist reviews?</strong></p>
 <p>To address this question, the seven diagnostic categories of the HAM10000 dataset are grouped into two classes:</p>
@@ -351,8 +354,8 @@ window.Quarto = {
 <p>This formulation places greater emphasis on sensitivity than on overall classification accuracy, while recognising that excessive false-positive predictions could undermine the practical value of the system.</p>
 <p>The grouping is a project-specific definition rather than a clinically validated referral protocol. The analysis evaluates image-based prioritisation as a potential decision-support approach, not as a substitute for clinical judgement.</p>
 </section>
-<section id="modelling-approach" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="modelling-approach"><span class="header-section-number">6.2</span> Modelling Approach</h2>
+<section id="modelling-approach" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="modelling-approach"><span class="header-section-number">7.2</span> Modelling Approach</h2>
 <p>Learning discriminative visual features from dermoscopic images is challenging when labelled data are limited. To assess whether existing visual representations can improve predictive performance, two modelling strategies are compared:</p>
 <ul>
 <li><strong>Baseline CNN:</strong> a compact convolutional neural network trained from scratch, consisting of four convolutional blocks with progressively increasing feature channels, batch normalisation, max pooling, global average pooling and dropout.</li>
@@ -363,7 +366,7 @@ window.Quarto = {
 <div id="tbl-modelling-approaches" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-modelling-approaches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.1: Comparison of the modelling approaches.
+Table&nbsp;7.1: Comparison of the modelling approaches.
 </figcaption>
 <div aria-describedby="tbl-modelling-approaches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -407,33 +410,33 @@ Table&nbsp;6.1: Comparison of the modelling approaches.
 </div>
 <p>Both models are evaluated under the same experimental framework. The choice between them is based on their ability to distinguish priority from lower-priority images on unseen validation data, rather than on architectural complexity.</p>
 </section>
-<section id="methodology-and-implementation" class="level2" data-number="6.3">
-<h2 data-number="6.3" class="anchored" data-anchor-id="methodology-and-implementation"><span class="header-section-number">6.3</span> Methodology and Implementation</h2>
-<section id="dataset-and-exploratory-analysis" class="level3" data-number="6.3.1">
-<h3 data-number="6.3.1" class="anchored" data-anchor-id="dataset-and-exploratory-analysis"><span class="header-section-number">6.3.1</span> Dataset and Exploratory Analysis</h3>
+<section id="methodology-and-implementation" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="methodology-and-implementation"><span class="header-section-number">7.3</span> Methodology and Implementation</h2>
+<section id="dataset-and-exploratory-analysis" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="dataset-and-exploratory-analysis"><span class="header-section-number">7.3.1</span> Dataset and Exploratory Analysis</h3>
 <p>The analysis uses HAM10000, a collection of 10,015 dermoscopic images representing 7,470 distinct lesions across seven diagnostic categories <span class="citation" data-cites="tschandl2018ham10000"><a href="../references.html#ref-tschandl2018ham10000" role="doc-biblioref">[1]</a></span>. The dataset was distributed through the ISIC 2018 Skin Lesion Analysis Challenge <span class="citation" data-cites="codella2019skin"><a href="../references.html#ref-codella2019skin" role="doc-biblioref">[2]</a></span>.</p>
-<p>Two characteristics of the dataset have direct implications for model development. First, priority-review images account for only 19.51% of the available observations, as shown in <a href="#fig-class-distribution" class="quarto-xref">Figure&nbsp;<span>6.1</span></a>. A model optimised primarily for classification accuracy could therefore perform poorly on the cases of greatest interest.</p>
+<p>Two characteristics of the dataset have direct implications for model development. First, priority-review images account for only 19.51% of the available observations, as shown in <a href="#fig-class-distribution" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>. A model optimised primarily for classification accuracy could therefore perform poorly on the cases of greatest interest.</p>
 <div id="fig-class-distribution" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-class-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/skin-lesion-triage/output/figures/class-distribution.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-class-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.1: Distribution of images and unique lesions across the original diagnostic categories and the binary triage classes.
+Figure&nbsp;7.1: Distribution of images and unique lesions across the original diagnostic categories and the binary triage classes.
 </figcaption>
 </figure>
 </div>
 <p>Second, 26.18% of the lesions are represented by more than one image. Treating these images as independent observations during dataset partitioning could lead to an overly optimistic estimate of predictive performance.</p>
 <p>Age, sex, anatomical location and diagnostic confirmation methods are also examined to characterise the dataset and provide context for the subsequent subgroup analysis. These variables are not used as model inputs. The observed class proportions describe the dataset and should not be interpreted as estimates of clinical prevalence.</p>
 </section>
-<section id="lesion-aware-dataset-partitioning" class="level3" data-number="6.3.2">
-<h3 data-number="6.3.2" class="anchored" data-anchor-id="lesion-aware-dataset-partitioning"><span class="header-section-number">6.3.2</span> Lesion-Aware Dataset Partitioning</h3>
+<section id="lesion-aware-dataset-partitioning" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="lesion-aware-dataset-partitioning"><span class="header-section-number">7.3.2</span> Lesion-Aware Dataset Partitioning</h3>
 <p>To assess performance on previously unseen lesions, the dataset is divided into training, validation and test partitions using stratified sampling at lesion level. All images associated with a given lesion are assigned to the same partition, while stratification preserves approximately the same proportion of priority lesions across the three subsets.</p>
-<p>The resulting distribution is presented in <a href="#tbl-data-split-summary" class="quarto-xref">Table&nbsp;<span>6.2</span></a>.</p>
+<p>The resulting distribution is presented in <a href="#tbl-data-split-summary" class="quarto-xref">Table&nbsp;<span>7.2</span></a>.</p>
 <div id="tbl-data-split-summary" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-data-split-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.2: Distribution of images and unique lesions across the training, validation and test partitions.
+Table&nbsp;7.2: Distribution of images and unique lesions across the training, validation and test partitions.
 </figcaption>
 <div aria-describedby="tbl-data-split-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -489,18 +492,18 @@ Table&nbsp;6.2: Distribution of images and unique lesions across the training, v
 </div>
 <p>This approach prevents information leakage between images of the same lesion. Independence at patient level cannot be guaranteed, however, because patient identifiers are unavailable.</p>
 </section>
-<section id="image-preprocessing-and-augmentation" class="level3" data-number="6.3.3">
-<h3 data-number="6.3.3" class="anchored" data-anchor-id="image-preprocessing-and-augmentation"><span class="header-section-number">6.3.3</span> Image Preprocessing and Augmentation</h3>
+<section id="image-preprocessing-and-augmentation" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="image-preprocessing-and-augmentation"><span class="header-section-number">7.3.3</span> Image Preprocessing and Augmentation</h3>
 <p>Images are resized to 160 × 160 pixels, balancing computational requirements against the preservation of visual detail. Channel-wise normalisation statistics are estimated exclusively from the training images and subsequently applied to all three partitions.</p>
 <p>Random horizontal and vertical flips, rotations and moderate colour adjustments are applied during training to reduce sensitivity to variations in image orientation and acquisition conditions. Validation and test images undergo deterministic preprocessing only.</p>
 <p>Both architectures use the same image resolution and normalisation statistics, providing a common preprocessing framework for the comparison.</p>
 </section>
-<section id="model-training-and-evaluation-protocol" class="level3" data-number="6.3.4">
-<h3 data-number="6.3.4" class="anchored" data-anchor-id="model-training-and-evaluation-protocol"><span class="header-section-number">6.3.4</span> Model Training and Evaluation Protocol</h3>
+<section id="model-training-and-evaluation-protocol" class="level3" data-number="7.3.4">
+<h3 data-number="7.3.4" class="anchored" data-anchor-id="model-training-and-evaluation-protocol"><span class="header-section-number">7.3.4</span> Model Training and Evaluation Protocol</h3>
 <p>Given the imbalance between the two target classes, both models are trained using weighted binary cross-entropy. The positive-class weight is determined from the training partition as</p>
 <p><span id="eq-positive-class-weight"><span class="math display">\[
 w_{+} = \frac{N_{-}}{N_{+}} = \frac{5642}{1372} \approx 4.11,
-\tag{6.1}\]</span></span></p>
+\tag{7.1}\]</span></span></p>
 <p>where <span class="math inline">\(N_{-}\)</span> and <span class="math inline">\(N_{+}\)</span> represent the numbers of lower-priority and priority images, respectively. This increases the contribution of priority images to the optimisation objective without discarding available training observations.</p>
 <p>Model parameters are estimated using AdamW, with learning-rate reduction based on validation loss and early stopping based on validation average precision (AP).</p>
 <p>Model selection and evaluation follow three distinct stages:</p>
@@ -513,14 +516,14 @@ w_{+} = \frac{N_{-}}{N_{+}} = \frac{5642}{1372} \approx 4.11,
 <p>Subgroup analysis and Grad-CAM visualisations complement the aggregate performance metrics by examining where the model performs well and where its predictions may be less reliable.</p>
 </section>
 </section>
-<section id="model-comparison" class="level2" data-number="6.4">
-<h2 data-number="6.4" class="anchored" data-anchor-id="model-comparison"><span class="header-section-number">6.4</span> Model Comparison</h2>
+<section id="model-comparison" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="model-comparison"><span class="header-section-number">7.4</span> Model Comparison</h2>
 <p>The two modelling approaches are compared on the validation partition using average precision (AP) and ROC AUC. Given the imbalance between priority and lower-priority images, AP is used as the primary selection criterion because it captures the relationship between precision and sensitivity.</p>
-<p>The results are summarised in <a href="#tbl-slt-model-comparison" class="quarto-xref">Table&nbsp;<span>6.3</span></a>, distinguishing between the two training stages of ResNet-18.</p>
+<p>The results are summarised in <a href="#tbl-slt-model-comparison" class="quarto-xref">Table&nbsp;<span>7.3</span></a>, distinguishing between the two training stages of ResNet-18.</p>
 <div id="tbl-slt-model-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-slt-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.3: Model performance on the validation partition.
+Table&nbsp;7.3: Model performance on the validation partition.
 </figcaption>
 <div aria-describedby="tbl-slt-model-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -557,45 +560,45 @@ Table&nbsp;6.3: Model performance on the validation partition.
 </figure>
 </div>
 <p>Training only the replacement classification head of ResNet-18 did not improve performance over the baseline CNN. However, fine-tuning the final residual block increased AP from 0.5496 to 0.6558, outperforming the baseline by approximately 10 percentage points.</p>
-<p>The evolution of validation performance across both training stages is shown in <a href="#fig-resnet18-training-curves" class="quarto-xref">Figure&nbsp;<span>6.2</span></a>.</p>
+<p>The evolution of validation performance across both training stages is shown in <a href="#fig-resnet18-training-curves" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>.</p>
 <div id="fig-resnet18-training-curves" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-resnet18-training-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/skin-lesion-triage/output/figures/resnet18-training-curves.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-resnet18-training-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.2: Training loss, validation loss and ranking performance during feature extraction and partial fine-tuning of ResNet-18.
+Figure&nbsp;7.2: Training loss, validation loss and ranking performance during feature extraction and partial fine-tuning of ResNet-18.
 </figcaption>
 </figure>
 </div>
 <p>These results suggest that pretrained visual representations alone were insufficient to improve upon the baseline, while their adaptation to dermoscopic images provided a more effective basis for distinguishing priority from lower-priority images.</p>
 <p>The partially fine-tuned ResNet-18 is therefore selected for subsequent evaluation. The remaining question is how its ranking performance can be translated into a classification decision that balances the identification of priority images against the workload associated with false positives.</p>
 </section>
-<section id="operating-threshold-selection" class="level2" data-number="6.5">
-<h2 data-number="6.5" class="anchored" data-anchor-id="operating-threshold-selection"><span class="header-section-number">6.5</span> Operating Threshold Selection</h2>
+<section id="operating-threshold-selection" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="operating-threshold-selection"><span class="header-section-number">7.5</span> Operating Threshold Selection</h2>
 <p>Selecting the model with the highest predictive performance does not determine how its scores should be translated into triage decisions. A lower classification threshold allows more priority images to be identified but also increases the number of lower-priority images flagged for review.</p>
 <p>Given the consequences of overlooking potentially serious lesions, the operating threshold is selected by maximising the F2 score on the validation partition:</p>
 <p><span id="eq-f2-score"><span class="math display">\[
 F_2 = \frac{5 \cdot \mathrm{Precision} \cdot \mathrm{Recall}}
 {4 \cdot \mathrm{Precision} + \mathrm{Recall}}.
-\tag{6.2}\]</span></span></p>
+\tag{7.2}\]</span></span></p>
 <p>This criterion gives greater importance to sensitivity than to precision, while still accounting for the additional review workload associated with false-positive predictions.</p>
-<p><a href="#fig-threshold-selection" class="quarto-xref">Figure&nbsp;<span>6.3</span></a> illustrates how precision, sensitivity and the F2 score vary across candidate thresholds.</p>
+<p><a href="#fig-threshold-selection" class="quarto-xref">Figure&nbsp;<span>7.3</span></a> illustrates how precision, sensitivity and the F2 score vary across candidate thresholds.</p>
 <div id="fig-threshold-selection" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-threshold-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/skin-lesion-triage/output/figures/threshold-selection.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-threshold-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.3: Precision, sensitivity and F2 score across classification thresholds on the validation partition.
+Figure&nbsp;7.3: Precision, sensitivity and F2 score across classification thresholds on the validation partition.
 </figcaption>
 </figure>
 </div>
-<p>The selected operating point is summarised in <a href="#tbl-selected-threshold" class="quarto-xref">Table&nbsp;<span>6.4</span></a>.</p>
+<p>The selected operating point is summarised in <a href="#tbl-selected-threshold" class="quarto-xref">Table&nbsp;<span>7.4</span></a>.</p>
 <div id="tbl-selected-threshold" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-selected-threshold-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.4: Selected operating threshold and corresponding validation performance.
+Table&nbsp;7.4: Selected operating threshold and corresponding validation performance.
 </figcaption>
 <div aria-describedby="tbl-selected-threshold-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -622,28 +625,28 @@ Table&nbsp;6.4: Selected operating threshold and corresponding validation perfor
 <p>At this threshold, the model correctly identifies 273 of the 299 priority images in the validation partition, while incorrectly assigning priority to 391 lower-priority images. Although this operating point favours the identification of priority images, the number of false positives highlights a potential limitation for services with restricted assessment capacity.</p>
 <p>The selected threshold is fixed before independent testing. It represents an experimental operating point consistent with the objectives of the project rather than a clinically established referral threshold.</p>
 </section>
-<section id="test-performance" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="test-performance"><span class="header-section-number">6.6</span> Test Performance</h2>
+<section id="test-performance" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="test-performance"><span class="header-section-number">7.6</span> Test Performance</h2>
 <p>The selected ResNet-18 is evaluated on 1,495 previously unseen images representing 1,121 distinct lesions. Both model parameters and the operating threshold of 0.4353 remain fixed, allowing performance to be assessed independently of model development and selection.</p>
-<section id="classification-performance" class="level3" data-number="6.6.1">
-<h3 data-number="6.6.1" class="anchored" data-anchor-id="classification-performance"><span class="header-section-number">6.6.1</span> Classification Performance</h3>
-<p>The classification outcomes are presented in <a href="#fig-test-confusion-matrix" class="quarto-xref">Figure&nbsp;<span>6.4</span></a>.</p>
+<section id="classification-performance" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="classification-performance"><span class="header-section-number">7.6.1</span> Classification Performance</h3>
+<p>The classification outcomes are presented in <a href="#fig-test-confusion-matrix" class="quarto-xref">Figure&nbsp;<span>7.4</span></a>.</p>
 <div id="fig-test-confusion-matrix" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-test-confusion-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/skin-lesion-triage/output/figures/test-confusion-matrix.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-test-confusion-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.4: Confusion matrix obtained on the independent test partition using the operating threshold selected during validation.
+Figure&nbsp;7.4: Confusion matrix obtained on the independent test partition using the operating threshold selected during validation.
 </figcaption>
 </figure>
 </div>
 <p>The model correctly identifies 261 of the 283 priority images, leaving 22 false-negative predictions. However, 389 of the 1,212 lower-priority images are incorrectly flagged for priority review.</p>
-<p>The corresponding performance metrics are summarised in <a href="#tbl-test-performance" class="quarto-xref">Table&nbsp;<span>6.5</span></a>.</p>
+<p>The corresponding performance metrics are summarised in <a href="#tbl-test-performance" class="quarto-xref">Table&nbsp;<span>7.5</span></a>.</p>
 <div id="tbl-test-performance" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-test-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.5: Comparison of validation and test performance at the selected operating threshold.
+Table&nbsp;7.5: Comparison of validation and test performance at the selected operating threshold.
 </figcaption>
 <div aria-describedby="tbl-test-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -678,30 +681,30 @@ Table&nbsp;6.5: Comparison of validation and test performance at the selected op
 <p>The close agreement between validation and test results suggests that the selected operating threshold provides a reasonably consistent balance between sensitivity and precision within this dataset.</p>
 <p>Test specificity reaches 67.90%, while the negative predictive value is 97.40%. However, approximately six out of every ten images flagged for priority review belong to the lower-priority class. This represents an important limitation when considering the potential workload of specialist services.</p>
 </section>
-<section id="ranking-performance" class="level3" data-number="6.6.2">
-<h3 data-number="6.6.2" class="anchored" data-anchor-id="ranking-performance"><span class="header-section-number">6.6.2</span> Ranking Performance</h3>
-<p>The ability to distinguish priority from lower-priority images independently of a particular classification threshold is assessed using the ROC and precision-recall curves presented in <a href="#fig-test-ranking-curves" class="quarto-xref">Figure&nbsp;<span>6.5</span></a>.</p>
+<section id="ranking-performance" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="ranking-performance"><span class="header-section-number">7.6.2</span> Ranking Performance</h3>
+<p>The ability to distinguish priority from lower-priority images independently of a particular classification threshold is assessed using the ROC and precision-recall curves presented in <a href="#fig-test-ranking-curves" class="quarto-xref">Figure&nbsp;<span>7.5</span></a>.</p>
 <div id="fig-test-ranking-curves" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-test-ranking-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/skin-lesion-triage/output/figures/test-ranking-curves.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-test-ranking-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.5: ROC and precision-recall curves for the selected model on the independent test partition, including the fixed operating point.
+Figure&nbsp;7.5: ROC and precision-recall curves for the selected model on the independent test partition, including the fixed operating point.
 </figcaption>
 </figure>
 </div>
 <p>The model achieves a ROC AUC of 0.8914 and an average precision of 0.6669. The latter substantially exceeds the positive-class proportion of 0.1893, which provides a reference for random ranking.</p>
 <p>These results indicate that the model can distinguish between the two target classes and provide a meaningful ranking of images for potential prioritisation. Nevertheless, strong ranking performance does not eliminate the practical trade-off between missed priority images and additional specialist reviews.</p>
 </section>
-<section id="statistical-uncertainty" class="level3" data-number="6.6.3">
-<h3 data-number="6.6.3" class="anchored" data-anchor-id="statistical-uncertainty"><span class="header-section-number">6.6.3</span> Statistical Uncertainty</h3>
+<section id="statistical-uncertainty" class="level3" data-number="7.6.3">
+<h3 data-number="7.6.3" class="anchored" data-anchor-id="statistical-uncertainty"><span class="header-section-number">7.6.3</span> Statistical Uncertainty</h3>
 <p>To assess the uncertainty associated with the reported performance, 95% confidence intervals are estimated using 2,000 bootstrap samples. Resampling is performed at lesion level, retaining all images associated with each sampled lesion to account for within-lesion dependence.</p>
-<p>The resulting estimates are presented in <a href="#tbl-test-confidence-intervals" class="quarto-xref">Table&nbsp;<span>6.6</span></a>.</p>
+<p>The resulting estimates are presented in <a href="#tbl-test-confidence-intervals" class="quarto-xref">Table&nbsp;<span>7.6</span></a>.</p>
 <div id="tbl-test-confidence-intervals" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-test-confidence-intervals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.6: Test performance estimates and lesion-aware bootstrap confidence intervals.
+Table&nbsp;7.6: Test performance estimates and lesion-aware bootstrap confidence intervals.
 </figcaption>
 <div aria-describedby="tbl-test-confidence-intervals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -762,27 +765,27 @@ Table&nbsp;6.6: Test performance estimates and lesion-aware bootstrap confidence
 <p>These intervals quantify sampling uncertainty within the test dataset, conditional on the selected model and operating threshold. They do not account for variability introduced by model training or differences between healthcare populations and image acquisition settings.</p>
 </section>
 </section>
-<section id="subgroup-performance" class="level2" data-number="6.7">
-<h2 data-number="6.7" class="anchored" data-anchor-id="subgroup-performance"><span class="header-section-number">6.7</span> Subgroup Performance</h2>
+<section id="subgroup-performance" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="subgroup-performance"><span class="header-section-number">7.7</span> Subgroup Performance</h2>
 <p>Overall sensitivity and specificity provide a useful summary of model performance but may conceal important differences between diagnostic categories. Understanding where classification errors occur is particularly relevant when assessing the potential value of an image-based triage system.</p>
-<p><a href="#fig-test-performance-by-diagnosis" class="quarto-xref">Figure&nbsp;<span>6.6</span></a> presents the correct classification rate across diagnostic categories containing at least 30 test images. For priority diagnoses, this corresponds to sensitivity; for lower-priority diagnoses, it corresponds to specificity.</p>
+<p><a href="#fig-test-performance-by-diagnosis" class="quarto-xref">Figure&nbsp;<span>7.6</span></a> presents the correct classification rate across diagnostic categories containing at least 30 test images. For priority diagnoses, this corresponds to sensitivity; for lower-priority diagnoses, it corresponds to specificity.</p>
 <div id="fig-test-performance-by-diagnosis" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-test-performance-by-diagnosis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/skin-lesion-triage/output/figures/test-performance-by-diagnosis.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-test-performance-by-diagnosis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.6: Correct classification rate by original diagnostic category on the independent test partition.
+Figure&nbsp;7.6: Correct classification rate by original diagnostic category on the independent test partition.
 </figcaption>
 </figure>
 </div>
 <p>Sensitivity exceeds 97% for basal cell carcinoma and actinic keratoses or intraepithelial carcinoma, but decreases to 87.82% for melanoma. Of the 22 false-negative predictions, 19 correspond to melanoma images. This is an important limitation given the consequences of delayed melanoma assessment.</p>
 <p>Among lower-priority diagnoses, benign keratosis-like lesions present the greatest difficulty. Only 25.77% of these images are correctly classified, accounting for 121 of the 389 false-positive predictions. Improving discrimination for this category could therefore help reduce the number of unnecessary priority classifications.</p>
-<p>Differences are also observed across demographic and anatomical subgroups. <a href="#tbl-selected-subgroup-performance" class="quarto-xref">Table&nbsp;<span>6.7</span></a> summarises selected results.</p>
+<p>Differences are also observed across demographic and anatomical subgroups. <a href="#tbl-selected-subgroup-performance" class="quarto-xref">Table&nbsp;<span>7.7</span></a> summarises selected results.</p>
 <div id="tbl-selected-subgroup-performance" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-selected-subgroup-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.7: Classification performance across selected demographic and anatomical subgroups.
+Table&nbsp;7.7: Classification performance across selected demographic and anatomical subgroups.
 </figcaption>
 <div aria-describedby="tbl-selected-subgroup-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -868,18 +871,18 @@ Table&nbsp;6.7: Classification performance across selected demographic and anato
 <p>These differences should be interpreted with caution. Subgroups vary in sample size, diagnostic composition and lesion multiplicity. Furthermore, the absence of patient identifiers and meaningful variation in the recorded data attribution limits the assessment of patient-level performance and generalisation across acquisition settings.</p>
 <p>The subgroup analysis identifies areas where further investigation and model improvement may be most valuable. It does not establish systematic bias or clinical reliability across different patient populations.</p>
 </section>
-<section id="model-interpretation" class="level2" data-number="6.8">
-<h2 data-number="6.8" class="anchored" data-anchor-id="model-interpretation"><span class="header-section-number">6.8</span> Model Interpretation</h2>
+<section id="model-interpretation" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="model-interpretation"><span class="header-section-number">7.8</span> Model Interpretation</h2>
 <p>The differences in performance across diagnostic categories motivate a closer examination of the image regions contributing to model predictions. In particular, understanding the behaviour of the model on misclassified melanoma and benign keratosis-like images may help identify opportunities for improvement.</p>
 <p>Gradient-weighted Class Activation Mapping (Grad-CAM) is applied to the final residual block of ResNet-18. The method uses gradients of the positive-class logit to identify spatial regions contributing positively to the priority-review score.</p>
-<p><a href="#fig-grad-cam" class="quarto-xref">Figure&nbsp;<span>6.7</span></a> presents eight test images corresponding to extreme model scores across the four possible classification outcomes, together with their activation maps and overlays.</p>
+<p><a href="#fig-grad-cam" class="quarto-xref">Figure&nbsp;<span>7.7</span></a> presents eight test images corresponding to extreme model scores across the four possible classification outcomes, together with their activation maps and overlays.</p>
 <div id="fig-grad-cam" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-grad-cam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../notebooks-and-scripts/1-applied-data-science/skin-lesion-triage/output/figures/grad-cam-selected-cases.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-grad-cam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.7: Grad-CAM visualisations for selected true-positive, true-negative, false-positive and false-negative test predictions.
+Figure&nbsp;7.7: Grad-CAM visualisations for selected true-positive, true-negative, false-positive and false-negative test predictions.
 </figcaption>
 </figure>
 </div>
@@ -888,14 +891,14 @@ Figure&nbsp;6.7: Grad-CAM visualisations for selected true-positive, true-negati
 <p>Of particular concern are the two misclassified melanoma images, where positive-class activations are concentrated near the image boundaries rather than within the lesions. These observations motivate further investigation into the spatial features learned by the model and its sensitivity to irrelevant image characteristics.</p>
 <p>Grad-CAM provides a qualitative means of investigating model behaviour, but it cannot establish which features causally determine a prediction or whether the learned representations are clinically meaningful. The selected examples illustrate potential failure modes rather than their frequency across the dataset.</p>
 </section>
-<section id="implications-for-clinical-triage" class="level2" data-number="6.9">
-<h2 data-number="6.9" class="anchored" data-anchor-id="implications-for-clinical-triage"><span class="header-section-number">6.9</span> Implications for Clinical Triage</h2>
+<section id="implications-for-clinical-triage" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="implications-for-clinical-triage"><span class="header-section-number">7.9</span> Implications for Clinical Triage</h2>
 <p>The practical value of an image-based triage system depends on its ability to identify lesions requiring earlier assessment without creating an excessive workload for specialist services.</p>
 <p>At the selected operating threshold, 650 of the 1,495 test images are flagged for priority review. This represents 43.48% of the evaluated images and includes 92.23% of those belonging to the priority class.</p>
 <div id="tbl-triage-outcomes" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-triage-outcomes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.8: Distribution of classification outcomes at the selected operating threshold.
+Table&nbsp;7.8: Distribution of classification outcomes at the selected operating threshold.
 </figcaption>
 <div aria-describedby="tbl-triage-outcomes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -942,8 +945,8 @@ Table&nbsp;6.8: Distribution of classification outcomes at the selected operatin
 <p>A potential application would be to support the ordering of cases awaiting specialist review, rather than to determine whether patients should receive care. The suitability of such an approach would depend on clinical oversight, available assessment capacity, acceptable error rates and performance on representative patient populations.</p>
 <p>The present analysis provides an experimental basis for investigating this application. It does not establish reductions in waiting times, operational costs or clinical risk, which would require evaluation within an actual healthcare workflow.</p>
 </section>
-<section id="conclusion-and-limitations" class="level2" data-number="6.10">
-<h2 data-number="6.10" class="anchored" data-anchor-id="conclusion-and-limitations"><span class="header-section-number">6.10</span> Conclusion and Limitations</h2>
+<section id="conclusion-and-limitations" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="conclusion-and-limitations"><span class="header-section-number">7.10</span> Conclusion and Limitations</h2>
 <p>The results suggest that deep learning can provide a useful basis for experimental skin lesion prioritisation. Partial fine-tuning of ResNet-18 improved predictive performance over the baseline CNN, while validation-based threshold selection allowed classification decisions to reflect the greater importance assigned to identifying priority lesions.</p>
 <p>On independent test data, the selected model achieved a sensitivity of 92.23% and an average precision of 0.6669. However, the considerable number of false-positive predictions and the lower sensitivity observed for melanoma remain important limitations. These findings identify specific areas for model improvement rather than simply motivating further increases in aggregate predictive performance.</p>
 <p>Several factors limit the interpretation and generalisability of the results:</p>
@@ -956,8 +959,8 @@ Table&nbsp;6.8: Distribution of classification outcomes at the selected operatin
 <p>Further development should focus on improving melanoma sensitivity, reducing unnecessary priority classifications and evaluating the model on independent, representative datasets.</p>
 <p>The potential value of this approach lies in supporting the prioritisation of specialist assessment rather than replacing clinical judgement. Establishing its clinical and operational usefulness would require evaluation within a real healthcare workflow.</p>
 </section>
-<section id="implementation-resources" class="level2" data-number="6.11">
-<h2 data-number="6.11" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">6.11</span> Implementation Resources</h2>
+<section id="implementation-resources" class="level2" data-number="7.11">
+<h2 data-number="7.11" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">7.11</span> Implementation Resources</h2>
 <p>The complete Python implementation, including data preparation, model development, training, performance evaluation and model interpretation, is available in the following notebook:</p>
 <p><a href="../notebooks-and-scripts/1-applied-data-science/skin-lesion-triage/skin-lesion-triage.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Skin Lesion Triage — Python Implementation</a></p>
 
@@ -1024,14 +1027,13 @@ Table&nbsp;6.8: Distribution of classification outcomes at the selected operatin
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -1376,12 +1378,12 @@ Table&nbsp;6.8: Distribution of classification outcomes at the selected operatin
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../1-applied-data-science/equity-risk-assessment.html" class="pagination-link" aria-label="Equity Risk Assessment">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Equity Risk Assessment</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../1-applied-data-science/sediment-source-modeling.html" class="pagination-link" aria-label="Sediment Source Modeling">
-        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Sediment Source Modeling</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
