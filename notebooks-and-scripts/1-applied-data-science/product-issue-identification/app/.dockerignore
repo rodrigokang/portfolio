@@ -2,3 +2,8 @@
 !requirements.txt
 !main.py
 !Dockerfile
+!requirements-agent.txt
+!investigation.py
+!agent/
+!agent/*.py
+agent/__pycache__/

@@ -141,13 +141,23 @@ The smaller groups suggest more focused questions. Of the 705 reviews grouped un
 
 These counts describe the selected reviews. The analysis excludes four- and five-star comments, including both examples in the introduction. To investigate durability across a product range, I would sample comments from every rating group and check them against an agreed definition of premature failure.
 
+## Agent-Assisted Investigation
+
+Which topic should a quality analyst read first? Durability accounted for 417 more reviews than value for money, but the share of one- and two-star ratings was 21.67 percentage points higher for value. I would start with durability to examine a larger set of reports, or with value to focus on a higher concentration of low ratings. In either case I would check the wording before deciding what to investigate.
+
+I added an *Investigation Assistant* to the dashboard so an analyst can compare topics in English and inspect the figures and comments behind the answer. For example, asking for the topic with the highest negative share and a customer quote returns *Poor value for money*. One of the exported comments compares the face mask with alternatives the customer preferred. I would check whether other buyers also mentioned better results from competing products.
+
+During testing, the language model identified the right topic but supplied a quotation it had never retrieved. It repeated the same error in six runs of that question. I changed the workflow so that once the ranking identifies a single topic, Python retrieves the requested example directly from the exported reviews. The analyst can open *View evidence* to check the original text and rating.
+
+The assistant also compares recognised pairs of topics directly and sends new reviews to the existing sentiment classifier. Other answers can include generated summaries. I checked these workflows on a small set of examples. Their performance on unfamiliar questions remains unmeasured.
+
 ## Local Deployment
 
 I built a Streamlit dashboard so a product team can explore the results and try a review of its own. In *Product Issues*, selecting *Poor value for money* shows sample comments from the 705 reviews assigned to that topic. Reading the comments helps distinguish a complaint about price from disappointment with how well the product worked.
 
 The overview and topic views use tables saved by the notebook. In *Sentiment Analysis*, the user can edit an example or enter a new review. Streamlit sends the text to the local API and displays the predicted rating group and the three model scores. An optional panel shows the underlying response.
 
-After evaluation, I refitted the TF–IDF vectoriser and classifier on all 43,030 eligible reviews for use in the dashboard. The test scores reported above belong to the earlier model fitted on the training split. Docker Compose runs Streamlit, Azure Functions and the Azurite storage emulator locally. The API applies the same text normalisation as the notebook.
+After evaluation, I refitted the TF–IDF vectoriser and classifier on all 43,030 eligible reviews for use in the dashboard. The test scores reported above belong to the earlier model fitted on the training split. Docker Compose runs Streamlit, Azure Functions and the Azurite storage emulator locally. The API applies the same text normalisation as the notebook. For the assistant, LangGraph coordinates five LangChain tools and a local Qwen3 4B Instruct model served by Ollama on the host.
 
 I compared five reviews scored directly in Python with the same reviews submitted over HTTP. All five labels and all three class scores per review agreed to six decimal places. For example, *It didn't work at all* and *It did not work at all* both received a negative score of 0.991844. The API also returned HTTP 400 for each of five invalid requests, including malformed JSON and blank review text.
 
@@ -163,4 +173,4 @@ For product investigations, the most useful outcome was a set of questions about
 
 [<i class="bi bi-journal-code" aria-hidden="true"></i> Sentiment classification and topic modelling](../notebooks-and-scripts/1-applied-data-science/product-issue-identification/notebooks/product-issue-identification.html)
 
-The [dashboard guide](https://github.com/rodrigokang/portfolio/blob/main/notebooks-and-scripts/1-applied-data-science/product-issue-identification/app/README.md) explains how to run the demo locally with Docker Desktop. The [project repository](https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/product-issue-identification) includes the fitted model, the exported tables and instructions for reproducing the analysis.
+The [dashboard guide](https://github.com/rodrigokang/portfolio/blob/main/notebooks-and-scripts/1-applied-data-science/product-issue-identification/app/README.md) explains how to run the demo locally with Docker Desktop. The [architecture notes](https://github.com/rodrigokang/portfolio/blob/main/notebooks-and-scripts/1-applied-data-science/product-issue-identification/ARCHITECTURE.md) describe the tool calls and the checks on retrieved evidence. The [project repository](https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/product-issue-identification) includes the fitted model, the exported tables and instructions for reproducing the analysis.

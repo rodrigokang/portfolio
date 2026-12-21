@@ -154,6 +154,15 @@ def analyse():
     except (requests.exceptions.JSONDecodeError, ValueError, TypeError, KeyError, AttributeError):
         st.error("The service returned an unreadable result. Please try again.")
         return
+    except requests.exceptions.ConnectionError:
+        st.error("Cannot connect to the sentiment service. Check that Azure Functions is running.")
+        with st.expander("Connection details"):
+            st.text(f"Health check · {API_URL}/health")
+        return
+    except requests.exceptions.HTTPError as error:
+        st.error(f"The sentiment service returned HTTP {error.response.status_code}. "
+                 "Check the function logs.")
+        return
     except requests.RequestException:
         st.error("The sentiment service is unavailable. Please try again in a moment.")
         return
@@ -171,8 +180,14 @@ def analyse():
         st.json(result)
 
 
+def assistant():
+    from investigation import investigate
+    investigate()
+
+
 st.set_page_config(page_title="Product Issue Identification", layout="wide")
-pages = {"Overview": overview, "Product Issues": issues, "Sentiment Analysis": analyse}
+pages = {"Overview": overview, "Product Issues": issues, "Sentiment Analysis": analyse,
+         "Investigation Assistant": assistant}
 page = st.sidebar.radio("Navigation", list(pages))
 st.title("Identifying Product Issues in Customer Reviews")
 try:

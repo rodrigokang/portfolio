@@ -57,6 +57,8 @@ services:
       function:
         condition: service_healthy
     environment:
+      OLLAMA_BASE_URL: "${OLLAMA_DOCKER_URL:-http://host.docker.internal:11434}"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-qwen3:4b-instruct-2507-q4_K_M}"
       SENTIMENT_API_URL: "http://function:80/api"
     ports:
       - "127.0.0.1:8502:8502"

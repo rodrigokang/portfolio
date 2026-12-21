@@ -44,6 +44,17 @@ Invoke-WebRequest -Method Post -Uri "$api/predict" -ContentType "application/jso
     Select-Object StatusCode, Content
 ```
 
+## Check the assistant from the app container
+
+Start Ollama on the host and run `ollama pull qwen3:4b-instruct-2507-q4_K_M` once. The three Compose health checks do not test Ollama. From the same directory, check the model list and run one investigation.
+
+```powershell
+docker compose exec app python -c "import os, requests; r=requests.get(os.environ['OLLAMA_BASE_URL']+'/api/tags',timeout=10); r.raise_for_status(); print([m['name'] for m in r.json()['models']])"
+docker compose exec app python -m agent.graph
+```
+
+The default question should return *Poor value for money*, 705 reviews and a quotation found in the [examples](../notebooks/output/tables/representative-topic-reviews.csv). The first request can take longer while the model loads. See the [dashboard guide](../app/README.md) for host settings and the classification check.
+
 ## Stop the services
 
 ```powershell

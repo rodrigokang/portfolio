@@ -11688,8 +11688,8 @@ Largest dominant topic assignment: General dissatisfaction (residual) (63.0% of 
     <span class="p">)</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Pipeline exported to: </span><span class="si">{</span><span class="n">pipeline_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Metadata exported to: </span><span class="si">{</span><span class="n">metadata_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Pipeline exported to: </span><span class="si">{</span><span class="n">pipeline_path.relative_to(project_root).as_posix()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Metadata exported to: </span><span class="si">{</span><span class="n">metadata_path.relative_to(project_root).as_posix()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Smoke-test prediction: </span><span class="si">{</span><span class="n">smoke_test_prediction</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span>
     <span class="s2">"Smoke-test scores: "</span>
@@ -11710,8 +11710,8 @@ Largest dominant topic assignment: General dissatisfaction (residual) (63.0% of 
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Pipeline exported to: C:\Users\rodrigokang\Desktop\profile\portfolio\notebooks-and-scripts\1-applied-data-science\product-issue-identification\artifacts\sentiment_pipeline.joblib
-Metadata exported to: C:\Users\rodrigokang\Desktop\profile\portfolio\notebooks-and-scripts\1-applied-data-science\product-issue-identification\artifacts\sentiment_pipeline_metadata.json
+<pre>Pipeline exported to: artifacts/sentiment_pipeline.joblib
+Metadata exported to: artifacts/sentiment_pipeline_metadata.json
 Smoke-test prediction: positive
 Smoke-test scores: negative=0.022, neutral=0.087, positive=0.891
 </pre>

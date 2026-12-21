@@ -1,8 +1,9 @@
 FROM python:3.11-slim
 WORKDIR /project/app
-COPY requirements.txt .
+COPY requirements.txt requirements-agent.txt ./
 RUN python -m pip install --no-cache-dir -r requirements.txt
-COPY main.py .
+COPY main.py investigation.py ./
+COPY agent/ ./agent/
 ENV HOME=/tmp PYTHONDONTWRITEBYTECODE=1
 USER 10001:10001
 EXPOSE 8502

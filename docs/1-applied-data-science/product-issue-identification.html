@@ -302,9 +302,10 @@ window.Quarto = {
   <li><a href="#sentiment-classification-on-unseen-products" id="toc-sentiment-classification-on-unseen-products" class="nav-link" data-scroll-target="#sentiment-classification-on-unseen-products"><span class="header-section-number">4.3.1</span> Sentiment Classification on Unseen Products</a></li>
   <li><a href="#topic-modelling" id="toc-topic-modelling" class="nav-link" data-scroll-target="#topic-modelling"><span class="header-section-number">4.3.2</span> Topic Modelling</a></li>
   </ul></li>
-  <li><a href="#local-deployment" id="toc-local-deployment" class="nav-link" data-scroll-target="#local-deployment"><span class="header-section-number">4.4</span> Local Deployment</a></li>
-  <li><a href="#conclusion-and-limitations" id="toc-conclusion-and-limitations" class="nav-link" data-scroll-target="#conclusion-and-limitations"><span class="header-section-number">4.5</span> Conclusion and Limitations</a></li>
-  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">4.6</span> Implementation Resources</a></li>
+  <li><a href="#agent-assisted-investigation" id="toc-agent-assisted-investigation" class="nav-link" data-scroll-target="#agent-assisted-investigation"><span class="header-section-number">4.4</span> Agent-Assisted Investigation</a></li>
+  <li><a href="#local-deployment" id="toc-local-deployment" class="nav-link" data-scroll-target="#local-deployment"><span class="header-section-number">4.5</span> Local Deployment</a></li>
+  <li><a href="#conclusion-and-limitations" id="toc-conclusion-and-limitations" class="nav-link" data-scroll-target="#conclusion-and-limitations"><span class="header-section-number">4.6</span> Conclusion and Limitations</a></li>
+  <li><a href="#implementation-resources" id="toc-implementation-resources" class="nav-link" data-scroll-target="#implementation-resources"><span class="header-section-number">4.7</span> Implementation Resources</a></li>
   </ul>
 </nav>
     </div>
@@ -719,23 +720,30 @@ Table&nbsp;4.6: Reviews grouped by their highest NMF weight. Negative share is t
 <p>These counts describe the selected reviews. The analysis excludes four- and five-star comments, including both examples in the introduction. To investigate durability across a product range, I would sample comments from every rating group and check them against an agreed definition of premature failure.</p>
 </section>
 </section>
-<section id="local-deployment" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="local-deployment"><span class="header-section-number">4.4</span> Local Deployment</h2>
+<section id="agent-assisted-investigation" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="agent-assisted-investigation"><span class="header-section-number">4.4</span> Agent-Assisted Investigation</h2>
+<p>Which topic should a quality analyst read first? Durability accounted for 417 more reviews than value for money, but the share of one- and two-star ratings was 21.67 percentage points higher for value. I would start with durability to examine a larger set of reports, or with value to focus on a higher concentration of low ratings. In either case I would check the wording before deciding what to investigate.</p>
+<p>I added an <em>Investigation Assistant</em> to the dashboard so an analyst can compare topics in English and inspect the figures and comments behind the answer. For example, asking for the topic with the highest negative share and a customer quote returns <em>Poor value for money</em>. One of the exported comments compares the face mask with alternatives the customer preferred. I would check whether other buyers also mentioned better results from competing products.</p>
+<p>During testing, the language model identified the right topic but supplied a quotation it had never retrieved. It repeated the same error in six runs of that question. I changed the workflow so that once the ranking identifies a single topic, Python retrieves the requested example directly from the exported reviews. The analyst can open <em>View evidence</em> to check the original text and rating.</p>
+<p>The assistant also compares recognised pairs of topics directly and sends new reviews to the existing sentiment classifier. Other answers can include generated summaries. I checked these workflows on a small set of examples. Their performance on unfamiliar questions remains unmeasured.</p>
+</section>
+<section id="local-deployment" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="local-deployment"><span class="header-section-number">4.5</span> Local Deployment</h2>
 <p>I built a Streamlit dashboard so a product team can explore the results and try a review of its own. In <em>Product Issues</em>, selecting <em>Poor value for money</em> shows sample comments from the 705 reviews assigned to that topic. Reading the comments helps distinguish a complaint about price from disappointment with how well the product worked.</p>
 <p>The overview and topic views use tables saved by the notebook. In <em>Sentiment Analysis</em>, the user can edit an example or enter a new review. Streamlit sends the text to the local API and displays the predicted rating group and the three model scores. An optional panel shows the underlying response.</p>
-<p>After evaluation, I refitted the TF–IDF vectoriser and classifier on all 43,030 eligible reviews for use in the dashboard. The test scores reported above belong to the earlier model fitted on the training split. Docker Compose runs Streamlit, Azure Functions and the Azurite storage emulator locally. The API applies the same text normalisation as the notebook.</p>
+<p>After evaluation, I refitted the TF–IDF vectoriser and classifier on all 43,030 eligible reviews for use in the dashboard. The test scores reported above belong to the earlier model fitted on the training split. Docker Compose runs Streamlit, Azure Functions and the Azurite storage emulator locally. The API applies the same text normalisation as the notebook. For the assistant, LangGraph coordinates five LangChain tools and a local Qwen3 4B Instruct model served by Ollama on the host.</p>
 <p>I compared five reviews scored directly in Python with the same reviews submitted over HTTP. All five labels and all three class scores per review agreed to six decimal places. For example, <em>It didn’t work at all</em> and <em>It did not work at all</em> both received a negative score of 0.991844. The API also returned HTTP 400 for each of five invalid requests, including malformed JSON and blank review text.</p>
 </section>
-<section id="conclusion-and-limitations" class="level2" data-number="4.5">
-<h2 data-number="4.5" class="anchored" data-anchor-id="conclusion-and-limitations"><span class="header-section-number">4.5</span> Conclusion and Limitations</h2>
+<section id="conclusion-and-limitations" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="conclusion-and-limitations"><span class="header-section-number">4.6</span> Conclusion and Limitations</h2>
 <p>I would pilot the classifier as a way to order a review queue. Alongside the comments flagged as negative, I would ask analysts to inspect a random sample of the remaining comments and record any product faults they find. That would show whether prioritising the flagged reviews helps the team find more relevant reports for the same amount of reading time.</p>
 <p>The test measured agreement with star ratings on unseen products within one category. Applying the model to unrated messages would require a separate evaluation against human judgements in that channel. The class scores have not been calibrated for use as estimates of operational risk.</p>
 <p>For product investigations, the most useful outcome was a set of questions about performance, durability and value. Estimating how often each issue occurs would require consistent labels and a denominator for each product family. The topic counts alone cannot establish defect rates.</p>
 </section>
-<section id="implementation-resources" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">4.6</span> Implementation Resources</h2>
+<section id="implementation-resources" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="implementation-resources"><span class="header-section-number">4.7</span> Implementation Resources</h2>
 <p><a href="../notebooks-and-scripts/1-applied-data-science/product-issue-identification/notebooks/product-issue-identification.html"><i class="bi bi-journal-code" aria-hidden="true"></i> Sentiment classification and topic modelling</a></p>
-<p>The <a href="https://github.com/rodrigokang/portfolio/blob/main/notebooks-and-scripts/1-applied-data-science/product-issue-identification/app/README.md">dashboard guide</a> explains how to run the demo locally with Docker Desktop. The <a href="https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/product-issue-identification">project repository</a> includes the fitted model, the exported tables and instructions for reproducing the analysis.</p>
+<p>The <a href="https://github.com/rodrigokang/portfolio/blob/main/notebooks-and-scripts/1-applied-data-science/product-issue-identification/app/README.md">dashboard guide</a> explains how to run the demo locally with Docker Desktop. The <a href="https://github.com/rodrigokang/portfolio/blob/main/notebooks-and-scripts/1-applied-data-science/product-issue-identification/ARCHITECTURE.md">architecture notes</a> describe the tool calls and the checks on retrieved evidence. The <a href="https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/product-issue-identification">project repository</a> includes the fitted model, the exported tables and instructions for reproducing the analysis.</p>
 
 
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">

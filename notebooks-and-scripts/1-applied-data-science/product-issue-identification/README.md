@@ -2,17 +2,15 @@
 
 **Sentiment Classification and Topic Modelling**
 
-Which reviews warrant a closer look, and what problems do customers describe? The [notebook](notebooks/product-issue-identification.ipynb) examines both questions using a sample of 50,000 Amazon reviews from the All_Beauty category. The [HTML export](notebooks/product-issue-identification.html) includes the results.
+A quality team can start with a simple question. Which complaints deserve a closer look? Among reviews with one to three stars, **1,122** concerned durability and **705** concerned value for money. Durability accounted for more comments, but a larger share of value complaints carried one or two stars (94.75% versus 73.08%). Read the [examples](notebooks/output/tables/representative-topic-reviews.csv) alongside the [counts](notebooks/output/tables/topic-summary.csv) before deciding what to investigate.
 
-The sentiment classifier achieved a macro F1 score of **0.674** on reviews of products excluded from training. The labels come from star ratings, so the score measures agreement with rating categories. A separate analysis groups one- to three-star reviews into topics. The [topic summary](notebooks/output/tables/topic-summary.csv) and [representative reviews](notebooks/output/tables/representative-topic-reviews.csv) help assess what each group means.
+I sampled 50,000 Amazon All_Beauty reviews and retained 43,030 for modelling. The classifier scored **0.674 macro F1** on 8,334 reviews of held-out products. It predicts rating groups from text. A separate analysis uses recorded ratings to select 12,985 comments for topic modelling. Neither measure estimates defect rates.
 
 ## Explore the results
 
-Start Docker Desktop and double-click [app/start.cmd](app/start.cmd) on Windows. The [dashboard](http://127.0.0.1:8502) opens when the services are ready. Browse topics, read customer comments or submit a review to the sentiment API. Use [app/stop.cmd](app/stop.cmd) to shut down the services. See the [dashboard guide](app/README.md) for a short walkthrough.
-
-## Try the sentiment API
-
-The repository includes the fitted classifier and its metadata. With Docker Desktop running, follow the [local Docker guide](azure/DOCKER.md) to score a review without downloading the dataset or training a model. The API returns a sentiment label and class probabilities. Topic modelling runs in the notebook.
+- Read the [analysis](notebooks/product-issue-identification.html) or inspect the [notebook](notebooks/product-issue-identification.ipynb).
+- To use the local dashboard, start Docker Desktop and run [start.cmd](app/start.cmd) on Windows. The [dashboard guide](app/README.md) covers all four views. The first three use the supplied exports and local service. For the assistant, start Ollama on the host and run `ollama pull qwen3:4b-instruct-2507-q4_K_M` once. Use [stop.cmd](app/stop.cmd) when finished.
+- The [architecture notes](ARCHITECTURE.md) explain how the assistant selects tools, retrieves quotations and handles missing evidence. The [Docker guide](azure/DOCKER.md) includes service checks. All deployment checks used local containers.
 
 ## Reproduce the analysis
 
@@ -35,7 +33,7 @@ python -m jupyterlab
 
 Open `product-issue-identification.ipynb` and select **Python (Product Issue Identification)**. Keep the filename unchanged because the configuration cell uses it to locate the project.
 
-Running all cells updates the tables, diagnostics and figures under `notebooks/output/` and replaces both files in `artifacts/`. Keep a copy of the supplied pair if you need to reproduce the original API responses. After training, save the notebook, refresh its HTML export and rebuild the Docker image to serve the new model.
+Running all cells updates the tables, diagnostics and figures under `notebooks/output/` and replaces both files in `artifacts/`. Keep a copy of the supplied pair if you need to reproduce the original API responses. After training, save the notebook, refresh its HTML export from `notebooks/` with `python -m jupyter nbconvert --to html product-issue-identification.ipynb` and rebuild the Docker image to serve the new model.
 
 ## Run the service tests
 
@@ -48,3 +46,18 @@ python -m pytest tests -v
 ```
 
 The tests cover text normalisation, request validation, prediction responses and model metadata. The [architecture notes](ARCHITECTURE.md) describe how the notebook and the HTTP service share preprocessing and model files.
+
+
+## Run the dashboard and agent tests
+
+In a separate PowerShell session, start at the project root with Python 3.11. Use a separate environment for the app if you also work on the notebook or function host.
+
+```powershell
+conda create -n review-dashboard python=3.11 pip -y
+conda activate review-dashboard
+Set-Location .\app
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+The tests use the exported tables, scripted model responses and simulated HTTP calls. For a live check with Ollama running, use `python -m agent.graph` from the same directory. The [dashboard walkthrough](app/README.md) also checks the connection to the sentiment service.
