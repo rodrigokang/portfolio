@@ -1,0 +1,12 @@
+# Include only the files required by the inference image.
+**
+!azure/
+!azure/Dockerfile
+!azure/requirements.txt
+!azure/function_app.py
+!azure/host.json
+!azure/src/
+!azure/src/**/*.py
+!artifacts/
+!artifacts/sentiment_pipeline.joblib
+!artifacts/sentiment_pipeline_metadata.json

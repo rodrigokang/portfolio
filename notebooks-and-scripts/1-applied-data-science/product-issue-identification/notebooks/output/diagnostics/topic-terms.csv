@@ -1,0 +1,61 @@
+topic,rank,term,weight,topic_label
+0,1,did,2.299695253753214,Product did not work as expected
+0,2,did not,2.1818140024035646,Product did not work as expected
+0,3,not,1.0392717820980537,Product did not work as expected
+0,4,work,0.9049326820127971,Product did not work as expected
+0,5,not work,0.8769167891262517,Product did not work as expected
+0,6,not like,0.34955817156746405,Product did not work as expected
+0,7,product did,0.25046860092741274,Product did not work as expected
+0,8,like,0.16622919966245872,Product did not work as expected
+0,9,not come,0.14048853459903515,Product did not work as expected
+0,10,come,0.12375123555964045,Product did not work as expected
+0,11,not fit,0.10889110036441714,Product did not work as expected
+0,12,fit,0.10091620058030043,Product did not work as expected
+1,1,not,1.4980480903812259,General dissatisfaction (residual)
+1,2,product,0.9588219238821778,General dissatisfaction (residual)
+1,3,like,0.846472505531061,General dissatisfaction (residual)
+1,4,use,0.6785357626191825,General dissatisfaction (residual)
+1,5,good,0.6249979066476355,General dissatisfaction (residual)
+1,6,just,0.5411725199301053,General dissatisfaction (residual)
+1,7,no,0.4201562415786733,General dissatisfaction (residual)
+1,8,buy,0.40600438046955206,General dissatisfaction (residual)
+1,9,used,0.40083613868358314,General dissatisfaction (residual)
+1,10,really,0.3788703506159529,General dissatisfaction (residual)
+1,11,color,0.37096233692459424,General dissatisfaction (residual)
+1,12,great,0.33999720506876185,General dissatisfaction (residual)
+2,1,money,1.613542884541934,Poor value for money
+2,2,waste,1.5452159649706323,Poor value for money
+2,3,waste money,1.452781286230343,Poor value for money
+2,4,not waste,0.8514690120363496,Poor value for money
+2,5,not,0.3535666338234738,Poor value for money
+2,6,worth,0.18151551130951277,Poor value for money
+2,7,not worth,0.1758093857396373,Poor value for money
+2,8,time,0.1697551679813649,Poor value for money
+2,9,worth money,0.1683441409836948,Poor value for money
+2,10,money not,0.15297558816243378,Poor value for money
+2,11,waste time,0.14675531501587816,Poor value for money
+2,12,total waste,0.12553296912026038,Poor value for money
+3,1,does,2.2558277131401407,Limited durability or staying power
+3,2,does not,2.1595277290342887,Limited durability or staying power
+3,3,not,1.155475722754385,Limited durability or staying power
+3,4,work,0.7594411061846756,Limited durability or staying power
+3,5,not work,0.7420946071337599,Limited durability or staying power
+3,6,not stay,0.3043957067084139,Limited durability or staying power
+3,7,stay,0.3042643974365854,Limited durability or staying power
+3,8,product does,0.22856863506104214,Limited durability or staying power
+3,9,hold,0.1559077626311139,Limited durability or staying power
+3,10,not hold,0.15536391257264764,Limited durability or staying power
+3,11,not look,0.12576431510422115,Limited durability or staying power
+3,12,not fit,0.1185459417097451,Limited durability or staying power
+4,1,hair,2.7111135625315086,Hair-product quality concerns
+4,2,hair not,0.3277422922187524,Hair-product quality concerns
+4,3,human,0.20143779563227338,Hair-product quality concerns
+4,4,human hair,0.18303501391354515,Hair-product quality concerns
+4,5,not,0.17305480238035298,Hair-product quality concerns
+4,6,soft,0.1559144763488041,Hair-product quality concerns
+4,7,brush,0.15262269599295114,Hair-product quality concerns
+4,8,wig,0.15242211784124457,Hair-product quality concerns
+4,9,tangled,0.14066347676023183,Hair-product quality concerns
+4,10,curl,0.13335683502336731,Hair-product quality concerns
+4,11,hold,0.12569486151119902,Hair-product quality concerns
+4,12,sheds,0.12032114754821809,Hair-product quality concerns

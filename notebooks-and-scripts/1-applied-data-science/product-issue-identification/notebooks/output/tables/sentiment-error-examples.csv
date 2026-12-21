@@ -1,0 +1,7 @@
+rating,actual_sentiment,predicted_sentiment,maximum_model_score,clean_word_count,analysis_text
+4,positive,neutral,0.97112123470243,7,It’s ok very cute but not sturdy
+2,negative,neutral,0.9550811571568851,38,Was not as comfortable as I thought it would be. Probably needs to be in some type of pocket in the mask but I don’t have a mask like that. Will have to make one to fit.
+2,negative,neutral,0.9459792945590367,20,Very tiny and petite steamer. It works okay but is a little wobbly. Constantly have to re tighten the screws.
+4,positive,neutral,0.9412645880423472,12,"Not as long lasting as I would have liked, but it’s okay."
+5,positive,negative,0.8816405041635891,6,"I found these, was not disappointed."
+5,positive,negative,0.8438611232822208,13,My 1st product I've bought that only lasted 2 weeks . Motor burned out

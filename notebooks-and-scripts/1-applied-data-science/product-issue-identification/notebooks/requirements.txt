@@ -1,0 +1,10 @@
+# Windows notebook environment, Python 3.11.18
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.11.2
+scipy==1.17.1
+scikit-learn==1.6.1
+joblib==1.5.3
+langdetect==1.0.9
+ipykernel==7.4.0
+jupyterlab==4.7.0
