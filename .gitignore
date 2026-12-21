@@ -1,20 +1,23 @@
+# Quarto
 /.quarto/
 **/*.quarto_ipynb
 
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 
 # Jupyter
 .ipynb_checkpoints/
 
-# OS
+# Operating system
 .DS_Store
 Thumbs.db
 
-/notebooks-and-scripts/1-applied-data-science/fraud-detection/data
-/notebooks-and-scripts/1-applied-data-science/customer-value-and-retention/local_config.py
-/notebooks-and-scripts/1-applied-data-science/6-customer-feedback-nlp/data
-/notebooks-and-scripts/1-applied-data-science/skin-lesion-triage/data
-/notebooks-and-scripts/1-applied-data-science/microstructure-detection/data/
+# Project datasets
+/notebooks-and-scripts/1-applied-data-science/*/data/
+
+# Local configuration
+/notebooks-and-scripts/1-applied-data-science/*/local_config.py
+
+# Generated images
 /notebooks-and-scripts/1-applied-data-science/microstructure-detection/output/images/
