@@ -47,3 +47,19 @@ class EvidenceTests(unittest.TestCase):
         state = invoke("Show the top topic.",
                        [ranking(), AIMessage(content='Customer said "invented text"')])
         self.assertEqual(state["status"], "unverified")
+
+    def test_compare_with_examples(self):
+        state = invoke("Compare durability and value for money complaints "
+                       "and provide an example of each.", [])
+        self.assertEqual(state["status"], "answered")
+        self.assertEqual([e["step"] for e in state["trace"]],
+                         ["compare_issues", "get_representative_reviews",
+                          "get_representative_reviews"])
+        comparison, *sources = state["evidence"]
+        parts = state["answer"].split("\n\n")
+        self.assertEqual(len(parts), 2)
+        for row, source, part in zip(comparison["result"], sources, parts):
+            self.assertEqual(row["topic_label"], source["args"]["topic_label"])
+            self.assertIn(row["topic_label"], part)
+            self.assertIn(source["result"][0]["analysis_text"], part)
+            self.assertIn(f'{row["negative_share"]:.2%}', part)

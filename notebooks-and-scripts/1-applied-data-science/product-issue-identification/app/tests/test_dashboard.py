@@ -81,3 +81,17 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(invoke.call_count, 1)
         self.assertIn("Negative", self.app.text[1].value)
         self.assertIn("97.82%", self.app.text[1].value)
+
+    @patch("agent.graph.ChatOllama.invoke")
+    def test_ranking_markdown(self, invoke):
+        answer = "1. **Poor value for money** – 705 reviews"
+        invoke.side_effect = [
+            AIMessage(content="", tool_calls=[{
+                "name": "rank_issues", "id": "rank",
+                "args": {"metric": "negative_share", "top_n": 1},
+            }]),
+            AIMessage(content=answer),
+        ]
+        self.app.chat_input[0].set_value("Rank topics by negative share.").run()
+        self.assertFalse(self.app.exception)
+        self.assertIn(answer, [m.value for m in self.app.markdown])

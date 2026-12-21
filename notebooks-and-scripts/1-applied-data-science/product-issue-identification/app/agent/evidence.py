@@ -11,7 +11,12 @@ def named_pair(question, labels):
     matches = []
     for label in labels:
         short = label.casefold().split(" or ")[0].removesuffix(" (residual)")
-        match = re.search(r"\b" + re.escape(short) + r"\b", text)
+        aliases = {
+            "limited durability": "durability",
+            "poor value for money": "value for money",
+        }
+        term = aliases.get(short, short)
+        match = re.search(r"\b" + re.escape(term) + r"\b", text)
         if match:
             matches.append((match.start(), label))
     return [name for _, name in sorted(matches)] if len(matches) == 2 else []

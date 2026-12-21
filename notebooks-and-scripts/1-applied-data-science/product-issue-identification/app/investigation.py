@@ -2,11 +2,19 @@
 
 from time import perf_counter
 
+import re
+
 import httpx
 import streamlit as st
 from ollama import ResponseError
 
 from agent.graph import MODEL, build_graph
+
+def format_ranking(answer):
+    """Allow bold labels while escaping other Markdown in model output."""
+    escaped = re.sub(r"([\\`_{}\[\]()<>#+!|~$])", r"\\\1", answer)
+    return escaped.replace("\n", "  \n")
+
 
 EXAMPLES = {
     "Find a customer quote": (
@@ -35,7 +43,11 @@ def display_result(item):
         st.text(item["question"])
     with st.chat_message("assistant"):
         if item["status"] == "answered":
-            st.text(item["answer"])
+            if (item["evidence"] and "**" in item["answer"]
+                    and all(row["name"] == "rank_issues" for row in item["evidence"])):
+                st.markdown(format_ranking(item["answer"]))
+            else:
+                st.text(item["answer"])
         else:
             st.warning(item["answer"])
         count = sum(step["step"] == "model" for step in item["trace"])

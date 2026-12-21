@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from time import perf_counter
 from typing import TypedDict
 
@@ -66,10 +67,39 @@ def build_graph(model=None, *, retry=True):
             score = prediction["confidence"]
             return stop("answered", f"Predicted sentiment: {label}. Top model score: {score:.2%}.")
 
+        trace = list(state["trace"])
+        records = list(evidence)
+
+        def retrieve(name, **args):
+            started = perf_counter()
+            result = tools[name].invoke(args)
+            trace.append({"step": name, "source": "evidence_rule",
+                          "seconds": round(perf_counter() - started, 4)})
+            records.append({"name": name, "args": args, "result": result})
+            return result
+
         pair = named_pair(question, labels)
-        if pair and not wants_quote(question) and "sentiment" not in question.lower():
-            name, args = "compare_issues", {"topic_labels": pair}
-        elif wants_quote(question) and len(evidence) == 1:
+        if pair and "sentiment" not in question.lower():
+            rows = retrieve("compare_issues", topic_labels=pair)
+            if wants_quote(question) or re.search(r"\bexamples?\b", question, re.I):
+                parts = []
+                for row in rows:
+                    reviews = retrieve("get_representative_reviews",
+                                       topic_label=row["topic_label"])
+                    quote = next((r["analysis_text"] for r in reviews
+                                  if isinstance(r.get("analysis_text"), str)
+                                  and r["analysis_text"].strip()), None)
+                    if not quote:
+                        return {"trace": trace, "evidence": records,
+                                **stop("no_data", "Missing customer quote for "
+                                       + row["topic_label"] + ".")}
+                    parts.append(summary([row]) + f'\nCustomer quote: “{quote}”')
+                answer = "\n\n".join(parts)
+            else:
+                answer = summary(rows)
+            return {"trace": trace, "evidence": records, **stop("answered", answer)}
+
+        if wants_quote(question) and len(evidence) == 1:
             first = evidence[0]
             if first["name"] == "rank_issues" and len(first["result"]) == 1:
                 row = first["result"][0]
@@ -77,24 +107,13 @@ def build_graph(model=None, *, retry=True):
                 row = first["result"]
             else:
                 return {}
-            name = "get_representative_reviews"
-            args = {"topic_label": row["topic_label"]}
-        else:
-            return {}
-
-        started = perf_counter()
-        result = tools[name].invoke(args)
-        step = {"step": name, "source": "evidence_rule",
-                "seconds": round(perf_counter() - started, 4)}
-        updates = {"trace": [*state["trace"], step],
-                   "evidence": [*evidence, {"name": name, "args": args, "result": result}]}
-        if name == "compare_issues":
-            answer = summary(result)
-        elif result:
+            result = retrieve("get_representative_reviews", topic_label=row["topic_label"])
+            updates = {"trace": trace, "evidence": records}
+            if not result:
+                return {**updates, **stop("no_data", "No exported quote for this topic.")}
             answer = summary([row]) + '\nCustomer quote: “' + result[0]["analysis_text"] + '”'
-        else:
-            return {**updates, **stop("no_data", "No exported quote for this topic.")}
-        return {**updates, **stop("answered", answer)}
+            return {**updates, **stop("answered", answer)}
+        return {}
 
     def decide(state):
         started = perf_counter()
