@@ -29,6 +29,7 @@ book:
         - 1-applied-data-science/customer-value-and-retention.qmd
         - 1-applied-data-science/fraud-detection.qmd
         - 1-applied-data-science/customer-feedback-analytics.qmd
+        - 1-applied-data-science/product-issue-identification.qmd
         - 1-applied-data-science/portfolio-construction.qmd
         - 1-applied-data-science/equity-risk-assessment.qmd
         - 1-applied-data-science/skin-lesion-triage.qmd

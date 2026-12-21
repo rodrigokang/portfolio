@@ -1,0 +1,166 @@
+# Identifying Product Issues in Customer Reviews
+
+::: {.subtitle}
+Sentiment Classification and Topic Modelling
+:::
+
+A customer gave a product five stars and reported that its motor had burnt out after two weeks. Another gave four stars to an item they liked the look of but found flimsy. A quality team filtering for low ratings would have missed both reports.
+
+These two reviews raise a practical question. If a retailer uses text to decide which comments to read first, what will the team find and what might it overlook?
+
+## Problem Definition
+
+Where star ratings are already available, a retailer can use them directly to filter reviews. A text classifier becomes useful when a team also receives comments without a score. Before using one to prioritise those comments, I wanted to know how well it would perform on products it had never seen.
+
+I used reviews from the `All_Beauty` category of [Amazon Reviews 2023](https://amazon-reviews-2023.github.io/) @hou2024bridging. I labelled one- and two-star reviews **negative**, three-star reviews **neutral** and four- and five-star reviews **positive**. These labels provide a practical proxy for sentiment. A three-star review, for example, can express strong views in both directions.
+
+To identify recurring concerns, I used topic modelling on reviews with one to three stars. Selecting these reviews by their recorded ratings keeps classification errors from determining which comments enter the analysis.
+
+## Methodology and Implementation
+
+### Data Preparation
+
+I drew a sample of 50,000 reviews using reservoir sampling. The procedure reads the source file once and gives each record the same chance of inclusion. The notebook saves the sample so that subsequent runs can use the same reviews.
+
+The initial checks left 49,907 reviews (@tbl-data-audit). The 45 exact duplicates and the 46 analytical duplicates reflect different checks. I removed duplicates once, using the reviewer, parent product, review text and rating as the key.
+
+| Metric                             | Value  |
+|:----------------------------------:|:------:|
+| Input rows                         | 50,000 |
+| Whole-row duplicates in raw sample | 45     |
+| Invalid ratings                    | 0      |
+| Empty review text                  | 47     |
+| Missing product identifiers        | 0      |
+| Analytical duplicates removed      | 46     |
+| Prepared rows                      | 49,907 |
+| Retention rate                     | 99.81% |
+
+: Checks on the initial sample. The retention rate precedes the language and length filters. {#tbl-data-audit}
+
+Five-star reviews accounted for almost 60% of the prepared sample and had the shortest median review length (@tbl-rating-summary). That difference matters because language detection is less reliable for very short comments.
+
+| Rating | Reviews | Median words | Review share |
+|:------:|:-------:|:------------:|:------------:|
+| 1      | 7,304   | 20           | 14.64%       |
+| 2      | 3,017   | 24           | 6.05%        |
+| 3      | 4,019   | 24           | 8.05%        |
+| 4      | 5,635   | 25           | 11.29%       |
+| 5      | 29,932  | 17           | 59.98%       |
+
+: Rating distribution and median review length before language and length filtering. {#tbl-rating-summary}
+
+For modelling, I used the review body and excluded the title, which sometimes stated the star rating directly. The language detector considered reviews with at least 20 characters. I retained those with an English language score of at least 0.80 and at least three words after cleaning.
+
+This left **43,030 reviews across 22,746 parent products**. The filters retained 83.6% of five-star reviews and 92.2% of three-star reviews. The results therefore describe a sample in which short, favourable comments are underrepresented.
+
+### Text Representation and Sentiment Classification
+
+I converted the text to lower case, removed web addresses, HTML tags and media markers, and expanded common contractions. Expanding *didn’t* to *did not* keeps the negation available to the model. I retained individual words and adjacent word pairs so that *not sturdy* could carry a different weight from *sturdy*.
+
+I grouped reviews by parent product (`parent_asin`) before splitting the sample. All variants sharing the same parent stayed together. The training set contained 34,696 reviews of 18,196 products. The remaining 8,334 reviews covered 4,550 products held out for evaluation. Only 140 reviewers (0.33% of unique reviewers) appeared in both sets.
+
+I fitted the vocabulary and term frequency–inverse document frequency (TF–IDF) weights on the training set. The vectoriser retained up to 30,000 terms. For a term $t$ occurring $f_{td}>0$ times in review $d$, its weight before normalising the review vector was
+
+$$
+w_{td} = (1 + \log f_{td})
+\left[1 + \log\left(\frac{1+N}{1+\mathrm{df}_t}\right)\right],
+$$
+
+where $N$ is the number of training reviews and $\mathrm{df}_t$ counts the reviews containing the term. The logarithm limits the effect of repetition within a review. Terms common across the training set receive less weight. Absent terms receive zero weight, so each review can be stored as a sparse vector.
+
+A multinomial logistic regression model assigns a score to each of the three classes. It combines the term weights with a separate set of coefficients for each class and uses the softmax function to convert the scores into class probabilities. The class with the largest value determines the prediction. L2 regularisation discourages large coefficients, and inverse-frequency class weights give less common labels more influence during training.
+
+### Topic Discovery
+
+The topic analysis covered 12,985 reviews, including 9,278 negative and 3,707 neutral reviews. I fitted a separate TF–IDF representation, filtering common words while keeping *no*, *nor* and *not*.
+
+Non-negative matrix factorisation (NMF) approximates the review–term matrix as the product of two smaller matrices. One describes each topic through its most heavily weighted terms. The other gives each review a weight for each topic. I used the largest weight to assign a review to one topic for reporting. These weights are not probabilities, and a single review can raise several concerns.
+
+## Results and Discussion
+
+### Sentiment Classification on Unseen Products
+
+A classifier that always predicted *positive* correctly labelled 71.1% of the test reviews. It missed every negative and neutral review. I therefore used macro F1 as the primary measure, giving each class equal weight in the average of its F1 scores.
+
+|            Model           |  Macro F1 | Weighted F1 |  Accuracy |
+| :------------------------: | :-------: | :---------: | :-------: |
+|   Most-frequent baseline   |   0.277   |    0.591    |   0.711   |
+| TF–IDF Logistic Regression | **0.674** |  **0.830**  | **0.813** |
+
+: Performance on 8,334 reviews of products excluded from training. {#tbl-sentiment-evaluation}
+
+The text model raised macro F1 from 0.277 to 0.674 (@tbl-sentiment-evaluation). Across five additional product-grouped splits, macro F1 ranged from 0.679 to 0.683. The result was fairly consistent across these splits, although all used the same product category.
+
+| Sentiment | Precision | Recall | F1-score | Reviews |
+| :-------: | :-------: | :----: | :------: | :-----: |
+|  Negative |   0.738   |  0.774 |   0.755  |  1,729  |
+|  Neutral  |   0.283   |  0.491 |   0.359  |   678   |
+|  Positive |   0.955   |  0.861 |   0.906  |  5,927  |
+
+: Classification results by recorded rating group on the primary test set. {#tbl-sentiment-class-metrics}
+
+For a team reviewing a queue of flagged comments, precision and recall have different implications. Of every 100 reviews flagged as negative, about 74 carried one or two stars. Of every 100 reviews that actually carried one or two stars, the classifier found about 77 (@tbl-sentiment-class-metrics).
+
+The neutral label was much less useful for routing. Only 28.3% of reviews predicted as neutral had three stars. Of the 1,557 classification errors, 1,187 involved the neutral class (@fig-sentiment-confusion-matrix).
+
+![Recorded rating groups and predicted sentiment for reviews of previously unseen products.](../notebooks-and-scripts/1-applied-data-science/product-issue-identification/notebooks/output/figures/sentiment-confusion-matrix.png){#fig-sentiment-confusion-matrix}
+
+The classifier marked the four-star comment about sturdiness as neutral and the five-star report of motor failure as negative. Both counted as errors. Yet flagging the motor failure would have helped a quality analyst. Measuring that benefit would require reviewers to label the faults described in the text.
+
+### Topic Modelling
+
+I compared four to eight topics on a fixed subset of 8,000 reviews, fitting each candidate four times with different initialisations. Reconstruction error measures how closely the model reproduces the text matrix. Stability measures how similar the topics remain across fits after matching them by their terms. Term diversity tracks how much vocabulary the topics share, and normalised pointwise mutual information (NPMI) measures how often their leading terms occur together.
+
+| Topics | Reconstruction error | Stability | Term diversity | NPMI coherence | Selected |
+| :----: | :------------------: | :-------: | :------------: | :------------: | :------: |
+|    4   |        87.632        |   0.897   |      0.875     |      0.155     |    No    |
+|  **5** |      **87.393**      | **0.892** |    **0.850**   |    **0.174**   |  **Yes** |
+|    6   |        87.200        |   0.877   |      0.847     |      0.174     |    No    |
+|    7   |        87.015        |   0.907   |      0.869     |      0.172     |    No    |
+|    8   |        86.846        |   0.878   |      0.833     |      0.161     |    No    |
+
+: Candidate NMF models on the selection subset. Lower reconstruction error indicates a closer fit. {#tbl-topic-selection}
+
+The eight-topic model had the lowest reconstruction error, and the seven-topic model was the most stable (@tbl-topic-selection). I retained five topics because they separated concerns about value, effectiveness, durability and hair products more clearly than the four-topic solution. A sixth topic offered little change in coherence. The choice reflects how I interpreted the leading terms and example reviews.
+
+I then refitted the five-topic model on all 12,985 eligible reviews. I checked the leading terms against representative comments and assigned descriptive labels. The actionability column in @tbl-topic-summary records my judgement of how specifically each theme points to a follow-up investigation.
+
+| Topic |             Topic label             | Actionability | Reviews | Products | Negative share |
+| :---: | :---------------------------------: | :-----------: | :-----: | :------: | :------------: |
+|   0   |   Product did not work as expected  |      High     |  1,243  |   1,117  |     75.70%     |
+|   3   | Limited durability or staying power |      High     |  1,122  |   1,010  |     73.08%     |
+|   2   |         Poor value for money        |      High     |   705   |    661   |     94.75%     |
+|   4   |    Hair-product quality concerns    |     Medium    |  1,739  |   1,471  |     70.79%     |
+|   1   |  General dissatisfaction (residual) |      Low      |  8,176  |   6,259  |     68.71%     |
+
+: Reviews grouped by their highest NMF weight. Negative share is the percentage of one- and two-star reviews within each group. A product can appear in several groups. {#tbl-topic-summary}
+
+The largest group illustrates the limits of the analysis. Some 8,176 reviews (63.0%) fell into a broad residual category. General dissatisfaction gives the team little guidance about what to investigate.
+
+The smaller groups suggest more focused questions. Of the 705 reviews grouped under poor value for money, 94.75% carried one or two stars. A team could inspect those comments to distinguish concerns about price from disappointment with the quantity supplied or the results achieved. For the 1,122 reviews grouped under durability, the first question would be how long the product lasted and under what conditions.
+
+These counts describe the selected reviews. The analysis excludes four- and five-star comments, including both examples in the introduction. To investigate durability across a product range, I would sample comments from every rating group and check them against an agreed definition of premature failure.
+
+## Local Deployment
+
+I built a Streamlit dashboard so a product team can explore the results and try a review of its own. In *Product Issues*, selecting *Poor value for money* shows sample comments from the 705 reviews assigned to that topic. Reading the comments helps distinguish a complaint about price from disappointment with how well the product worked.
+
+The overview and topic views use tables saved by the notebook. In *Sentiment Analysis*, the user can edit an example or enter a new review. Streamlit sends the text to the local API and displays the predicted rating group and the three model scores. An optional panel shows the underlying response.
+
+After evaluation, I refitted the TF–IDF vectoriser and classifier on all 43,030 eligible reviews for use in the dashboard. The test scores reported above belong to the earlier model fitted on the training split. Docker Compose runs Streamlit, Azure Functions and the Azurite storage emulator locally. The API applies the same text normalisation as the notebook.
+
+I compared five reviews scored directly in Python with the same reviews submitted over HTTP. All five labels and all three class scores per review agreed to six decimal places. For example, *It didn't work at all* and *It did not work at all* both received a negative score of 0.991844. The API also returned HTTP 400 for each of five invalid requests, including malformed JSON and blank review text.
+
+## Conclusion and Limitations
+
+I would pilot the classifier as a way to order a review queue. Alongside the comments flagged as negative, I would ask analysts to inspect a random sample of the remaining comments and record any product faults they find. That would show whether prioritising the flagged reviews helps the team find more relevant reports for the same amount of reading time.
+
+The test measured agreement with star ratings on unseen products within one category. Applying the model to unrated messages would require a separate evaluation against human judgements in that channel. The class scores have not been calibrated for use as estimates of operational risk.
+
+For product investigations, the most useful outcome was a set of questions about performance, durability and value. Estimating how often each issue occurs would require consistent labels and a denominator for each product family. The topic counts alone cannot establish defect rates.
+
+## Implementation Resources
+
+[<i class="bi bi-journal-code" aria-hidden="true"></i> Sentiment classification and topic modelling](../notebooks-and-scripts/1-applied-data-science/product-issue-identification/notebooks/product-issue-identification.html)
+
+The [dashboard guide](https://github.com/rodrigokang/portfolio/blob/main/notebooks-and-scripts/1-applied-data-science/product-issue-identification/app/README.md) explains how to run the demo locally with Docker Desktop. The [project repository](https://github.com/rodrigokang/portfolio/tree/main/notebooks-and-scripts/1-applied-data-science/product-issue-identification) includes the fitted model, the exported tables and instructions for reproducing the analysis.
